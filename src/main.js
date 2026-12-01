@@ -22,7 +22,7 @@ import { HUDManager } from './HUDManager.js';
 import { audioSynth } from './AudioSynthesizer.js';
 import { saveManager } from './engine/SaveManager.js';
 import { DEFAULT_SETTINGS, HUNT_DEFINITIONS, resolveHuntBiome } from './data/GameConfig.js';
-import { ALL_LORE_ENTRIES, LORE_CODEX_ENTRIES, getLoreEntryUniverse, LORE_SOURCE_TIERS, LORE_SOURCES } from './data/LoreCodex.js';
+import { ALL_LORE_ENTRIES, LORE_CODEX_ENTRIES, getLoreEntryUniverse, LORE_SOURCE_TIERS, LORE_SOURCES, formatLoreSourceTitle } from './data/LoreCodex.js';
 import {initializeSharedReferenceVault} from './ui/SharedReferenceVault.js';
 import {filterLoreEntries} from './ui/CodexFilters.js';
 import { MedbayInventoryOverlay } from './ui/MedbayInventoryOverlay.js';
@@ -2658,13 +2658,13 @@ export class Game {
 
     // 2. 5-Tier Prey Taxonomy Filtering on Contracts
     const squadFilterPill = document.querySelector?.('.squad-filter-pill');
-    if (squadFilterPill) squadFilterPill.textContent = `⚔️ ESCOUADES & FACTIONS (${Math.max(168, SQUAD_ENCOUNTERS.length)})`;
+    if (squadFilterPill) squadFilterPill.textContent = `⚔️ ESCOUADES & FACTIONS (${Math.max(180, SQUAD_ENCOUNTERS.length)})`;
     const mapsFilterPill = document.querySelector?.('.maps-filter-pill');
-    if (mapsFilterPill) mapsFilterPill.textContent = `🗺️ CARTES & BIOMES (${Math.max(156, MEDIA_MAPS_CATALOG.length)})`;
+    if (mapsFilterPill) mapsFilterPill.textContent = `🗺️ CARTES & BIOMES (${Math.max(168, MEDIA_MAPS_CATALOG.length)})`;
     const weaponsFilterPill = document.querySelector?.('.weapons-filter-pill');
-    if (weaponsFilterPill) weaponsFilterPill.textContent = `🔫 ARSENAL COMPLET (${Math.max(310, NPC_ARSENAL_CATALOG.length + ARMOR_PRESET_WEAPON_VARIANTS.length)})`;
+    if (weaponsFilterPill) weaponsFilterPill.textContent = `🔫 ARSENAL COMPLET (${Math.max(334, NPC_ARSENAL_CATALOG.length + ARMOR_PRESET_WEAPON_VARIANTS.length)})`;
     const codexFilterPill = document.querySelector?.('.codex-filter-pill');
-    if (codexFilterPill) codexFilterPill.textContent = `📜 DOSSIERS LORE (${Math.max(294, LORE_CODEX_ENTRIES.length)})`;
+    if (codexFilterPill) codexFilterPill.textContent = `📜 DOSSIERS LORE (${Math.max(318, LORE_CODEX_ENTRIES.length)})`;
     const filterPills = document.querySelectorAll('.scale-filter-pill[data-scale-filter]');
     filterPills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -2905,15 +2905,17 @@ export class Game {
 
     // 4. Render Canon Prey Taxonomy Encyclopedia in Codex with 3 Universe Drawers
     const getPreyUniverse = (p) => {
+      if (p.universe && ['PREDATOR', 'ALIEN', 'AVP'].includes(p.universe)) return p.universe;
       const media = String(p.originMedia || '').toLowerCase();
-      if (media.includes('alien vs. predator') || media.includes('avp')) return 'AVP';
+      if (media.includes('aliens vs. predator') || media.includes('alien vs. predator') || media.includes('avp')) return 'AVP';
       if (media.includes('alien') || media.includes('prometheus') || media.includes('covenant') || media.includes('romulus') || media.includes('nostromo')) return 'ALIEN';
       return 'PREDATOR';
     };
 
     const getSquadUniverse = (s) => {
+      if (s.universe && ['PREDATOR', 'ALIEN', 'AVP'].includes(s.universe)) return s.universe;
       const media = String(s.originMedia || '').toLowerCase();
-      if (media.includes('alien vs. predator') || media.includes('avp')) return 'AVP';
+      if (media.includes('aliens vs. predator') || media.includes('alien vs. predator') || media.includes('avp')) return 'AVP';
       if (media.includes('alien') || media.includes('prometheus') || media.includes('covenant') || media.includes('romulus') || media.includes('nostromo')) return 'ALIEN';
       return 'PREDATOR';
     };
@@ -2937,7 +2939,7 @@ export class Game {
         <div class="taxonomy-meta-row">
           <span class="scale-tag scale-moyen" style="display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg(squad.category, 12)} GROUPE (${squad.totalMembers} CIBLES)</span>
           <span class="faction-badge faction-human" style="display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg(squad.category, 11)} ${squad.category}</span>
-          <span class="sector-badge" style="background:#263238; color:#80d8ff; padding:2px 6px; font-size:10px; border-radius:3px; display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg('BIOME', 11)} ${squad.recommendedBiome}</span>
+          <span class="sector-badge" style="background:#263238; color:#80d8ff; padding:2px 6px; font-size:10px; border-radius:3px; display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg('BIOME', 11)} ${squad.recommendedBiome || squad.recommendedBiomeLabel || squad.biomeId}</span>
         </div>
         <p style="font-size:12px; color:#cfd8dc; margin:0; line-height:1.4;">${squad.description}</p>
         <div style="font-size:11px; color:#ffab91;">
@@ -2979,10 +2981,10 @@ export class Game {
         </div>
         <p style="font-size:12px; color:#cfd8dc; margin:0; line-height:1.4;">${map.environmentSummary}</p>
         <div style="font-size:11px; color:#80cbc4; margin-top:4px;">
-          <strong>Secteurs Tactiques (${map.tacticalSectors.length}) :</strong> ${map.tacticalSectors.join(' · ')}
+          <strong>Secteurs Tactiques (${map.tacticalSectors.length}) :</strong> ${map.tacticalSectors.map((s) => typeof s === 'string' ? s : (s.name || s.label || s.description || '')).join(' · ')}
         </div>
         <div style="font-size:11px; color:#ffcc80; margin-top:2px;">
-          <strong>Dangers Environnementaux :</strong> ${map.environmentalHazards.join(' · ')}
+          <strong>Dangers Environnementaux :</strong> ${map.environmentalHazards.map((h) => typeof h === 'string' ? h : (h.description || h.label || h.type || '')).join(' · ')}
         </div>
         <div class="taxonomy-actions" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
           <button type="button" class="btn-simulate-map-squad" data-biome-id="${map.biomeId}" data-squad-id="${map.heroSquadId || ''}" style="width:100%; background:linear-gradient(135deg, #006064 0%, #00838f 100%); color:#e0f7fa; font-weight:700; padding:8px; border:1px solid #00bcd4; border-radius:4px; cursor:pointer;">
@@ -3009,7 +3011,7 @@ export class Game {
               <div class="taxonomy-faction-icon" style="flex-shrink:0;">${categoryIcon}</div>
               <div>
                 <h5 class="taxonomy-card-title">${weapon.name}</h5>
-                <span class="taxonomy-card-source">${weapon.originMedia || (weapon.sources ? weapon.sources.join(', ') : 'Arsenal Yautja')}</span>
+                <span class="taxonomy-card-source">${weapon.originMedia || (weapon.sources ? weapon.sources.join(', ') : (weapon.loreSourceIds ? weapon.loreSourceIds.join(', ') : 'Arsenal Yautja'))}</span>
               </div>
             </div>
             <span class="spec-tag reward-tag" style="background:${isYautja ? '#b71c1c' : '#1e3a8a'}; color:#fff;">${isYautja ? 'ARME YAUTJA' : (weapon.faction || 'PNJ')}</span>
@@ -3092,7 +3094,7 @@ export class Game {
             ${entry.body ? entry.body.slice(0, 240) + '...' : ''}
           </div>
           <div style="font-size:10px; color:#a7ffeb; margin-top:4px;">
-            <strong>Sources :</strong> ${(entry.sources || []).map(s => LORE_SOURCES[s]?.title || s).join(' · ')}
+            <strong>Sources :</strong> ${(entry.sources || []).map(s => formatLoreSourceTitle(s)).join(' · ')}
           </div>
         </article>
       `;
@@ -3147,10 +3149,16 @@ export class Game {
       // CAS 3 : FILTRE ARSENAL (52 ARMES YAUTJA & PNJ EN 3 TIROIRS)
       if (filterScale === 'weapons') {
         const allWeapons = [
-          ...ARMOR_PRESET_WEAPON_VARIANTS.map(v => ({
-            ...v,
-            universe: (v.armorPresetId.includes('avp') || v.name.includes('AVP') || (v.sources && v.sources.some(s => s.toLowerCase().includes('avp')))) ? 'AVP' : 'PREDATOR'
-          })),
+          ...ARMOR_PRESET_WEAPON_VARIANTS.map(v => {
+            const loreIds = (v.loreSourceIds || []).join(' ').toLowerCase();
+            const sourcesStr = (v.sources || []).join(' ').toLowerCase();
+            const isAvp = v.armorPresetId.includes('avp') || v.name.includes('AVP') || sourcesStr.includes('avp') || loreIds.includes('lore_avp_');
+            const isAlien = !isAvp && loreIds.includes('lore_alien_');
+            return {
+              ...v,
+              universe: isAvp ? 'AVP' : (isAlien ? 'ALIEN' : 'PREDATOR')
+            };
+          }),
           ...NPC_ARSENAL_CATALOG
         ];
 

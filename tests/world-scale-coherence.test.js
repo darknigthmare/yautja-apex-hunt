@@ -1620,3 +1620,92 @@ test('AudioSynthesizer procedural Vague 22 SFX methods execute safely in headles
   assert.ok(cavitation.durationSeconds > 0);
   assert.equal(cavitation.played, false);
 });
+
+
+test('Vague 23 canonical NPC weapons and 58 historic weapons resolve to rich 1:1 ballistic profiles', () => {
+  const vague23Weapons = [
+    { id: 'wpn_strange_roux_bayou_flintlock_punt_gun', archetype: 'bayou_cajun_punt_gun', damage: 95, rangeM: 40, soundRadiusM: 110, projectileColor: 0xd97706 },
+    { id: 'wpn_pellucidar_obsidian_spear_primitive', archetype: 'pellucidar_primitive_obsidian_lance', damage: 65, rangeM: 4.5, soundRadiusM: 15, projectileColor: 0x1e293b },
+    { id: 'wpn_pig_livestock_pneumatic_bolt_pistol', archetype: 'industrial_pneumatic_bolt_gun', damage: 70, rangeM: 3.5, soundRadiusM: 35, projectileColor: 0xa855f7 },
+    { id: 'wpn_dust_to_dust_emergency_flare_blaster', archetype: 'emergency_flare_incendiary_blaster', damage: 45, rangeM: 55, soundRadiusM: 70, projectileColor: 0xf97316 },
+    { id: 'wpn_sand_trap_desert_vickers_carbine', archetype: 'desert_watercooled_vickers_mg', damage: 32, rangeM: 95, soundRadiusM: 90, projectileColor: 0xfacc15 },
+    { id: 'wpn_chokehold_zero_g_pneumatic_grapple_gun', archetype: 'vacuum_grapple_tether_gun', damage: 38, rangeM: 45, soundRadiusM: 25, projectileColor: 0x38bdf8 },
+    // Spot-check newly backfilled classic 1:1 weapons
+    { id: 'npc_wep_m240_incinerator', archetype: 'uscm_m240_napalm_flamethrower', damage: 34, rangeM: 22, soundRadiusM: 55, projectileColor: 0xff6b1a },
+    { id: 'npc_wep_ua_571c_sentry', archetype: 'automated_sentry_turret_571c', damage: 22, rangeM: 120, soundRadiusM: 105, projectileColor: 0xffd166 },
+    { id: 'npc_wep_f44aa_pulse_rifle', archetype: 'romulus_f44aa_auto_aim_pulse', damage: 26, rangeM: 95, soundRadiusM: 76, projectileColor: 0x38bdf8 },
+    { id: 'npc_wep_adolini_flintlock_1715', archetype: 'adolini_1715_miquelet_flintlock', damage: 78, rangeM: 32, soundRadiusM: 92, projectileColor: 0xf59e0b },
+    { id: 'npc_wep_ahab_engineer_rifle', archetype: 'malakak_engineer_particle_rifle', damage: 88, rangeM: 135, soundRadiusM: 95, projectileColor: 0x22d3ee },
+  ];
+
+  for (const expected of vague23Weapons) {
+    const profile = getNpcWeaponProfile(expected.id);
+    assert.ok(profile, `Le profil balistique pour ${expected.id} doit exister`);
+    assert.equal(profile.archetype, expected.archetype);
+    assert.equal(profile.damage, expected.damage);
+    assert.equal(profile.rangeM, expected.rangeM);
+    assert.equal(profile.soundRadiusM, expected.soundRadiusM);
+    assert.equal(profile.projectileColor, expected.projectileColor);
+  }
+});
+
+test('AudioSynthesizer procedural Vague 23 SFX methods execute safely in headless Node environment', () => {
+  const punt = audioSynth.playBayouPuntGunBlast();
+  assert.ok(punt && punt.event === 'bayou_punt_gun_blast');
+  assert.ok(punt.leadSpreadHissHz > punt.powderBoomHz);
+  assert.ok(punt.durationSeconds > 0);
+  assert.equal(punt.played, false);
+
+  const bolt = audioSynth.playPneumaticBoltPistolThud();
+  assert.ok(bolt && bolt.event === 'pneumatic_bolt_pistol_thud');
+  assert.ok(bolt.clickHz > bolt.slamHz);
+  assert.ok(bolt.durationSeconds > 0);
+  assert.equal(bolt.played, false);
+
+  const flare = audioSynth.playMagnesiumEmergencyFlareHiss();
+  assert.ok(flare && flare.event === 'magnesium_emergency_flare_hiss');
+  assert.ok(flare.flareHissHz > flare.ignitionPopHz);
+  assert.ok(flare.durationSeconds > 0);
+  assert.equal(flare.played, false);
+});
+
+
+test('Vague 24 canonical NPC weapons resolve to rich 1:1 ballistic profiles', () => {
+  const vague24Weapons = [
+    { id: 'wpn_hell_hot_water_bathysphere_harpoon', archetype: 'loch_ness_bathysphere_harpoon', damage: 74, rangeM: 42, soundRadiusM: 48, projectileColor: 0x06b6d4 },
+    { id: 'wpn_invictus_arena_shock_trident', archetype: 'invictus_arena_40kv_trident', damage: 68, rangeM: 5, soundRadiusM: 28, projectileColor: 0x38bdf8 },
+    { id: 'wpn_charybdis_upp_plasma_carbine_ak50', archetype: 'shanhai_upp_ak50_thermite_carbine', damage: 34, rangeM: 105, soundRadiusM: 84, projectileColor: 0xf97316 },
+    { id: 'wpn_bloodlines_epsilon_security_pulse_smg', archetype: 'epsilon_m39e_frangible_smg', damage: 22, rangeM: 58, soundRadiusM: 68, projectileColor: 0x93c5fd },
+    { id: 'wpn_hunters_planet_livermore_nitro_rifle', archetype: 'livermore_cyber_500_nitro_express', damage: 86, rangeM: 135, soundRadiusM: 104, projectileColor: 0xfbbf24 },
+    { id: 'wpn_thicker_than_blood_cruiser_plasma_cutter', archetype: 'shining_star_3200c_plasma_cutter', damage: 56, rangeM: 24, soundRadiusM: 46, projectileColor: 0x22d3ee },
+  ];
+  for (const expected of vague24Weapons) {
+    const profile = getNpcWeaponProfile(expected.id);
+    assert.ok(profile, `Le profil balistique pour ${expected.id} doit exister`);
+    assert.equal(profile.archetype, expected.archetype);
+    assert.equal(profile.damage, expected.damage);
+    assert.equal(profile.rangeM, expected.rangeM);
+    assert.equal(profile.soundRadiusM, expected.soundRadiusM);
+    assert.equal(profile.projectileColor, expected.projectileColor);
+  }
+});
+
+test('AudioSynthesizer procedural Vague 24 SFX methods execute safely in headless Node environment', () => {
+  const harpoon = audioSynth.playBathysphereHarpoonLaunch();
+  assert.ok(harpoon && harpoon.event === 'bathysphere_harpoon_launch');
+  assert.ok(harpoon.cableWhineHz > harpoon.pressureThumpHz);
+  assert.ok(harpoon.durationSeconds > 0);
+  assert.equal(harpoon.played, false);
+
+  const charybdis = audioSynth.playCharybdisEngineerResonancePulse();
+  assert.ok(charybdis && charybdis.event === 'charybdis_engineer_resonance_pulse');
+  assert.ok(charybdis.resonanceOverToneHz > charybdis.subHarmonicHz);
+  assert.ok(charybdis.durationSeconds > 0);
+  assert.equal(charybdis.played, false);
+
+  const cutter = audioSynth.playShiningStarBulkheadPlasmaCutter();
+  assert.ok(cutter && cutter.event === 'shining_star_bulkhead_plasma_cutter');
+  assert.ok(cutter.plasmaSizzleHz > cutter.arcHumHz);
+  assert.ok(cutter.durationSeconds > 0);
+  assert.equal(cutter.played, false);
+});

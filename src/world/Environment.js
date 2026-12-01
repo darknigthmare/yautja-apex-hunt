@@ -760,7 +760,17 @@ export class Environment {
 
   setBiome(biomeType) {
     if (this._disposed) return false;
-    this.currentBiome = BIOME_STYLE[biomeType] ? biomeType : 'jungle';
+    const BIOME_ALIASES = {
+      colony: 'hive_lv426',
+      mothership: 'stargazer_blacksite',
+      space_hulk: 'stargazer_blacksite',
+      antarctic: 'bouvetoya_pyramid',
+      tethys: 'bouvetoya_pyramid',
+      temple: 'yautja_prime',
+      desert: 'ryushi_desert',
+    };
+    const resolvedBiome = BIOME_STYLE[biomeType] ? biomeType : (BIOME_ALIASES[biomeType] || 'jungle');
+    this.currentBiome = resolvedBiome;
     this.clearBiome();
     this.huntLayout = getBiomeHuntLayout(this.currentBiome);
     this.playableRadius = this.huntLayout.playableRadius;

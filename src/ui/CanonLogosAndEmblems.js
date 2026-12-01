@@ -1220,6 +1220,293 @@ export function getSquadLogo(squadId, size = 64) {
   if (!squadId) return getYautjaClanLogo(size);
   const id = String(squadId).toLowerCase();
 
+  // --- CORRESPONDANCES EXACTES PRIORITAIRES (0 collision, 0 code mort, V18-V24) ---
+  if (id === 'squad_pred_hell_hot_water_loch_ness_crew') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-hellhotwater" role="img" aria-label="Insigne Équipage Loch Ness 1997">
+        <circle cx="40" cy="40" r="35" fill="#041c2c" stroke="#06b6d4" stroke-width="2.5" />
+        <path d="M14 48 Q27 36 40 48 T66 48" fill="none" stroke="#22d3ee" stroke-width="2.2" />
+        <line x1="24" y1="54" x2="56" y2="20" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+        <polygon points="58,18 48,20 54,26" fill="#fde047" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#a5f3fc" letter-spacing="0.8" text-anchor="middle">LOCH NESS '97</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_invictus_arena_gladiators') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-invictusarena" role="img" aria-label="Insigne Gladiateurs du Colisée Invictus">
+        <polygon points="40,6 74,22 66,68 40,76 14,68 6,22" fill="#2b070c" stroke="#f43f5e" stroke-width="2.5" />
+        <line x1="40" y1="16" x2="40" y2="58" stroke="#38bdf8" stroke-width="2.4" />
+        <path d="M28 24 L28 36 L52 36 L52 24" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        <circle cx="40" cy="36" r="4.5" fill="#fde047" />
+        <text x="40" y="71" font-family="'Cinzel', serif" font-size="3.6" font-weight="900" fill="#fecdd3" letter-spacing="1" text-anchor="middle">INVICTUS</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_charybdis_shanhai_upp_unit') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-charybdisupp" role="img" aria-label="Insigne Commandos UPP Shānhǎi LV-351">
+        <polygon points="40,8 72,24 72,56 40,72 8,56 8,24" fill="#1f0a0a" stroke="#ef4444" stroke-width="2.5" />
+        <polygon points="40,16 45,30 60,30 48,39 52,53 40,45 28,53 32,39 20,30 35,30" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.6" />
+        <circle cx="40" cy="36" r="4" fill="#fde047" />
+        <text x="40" y="68" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#fecaca" letter-spacing="0.8" text-anchor="middle">UPP LV-351</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_bloodlines_epsilon_security') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-epsilonsec" role="img" aria-label="Insigne Sécurité Station Epsilon">
+        <circle cx="40" cy="40" r="35" fill="#0b132b" stroke="#60a5fa" stroke-width="2.5" />
+        <path d="M26 24 H54 M26 40 H48 M26 56 H54 M26 24 V56" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" />
+        <circle cx="54" cy="40" r="4" fill="#ef4444" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#dbeafe" letter-spacing="0.8" text-anchor="middle">EPSILON SEC</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_hunters_planet_livermore_hunters') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-huntersplanet" role="img" aria-label="Insigne Chasseurs Cyber-Safari Livermore">
+        <circle cx="40" cy="40" r="35" fill="#1a1204" stroke="#f59e0b" stroke-width="2.5" />
+        <circle cx="40" cy="38" r="18" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4,2" />
+        <line x1="40" y1="16" x2="40" y2="60" stroke="#ef4444" stroke-width="1.8" />
+        <line x1="18" y1="38" x2="62" y2="38" stroke="#ef4444" stroke-width="1.8" />
+        <circle cx="40" cy="38" r="4" fill="#fde047" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#fde68a" letter-spacing="0.8" text-anchor="middle">LIVERMORE</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_thicker_than_blood_cruiser_guard') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-shiningstar" role="img" aria-label="Insigne Garde du Paquebot Shining Star">
+        <polygon points="40,6 74,24 66,68 40,76 14,68 6,24" fill="#0f172a" stroke="#eab308" stroke-width="2.5" />
+        <polygon points="40,14 46,32 64,38 46,44 40,62 34,44 16,38 34,32" fill="#facc15" stroke="#fef08a" stroke-width="1.4" />
+        <circle cx="40" cy="38" r="5" fill="#0284c7" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.1" font-weight="900" fill="#fef08a" letter-spacing="0.7" text-anchor="middle">SHINING STAR</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_strange_roux_bayou_trappers') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-strangeroux" role="img" aria-label="Insigne Trappeurs Cadiens Strange Roux 1916">
+        <circle cx="40" cy="40" r="35" fill="#052e16" stroke="#4ade80" stroke-width="2.5" />
+        <path d="M18 46 Q40 24 62 46 Q40 58 18 46 Z" fill="#14532d" stroke="#86efac" stroke-width="1.8" />
+        <line x1="22" y1="24" x2="58" y2="56" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="32" cy="40" r="3" fill="#a3e635" />
+        <circle cx="48" cy="40" r="3" fill="#a3e635" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#bbf7d0" letter-spacing="0.8" text-anchor="middle">STRANGE ROUX</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_pellucidar_primal_warriors') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-pellucidar" role="img" aria-label="Insigne Chasseurs Primordiaux de Pellucidar">
+        <circle cx="40" cy="40" r="35" fill="#431407" stroke="#f97316" stroke-width="2.5" />
+        <circle cx="40" cy="36" r="14" fill="#ea580c" stroke="#fde047" stroke-width="2" />
+        <polygon points="40,14 45,36 40,62 35,36" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.4" />
+        <text x="40" y="71" font-family="'Cinzel', serif" font-size="3.6" font-weight="900" fill="#fed7aa" letter-spacing="1" text-anchor="middle">PELLUCIDAR</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_pig_livestock_handlers') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-dosmunoz" role="img" aria-label="Insigne Agro-Sécurité Dos Muñoz">
+        <polygon points="40,8 72,24 72,56 40,72 8,56 8,24" fill="#2e1065" stroke="#c084fc" stroke-width="2.5" />
+        <circle cx="40" cy="38" r="14" fill="#4c1d95" stroke="#f59e0b" stroke-width="2" />
+        <circle cx="34" cy="38" r="3" fill="#fde047" />
+        <circle cx="46" cy="38" r="3" fill="#fde047" />
+        <path d="M22 26 Q40 16 58 26" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3,2" />
+        <text x="40" y="68" font-family="'Orbitron', sans-serif" font-size="3.5" font-weight="900" fill="#e9d5ff" letter-spacing="0.9" text-anchor="middle">DOS MUNOZ</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_dust_to_dust_evac_defenders') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-tronnmaglev" role="img" aria-label="Insigne Garde Maglev de Tronn">
+        <polygon points="40,6 74,22 66,66 40,76 14,66 6,22" fill="#18181b" stroke="#f97316" stroke-width="2.5" />
+        <path d="M18 52 L32 24 L48 24 L62 52 Z" fill="#27272a" stroke="#fb923c" stroke-width="2" />
+        <line x1="28" y1="52" x2="36" y2="26" stroke="#fde047" stroke-width="1.8" />
+        <line x1="52" y1="52" x2="44" y2="26" stroke="#fde047" stroke-width="1.8" />
+        <circle cx="40" cy="38" r="4.5" fill="#ef4444" stroke="#fef08a" stroke-width="1.5" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#fed7aa" letter-spacing="0.9" text-anchor="middle">TRONN MAGLEV</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_sand_trap_desert_patrol') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-sandtrap" role="img" aria-label="Insigne Patrouille Saharienne LRDG 1942">
+        <circle cx="40" cy="40" r="35" fill="#451a03" stroke="#fbbf24" stroke-width="2.5" />
+        <path d="M12 52 Q28 38 44 48 T70 46" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+        <polygon points="40,14 45,30 60,34 45,38 40,54 35,38 20,34 35,30" fill="#fde047" stroke="#b45309" stroke-width="1.4" />
+        <circle cx="40" cy="34" r="4" fill="#78350f" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#fef08a" letter-spacing="0.9" text-anchor="middle">SAHARA 1942</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_chokehold_orbital_station_crew') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-chokeholdorbital" role="img" aria-label="Insigne Équipage Microgravité Chokehold">
+        <polygon points="40,6 74,22 74,58 40,74 6,58 6,22" fill="#090d1f" stroke="#38bdf8" stroke-width="2.5" />
+        <ellipse cx="40" cy="38" rx="22" ry="10" fill="none" stroke="#c084fc" stroke-width="2" transform="rotate(-24 40 38)" />
+        <ellipse cx="40" cy="38" rx="22" ry="10" fill="none" stroke="#38bdf8" stroke-width="2" transform="rotate(24 40 38)" />
+        <circle cx="40" cy="38" r="5" fill="#e0f2fe" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#bae6fd" letter-spacing="0.8" text-anchor="middle">ZERO-G RING</text>
+      </svg>
+    `.trim();
+  }
+  // Réactivation exacte des 10 blasons V18-V22 précédemment court-circuités par des includes() génériques
+  if (id === 'squad_alien_harvest_mayakovsky_androids') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-mayakovsky" role="img" aria-label="Insigne Unité Mayakovsky">
+        <polygon points="40,8 72,24 72,56 40,72 8,56 8,24" fill="#042f2e" stroke="#14b8a6" stroke-width="2.5" />
+        <circle cx="40" cy="40" r="14" fill="#134e4a" stroke="#2dd4bf" stroke-width="2" />
+        <line x1="40" y1="20" x2="40" y2="60" stroke="#99f6e4" stroke-width="2" />
+        <line x1="20" y1="40" x2="60" y2="40" stroke="#99f6e4" stroke-width="2" />
+        <circle cx="40" cy="40" r="4" fill="#f0fdfa" />
+        <text x="40" y="68" font-family="'Orbitron', sans-serif" font-size="3.6" font-weight="900" fill="#ccfbf1" letter-spacing="1" text-anchor="middle">MAYAKOVSKY</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_chokehold_containment_hazmat') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-chokeholdhazmat" role="img" aria-label="Insigne Hazmat Chokehold">
+        <polygon points="40,6 72,20 72,60 40,74 8,60 8,20" fill="#1e1b4b" stroke="#eab308" stroke-width="2.5" />
+        <circle cx="40" cy="40" r="16" fill="#312e81" stroke="#facc15" stroke-width="2" />
+        <polygon points="40,26 52,48 28,48" fill="#854d0e" stroke="#fef08a" stroke-width="1.8" />
+        <circle cx="40" cy="41" r="3" fill="#ffffff" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.8" font-weight="900" fill="#fde047" letter-spacing="1" text-anchor="middle">HAZMAT 09</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_no_safari_poacher_posse') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-nosafariposse" role="img" aria-label="Insigne Braconniers Safari">
+        <polygon points="40,6 72,20 64,68 40,76 16,68 8,20" fill="#042f2e" stroke="#10b981" stroke-width="2.5" />
+        <path d="M22 42 Q40 22 58 42 Q40 62 22 42 Z" fill="#065f46" stroke="#34d399" stroke-width="1.8" />
+        <polygon points="40,26 44,38 56,40 46,48 48,60 40,54 32,60 34,48 24,40 36,38" fill="#ca8a04" stroke="#facc15" stroke-width="1.4" />
+        <text x="40" y="72" font-family="'Orbitron', sans-serif" font-size="4" font-weight="900" fill="#a7f3d0" letter-spacing="1" text-anchor="middle">NO SAFARI</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_primal_alaska_outfitters') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-alaskaoutfitters" role="img" aria-label="Insigne Guides d'Alaska">
+        <polygon points="40,6 74,22 66,66 40,76 14,66 6,22" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+        <polygon points="40,16 62,56 18,56" fill="#1e293b" stroke="#7dd3fc" stroke-width="2" />
+        <circle cx="40" cy="38" r="8" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.5" />
+        <line x1="26" y1="58" x2="54" y2="58" stroke="#f8fafc" stroke-width="2" />
+        <text x="40" y="72" font-family="'Orbitron', sans-serif" font-size="3.8" font-weight="900" fill="#bae6fd" letter-spacing="1" text-anchor="middle">ALASKA PRIMAL</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_bunda_militia_defenders') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-bundamilitia" role="img" aria-label="Insigne Milice de Bunda">
+        <polygon points="40,8 70,24 70,56 40,74 10,56 10,24" fill="#451a03" stroke="#d97706" stroke-width="2.5" />
+        <polygon points="40,22 56,52 24,52" fill="#78350f" stroke="#fbbf24" stroke-width="2" />
+        <line x1="40" y1="18" x2="40" y2="58" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="40" cy="38" r="4" fill="#ffffff" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="4" font-weight="900" fill="#fde68a" letter-spacing="1" text-anchor="middle">BUNDA RANCH</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_three_world_war_combined_strike') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-killerclanassault" role="img" aria-label="Insigne Assaut Killer Clan">
+        <polygon points="40,6 74,20 66,66 40,76 14,66 6,20" fill="#310a12" stroke="#e11d48" stroke-width="2.5" />
+        <polygon points="40,20 52,38 48,56 32,56 28,38" fill="#881337" stroke="#fb7185" stroke-width="2" />
+        <line x1="22" y1="54" x2="58" y2="22" stroke="#fda4af" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="40" cy="40" r="5" fill="#f43f5e" />
+        <text x="40" y="72" font-family="'Orbitron', sans-serif" font-size="3.6" font-weight="900" fill="#fecdd3" letter-spacing="1" text-anchor="middle">KILLER CLAN</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_dark_ages_norman_knights') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-normanknights" role="img" aria-label="Insigne Templiers Normands 1330">
+        <path d="M16 12 L64 12 C64 44 40 72 40 72 C40 72 16 44 16 12 Z" fill="#1e293b" stroke="#991b1b" stroke-width="2.5" />
+        <path d="M36 20 L44 20 L44 34 L58 34 L58 42 L44 42 L44 60 L36 60 L36 42 L22 42 L22 34 L36 34 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.2" />
+        <circle cx="40" cy="38" r="4" fill="#f8fafc" />
+        <text x="40" y="68" font-family="'Cinzel', serif" font-size="3.6" font-weight="900" fill="#cbd5e1" letter-spacing="1" text-anchor="middle">TEMPLIERS</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_demons_gold_conquistadors') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-conquistadors" role="img" aria-label="Insigne Conquistadors du Yucatán 1519">
+        <path d="M20 16 C30 10 50 10 60 16 L64 36 C64 56 40 72 40 72 C40 72 16 56 16 36 Z" fill="#450a0a" stroke="#d97706" stroke-width="2.5" />
+        <polygon points="40,20 48,32 40,44 32,32" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5" />
+        <line x1="22" y1="52" x2="58" y2="24" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="22" y1="24" x2="58" y2="52" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+        <text x="40" y="68" font-family="'Cinzel', serif" font-size="3.4" font-weight="900" fill="#fef08a" letter-spacing="1" text-anchor="middle">YUCATAN 1519</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_sacrifice_lv178_cultists') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-lv178cultists" role="img" aria-label="Insigne Cénobites de LV-178">
+        <polygon points="40,8 72,66 8,66" fill="#18181b" stroke="#eab308" stroke-width="2.5" />
+        <path d="M40 24 L40 56 M28 42 L52 42" stroke="#facc15" stroke-width="2.5" />
+        <circle cx="40" cy="42" r="7" fill="#27272a" stroke="#ca8a04" stroke-width="1.5" />
+        <circle cx="40" cy="42" r="3" fill="#fde047" />
+        <text x="40" y="64" font-family="'Cinzel', serif" font-size="3.2" font-weight="900" fill="#fef08a" letter-spacing="1" text-anchor="middle">LV-178 CULT</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_defiance_weyland_security_detail') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-defiancesecurity" role="img" aria-label="Insigne Sécurité du Cargo Europa">
+        <polygon points="40,10 68,24 64,62 40,72 16,62 12,24" fill="#0f172a" stroke="#0ea5e9" stroke-width="2.5" />
+        <rect x="26" y="28" width="28" height="24" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" />
+        <line x1="40" y1="28" x2="40" y2="52" stroke="#bae6fd" stroke-width="2" />
+        <circle cx="40" cy="40" r="4.5" fill="#0284c7" />
+        <text x="40" y="68" font-family="'Orbitron', sans-serif" font-size="3.2" font-weight="900" fill="#e0f2fe" letter-spacing="1" text-anchor="middle">EUROPA SEC</text>
+      </svg>
+    `.trim();
+  }
+  // Résolution des 4 dernières collisions d'escouades distinctes
+  if (id === 'squad_three_world_war_machiko_uscm') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-machikouscm" role="img" aria-label="Insigne Alliance Machiko USCM Three World War">
+        <polygon points="40,6 74,24 66,68 40,76 14,68 6,24" fill="#172554" stroke="#38bdf8" stroke-width="2.5" />
+        <path d="M24 54 L40 18 L56 54 Z" fill="#1e3a8a" stroke="#fbbf24" stroke-width="1.8" />
+        <circle cx="40" cy="42" r="5" fill="#ef4444" stroke="#fef08a" stroke-width="1.4" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#bae6fd" letter-spacing="0.8" text-anchor="middle">MACHIKO USCM</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_phg_fireteam_voodoo_2025') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-fireteamvoodoo" role="img" aria-label="Insigne Fireteam Voodoo PHG">
+        <circle cx="40" cy="40" r="35" fill="#14221a" stroke="#22c55e" stroke-width="2.5" />
+        <polygon points="40,14 58,48 22,48" fill="#166534" stroke="#86efac" stroke-width="2" />
+        <circle cx="40" cy="36" r="6" fill="#052e16" stroke="#fbbf24" stroke-width="1.6" />
+        <line x1="20" y1="54" x2="60" y2="54" stroke="#f59e0b" stroke-width="2" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#bbf7d0" letter-spacing="0.9" text-anchor="middle">FT VOODOO</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_dark_river_military_trackers') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-darkrivertrackers" role="img" aria-label="Insigne Pisteurs Militaires Dark River">
+        <polygon points="40,8 72,22 66,64 40,74 14,64 8,22" fill="#064e3b" stroke="#34d399" stroke-width="2.5" />
+        <path d="M18 44 Q32 30 46 44 T64 38" fill="none" stroke="#6ee7b7" stroke-width="2.4" />
+        <circle cx="40" cy="30" r="6" fill="#065f46" stroke="#fde047" stroke-width="1.6" />
+        <text x="40" y="69" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#a7f3d0" letter-spacing="0.8" text-anchor="middle">DARK RIVER II</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_fleener_creek_deputies') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-fleenerdeputies" role="img" aria-label="Insigne Adjoints du Shérif Fleener Creek">
+        <circle cx="40" cy="40" r="35" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5" />
+        <polygon points="40,14 46,30 62,30 49,40 54,56 40,46 26,56 31,40 18,30 34,30" fill="#b45309" stroke="#fde047" stroke-width="1.8" />
+        <circle cx="40" cy="37" r="4" fill="#fef08a" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#fde68a" letter-spacing="0.8" text-anchor="middle">DEPUTIES '94</text>
+      </svg>
+    `.trim();
+  }
+
+
   // 1. Escouade Commando Dutch 1987 (Val Verde)
   if (id.includes('dutch') || id.includes('val_verde')) {
     return `
@@ -4279,6 +4566,7 @@ export function getCategoryIconSvg(category = '', size = 16) {
 export function getMapMiniatureSvg(map) {
   const mapObj = typeof map === 'object' && map !== null ? map : { id: String(map || 'map_unknown') };
   const biomeId = String(mapObj.biomeId || mapObj.id || '').toLowerCase();
+  const mapHint = String((mapObj.id || '') + ' ' + (mapObj.biome || '') + ' ' + (mapObj.biomeId || '')).toLowerCase();
   const name = String(mapObj.name || 'Secteur Tactique Inconnu');
   const sectorsCount = Array.isArray(mapObj.tacticalSectors) ? mapObj.tacticalSectors.length : 4;
   const uid = 'map-hud-' + Math.abs(hashCode(mapObj.id || name));
@@ -4292,7 +4580,39 @@ export function getMapMiniatureSvg(map) {
     label: 'JUNGLE HUMIDE'
   };
 
-  if (biomeId.includes('los_angeles') || biomeId.includes('urban') || biomeId.includes('gunnison')) {
+  if (mapHint.includes('tethys') || mapHint.includes('abyssal') || mapHint.includes('ocean') || mapHint.includes('subsea')) {
+    theme = {
+      primary: '#00f5d4',
+      secondary: '#005f73',
+      dark: '#011627',
+      accent: '#70e000',
+      label: 'FOSSE ABYSSALE 800 BAR'
+    };
+  } else if (mapHint.includes('zero_g') || mapHint.includes('chokehold_zero') || mapHint.includes('orbital_zero_g')) {
+    theme = {
+      primary: '#38bdf8',
+      secondary: '#312e81',
+      dark: '#090d1f',
+      accent: '#c084fc',
+      label: 'ANNEAU ORBITAL ZERO-G'
+    };
+  } else if (mapHint.includes('bayou') || mapHint.includes('swamp') || mapHint.includes('cypress') || mapHint.includes('mangrove')) {
+    theme = {
+      primary: '#4ade80',
+      secondary: '#14532d',
+      dark: '#052e16',
+      accent: '#a3e635',
+      label: 'MARAIS BAYOU CYPRÈS'
+    };
+  } else if (mapHint.includes('sahara') || mapHint.includes('sand_trap') || mapHint.includes('dune') || mapHint.includes('savanna')) {
+    theme = {
+      primary: '#fbbf24',
+      secondary: '#92400e',
+      dark: '#1c1005',
+      accent: '#fde047',
+      label: 'TEMPÊTE SILICE SAHARA'
+    };
+  } else if (biomeId.includes('los_angeles') || biomeId.includes('urban') || biomeId.includes('gunnison')) {
     theme = {
       primary: '#ff3d00',
       secondary: '#bf360c',
@@ -4340,19 +4660,39 @@ export function getMapMiniatureSvg(map) {
       accent: '#ffd700',
       label: 'YAUTJA PRIME CITADELLE'
     };
-  } else if (biomeId.includes('tethys') || biomeId.includes('abyssal') || biomeId.includes('ocean')) {
-    theme = {
-      primary: '#00f5d4',
-      secondary: '#005f73',
-      dark: '#011627',
-      accent: '#70e000',
-      label: 'FOSSE ABYSSALE 800 BAR'
-    };
   }
 
   // Topographie / courbes de niveau spécifiques
   let topographyPath = '';
-  if (biomeId.includes('jungle')) {
+  if (mapHint.includes('tethys') || mapHint.includes('abyssal') || mapHint.includes('ocean') || mapHint.includes('subsea')) {
+    topographyPath = `
+      <path d="M0,45 Q 35,32 70,48 T 120,38" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.75" />
+      <path d="M0,60 Q 45,48 90,62 T 120,52" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.5" />
+      <path d="M15,28 Q 50,20 85,30 T 120,24" fill="none" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6" />
+      <circle cx="60" cy="42" r="4" fill="${theme.accent}" opacity="0.7" />
+      <circle cx="38" cy="54" r="2.2" fill="${theme.primary}" opacity="0.65" />
+      <circle cx="84" cy="34" r="1.8" fill="${theme.primary}" opacity="0.65" />
+    `;
+  } else if (mapHint.includes('zero_g') || mapHint.includes('chokehold_zero') || mapHint.includes('orbital_zero_g')) {
+    topographyPath = `
+      <ellipse cx="60" cy="42" rx="44" ry="18" fill="none" stroke="${theme.primary}" stroke-width="1.3" opacity="0.75" transform="rotate(-14 60 42)" />
+      <ellipse cx="60" cy="42" rx="34" ry="14" fill="none" stroke="${theme.accent}" stroke-width="1.1" stroke-dasharray="3,2" opacity="0.7" transform="rotate(16 60 42)" />
+      <circle cx="60" cy="42" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+    `;
+  } else if (mapHint.includes('bayou') || mapHint.includes('swamp') || mapHint.includes('cypress')) {
+    topographyPath = `
+      <path d="M0,56 C 25,38 45,66 75,44 C 95,30 110,54 120,42" fill="none" stroke="${theme.primary}" stroke-width="2" opacity="0.75" />
+      <path d="M0,64 C 30,48 50,70 82,52 C 100,42 112,60 120,54" fill="none" stroke="${theme.accent}" stroke-width="1.1" stroke-dasharray="4,2" opacity="0.55" />
+      <circle cx="30" cy="34" r="5" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.55" />
+      <circle cx="86" cy="30" r="6" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.55" />
+    `;
+  } else if (mapHint.includes('sahara') || mapHint.includes('sand_trap') || mapHint.includes('dune') || mapHint.includes('savanna')) {
+    topographyPath = `
+      <path d="M0,58 Q 30,36 60,52 T 120,40" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.8" />
+      <path d="M0,66 Q 40,46 80,62 T 120,52" fill="none" stroke="${theme.accent}" stroke-width="1.1" opacity="0.6" />
+      <path d="M10,30 L110,24" fill="none" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="5,3" opacity="0.55" />
+    `;
+  } else if (biomeId.includes('jungle')) {
     topographyPath = `
       <path d="M0,58 Q 30,42 60,52 T 120,40" fill="none" stroke="${theme.primary}" stroke-width="1.2" opacity="0.65" />
       <path d="M0,66 Q 40,54 80,62 T 120,50" fill="none" stroke="${theme.primary}" stroke-width="0.8" opacity="0.4" />
@@ -4540,7 +4880,7 @@ export function getWeaponMiniatureSvg(weapon) {
       <circle cx="98" cy="24" r="1.3" fill="#ff1744" />
       <circle cx="98" cy="30" r="1.3" fill="#ff1744" />
     `;
-  } else if (baseId.includes('combistick') || id.includes('combistick') || name.includes('lance') || name.includes('spear')) {
+  } else if (baseId.includes('combi_stick') || baseId.includes('combistick') || id.includes('combistick') || id.includes('spear') || id.includes('trident') || id.includes('halberd') || name.includes('lance') || name.includes('spear') || name.includes('trident') || name.includes('épieu') || name.includes('hallebarde')) {
     weaponSilhouette = `
       <line x1="12" y1="52" x2="108" y2="20" stroke="${theme.primary}" stroke-width="3" stroke-linecap="round" />
       <line x1="52" y1="39" x2="68" y2="33.5" stroke="${theme.accent}" stroke-width="4.5" />
@@ -4548,7 +4888,7 @@ export function getWeaponMiniatureSvg(weapon) {
       <polygon points="12,52 26,54 20,44 4,55" fill="#cfd8dc" stroke="${theme.primary}" stroke-width="1.2" />
       <circle cx="116" cy="17" r="2" fill="${theme.accent}" />
     `;
-  } else if (baseId.includes('smartdisc') || id.includes('disc') || name.includes('disque')) {
+  } else if (baseId.includes('smart_disc') || baseId.includes('smartdisc') || id.includes('disc') || id.includes('shuriken') || name.includes('disque') || name.includes('shuriken')) {
     weaponSilhouette = `
       <ellipse cx="60" cy="36" rx="36" ry="16" fill="#1b242e" stroke="${theme.primary}" stroke-width="1.8" />
       <ellipse cx="60" cy="36" rx="24" ry="10" fill="none" stroke="${theme.accent}" stroke-width="1.2" stroke-dasharray="3,2" />
@@ -4596,7 +4936,54 @@ export function getWeaponMiniatureSvg(weapon) {
       <rect x="58" y="34" width="18" height="5" rx="1" fill="${theme.accent}" stroke="${theme.primary}" stroke-width="1" />
       <polygon points="20,44 38,44 48,34 38,30 20,38" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.3" />
     `;
-  } else if (name.includes('sniper') || name.includes('précision') || name.includes('barrett')) {
+  } else if (baseId.includes('whip') || id.includes('whip') || id.includes('flail') || name.includes('fouet') || name.includes('fléau')) {
+    weaponSilhouette = `
+      <rect x="14" y="34" width="14" height="8" rx="2" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.3" />
+      <path d="M28,38 Q 48,16 66,38 T 104,32" fill="none" stroke="${theme.primary}" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="48" cy="27" r="2" fill="${theme.accent}" />
+      <circle cx="66" cy="38" r="2" fill="${theme.accent}" />
+      <circle cx="86" cy="44" r="2" fill="${theme.accent}" />
+      <polygon points="104,32 112,28 109,37" fill="${theme.accent}" />
+    `;
+  } else if (baseId.includes('bow') || id.includes('bow') || id.includes('crossbow') || name.includes('arc ') || name.includes('arbalète')) {
+    weaponSilhouette = `
+      <path d="M44,14 Q 82,36 44,58" fill="none" stroke="${theme.primary}" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="44" y1="14" x2="44" y2="58" stroke="${theme.accent}" stroke-width="1" stroke-dasharray="2,1" />
+      <line x1="28" y1="36" x2="104" y2="36" stroke="${theme.accent}" stroke-width="1.8" />
+      <polygon points="104,36 96,32 96,40" fill="${theme.primary}" />
+    `;
+  } else if (baseId.includes('sword') || id.includes('katana') || id.includes('sword') || id.includes('axe') || id.includes('blade') || id.includes('machete') || name.includes('katana') || name.includes('sabre') || name.includes('épée') || name.includes('hache') || name.includes('faux')) {
+    weaponSilhouette = `
+      <rect x="16" y="36" width="18" height="6" rx="1.5" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.2" />
+      <rect x="34" y="30" width="4" height="18" rx="1" fill="${theme.accent}" />
+      <path d="M38,34 Q 76,32 108,26 L 102,38 Q 74,41 38,41 Z" fill="#334155" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="42" y1="36" x2="100" y2="30" stroke="${theme.accent}" stroke-width="1" opacity="0.85" />
+    `;
+  } else if (baseId.includes('netgun') || baseId.includes('speargun') || id.includes('harpoon') || id.includes('grapple') || name.includes('harpon') || name.includes('grappin') || name.includes('filet')) {
+    weaponSilhouette = `
+      <rect x="20" y="30" width="38" height="14" rx="2" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="58" y1="37" x2="102" y2="37" stroke="${theme.accent}" stroke-width="2" />
+      <polygon points="106,37 94,31 97,37 94,43" fill="${theme.primary}" />
+      <path d="M30,44 L34,54 L42,54 L40,44" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.1" />
+      <circle cx="48" cy="37" r="3.5" fill="none" stroke="${theme.accent}" stroke-width="1.2" />
+    `;
+  } else if (id.includes('incinerator') || id.includes('torch') || id.includes('cryo') || id.includes('flare') || name.includes('flammes') || name.includes('torche') || name.includes('cryo') || name.includes('fusée')) {
+    weaponSilhouette = `
+      <rect x="22" y="34" width="42" height="12" rx="3" fill="#27272a" stroke="${theme.primary}" stroke-width="1.4" />
+      <rect x="30" y="46" width="22" height="8" rx="3" fill="#431407" stroke="${theme.accent}" stroke-width="1.2" />
+      <line x1="64" y1="39" x2="88" y2="39" stroke="${theme.primary}" stroke-width="2.4" />
+      <path d="M88,39 Q 98,28 108,39 Q 98,50 88,39 Z" fill="${theme.accent}" opacity="0.78" />
+    `;
+  } else if (id.includes('sentry') || name.includes('tourelle')) {
+    weaponSilhouette = `
+      <rect x="44" y="20" width="36" height="12" rx="2" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="80" y1="26" x2="104" y2="26" stroke="${theme.accent}" stroke-width="2.4" />
+      <circle cx="56" cy="17" r="3.5" fill="none" stroke="${theme.accent}" stroke-width="1.2" />
+      <line x1="60" y1="32" x2="40" y2="56" stroke="${theme.primary}" stroke-width="2" />
+      <line x1="60" y1="32" x2="60" y2="58" stroke="${theme.primary}" stroke-width="2" />
+      <line x1="60" y1="32" x2="80" y2="56" stroke="${theme.primary}" stroke-width="2" />
+    `;
+  } else if (name.includes('sniper') || name.includes('précision') || name.includes('barrett') || id.includes('railgun') || id.includes('sniper')) {
     weaponSilhouette = `
       <line x1="36" y1="34" x2="102" y2="34" stroke="${theme.primary}" stroke-width="2" />
       <polygon points="102,31 110,30 110,38 102,37" fill="${theme.accent}" stroke="${theme.primary}" stroke-width="1" />

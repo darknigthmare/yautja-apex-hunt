@@ -332,7 +332,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ attackSpeedMultiplier: 1.3, dismemberChanceMultiplier: 1.35, armorPierceMultiplier: 1.25 }),
   }),
   Object.freeze({
-    id: 'variant_machiko_yautja_honor_glaive', armorPresetId: 'machiko_yautja', baseWeaponId: 'glaive', name: 'Glaive d\'Initié & Arc Composite Machiko Noguchi',
+    id: 'variant_machiko_yautja_honor_glaive', armorPresetId: 'machiko_yautja', baseWeaponId: 'combi_stick', name: 'Glaive d\'Initié & Arc Composite Machiko Noguchi',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['avpOriginalComics', 'avpPreyOmnibus']), behavior: 'blade',
     modifiers: Object.freeze({ agilityMultiplier: 1.35, stealthDamageMultiplier: 1.4, criticalChanceMultiplier: 1.3 }),
   }),
@@ -377,7 +377,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.32, blastRadiusMultiplier: 1.2, overheatResistanceBonus: 0.35 }),
   }),
   Object.freeze({
-    id: 'variant_amazon_hg_royal_glaive', armorPresetId: 'amazon_hg', baseWeaponId: 'glaive', name: 'Glaive Matriarcal d\'Airain de l\'Amazon Predator',
+    id: 'variant_amazon_hg_royal_glaive', armorPresetId: 'amazon_hg', baseWeaponId: 'combi_stick', name: 'Glaive Matriarcal d\'Airain de l\'Amazon Predator',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['huntingGrounds']), behavior: 'blade',
     modifiers: Object.freeze({ damageMultiplier: 1.36, cleaveArcMultiplier: 1.3, honorGainMultiplier: 1.25 }),
   }),
@@ -519,7 +519,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.16, parryAngleMultiplier: 1.4, blockDamageAbsorptionMultiplier: 1.3 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_homeworld_ancient_spear', armorPresetId: 'elder_lost_tribe', baseWeaponId: 'combistick', name: 'Lance Ancestrale de Yellowstone de l\'Ancien (Homeworld 1999)',
+    id: 'yautja_wpn_homeworld_ancient_spear', armorPresetId: 'elder_lost_tribe', baseWeaponId: 'combi_stick', name: 'Lance Ancestrale de Yellowstone de l\'Ancien (Homeworld 1999)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['comicsDarkHorse1989', 'predator2']), behavior: 'spear_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.34, rangeMultiplier: 1.28, honorGainMultiplier: 1.35 }),
   }),
@@ -529,17 +529,17 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.26, projectileSpeedMultiplier: 1.32, returnSpeedMultiplier: 1.25 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_primal_alaska_wristblades', armorPresetId: 'jungle_1987', baseWeaponId: 'combistick', name: 'Lames de Poignet Sauvages Brise-Grizzly d\'Alaska (Primal 1997)',
+    id: 'yautja_wpn_primal_alaska_wristblades', armorPresetId: 'jungle_1987', baseWeaponId: 'combi_stick', name: 'Lames de Poignet Sauvages Brise-Grizzly d\'Alaska (Primal 1997)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['comicsDarkHorse1989', 'predator1987']), behavior: 'melee_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.32, bleedDurationSeconds: 5, criticalChanceMultiplier: 1.22 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_eternal_1300_katana_glaive', armorPresetId: 'samurai_yautja', baseWeaponId: 'elder_sword', name: 'Lame-Katana Millénaire de l\'Épave de 1300 (AVP: Eternal 1998)',
+    id: 'yautja_wpn_eternal_1300_katana_glaive', armorPresetId: 'samurai_yautja', baseWeaponId: 'father_sword', name: 'Lame-Katana Millénaire de l\'Épave de 1300 (AVP: Eternal 1998)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['avpOriginalComics', 'comicsDarkHorse1989']), behavior: 'blade',
     modifiers: Object.freeze({ damageMultiplier: 1.36, parryAngleMultiplier: 1.35, attackSpeedMultiplier: 1.18 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_thrill_hunt_twin_caster', armorPresetId: 'scar_avp', baseWeaponId: 'plasma_caster', name: 'Double Canon à Plasma de Siège de Céleste (Thrill of the Hunt 2004)',
+    id: 'yautja_wpn_thrill_hunt_twin_caster', armorPresetId: 'scar_avp', baseWeaponId: 'plasmacaster_single', name: 'Double Canon à Plasma de Siège de Céleste (Thrill of the Hunt 2004)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['avpOriginalComics', 'comicsDarkHorse1989']), behavior: 'plasma',
     modifiers: Object.freeze({ damageMultiplier: 1.28, projectileSpeedMultiplier: 1.22, cooldownMultiplier: 0.92 }),
   }),
@@ -549,12 +549,12 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.44, armorPenetrationBonus: 0.45, projectileSpeedMultiplier: 1.3 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_big_game_quarry_spear', armorPresetId: 'jungle_1987', baseWeaponId: 'combistick', name: 'Lance de Carrière de Corpse Creek (Predator: Big Game 1991)',
+    id: 'yautja_wpn_big_game_quarry_spear', armorPresetId: 'jungle_1987', baseWeaponId: 'combi_stick', name: 'Lance de Carrière de Corpse Creek (Predator: Big Game 1991)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['comicsDarkHorse1989', 'predatorArchives']), behavior: 'spear_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.32, rangeMultiplier: 1.25, criticalChanceMultiplier: 1.2 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_adolini_elder_cutlass', armorPresetId: 'elder_lost_tribe', baseWeaponId: 'elder_sword', name: 'Coutelas d\'Honneur de Raphael Adolini (Predator: 1718)',
+    id: 'yautja_wpn_adolini_elder_cutlass', armorPresetId: 'elder_lost_tribe', baseWeaponId: 'father_sword', name: 'Coutelas d\'Honneur de Raphael Adolini (Predator: 1718)',
     sourceTier: 'CANON_FILM', sources: Object.freeze(['predator2', 'comicsDarkHorse1989']), behavior: 'blade',
     modifiers: Object.freeze({ damageMultiplier: 1.38, parryAngleMultiplier: 1.3, attackSpeedMultiplier: 1.15 }),
   }),
@@ -564,7 +564,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.28, projectileSpeedMultiplier: 1.22, slowDurationSeconds: 3 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_berserker_hydraulic_crusher', armorPresetId: 'berserker_2010', baseWeaponId: 'wrist_blades', name: 'Broyeur Hydraulique Lourd Anti-Blindage (Aliens: Berserker 1995)',
+    id: 'yautja_wpn_berserker_hydraulic_crusher', armorPresetId: 'berserker_2010', baseWeaponId: 'wristblades', name: 'Broyeur Hydraulique Lourd Anti-Blindage (Aliens: Berserker 1995)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['comicsDarkHorse1989', 'aliens1986']), behavior: 'melee_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.42, armorPenetrationBonus: 0.4, bleedDurationSeconds: 4 }),
   }),
@@ -579,12 +579,12 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.35, projectileSpeedMultiplier: 1.25, returnSpeedMultiplier: 1.2 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_south_china_sea_spear', armorPresetId: 'pirate_hg', baseWeaponId: 'combistick', name: 'Lance d’Abordage Volcanique des Spratleys (Predator: South China Sea 2008)',
+    id: 'yautja_wpn_south_china_sea_spear', armorPresetId: 'pirate_hg', baseWeaponId: 'combi_stick', name: 'Lance d’Abordage Volcanique des Spratleys (Predator: South China Sea 2008)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['predatorArchives', 'predator2', 'comicsDarkHorse1989']), behavior: 'spear_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.35, bleedDamagePerSecond: 28, throwVelocityMultiplier: 1.2 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_forever_midnight_plasma_blade', armorPresetId: 'berserker_2010', baseWeaponId: 'wrist_blades', name: 'Lames de Frénésie Thermique de Bolder’ji (Predator: Forever Midnight 2006)',
+    id: 'yautja_wpn_forever_midnight_plasma_blade', armorPresetId: 'berserker_2010', baseWeaponId: 'wristblades', name: 'Lames de Frénésie Thermique de Bolder’ji (Predator: Forever Midnight 2006)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['predatorArchives', 'predators2010', 'comicsDarkHorse1989']), behavior: 'melee_heavy',
     modifiers: Object.freeze({ damageMultiplier: 1.4, attackSpeedMultiplier: 1.25, rageGainMultiplier: 1.3 }),
   }),
@@ -614,7 +614,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     modifiers: Object.freeze({ damageMultiplier: 1.42, hydraulicImpactBonus: 28, bleedDps: 24 }),
   }),
   Object.freeze({
-    id: 'yautja_wpn_big_mama_ceremonial_naginata', armorPresetId: 'cleopatra_hg', baseWeaponId: 'glaive', name: 'Naginata Cérémonielle Dorée de Big Mama (AVP: Deadliest of the Species 1993)',
+    id: 'yautja_wpn_big_mama_ceremonial_naginata', armorPresetId: 'cleopatra_hg', baseWeaponId: 'combi_stick', name: 'Naginata Cérémonielle Dorée de Big Mama (AVP: Deadliest of the Species 1993)',
     sourceTier: 'LICENSED_EU', sources: Object.freeze(['avpOriginalComics', 'comicsDarkHorse1989']), behavior: 'glaive',
     modifiers: Object.freeze({ damageMultiplier: 1.48, energyConduitCutBonus: 32, reachMultiplier: 1.35 }),
   }),
@@ -641,7 +641,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_turnabout_blind_tracker_spear',
     armorPresetId: 'tracker',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: 'Harpon Acoustique de Guidage Écholocalisé',
     loreSourceIds: Object.freeze(['lore_pred_turnabout_2008']),
     behavior: 'spear_thrust_throw',
@@ -659,7 +659,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_blackout_conduit_plasma_blade',
     armorPresetId: 'scout',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: 'Lame de Poignet Survoltée de Coursive Mendel',
     loreSourceIds: Object.freeze(['lore_alien_isolation_blackout_2019']),
     behavior: 'dual_strike',
@@ -668,7 +668,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_leto_cerberus_heavy_maul',
     armorPresetId: 'heavy_armor',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: 'Masse de Choc Thermique Brise-Praetorian Leto',
     loreSourceIds: Object.freeze(['lore_alien_dark_descent_leto_2023']),
     behavior: 'heavy_ground_slam',
@@ -677,7 +677,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_lv742_ravager_hook_claws',
     armorPresetId: 'feral',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: 'Griffes Renforcées de Mutation Ravager LV-742',
     loreSourceIds: Object.freeze(['lore_avp_extinction_event_2003']),
     behavior: 'flurry_cleave',
@@ -686,7 +686,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_bunda_honor_glaive',
     armorPresetId: 'classic',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: 'Glaive d\'Honneur de Maître d\'Armes Machiko',
     loreSourceIds: Object.freeze(['lore_avp_war_noguchi_1995']),
     behavior: 'spear_thrust_throw',
@@ -695,7 +695,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_south_china_sea_corrosive_blades',
     armorPresetId: 'classic',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: 'Lames de Poignet Volcaniques Durcies au Soufre',
     loreSourceIds: Object.freeze(['lore_pred_south_china_sea_2008']),
     behavior: 'wrist_blade_strike',
@@ -704,7 +704,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_civil_war_trophy_saber_glaive',
     armorPresetId: 'heavy',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: 'Glaive Hybride à Lame de Cavalerie Confédérée 1863',
     loreSourceIds: Object.freeze(['lore_pred_hell_come_a_walkin_1998']),
     behavior: 'spear_thrust_throw',
@@ -713,7 +713,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_sevastopol_emp_plasma_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: 'Canon Plasma à Impulsion IEM Disruptrice d\'Androïdes',
     loreSourceIds: Object.freeze(['lore_alien_isolation_sevastopol_2014']),
     behavior: 'targeted_plasma_burst',
@@ -722,7 +722,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_defiance_rampart_scatter_caster',
     armorPresetId: 'heavy',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: 'Caster Plasma Balayeur de Brèche Spatiale Europa',
     loreSourceIds: Object.freeze(['lore_alien_defiance_2016']),
     behavior: 'targeted_plasma_burst',
@@ -731,7 +731,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_booty_zero_g_harpoon_anchor',
     armorPresetId: 'tracker',
-    baseWeaponId: 'net_gun',
+    baseWeaponId: 'netgun',
     name: 'Lance-Harpon Magnétique d\'Abordage Zéro-G',
     loreSourceIds: Object.freeze(['lore_avp_booty_1996']),
     behavior: 'tether_and_pull',
@@ -749,7 +749,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_kindred_cleaver_glaive',
     armorPresetId: 'classic',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Fendoir d'Honneur Yautja de Fleener Creek",
     loreSourceIds: Object.freeze(['lore_pred_kindred_1996']),
     behavior: 'serrated_cleaver_slash',
@@ -758,7 +758,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_demons_gold_cursed_spear',
     armorPresetId: 'tracker',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Combi-Stick Runique en Or Maudit Ancestral",
     loreSourceIds: Object.freeze(['lore_pred_demons_gold_1997']),
     behavior: 'runic_arc_thrust',
@@ -767,7 +767,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_female_war_pyro_caster',
     armorPresetId: 'heavy',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon Plasma Incendiaire de Siège Ruche Mère",
     loreSourceIds: Object.freeze(['lore_alien_female_war_1990']),
     behavior: 'napalm_plasma_burst',
@@ -776,7 +776,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_nightmare_neural_flail',
     armorPresetId: 'scout',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fléau Articulé Neuro-Perturbateur Anti-Essaim",
     loreSourceIds: Object.freeze(['lore_alien_nightmare_asylum_1989']),
     behavior: 'neural_disruption_sweep',
@@ -785,7 +785,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_wolf_dual_plasma_combiner',
     armorPresetId: 'heavy',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Double Canon Plasma Combiné Synchrone de Wolf",
     loreSourceIds: Object.freeze(['lore_avp_requiem_wolf_2007']),
     behavior: 'synchronized_dual_plasma_lance',
@@ -794,7 +794,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_xenogenesis_abyssal_trident',
     armorPresetId: 'tracker',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Trident Hydro-Pressurisé des Tranchées Abyssales",
     loreSourceIds: Object.freeze(['lore_avp_xenogenesis_2002']),
     behavior: 'supercavitating_trident_impale',
@@ -803,7 +803,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_dark_ages_crusader_claymore',
     armorPresetId: 'classic',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Grande Épée d'Honneur Féodale Yautja à Double Tranchant",
     loreSourceIds: Object.freeze(['lore_pred_dark_ages_1348']),
     behavior: 'feudal_claymore_cleave',
@@ -812,7 +812,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_siberia_cryo_spike_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon Plasma Glaciaire à Aiguillons Sub-Zéro de Sibérie",
     loreSourceIds: Object.freeze(['lore_pred_cold_war_siberia_1991']),
     behavior: 'cryo_spike_plasma_lance',
@@ -821,7 +821,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_earth_war_reaper_scythe',
     armorPresetId: 'heavy',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Faux Cérémoniale Faucheuse de Ruche de la Terre Dévastée",
     loreSourceIds: Object.freeze(['lore_alien_earth_war_1990']),
     behavior: 'wide_hive_reaper_sweep',
@@ -830,7 +830,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_thaw_thermal_core_glaive',
     armorPresetId: 'scout',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Glaive Thermique à Fusion Réfractaire de la Calotte LV-695",
     loreSourceIds: Object.freeze(['lore_alien_thaw_2023']),
     behavior: 'thermal_fusion_thrust',
@@ -848,7 +848,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_chokehold_pneumatic_grapple',
     armorPresetId: 'tracker',
-    baseWeaponId: 'net_gun',
+    baseWeaponId: 'netgun',
     name: "Harpon Grappin Pneumatique d'Interception en Corridor",
     loreSourceIds: Object.freeze(['lore_avp_chokehold_2004']),
     behavior: 'corridor_grapple_snare',
@@ -857,7 +857,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_abyssal_pressurized_combistick',
     armorPresetId: 'warrior',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Combistick Hydro-Pressurisé des Abysses Norvégiennes",
     loreSourceIds: Object.freeze(['lore_pred_hell_and_hot_water_1997']),
     behavior: 'hydro_cavitation_strike',
@@ -866,7 +866,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_bayou_swamp_machete_glaive',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blade',
+    baseWeaponId: 'wristblades',
     name: "Glaive de Brume & Machette Caustique du Bayou",
     loreSourceIds: Object.freeze(['lore_pred_strangers_and_aliens_1998']),
     behavior: 'swamp_cleave_slash',
@@ -875,7 +875,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_synsound_acoustic_resonator',
     armorPresetId: 'stalker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Résonateur de Bio-Fréquences & Dissipateur Acoustique",
     loreSourceIds: Object.freeze(['lore_alien_music_of_the_spears_1996']),
     behavior: 'acoustic_disruption_beam',
@@ -884,7 +884,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_space_elevator_mag_tether',
     armorPresetId: 'scout',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fouet Câblé Magnétique d'Ancrage Orbital",
     loreSourceIds: Object.freeze(['lore_alien_fast_track_to_heaven_2011']),
     behavior: 'orbital_magnetic_lash',
@@ -893,7 +893,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_pantha_canopy_prowler_claws',
     armorPresetId: 'berserker',
-    baseWeaponId: 'wrist_blade',
+    baseWeaponId: 'wristblades',
     name: "Griffes Prédatrices Arboricoles de la Canopée de Pantha",
     loreSourceIds: Object.freeze(['lore_avp_pantha_2000']),
     behavior: 'canopy_aerial_pounce',
@@ -902,7 +902,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_three_world_war_plasma_lance',
     armorPresetId: 'enforcer',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Grande Lance Plasmique Tripartite de Caparis VII",
     loreSourceIds: Object.freeze(['lore_avp_three_world_war_2010']),
     behavior: 'dual_point_plasma_thrust',
@@ -912,7 +912,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_inca_obsidian_glaive',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Glaive d'Obsidienne des Andes 1532",
     loreSourceIds: Object.freeze(['lore_pred_demon_of_the_andes_1532']),
     behavior: 'obsidian_fracture_slash',
@@ -921,7 +921,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_prime_proving_combistick',
     armorPresetId: 'brawler',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Combi-Stick des Arènes de Yautja Prime",
     loreSourceIds: Object.freeze(['lore_pred_homeworld_yautja_prime_legends']),
     behavior: 'basalt_heavy_thrust',
@@ -930,7 +930,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_pala_magpulse_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon à Plasma Magnéto-Pulsé de Pala Station",
     loreSourceIds: Object.freeze(['lore_alien_infiltrator_2020']),
     behavior: 'magpulse_accelerated_blast',
@@ -939,7 +939,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_sacrifice_cleaver_axe',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Couperet d'Ordalie du Monastère du Sacrifice",
     loreSourceIds: Object.freeze(['lore_alien_sacrifice_1993']),
     behavior: 'sacrificial_heavy_cleave',
@@ -948,7 +948,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_endeavor_particle_whip',
     armorPresetId: 'scout',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fouet à Faisceau Particulaire USS Endeavor",
     loreSourceIds: Object.freeze(['lore_avp_fireteam_elite_pathogen_war_2022']),
     behavior: 'particle_ionization_sweep',
@@ -957,7 +957,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_gunnison_bio_acid_flail',
     armorPresetId: 'brawler',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fléau Bio-Acide du Predalien de Gunnison",
     loreSourceIds: Object.freeze(['lore_avp_predalien_chet_outbreak_2007']),
     behavior: 'acidic_hybrid_lashing',
@@ -966,7 +966,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_dark_river_machete_spear',
     armorPresetId: 'hunter',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Lance-Machette d'Estoc Fluviale Dark River",
     loreSourceIds: Object.freeze(['lore_pred_dark_river_verheiden_1996']),
     behavior: 'amphibious_machete_thrust',
@@ -975,7 +975,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_fleener_bone_cleaver',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Lames de Poignet Fendoir d'Os de Fleener Creek",
     loreSourceIds: Object.freeze(['lore_pred_kindred_fleener_creek_1996']),
     behavior: 'heavy_cleaving_slash',
@@ -984,7 +984,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_genocide_red_thermal_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon Plasma Écarlate Surchauffé Anti-Ruche",
     loreSourceIds: Object.freeze(['lore_alien_genocide_red_swarm_1991']),
     behavior: 'hyper_thermal_swarm_burst',
@@ -993,7 +993,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_harvest_neuro_whip',
     armorPresetId: 'scout',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fouet Biomécanique Neuro-Inhibiteur Mayakovsky",
     loreSourceIds: Object.freeze(['lore_alien_harvest_cyborg_norbert_1992']),
     behavior: 'neuro_stasis_constriction',
@@ -1011,7 +1011,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_chokehold_stasis_flail',
     armorPresetId: 'brawler',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fléau de Confinement Lourd en Polymère Chokehold",
     loreSourceIds: Object.freeze(['lore_avp_chokehold_quarantine_2009']),
     behavior: 'entangling_containment_impact',
@@ -1020,7 +1020,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_no_safari_rhino_spear',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Épieu d'Estoc Renforcé Corne de Rhinocéros No Safari",
     loreSourceIds: Object.freeze(['lore_pred_no_safari_gilroy_1998']),
     behavior: 'savanna_ambush_piercing_thrust',
@@ -1029,7 +1029,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_primal_bear_maul_spear',
     armorPresetId: 'brawler',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Épieu de Chasse aux Grands Fauves d'Alaska",
     loreSourceIds: Object.freeze(['lore_pred_primal_1997']),
     behavior: 'megafauna_impaling_thrust',
@@ -1038,7 +1038,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_survival_magma_cutter_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon Plasma Thermique Géologique des Failles",
     loreSourceIds: Object.freeze(['lore_alien_survival_1998']),
     behavior: 'concentrated_subterranean_beam',
@@ -1056,7 +1056,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_bunda_cattle_prod_whip',
     armorPresetId: 'scout',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fouet Électro-Cinétique de Contention de Bunda",
     loreSourceIds: Object.freeze(['lore_avp_war_machiko_blooding_1995']),
     behavior: 'high_voltage_paralyzing_lash',
@@ -1065,7 +1065,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_bad_blood_killer_cleaver',
     armorPresetId: 'brawler',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Fendoir Barbelé Renégat des Killer Clans",
     loreSourceIds: Object.freeze(['lore_avp_three_world_war_culmination_2010']),
     behavior: 'brutal_dismemberment_barrage',
@@ -1074,7 +1074,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_dark_ages_norman_broadsword',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Épée Bâtarde Forgée des Croisés Templiers",
     loreSourceIds: Object.freeze(["lore_pred_dark_ages_normandy_1330"]),
     behavior: 'medieval_templar_steel_cleave',
@@ -1083,7 +1083,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_congo_ivory_recurve_spear',
     armorPresetId: 'hunter',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Pique Télescopique Ivoire du Bassin du Congo",
     loreSourceIds: Object.freeze(["lore_pred_jungle_tales_congo_1994"]),
     behavior: 'congo_basin_heavy_thrust',
@@ -1092,7 +1092,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_taste_caustic_acid_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Canon Épaulette à Jet d'Acide Caustique Agricole",
     loreSourceIds: Object.freeze(["lore_alien_taste_1993"]),
     behavior: 'agro_caustic_acid_stream',
@@ -1110,7 +1110,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_old_secrets_aztec_flail',
     armorPresetId: 'brawler',
-    baseWeaponId: 'whip',
+    baseWeaponId: 'whip_thorns',
     name: "Fléau Articulé d'Obsidienne Aztèque des Sacrifiés",
     loreSourceIds: Object.freeze(["lore_avp_old_secrets_aztec_1492"]),
     behavior: 'aztec_ceremonial_sacrificial_lash',
@@ -1119,7 +1119,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_mothership_elder_glaive',
     armorPresetId: 'brawler',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Glaive Cérémoniel Ancestral du Vaisseau-Mère",
     loreSourceIds: Object.freeze(["lore_avp_trophy_room_mothership_legends"]),
     behavior: 'elder_clan_honor_glaive_slash',
@@ -1128,7 +1128,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_demons_gold_conquistador_rapier',
     armorPresetId: 'hunter',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Rapière d'Acier Tolédan Affûtée au Plasma",
     loreSourceIds: Object.freeze(["lore_pred_demon_gold_conquistador_1519"]),
     behavior: 'toledo_steel_plasma_thrust',
@@ -1146,7 +1146,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_sacrifice_lv178_penitent_scythe',
     armorPresetId: 'brawler',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Faux Pénitentielle de Basalte de LV-178",
     loreSourceIds: Object.freeze(["lore_alien_sacrifice_lv178_1993"]),
     behavior: 'lv178_monastic_basalt_reap',
@@ -1155,7 +1155,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_defiance_armat_scatter_caster',
     armorPresetId: 'tracker',
-    baseWeaponId: 'plasma_caster',
+    baseWeaponId: 'plasmacaster_single',
     name: "Diffuseur Plasma Confiné de Bord Armat",
     loreSourceIds: Object.freeze(["lore_alien_defiance_zula_hendricks_2137"]),
     behavior: 'confined_scatter_plasma_burst',
@@ -1164,7 +1164,7 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_tethys_abyssal_trident',
     armorPresetId: 'hunter',
-    baseWeaponId: 'combistick',
+    baseWeaponId: 'combi_stick',
     name: "Trident à Cavitation Abyssale de Téthys",
     loreSourceIds: Object.freeze(["lore_avp_blood_tide_tethys_waterworld"]),
     behavior: 'tethys_hydrodynamic_cavitation_thrust',
@@ -1173,11 +1173,121 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
   Object.freeze({
     id: 'yautja_wpn_elder_council_verdict_axe',
     armorPresetId: 'brawler',
-    baseWeaponId: 'wrist_blades',
+    baseWeaponId: 'wristblades',
     name: "Hache de Verdict du Haut Conseil des Anciens",
     loreSourceIds: Object.freeze(["lore_avp_elder_council_yautja_prime"]),
     behavior: 'supreme_elder_verdict_cleave',
     modifiers: Object.freeze({"damageMultiplier":1.65,"honorBonusMultiplier":1.25,"criticalHitChance":0.3}),
+  })
+,
+  Object.freeze({
+    id: 'yautja_wpn_strange_roux_gator_claw',
+    armorPresetId: 'hunter',
+    baseWeaponId: 'wristblades',
+    name: "Griffes Alligator des Marécages de Louisiane",
+    loreSourceIds: Object.freeze(["lore_pred_strange_roux_bayou_1916"]),
+    behavior: 'bayou_mud_gator_strike',
+    modifiers: Object.freeze({"damageMultiplier":1.45,"mudCamouflageDuration":4.5,"criticalHitChance":0.28}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_pellucidar_primal_club',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'whip_thorns',
+    name: "Massue Primordiale en Os Fossile de Pellucidar",
+    loreSourceIds: Object.freeze(["lore_pred_primal_hunt_pellucidar_earth_core"]),
+    behavior: 'pellucidar_primal_titan_crush',
+    modifiers: Object.freeze({"damageMultiplier":1.62,"staggerDurationSeconds":2.2,"heavyKnockback":1.4}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_pig_sonic_decoy_emitter',
+    armorPresetId: 'tracker',
+    baseWeaponId: 'plasmacaster_single',
+    name: "Leurre Acoustique & Émetteur Fréquentiel de Dos Muñoz",
+    loreSourceIds: Object.freeze(["lore_alien_pig_dos_munoz_facility"]),
+    behavior: 'dos_munoz_acoustic_decoy_burst',
+    modifiers: Object.freeze({"damageMultiplier":1.35,"decoyPulseRadiusM":18,"cooldownMultiplier":0.85}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_dust_to_dust_maglev_shuriken',
+    armorPresetId: 'scout',
+    baseWeaponId: 'smart_disc',
+    name: "Shuriken à Induction Magnétique Maglev de Tronn",
+    loreSourceIds: Object.freeze(["lore_alien_dust_to_dust_tronn_colony"]),
+    behavior: 'tronn_maglev_kinetic_ricochet',
+    modifiers: Object.freeze({"damageMultiplier":1.48,"ricochetCount":4,"throwVelocityMultiplier":1.45}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_sand_trap_desert_combistick',
+    armorPresetId: 'hunter',
+    baseWeaponId: 'combi_stick',
+    name: "Combistick Saharien Anti-Tempête de Silice",
+    loreSourceIds: Object.freeze(["lore_avp_sand_trap_sahara_desert_1942"]),
+    behavior: 'sahara_sandstorm_penetrating_lunge',
+    modifiers: Object.freeze({"damageMultiplier":1.54,"armorPenetrationMultiplier":1.35,"blindImmunity":1}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_chokehold_vacuum_harpoon',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'combi_stick',
+    name: "Harpon sous Vide & Grappin Orbital de Chokehold",
+    loreSourceIds: Object.freeze(["lore_avp_chokehold_deep_orbital_station"]),
+    behavior: 'chokehold_zero_g_vacuum_tether',
+    modifiers: Object.freeze({"damageMultiplier":1.58,"tetherPullVelocity":16,"zeroGHandlingBonus":1.3}),
+  })
+,
+  Object.freeze({
+    id: 'yautja_wpn_hell_hot_water_hydro_spear',
+    armorPresetId: 'hunter',
+    baseWeaponId: 'combi_stick',
+    name: "Lance Hydrodynamique Abyssale du Chili",
+    loreSourceIds: Object.freeze(["lore_pred_loch_ness_chile_trench_1997"]),
+    behavior: 'abyssal_hydro_pressure_thrust',
+    modifiers: Object.freeze({"damageMultiplier":1.54,"armorPenetrationMultiplier":1.32,"throwVelocityMultiplier":1.38}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_invictus_gladiator_blades',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'wristblades',
+    name: "Lames de Poignet de Champion du Colisée Invictus",
+    loreSourceIds: Object.freeze(["lore_pred_invictus_orbital_colosseum"]),
+    behavior: 'invictus_colosseum_parry_cleave',
+    modifiers: Object.freeze({"damageMultiplier":1.62,"criticalHitChance":0.32,"honorBonusMultiplier":1.25}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_charybdis_engineer_disruptor',
+    armorPresetId: 'tracker',
+    baseWeaponId: 'plasmacaster_single',
+    name: "Canon à Plasma Calibré Anti-Pathogène de Charybdis",
+    loreSourceIds: Object.freeze(["lore_alien_into_charybdis_lv351_2021"]),
+    behavior: 'charybdis_thermal_purge_bolt',
+    modifiers: Object.freeze({"damageMultiplier":1.5,"splashRadiusM":4.5,"cooldownMultiplier":0.86}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_bloodlines_epsilon_hunter_disc',
+    armorPresetId: 'scout',
+    baseWeaponId: 'smart_disc',
+    name: "Disque Intelligent de Traque Hydroponique Epsilon",
+    loreSourceIds: Object.freeze(["lore_alien_bloodlines_epsilon_station_2021"]),
+    behavior: 'epsilon_hydroponic_homing_arc',
+    modifiers: Object.freeze({"damageMultiplier":1.48,"ricochetCount":4,"throwVelocityMultiplier":1.42}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_hunters_planet_cyber_whip',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'whip_thorns',
+    name: "Fouet Électro-Chitine de la Réserve Hunter's Planet",
+    loreSourceIds: Object.freeze(["lore_avp_hunters_planet_livermore_1994"]),
+    behavior: 'hunters_planet_emp_lash',
+    modifiers: Object.freeze({"damageMultiplier":1.56,"staggerDurationSeconds":2.1,"limbSeveranceChance":0.34}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_thicker_than_blood_ship_netgun',
+    armorPresetId: 'tracker',
+    baseWeaponId: 'netgun',
+    name: "Lance-Filet de Confinement Monofilament Shining Star",
+    loreSourceIds: Object.freeze(["lore_avp_thicker_than_blood_shining_star_2019"]),
+    behavior: 'shining_star_bulkhead_pin_net',
+    modifiers: Object.freeze({"damageMultiplier":1.44,"immobilizeDurationSeconds":4.2,"armorPenetrationMultiplier":1.28}),
   })
 ]);
 const EMPTY_WEAPON_VARIANTS = Object.freeze([]);

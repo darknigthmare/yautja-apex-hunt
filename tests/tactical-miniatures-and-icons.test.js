@@ -407,10 +407,10 @@ test('src/main.js intègre les icônes d’équipement vectorielles dans renderH
   assert.ok(mainSource.includes('loadout-core-icon') && mainSource.includes('getEquipmentIconSvg(id, 16)'), 'main.js doit intégrer les icônes sur loadout-core-icon');
   assert.ok(mainSource.includes('loadout-item-icon') && mainSource.includes('getEquipmentIconSvg(item.id, 22)'), 'main.js doit intégrer les icônes sur loadout-item-icon');
   assert.ok(mainSource.includes('choice.append(input, icon, copy, cost)'), 'L\'icône doit être insérée avant l\'élément copy dans loadout-choice');
-  assert.ok(mainSource.includes('.squad-filter-pill') && mainSource.includes('168'), 'setupTaxonomyAndMultiverse doit synchroniser squad-filter-pill à 168');
-  assert.ok(mainSource.includes('.maps-filter-pill') && mainSource.includes('156'), 'setupTaxonomyAndMultiverse doit synchroniser maps-filter-pill à 156');
-  assert.ok(mainSource.includes('.weapons-filter-pill') && mainSource.includes('310'), 'setupTaxonomyAndMultiverse doit synchroniser weapons-filter-pill à 310');
-  assert.ok(mainSource.includes('.codex-filter-pill') && mainSource.includes('294'), 'setupTaxonomyAndMultiverse doit synchroniser codex-filter-pill à 294');
+  assert.ok(mainSource.includes('.squad-filter-pill') && mainSource.includes('180'), 'setupTaxonomyAndMultiverse doit synchroniser squad-filter-pill à 180');
+  assert.ok(mainSource.includes('.maps-filter-pill') && mainSource.includes('168'), 'setupTaxonomyAndMultiverse doit synchroniser maps-filter-pill à 168');
+  assert.ok(mainSource.includes('.weapons-filter-pill') && mainSource.includes('334'), 'setupTaxonomyAndMultiverse doit synchroniser weapons-filter-pill à 334');
+  assert.ok(mainSource.includes('.codex-filter-pill') && mainSource.includes('318'), 'setupTaxonomyAndMultiverse doit synchroniser codex-filter-pill à 318');
 });
 
 test('SharedReferenceVault intègre la miniature et l’icône de catégorie sur chaque carte de catalogue', async () => {
@@ -517,4 +517,35 @@ test('renderTrophyCraftingGrid préfixe chaque carte de recette avec sa miniatur
   assert.ok(mockGrid.innerHTML.includes('craft-svg-box'), 'La boîte d\'icône craft-svg-box doit être préservée');
   assert.ok(mockGrid.innerHTML.includes('craft-card-title'), 'Le titre craft-card-title doit être préservé');
   assert.ok(mockGrid.innerHTML.includes('craft-action-btn'), 'Le bouton craft-action-btn doit être préservé');
+});
+
+
+test('getSquadLogo garantit 0 collision sur les 174 escouades et active les 6 blasons Vague 23 + les 10 blasons V18-V22', () => {
+  const seenClasses = new Map();
+  for (const squad of SQUAD_ENCOUNTERS) {
+    const svg = getSquadLogo(squad.id, 48);
+    const match = svg.match(/class="([^"]+)"/);
+    assert.ok(match, `Classe CSS d'insigne manquante pour ${squad.id}`);
+    const cls = match[1];
+    assert.ok(!cls.includes('logo-squad-custom-'), `Fallback générique détecté pour ${squad.id}`);
+    assert.ok(!seenClasses.has(cls), `Collision d'insigne ${cls} entre ${seenClasses.get(cls)} et ${squad.id}`);
+    seenClasses.set(cls, squad.id);
+  }
+  assert.ok(getSquadLogo('squad_pred_strange_roux_bayou_trappers', 40).includes('logo-squad-strangeroux'));
+  assert.ok(getSquadLogo('squad_pred_pellucidar_primal_warriors', 40).includes('logo-squad-pellucidar'));
+  assert.ok(getSquadLogo('squad_alien_pig_livestock_handlers', 40).includes('logo-squad-dosmunoz'));
+  assert.ok(getSquadLogo('squad_alien_dust_to_dust_evac_defenders', 40).includes('logo-squad-tronnmaglev'));
+  assert.ok(getSquadLogo('squad_avp_sand_trap_desert_patrol', 40).includes('logo-squad-sandtrap'));
+  assert.ok(getSquadLogo('squad_avp_chokehold_orbital_station_crew', 40).includes('logo-squad-chokeholdorbital'));
+  assert.ok(getSquadLogo('squad_pred_hell_hot_water_loch_ness_crew', 40).includes('logo-squad-hellhotwater'));
+  assert.ok(getSquadLogo('squad_pred_invictus_arena_gladiators', 40).includes('logo-squad-invictusarena'));
+  assert.ok(getSquadLogo('squad_alien_charybdis_shanhai_upp_unit', 40).includes('logo-squad-charybdisupp'));
+  assert.ok(getSquadLogo('squad_alien_bloodlines_epsilon_security', 40).includes('logo-squad-epsilonsec'));
+  assert.ok(getSquadLogo('squad_avp_hunters_planet_livermore_hunters', 40).includes('logo-squad-huntersplanet'));
+  assert.ok(getSquadLogo('squad_avp_thicker_than_blood_cruiser_guard', 40).includes('logo-squad-shiningstar'));
+  // Vérification des 4 sous-biomes topographiques dans getMapMiniatureSvg
+  assert.ok(getMapMiniatureSvg({ id: 'map_avp_tethys_abyssal_station', biomeId: 'bouvetoya_pyramid', name: 'Tethys' }).includes('FOSSE ABYSSALE 800 BAR'));
+  assert.ok(getMapMiniatureSvg({ id: 'map_pred_louisiana_cypress_bayou', biomeId: 'jungle', name: 'Bayou' }).includes('MARAIS BAYOU CYPRÈS'));
+  assert.ok(getMapMiniatureSvg({ id: 'map_avp_chokehold_zero_g_docking_ring', biomeId: 'stargazer_blacksite', name: 'Chokehold' }).includes('ANNEAU ORBITAL ZERO-G'));
+  assert.ok(getMapMiniatureSvg({ id: 'map_avp_sahara_dune_sea_outpost', biomeId: 'jungle', name: 'Sahara' }).includes('TEMPÊTE SILICE SAHARA'));
 });

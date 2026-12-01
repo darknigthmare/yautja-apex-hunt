@@ -165,7 +165,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Predator: Cold War (Comics Dark Horse 1991)',
     universe: 'PREDATOR',
     releaseYear: 1991,
-    biomeId: 'antarctic',
+    biomeId: 'bouvetoya_pyramid',
     recommendedBiomeLabel: 'Toundra Glaciale Soviétique',
     environmentSummary: 'Neige épaisse, puits de pétrole enflammés, hangars militaires soviétiques et blizzard arctique gelant le camouflage optique.',
     tacticalSectors: ['Station Pétrolière de Kola', 'Hangars Militaires Soviétiques', 'Crête Glaciaire du Blizzard', 'Épave de l\'Hélicoptère Mil Mi-24'],
@@ -180,7 +180,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Predator: Big Game (Comics Dark Horse 1991)',
     universe: 'PREDATOR',
     releaseYear: 1991,
-    biomeId: 'desert',
+    biomeId: 'ryushi_desert',
     recommendedBiomeLabel: 'Canyons Rouges de Pine Ridge',
     environmentSummary: 'Mésas escarpées, poussière désertique rouge, base d\'essais d\'artillerie et canyons arides propices aux embuscades de sniper.',
     tacticalSectors: ['Plateau des Mésas Rouges', 'Base d\'Essais Balistiques', 'Canyon de la Faille Sèche', 'Sanctuaire Sacré Navajo'],
@@ -348,7 +348,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Aliens (1986, James Cameron)',
     universe: 'ALIEN',
     releaseYear: 1986,
-    biomeId: 'space_hulk',
+    biomeId: 'stargazer_blacksite',
     recommendedBiomeLabel: 'Quais Stellaires Gateway',
     environmentSummary: 'Anneaux de gravité artificielle, docks d\'amarrage de l\'USS Sulaco, baies de décontamination et coursives industrielles Weyland.',
     tacticalSectors: ['Docks d\'Amarrage de l\'USS Sulaco', 'Complexe de Quarantaine Médicale', 'Centre de Contrôle de Trafic Orbital', 'Hangar de Maintenance des Navettes'],
@@ -363,7 +363,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Aliens: Rogue (Comics Dark Horse 1993)',
     universe: 'ALIEN',
     releaseYear: 1993,
-    biomeId: 'temple',
+    biomeId: 'hive_lv426',
     recommendedBiomeLabel: 'Complexe de Recherche Charon',
     environmentSummary: 'Laboratoires génétiques souterrains du Dr Kleist, cuves de culture du King Alien, arène de duel et couloirs de confinement renforcés.',
     tacticalSectors: ['Arène de Combat Éprouvette', 'Cuves de Gestation du King Alien', 'Quartier Médical du Dr Kleist', 'Noyau de Purge Thermonucléaire'],
@@ -486,7 +486,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Aliens vs. Predator: Prey (Roman 1994, Steve & Stephani Perry)',
     universe: 'AVP',
     releaseYear: 1994,
-    biomeId: 'temple',
+    biomeId: 'yautja_prime',
     recommendedBiomeLabel: 'Arène Cérémoniale de Yautja Prime',
     environmentSummary: 'Sable rouge incandescent, colonnades basaltiques gravées de glyphes de victoire, balcons des Matriarches et fosses de combat xénomorphes.',
     tacticalSectors: ['Colisée de Sable Rouge', 'Balcon d\'Observation des Matriarches', 'Fosses d\'Élevage des Proies d\'Élite', 'Autel du Premier Sang'],
@@ -974,7 +974,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     environmentalHazards: ['Bambous souples masquant la visibilité', 'Surfaces de pierre gelée glissantes', 'Chutes de neige aveuglantes'],
     keyPreyIds: ['prey_jungle_hunter_1987', 'canon249_duelliste_feodal_samourai'],
     heroSquadId: 'squad_blood_feud_samurai_clan_1993',
-    villainSquadId: 'squad_kok_feudal_samurai_cabal'
+    villainSquadId: 'squad_killers_of_killers_trio'
   },
   {
     id: 'map_nemesis_transport_berserker_derelict',
@@ -1091,7 +1091,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Alien: Infiltrator (Titan Books 2021)',
     universe: 'ALIEN',
     releaseYear: 2021,
-    biomeId: 'space_hulk',
+    biomeId: 'stargazer_blacksite',
     recommendedBiomeLabel: 'Laboratoires Souterrains de Pala (Infiltrator 2021)',
     environmentSummary: 'Complexe de recherche biomédicale secret de Weyland-Yutani contaminé par le mutagène noir : cuves pressurisées bréchées et couloirs de quarantaine.',
     tacticalSectors: [
@@ -1139,7 +1139,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Aliens versus Predator: Extinction (EA / Zono 2003)',
     universe: 'AVP',
     releaseYear: 2003,
-    biomeId: 'desert',
+    biomeId: 'ryushi_desert',
     recommendedBiomeLabel: 'Redoute des Mercenaires Iron Bears (Extinction 2003)',
     environmentSummary: 'Bastion fortifié d\'artillerie lourde déployé par la compagnie mercenaire des Iron Bears au milieu des ravins arides de LV-742 et des nids K-Series.',
     tacticalSectors: [
@@ -1163,7 +1163,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     originMedia: 'Alien: Phalanx (Titan Books 2020 / AVP Hunt)',
     universe: 'AVP',
     releaseYear: 2020,
-    biomeId: 'temple',
+    biomeId: 'yautja_prime',
     recommendedBiomeLabel: 'Ruines de la Citadelle d\'Ataegina (Phalanx 2020)',
     environmentSummary: 'Forteresse médiévale perchée au sommet d\'une aiguille rocheuse sur la planète Ataegina, théâtre d\'affrontements viscéraux entre phalanges humaines et démons Ahklun.',
     tacticalSectors: [
@@ -1496,7 +1496,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     sourceType: 'COMIC',
     releaseYear: 1991,
     year: 1991,
-    biomeId: 'desert',
+    biomeId: 'ryushi_desert',
     biome: 'ARID_CANYON_DESERT',
     recommendedBiomeLabel: 'Désert de Corpse Creek & Canyons du Nouveau-Mexique (Big Game 1991)',
     weather: 'Chaleur accablante, vents de sable desséchants et mirages thermiques',
@@ -1598,7 +1598,7 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     sourceType: 'FILM',
     releaseYear: 2024,
     year: 2024,
-    biomeId: 'space_hulk',
+    biomeId: 'stargazer_blacksite',
     biome: 'ABANDONED_ORBITAL_STATION',
     recommendedBiomeLabel: 'Complexe Spatial Renaissance — Romulus / Remus (2024)',
     weather: 'Gravité zéro intermittente, froid du vide spatial et vapeur cryogénique toxique',
@@ -3639,61 +3639,62 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
   },
   {
     "id": "map_pred_african_savanna_safari_reserve",
-    "name": "Marais & Cyprès Chauves — Bayou de Louisiane (1998)",
+    "name": "Réserve Sauvage de la Savane Africaine — No Safari (1998)",
     "universe": "PREDATOR",
-    "originMedia": "Predator: Strange Roux (1998)",
+    "originMedia": "Predator: No Safari (1998)",
     "sourceType": "COMIC",
     "releaseYear": 1998,
     "year": 1998,
-    "biomeId": "jungle",
-    "biome": "SWAMP_MANGROVE",
-    "recommendedBiomeLabel": "Marécages du Bayou Cajun (1998)",
-    "weather": "Brouillard d'eau tiède stagnant, pluie fine tropicale et nuées d'insectes",
-    "lighting": "Rayons de lune filtrant à travers la mousse espagnole et feux follets marécageux",
-    "verticality": "MOYENNE (Cyprès centenaires, cabanes sur pilotis et cours d'eau stagnants)",
-    "destructibility": "Pontons de bois pourri défonçables, barques à fond plat et branchages",
+    "biomeId": "ryushi_desert",
+    "biome": "ARID_SAVANNA_SAFARI",
+    "recommendedBiomeLabel": "Savane Africaine & Baobabs (No Safari 1998)",
+    "weather": "Chaleur sèche écrasante, vents chauds d'harmattan et poussière d'ocre rouge",
+    "lighting": "Soleil zénithal impitoyable perçant la cime des acacias et crépuscule vermillon",
+    "verticality": "MOYENNE (Baobabs géants millénaires, kopjes granitiques et tours d'affût de braconniers)",
+    "destructibility": "Miradors en bois d'acacia, véhicules tout-terrain 4x4 blindés et tentes de campement",
     "interactables": [
-      "Barque en bois dérivante pour traverser les nappes d'eau sans bruit",
-      "Nid d'alligators géants pouvant être excité par un tir d'énergie",
-      "Ponton vermoulu piégeable pour faire basculer l'ennemi dans la vase"
+      "Mirador de braconnier surplombant le point d'eau de la savane",
+      "Épave de Land Rover de chasse équipée d'un projecteur halogène",
+      "Enclos à trophées renfermant des munitions lourdes .600 Nitro"
     ],
-    "environmentSummary": "Dédale de marécages et d'eaux croupies en Louisiane au XIXe siècle où traqueurs cajuns et prédateur invisible s'affrontent entre racines de cyprès.",
-    "description": "Dédale de marécages et d'eaux croupies en Louisiane au XIXe siècle où traqueurs cajuns et prédateur invisible s'affrontent entre racines de cyprès.",
-    "tacticalNotes": "La vase ralentit la marche au sol ; les branches supérieures des cyprès permettent des déplacements rapides en camouflage.",
+    "environmentSummary": "Étendue sauvage de la savane est-africaine où des braconniers lourdement armés se retrouvent soudainement traqués par un chasseur Yautja.",
+    "description": "Étendue sauvage de la savane est-africaine où des braconniers lourdement armés se retrouvent soudainement traqués par un chasseur Yautja.",
+    "tacticalNotes": "Les hautes herbes sèches dissimulent les approches basses ; utilisez les cimes d'acacias et les kopjes rocheux pour contourner les fusils d'éléphant.",
     "dimensionsM": {
-      "width": 580,
-      "length": 580,
-      "height": 45
+      "width": 620,
+      "length": 620,
+      "height": 42
     },
     "elevationRangeM": [
       0,
-      45
+      42
     ],
     "tacticalSectors": [
-      "Bras Mort du Bayou aux Cyprès Centenaires",
-      "Campement de Traqueurs de Peaux sur Pilotis",
-      "Étang aux Alligators & Forêt Inondée",
-      "Crête Marécageuse aux Saules Pleureurs"
+      "Point d'Eau Asséché & Carcasses de Braconnage",
+      "Campement de Safari Fortifié des Mercenaires",
+      "Kopje Granitique des Lions & Affleurements Rocheux",
+      "Forêt de Baobabs Millénaires & Hautes Herbes"
     ],
     "keyLandmarks": [
-      "Cabane en bois de cyprès sur pilotis à moitié engloutie par la vase",
-      "Arbre fétiche garni de crânes de cerfs et de trophées de marais",
-      "Épave de bateau à aube abandonné rouillant dans le chenal"
+      "Grand baobab creux servant de poste d'observation au Yautja",
+      "4x4 de safari renversé au pied du kopje granitique",
+      "Tente de commandement garnie de défenses et de fusils express"
     ],
     "environmentalHazards": [
       {
-        "type": "SWAMP_MUD_SINK",
-        "description": "Vase mouvante paralysant temporairement les déplacements"
+        "type": "SAVANNA_HEAT_HAZE",
+        "description": "Mirages thermiques et réverbération solaire brouillant l'imagerie infrarouge"
       },
       {
-        "type": "ALLIGATOR_SURPRISE",
-        "description": "Prédateurs des marais tapis sous les lentilles d'eau"
+        "type": "BRUSH_WILDFIRE",
+        "description": "Feux de brousse déclenchés par les tirs à poudre noire et le plasma"
       }
     ],
     "keyPreyIds": [
+      "prey_feral_predator_1719",
       "prey_jungle_hunter_1987"
     ],
-    "heroSquadId": "squad_pred_louisiana_bayou_trappers",
+    "heroSquadId": "squad_pred_no_safari_poacher_posse",
     "villainSquadId": null
   },
   {
@@ -4645,61 +4646,61 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
 ,
   {
     "id": "map_pred_louisiana_bayou_swamp",
-    "name": "Réserve Sauvage de la Savane Africaine — No Safari (1998)",
+    "name": "Marais & Cyprès Chauves — Bayou de Louisiane (1998)",
     "universe": "PREDATOR",
-    "originMedia": "Predator: No Safari (1998)",
+    "originMedia": "Predator: Strange Roux (1996)",
     "sourceType": "COMIC",
     "releaseYear": 1996,
-    "year": 1996,
+    "year": 1998,
     "biomeId": "jungle",
-    "biome": "ARID_SAVANNA_SAFARI",
-    "recommendedBiomeLabel": "Savane Africaine & Baobabs (1998)",
-    "weather": "Chaleur moite étouffante, brume rampante à ras d'eau et moustiques agressifs",
-    "lighting": "Lueur verdâtre tamisée à travers la mousse espagnole et reflets de lune trouble",
-    "verticality": "MOYENNE (Cyprès centenaires, toits de cabanes de pêcheurs et pontons de bois)",
-    "destructibility": "Huttes de trappeurs sur pilotis, barques vermoulues et branches de cyprès",
+    "biome": "SWAMP_MANGROVE",
+    "recommendedBiomeLabel": "Marécages du Bayou Cajun (1998)",
+    "weather": "Brouillard d'eau tiède stagnant, pluie fine tropicale et nuées d'insectes",
+    "lighting": "Rayons de lune filtrant à travers la mousse espagnole et feux follets marécageux",
+    "verticality": "MOYENNE (Cyprès centenaires, cabanes sur pilotis et cours d'eau stagnants)",
+    "destructibility": "Pontons de bois pourri défonçables, barques à fond plat et branchages",
     "interactables": [
-      "Barque à fond plat pouvant être décrochée pour traverser silencieusement un canal",
-      "Mousse espagnole inflammable pouvant être embrasée pour aveugler une patrouille",
-      "Nid d'alligators territoriaux pouvant être agité pour attaquer les intrus"
+      "Barque en bois dérivante pour traverser les nappes d'eau sans bruit",
+      "Nid d'alligators géants pouvant être excité par un tir d'énergie",
+      "Ponton vermoulu piégeable pour faire basculer l'ennemi dans la vase"
     ],
-    "environmentSummary": "Marécages sauvages du delta de Louisiane où un Yautja solitaire traque des braconniers cajuns au milieu des cyprès chauves.",
-    "description": "Marécages sauvages du delta de Louisiane où un Yautja solitaire traque des braconniers cajuns au milieu des cyprès chauves.",
-    "tacticalNotes": "La vase ralentit les déplacements à pied. Utilisez les branches moussues horizontales pour fondre sur les embarcations légères.",
+    "environmentSummary": "Dédale de marécages et d'eaux croupies en Louisiane où traqueurs cajuns et prédateur invisible s'affrontent entre racines de cyprès.",
+    "description": "Dédale de marécages et d'eaux croupies en Louisiane où traqueurs cajuns et prédateur invisible s'affrontent entre racines de cyprès.",
+    "tacticalNotes": "La vase ralentit la marche au sol ; les branches supérieures des cyprès permettent des déplacements rapides en camouflage.",
     "dimensionsM": {
-      "width": 590,
-      "length": 590,
-      "height": 38
+      "width": 580,
+      "length": 580,
+      "height": 45
     },
     "elevationRangeM": [
       0,
-      38
+      45
     ],
     "tacticalSectors": [
-      "Méandre du Grand Marais & Enchevêtrement de Cyprès",
-      "Campement de Cabane sur Pilotis des Trappeurs",
-      "Crique aux Alligators & Débarcadère Abandonné",
-      "Lisière de Clairière aux Chênes Centenaires Moussus"
+      "Bras Mort du Bayou aux Cyprès Centenaires",
+      "Campement de Traqueurs de Peaux sur Pilotis",
+      "Étang aux Alligators & Forêt Inondée",
+      "Crête Marécageuse aux Saules Pleureurs"
     ],
     "keyLandmarks": [
-      "Cabane en bois de cyprès sur pilotis truffée de pièges de braconniers",
-      "Épave de bateau à aubes échoué couverte de végétation aquatique",
-      "Grand cyprès millénaire aux racines aériennes formant une forteresse naturelle"
+      "Cabane en bois de cyprès sur pilotis à moitié engloutie par la vase",
+      "Arbre fétiche garni de crânes de cerfs et de trophées de marais",
+      "Épave de bateau à aubes abandonné rouillant dans le chenal"
     ],
     "environmentalHazards": [
       {
-        "type": "DEEP_MUCK",
-        "description": "Vase épaisse réduisant la vitesse de sprint et la hauteur des bonds"
+        "type": "SWAMP_MUD_SINK",
+        "description": "Vase mouvante paralysant temporairement les déplacements"
       },
       {
-        "type": "SWAMP_MIST",
-        "description": "Brouillard lourd diminuant la portée de visée thermique"
+        "type": "ALLIGATOR_SURPRISE",
+        "description": "Prédateurs des marais tapis sous les lentilles d'eau"
       }
     ],
     "keyPreyIds": [
-      "prey_feral_predator_1719"
+      "prey_jungle_hunter_1987"
     ],
-    "heroSquadId": "squad_pred_no_safari_poacher_posse",
+    "heroSquadId": "squad_pred_louisiana_bayou_trappers",
     "villainSquadId": null
   },
   {
@@ -5704,6 +5705,714 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
       ],
       "heroSquadId": "squad_avp_elder_council_honor_arbiters",
       "villainSquadId": null
+  },
+  {
+    "id": "map_pred_louisiana_cypress_bayou",
+    "name": "Bayous de Louisiane — Marais de Cypress & Eaux Saumâtres (1916)",
+    "universe": "PREDATOR",
+    "originMedia": "Predator: Strange Roux (Dark Horse Comics 1916/Anthology)",
+    "sourceMedia": "Predator: Strange Roux (1916)",
+    "sourceType": "COMIC",
+    "releaseYear": 1996,
+    "year": 1916,
+    "biomeId": "jungle",
+    "biome": "CYPRESS_BAYOU_SWAMP",
+    "recommendedBiomeLabel": "Marécages Sombres du Delta du Mississippi (Strange Roux 1916)",
+    "weather": "Brume stagnante étouffante, pluie tiède et vapeurs de marais",
+    "lighting": "Pénombre verdâtre filtrée par les mousses espagnoles pendantes",
+    "verticality": "FAIBLE À MOYENNE (Racines aériennes de cyprès, pilotis de cabanes et barques à fond plat)",
+    "destructibility": "Cabanes en planches vermoulues, pontons de bois et carcasses de pirogues",
+    "interactables": [
+      "Pirogues de trappeurs cadiens",
+      "Nids d'alligators territoriaux",
+      "Passerelles de bois moussues"
+    ],
+    "environmentSummary": "Marécages impénétrables de Louisiane en 1916 où un chasseur Yautja camouflé dans la boue traque un équipage de trappeurs cadiens.",
+    "description": "Marécages impénétrables de Louisiane en 1916 où un chasseur Yautja camouflé dans la boue traque un équipage de trappeurs cadiens.",
+    "tacticalNotes": "La boue épaisse réduit la vitesse de course de 25% ; exploiter les branches horizontales des cyprès pour exécuter des plongeons létaux.",
+    "dimensionsM": {
+      "width": 500,
+      "length": 520,
+      "height": 25
+    },
+    "elevationRangeM": [
+      -2,
+      23
+    ],
+    "tacticalSectors": [
+      "Delta des Alligators Géants",
+      "Campement Flottant des Trappeurs",
+      "Labyrinthe des Racines de Cyprès",
+      "Ancien Moulin à Sucre Abandonné"
+    ],
+    "keyLandmarks": [
+      "Cyprès chauve millénaire aux branches étalées",
+      "Carcasse d'un vapeur à aubes ensablé",
+      "Cabane du vieux trappeur"
+    ],
+    "environmentalHazards": [
+      "Poches de gaz de méthane inflammables",
+      "Alligators agressifs dans l'eau croupie"
+    ],
+    "signatureHazards": [
+      "Brumes désorientantes et envasement rapide"
+    ],
+    "ambientProfile": "Croassements de grenouilles-taureaux, clapotis des alligators et bruissement du vent dans la mousse espagnole",
+    "keyPreyIds": [
+      "prey_feral_predator_1719",
+      "prey_young_blood_initiate"
+    ],
+    "heroSquadId": "squad_pred_strange_roux_bayou_trappers",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_pred_pellucidar_prehistoric_jungle",
+    "name": "Gouffres de Pellucidar — Cœur Terrestre & Faune Jurassique",
+    "universe": "PREDATOR",
+    "originMedia": "Tarzan vs. Predator: At the Earth's Core (Dark Horse Comics 1996)",
+    "sourceMedia": "Tarzan vs. Predator (1996)",
+    "sourceType": "COMIC",
+    "releaseYear": 1996,
+    "year": 1996,
+    "biomeId": "jungle",
+    "biome": "PRIMITIVE_EARTH_CORE_JUNGLE",
+    "recommendedBiomeLabel": "Jungle Jurassique de Pellucidar (Tarzan vs. Predator 1996)",
+    "weather": "Chaleur tellurique continue, absence de nuit sous le soleil central éternel",
+    "lighting": "Zénith doré omniprésent sans ombres mouvantes",
+    "verticality": "EXTRÊME (Cascades de 80 mètres, falaises de basalte et fougères arborescentes titanesques)",
+    "destructibility": "Nids de ptérosaures en branchages, blocs d'obsidienne friable et troncs de fougères géantes",
+    "interactables": [
+      "Lianes de canopée titanique",
+      "Cavités de fossiles géants",
+      "Fumerolles telluriques de soufre"
+    ],
+    "environmentSummary": "Monde creux sauvage peuplé de dinosaures où les Yautja mènent la chasse ancestrale au corps-à-corps contre les prédateurs suprêmes.",
+    "description": "Monde creux sauvage peuplé de dinosaures où les Yautja mènent la chasse ancestrale au corps-à-corps contre les prédateurs suprêmes.",
+    "tacticalNotes": "La faune préhistorique réagit violemment aux détonations sonores ; privilégier l'épieu d'obsidienne et les lames de poignet.",
+    "dimensionsM": {
+      "width": 600,
+      "length": 600,
+      "height": 95
+    },
+    "elevationRangeM": [
+      0,
+      95
+    ],
+    "tacticalSectors": [
+      "Gorge des Tyrannosaures",
+      "Plateau des Fougères Arborescentes",
+      "Grotte des Chasseurs Primordiaux",
+      "Bassin des Chutes d'Eau Éternelles"
+    ],
+    "keyLandmarks": [
+      "Squelette complet d'un sauropode fossilisé",
+      "Foyer rituel primitif sous roche",
+      "Grand monolithe basaltique"
+    ],
+    "environmentalHazards": [
+      "Charges imprévisibles de mégafaune reptilienne",
+      "Éboulements de falaises volcaniques"
+    ],
+    "signatureHazards": [
+      "Rugissements paralysants de théropodes et vapeurs géothermiques"
+    ],
+    "ambientProfile": "Rugissements graves de prédateurs colossaux, cris de sauriens volants et grondement sourd du soleil central",
+    "keyPreyIds": [
+      "prey_young_blood_initiate",
+      "prey_feral_predator_1719"
+    ],
+    "heroSquadId": "squad_pred_pellucidar_primal_warriors",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_dos_munoz_livestock_facility",
+    "name": "Colonie Dos Muñoz — Complexe Agro-Porcin & Hangars de Tri (1997)",
+    "universe": "ALIEN",
+    "originMedia": "Aliens: Pig (Dark Horse Comics 1997)",
+    "sourceMedia": "Aliens: Pig (1997)",
+    "sourceType": "COMIC",
+    "releaseYear": 1997,
+    "year": 1997,
+    "biomeId": "stargazer_blacksite",
+    "biome": "COLONIAL_AGRI_LIVESTOCK",
+    "recommendedBiomeLabel": "Usine d'Élevage Industriel de Dos Muñoz (Aliens: Pig 1997)",
+    "weather": "Vent aride poussiéreux à l'extérieur, ventilation frigorifique et ozone à l'intérieur",
+    "lighting": "Tubes fluorescents blafards et gyrophares orange de convoyeuses",
+    "verticality": "MOYENNE (Passerelles de surveillance des enclos, trémies d'alimentation et rails de convoyage)",
+    "destructibility": "Grilles d'enclos électrifiées, conduites de lisier et cloisons d'isolation",
+    "interactables": [
+      "Pupitres de déversement d'aliments",
+      "Portes hydrauliques d'enclos",
+      "Concasseurs industriels d'abattoir"
+    ],
+    "environmentSummary": "Complexe d'élevage porcin automatisé pris d'assaut par les Xénomorphes, où les ouvriers utilisent les transpondeurs sonores du bétail pour créer des diversions mortelles.",
+    "description": "Complexe d'élevage porcin automatisé pris d'assaut par les Xénomorphes, où les ouvriers utilisent les transpondeurs sonores du bétail pour créer des diversions mortelles.",
+    "tacticalNotes": "Les capteurs de bétail déclenchent des alarmes stridentes attirant les drones ; exploiter ces zones de bruit pour piéger les prédateurs.",
+    "dimensionsM": {
+      "width": 480,
+      "length": 500,
+      "height": 35
+    },
+    "elevationRangeM": [
+      0,
+      35
+    ],
+    "tacticalSectors": [
+      "Enclos d'Élevage Automatisés",
+      "Hangar de Transformation Frigorifique",
+      "Trémies de Stockage Céréalier",
+      "Baie de Chargement des Transporteurs"
+    ],
+    "keyLandmarks": [
+      "Ligne de convoyage suspendue au plafond",
+      "Silo d'ensilage numéro 4",
+      "Bunker de commande du contremaître"
+    ],
+    "environmentalHazards": [
+      "Vapeurs d'ammoniac comprimé",
+      "Lames rotatives des broyeurs d'abattoir"
+    ],
+    "signatureHazards": [
+      "Projections de fluides biologiques et arcs électriques sur les clôtures rompues"
+    ],
+    "ambientProfile": "Cris stridents de porcs paniqués, bruits de pistons pneumatiques et hurlements métalliques de Xénomorphes dans les conduits",
+    "keyPreyIds": [
+      "prey_weyland_combat_android",
+      "prey_xeno_warrior"
+    ],
+    "heroSquadId": "squad_alien_pig_livestock_handlers",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_tronn_maglev_transit_tunnel",
+    "name": "Colonie Tronn — Tunnel Maglev & Évacuation d'Urgence (2214)",
+    "universe": "ALIEN",
+    "originMedia": "Aliens: Dust to Dust (Dark Horse Comics 2018)",
+    "sourceMedia": "Aliens: Dust to Dust (2018)",
+    "sourceType": "COMIC",
+    "releaseYear": 2018,
+    "year": 2214,
+    "biomeId": "stargazer_blacksite",
+    "biome": "MAGLEV_SUBWAY_TUNNEL",
+    "recommendedBiomeLabel": "Artères de Transit Monorail de Tronn (Dust to Dust 2018)",
+    "weather": "Courants d'air sous pression, poussière d'oxyde de fer et gouttes de condensat",
+    "lighting": "Feux de détresse stroboscopiques rouges et fusées de magnésium aveuglantes",
+    "verticality": "MOYENNE (Plafonds voûtés du tunnel, toitures de rames monorail et gaines de ventilation)",
+    "destructibility": "Vitrages de wagons de passagers, portes de secours pneumatiques et rampes d'alimentation",
+    "interactables": [
+      "Freins d'urgence du monorail",
+      "Armoires de fusées de détresse",
+      "Sas de pressurisation des quais"
+    ],
+    "environmentSummary": "Tunnel monorail sous-terrain de la colonie minière de Tronn où les réfugiés tentent de rejoindre la navette d'évacuation tandis que des Runners grimpent sur le convoi lancé à pleine vitesse.",
+    "description": "Tunnel monorail sous-terrain de la colonie minière de Tronn où les réfugiés tentent de rejoindre la navette d'évacuation tandis que des Runners grimpent sur le convoi lancé à pleine vitesse.",
+    "tacticalNotes": "La vitesse relative du train maglev crée des vents violents sur le toit ; garder l'équilibre pour asséner des tirs précis aux créatures bondissantes.",
+    "dimensionsM": {
+      "width": 550,
+      "length": 450,
+      "height": 40
+    },
+    "elevationRangeM": [
+      -15,
+      25
+    ],
+    "tacticalSectors": [
+      "Quai de Correspondance Terminal",
+      "Tronçon Rectiligne sous Induction Magnétique",
+      "Rame Maglev Civile Immobilisée",
+      "Gaine d'Aération Principale de la Mine"
+    ],
+    "keyLandmarks": [
+      "Locomotive monorail accidentée",
+      "Escalier mécanique effondré",
+      "Signalisation de sécurité clignotante"
+    ],
+    "environmentalHazards": [
+      "Arcs d'induction magnétique haute tension",
+      "Brèches d'acide perçant le toit des wagons"
+    ],
+    "signatureHazards": [
+      "Éblouissement par fusées de détresse et passages étroits propices aux embuscades de plafond"
+    ],
+    "ambientProfile": "Sifflement continu des inducteurs magnétiques, frottement de métal tordu et gémissements paniqués de civils en fuite",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_xeno_warrior"
+    ],
+    "heroSquadId": "squad_alien_dust_to_dust_evac_defenders",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_sahara_dune_sea_outpost",
+    "name": "Sahara 1942 — Fortin Colonial & Océan de Dunes de Silice",
+    "universe": "AVP",
+    "originMedia": "Aliens vs. Predator: Sand Trap (Historical Anthology Chronicles)",
+    "sourceMedia": "AVP: Sand Trap (1942)",
+    "sourceType": "COMIC",
+    "releaseYear": 2000,
+    "year": 1942,
+    "biomeId": "jungle",
+    "biome": "DESERT_DUNE_OUTPOST",
+    "recommendedBiomeLabel": "Avant-Poste Fortifié Saharien (Sand Trap 1942)",
+    "weather": "Tempête de sable de silice aveuglante, chaleur caniculaire et mirages thermiques",
+    "lighting": "Soleil saharien éblouissant perçant la poussière ocre et ombres nettes des remparts",
+    "verticality": "MOYENNE (Tours crénelées du fortin, crêtes de dunes mouvantes et casemates enfouies)",
+    "destructibility": "Sacs de sable protecteurs, palissades en bois de palmier et caisses de munitions en bois",
+    "interactables": [
+      "Mitrailleuses Vickers montées sur trépied",
+      "Réservoirs d'eau de citerne",
+      "Épaves de chars Panzer et Matilda"
+    ],
+    "environmentSummary": "Bataille désespérée entre unités britanniques et allemandes interrompue par l'émergence d'une ruche enfouie et la venue d'un Yautja traqueur des sables.",
+    "description": "Bataille désespérée entre unités britanniques et allemandes interrompue par l'émergence d'une ruche enfouie et la venue d'un Yautja traqueur des sables.",
+    "tacticalNotes": "La tempête de sable brouille le spectre thermique conventionnel ; calibrer le masque sur la résonance des grains de silice pour détecter les cibles.",
+    "dimensionsM": {
+      "width": 550,
+      "length": 550,
+      "height": 45
+    },
+    "elevationRangeM": [
+      5,
+      50
+    ],
+    "tacticalSectors": [
+      "Cour Intérieure du Fort Légionnaire",
+      "Crête des Dunes Nord sous Rafales",
+      "Tranchée de Chars Échoués",
+      "Citerne Souterraine Infiltrée"
+    ],
+    "keyLandmarks": [
+      "Tour de guet à meurtrières en pisé",
+      "Épave fumante d'une automitrailleuse",
+      "Puits asséché relié aux ruines antiques"
+    ],
+    "environmentalHazards": [
+      "Bourrasques de silice entravant la visibilité",
+      "Sables mouvants piégeant les marcheurs"
+    ],
+    "signatureHazards": [
+      "Échauffement des radiateurs d'armes et asphyxie par poussière"
+    ],
+    "ambientProfile": "Sifflement strident du sirocco, cliquetis des douilles de .303 et détonations lointaines étouffées par le vent",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_feral_predator_1719"
+    ],
+    "heroSquadId": "squad_avp_sand_trap_desert_patrol",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_chokehold_zero_g_docking_ring",
+    "name": "Station Chokehold — Anneau d'Amarrage en Microgravité & Baies Pressurisées",
+    "universe": "AVP",
+    "originMedia": "Aliens vs. Predator: Chokehold (Dark Horse / Weyland-Yutani Orbital Chronicles)",
+    "sourceMedia": "AVP: Chokehold",
+    "sourceType": "COMIC",
+    "releaseYear": 2012,
+    "year": 2012,
+    "biomeId": "stargazer_blacksite",
+    "biome": "ORBITAL_ZERO_G_RIG",
+    "recommendedBiomeLabel": "Anneau d'Amarrage en Microgravité (Chokehold)",
+    "weather": "Vide spatial orbital extérieur, atmosphère recyclée raréfiée et dépressurisation localisée",
+    "lighting": "Rayons cosmiques crus à travers les hublots, pénombre violette et balises de dérive gyroscopique",
+    "verticality": "EXTRÊME / NON-EUCLIDIENNE (Déplacements tridimensionnels sur 360°, parois marchables et plafonds accessibles)",
+    "destructibility": "Panneaux d'isolation de coque, conduits de fluide cryogénique et hublots de quartz renforcé",
+    "interactables": [
+      "Verrous magnétiques de baie d'amarrage",
+      "Générateurs d'impulsions de dérive",
+      "Consoles de compensation inertielle"
+    ],
+    "environmentSummary": "Anneau spatial orbital désynchronisé où les combattants évoluent en apesanteur au milieu de gouttes de sang acide en sustentation et de débris flottants.",
+    "description": "Anneau spatial orbital désynchronisé où les combattants évoluent en apesanteur au milieu de gouttes de sang acide en sustentation et de débris flottants.",
+    "tacticalNotes": "La microgravité amplifie le recul des armes à feu ; utiliser les propulseurs d'armure pour manœuvrer et stabiliser les trajectoires de tir.",
+    "dimensionsM": {
+      "width": 500,
+      "length": 500,
+      "height": 60
+    },
+    "elevationRangeM": [
+      -30,
+      30
+    ],
+    "tacticalSectors": [
+      "Hub Central Gyroscopique",
+      "Baie d'Amarrage Pressurisée Alpha",
+      "Conduites de Carburant Cryogénique",
+      "Sas d'Évacuation Orbitale Extérieur"
+    ],
+    "keyLandmarks": [
+      "Anneau de rotation désaxé",
+      "Cargo de ravitaillement arrimé de biais",
+      "Sas de décharge d'ordures vers l'espace"
+    ],
+    "environmentalHazards": [
+      "Sphères flottantes d'acide xénomorphe corrosif",
+      "Brèches de décompression explosive vers le vide"
+    ],
+    "signatureHazards": [
+      "Perte de contact inertiel et collisions à haute vitesse contre les cloisons"
+    ],
+    "ambientProfile": "Bourdonnement grave des gyroscopes déréglés, sifflement des micro-fuites d'air et craquements de métal sous contrainte orbitale",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_weyland_combat_android"
+    ],
+    "heroSquadId": "squad_avp_chokehold_orbital_station_crew",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_pred_chile_abyssal_loch_ness_1997",
+    "name": "Fosse du Chili — Navire Loch Ness & Faille Abyssale (1997)",
+    "universe": "PREDATOR",
+    "originMedia": "Predator: Hell & Hot Water (Dark Horse Comics 1997)",
+    "sourceMedia": "Predator: Hell & Hot Water (1997)",
+    "sourceType": "COMIC",
+    "releaseYear": 1997,
+    "year": 1997,
+    "biomeId": "bouvetoya_pyramid",
+    "biome": "ABYSSAL_TRENCH_SHIP",
+    "recommendedBiomeLabel": "Fosse Abyssale du Chili — Pont du Loch Ness (1997)",
+    "weather": "Houle australe glaciale, embruns salins et pression abyssale 600 bars en immersion",
+    "lighting": "Projecteurs halogènes de pont fouillant la nuit océanique et bioluminescence abyssale",
+    "verticality": "ÉLEVÉE (Mât radar, ponts de mise à l’eau du bathyscaphe et fosse sous-marine)",
+    "destructibility": "Treuils de mise à l’eau, cabines de sonar et cages de plongée pressurisées",
+    "interactables": [
+      "Grue hydraulique du bathyscaphe",
+      "Sonar actif haute fréquence",
+      "Canots de sauvetage"
+    ],
+    "environmentSummary": "Navire océanographique Loch Ness pris dans une tempête au-dessus de la fosse du Chili, assailli par un Yautja aquatique traquant les géants abyssaux.",
+    "description": "Navire océanographique Loch Ness pris dans une tempête au-dessus de la fosse du Chili, assailli par un Yautja aquatique traquant les géants abyssaux.",
+    "tacticalNotes": "Les embruns perturbent le camouflage optique sur le pont découvert ; exploitez les superstructures métalliques pour tendre des embuscades.",
+    "dimensionsM": {
+      "width": 460,
+      "length": 520,
+      "height": 55
+    },
+    "elevationRangeM": [
+      -30,
+      25
+    ],
+    "tacticalSectors": [
+      "Pont Arrière du Bathyscaphe",
+      "Salle des Machines & Sonar",
+      "Passerelle de Commandement Battue par la Houle",
+      "Plateforme d’Immersion Abyssale"
+    ],
+    "keyLandmarks": [
+      "Bathyscaphe suspendu au portique arrière",
+      "Antenne radar fouettée par la pluie",
+      "Cale à échantillons abyssaux"
+    ],
+    "environmentalHazards": [
+      "Vagues scélérates balayant le pont principal",
+      "Court-circuits de camouflage par eau salée"
+    ],
+    "signatureHazards": [
+      "Implosion hydraulique des conduites haute pression"
+    ],
+    "ambientProfile": "Fracas des vagues australes sur la coque d’acier, pings réguliers du sonar et sifflement du vent",
+    "keyPreyIds": [
+      "prey_feral_predator_1719",
+      "prey_young_blood_initiate"
+    ],
+    "heroSquadId": "squad_pred_hell_hot_water_loch_ness_crew",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_pred_invictus_orbital_colosseum",
+    "name": "Colisée Orbital Invictus — Arène de Sang des Champions",
+    "universe": "PREDATOR",
+    "originMedia": "Predator: Invictus (Dark Horse / Expanded Arena Lore)",
+    "sourceMedia": "Predator: Invictus",
+    "sourceType": "COMIC",
+    "releaseYear": 2016,
+    "year": 2145,
+    "biomeId": "yautja_prime",
+    "biome": "ORBITAL_GLADIATOR_ARENA",
+    "recommendedBiomeLabel": "Arène de Gladiateurs Orbitale Invictus",
+    "weather": "Atmosphère pressurisée sèche chargée de poussière de basalte et d’ozone plasma",
+    "lighting": "Braseros rituels cramoisis et projecteurs zénithaux de l’arène clanique",
+    "verticality": "ÉLEVÉE (Gradins monumentaux, fosses à bêtes et piliers d’obsidienne)",
+    "destructibility": "Colonnes d’entraînement en grès stellaire, grilles de herses et râteliers d’armes",
+    "interactables": [
+      "Herses de libération des bêtes d’arène",
+      "Autel de défi des champions",
+      "Piliers d’escalade"
+    ],
+    "environmentSummary": "Vaste arène orbitale Yautja où les champions de clans éprouvent leur maîtrise martiale contre des gladiateurs capturés à travers la galaxie.",
+    "description": "Vaste arène orbitale Yautja où les champions de clans éprouvent leur maîtrise martiale contre des gladiateurs capturés à travers la galaxie.",
+    "tacticalNotes": "Le combat rapproché prime dans la fosse centrale ; grimpez sur les piliers pour éviter l'encerclement des duellistes au trident.",
+    "dimensionsM": {
+      "width": 520,
+      "length": 520,
+      "height": 65
+    },
+    "elevationRangeM": [
+      -15,
+      50
+    ],
+    "tacticalSectors": [
+      "Fosse Centrale de Basalte",
+      "Loge des Anciens & Stèles de Trophées",
+      "Geôles de Préparation des Gladiateurs",
+      "Galerie Haute des Observateurs"
+    ],
+    "keyLandmarks": [
+      "Monolithe gravé des champions invaincus",
+      "Grande herse à pointes d’alliage stellaire",
+      "Brasero sacré de l’arène"
+    ],
+    "environmentalHazards": [
+      "Trappes à pointes énergisées",
+      "Projections de scories incandescentes des braseros"
+    ],
+    "signatureHazards": [
+      "Ondes de gravité accrue déclenchées par le maître d’arène"
+    ],
+    "ambientProfile": "Claquements de mandibules des spectateurs Yautja, chocs métalliques et grondement des générateurs orbitaux",
+    "keyPreyIds": [
+      "prey_young_blood_initiate",
+      "prey_jungle_hunter_1987"
+    ],
+    "heroSquadId": "squad_pred_invictus_arena_gladiators",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_shanhai_charybdis_citadel_2021",
+    "name": "Shānhǎi (LV-351) — Cité Souterraine des Ingénieurs & Base Charybdis (2021)",
+    "universe": "ALIEN",
+    "originMedia": "Alien: Into Charybdis (Alex White, Titan Books 2021)",
+    "sourceMedia": "Alien: Into Charybdis (2021)",
+    "sourceType": "NOVEL",
+    "releaseYear": 2021,
+    "year": 2184,
+    "biomeId": "hive_lv426",
+    "biome": "ENGINEER_SUBTERRANEAN_CITY",
+    "recommendedBiomeLabel": "Cité Souterraine Charybdis — Shānhǎi LV-351 (2021)",
+    "weather": "Vapeurs chimiques lourdes, spores mutagènes noires et ruissellements souterrains",
+    "lighting": "Éclairages de chantier UPP et phosphorescence glaciale des fresques Ingénieurs",
+    "verticality": "EXTRÊME (Salles cyclopéennes de 90m, puits d’ascenseur minier et passerelles biomécaniques)",
+    "destructibility": "Laboratoires modulaires préfabriqués, cuves de confinement et cloisons de résine",
+    "interactables": [
+      "Ascenseur lourd vers la surface",
+      "Consoles de confinement bio-chimique",
+      "Urnes scellées des Ingénieurs"
+    ],
+    "environmentSummary": "Complexe souterrain monumental bâti par les Ingénieurs sous la colonie Shānhǎi, transformé en piège mortel entre commandos UPP et souche xénomorphe Charybdis.",
+    "description": "Complexe souterrain monumental bâti par les Ingénieurs sous la colonie Shānhǎi, transformé en piège mortel entre commandos UPP et souche xénomorphe Charybdis.",
+    "tacticalNotes": "Les arches cyclopéennes offrent d'excellents postes d'embuscade verticale au-dessus des patrouilles UPP.",
+    "dimensionsM": {
+      "width": 600,
+      "length": 600,
+      "height": 90
+    },
+    "elevationRangeM": [
+      -60,
+      30
+    ],
+    "tacticalSectors": [
+      "Nef Cyclopéenne des Fresques",
+      "Avant-Poste Scientifique UPP",
+      "Chambre des Urnes de Charybdis",
+      "Tunnel d’Extraction de Shānhǎi"
+    ],
+    "keyLandmarks": [
+      "Statue monumentale d’Ingénieur fissurée",
+      "Laboratoire mobile dévasté",
+      "Gouffre de ponte envahi de résine"
+    ],
+    "environmentalHazards": [
+      "Fuites d’aérosol pathogène noir",
+      "Effondrements de parois corrodées à l’acide"
+    ],
+    "signatureHazards": [
+      "Dépressurisation des sas de confinement souterrains"
+    ],
+    "ambientProfile": "Échos caverneux profonds, alarmes en russe/persan de l’UPP et crissements chitineux dans la nef",
+    "keyPreyIds": [
+      "prey_xeno_warrior",
+      "prey_weyland_combat_android"
+    ],
+    "heroSquadId": "squad_alien_charybdis_shanhai_upp_unit",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_epsilon_station_bloodlines_2021",
+    "name": "Station Orbitale Epsilon — Jardins Hydroponiques & Confinement Alpha (2021)",
+    "universe": "ALIEN",
+    "originMedia": "Alien: Bloodlines (Marvel Comics 2021)",
+    "sourceMedia": "Alien: Bloodlines (2021)",
+    "sourceType": "COMIC",
+    "releaseYear": 2021,
+    "year": 2200,
+    "biomeId": "stargazer_blacksite",
+    "biome": "ORBITAL_RESEARCH_STATION",
+    "recommendedBiomeLabel": "Station Orbitale Epsilon (Alien: Bloodlines 2021)",
+    "weather": "Brume d’arrosage hydroponique chaude dans les dômes, froid stérile dans les coursives",
+    "lighting": "Lampes UV horticoles violettes et alertes rouges de quarantaine Weyland-Yutani",
+    "verticality": "MOYENNE (Verrières hydroponiques, coursives de maintenance et laboratoires de cryo)",
+    "destructibility": "Parois de verre blindé, serres hydroponiques et bornes de sécurité",
+    "interactables": [
+      "Vannes de purge atmosphérique",
+      "Portes blindées de quarantaine",
+      "Navette d’évacuation d’urgence"
+    ],
+    "environmentSummary": "Station de recherche orbitale Weyland-Yutani envahie par un Xénomorphe Alpha d’une ruse terrifiante et défendue par les escouades de sécurité corporatives.",
+    "description": "Station de recherche orbitale Weyland-Yutani envahie par un Xénomorphe Alpha d’une ruse terrifiante et défendue par les escouades de sécurité corporatives.",
+    "tacticalNotes": "La végétation dense des dômes hydroponiques masque les signaux thermiques ; exploitez les passerelles supérieures.",
+    "dimensionsM": {
+      "width": 520,
+      "length": 480,
+      "height": 42
+    },
+    "elevationRangeM": [
+      0,
+      42
+    ],
+    "tacticalSectors": [
+      "Dôme Hydroponique Central",
+      "Bloc de Confinement Spécimen Alpha",
+      "Armurerie de Sécurité de Gabriel Cruz",
+      "Baie de Largage des Nacelles"
+    ],
+    "keyLandmarks": [
+      "Verrière centrale donnant sur la planète",
+      "Cuve de stase éventrée de l’Alpha",
+      "Poste de commandement corporatif"
+    ],
+    "environmentalHazards": [
+      "Brèches de coque aspirantes",
+      "Projections d’acide sur les conduites électriques"
+    ],
+    "signatureHazards": [
+      "Verrouillage automatique de quarantaine isolant les secteurs"
+    ],
+    "ambientProfile": "Chuintement des brumisateurs hydroponiques, sirènes de confinement et cliquetis métalliques dans les conduits",
+    "keyPreyIds": [
+      "prey_weyland_combat_android",
+      "prey_colonial_marine_heavy"
+    ],
+    "heroSquadId": "squad_alien_bloodlines_epsilon_security",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_hunters_planet_safari_dome_1994",
+    "name": "Hunter's Planet — Dômes de Safari Livermore & Réserve Xéno (1994)",
+    "universe": "AVP",
+    "originMedia": "Aliens vs. Predator: Hunter's Planet (David Bischoff, 1994)",
+    "sourceMedia": "AVP: Hunter's Planet (1994)",
+    "sourceType": "NOVEL",
+    "releaseYear": 1994,
+    "year": 2196,
+    "biomeId": "genna_deathworld",
+    "biome": "BIOME_RESERVE_DOME",
+    "recommendedBiomeLabel": "Dôme de Chasse Artificiel — Hunter's Planet (1994)",
+    "weather": "Climat synthétique tropical instable et orages électromagnétiques sous verrière",
+    "lighting": "Soleil artificiel surpuissant et balises laser délimitant les zones de chasse",
+    "verticality": "ÉLEVÉE (Charpentes géodésiques, miradors de safari et ravins artificiels)",
+    "destructibility": "Cages de confinement électromagnétiques, lodges de chasse et générateurs climatiques",
+    "interactables": [
+      "Consoles de contrôle des cages de gibier",
+      "Miradors blindés Livermore",
+      "Rails de monorail safari"
+    ],
+    "environmentSummary": "Planète-réserve privée conçue pour des chasses de milliardaires où Machiko Noguchi, chasseurs cybernétiques, Xénomorphes libérés et Yautja s'affrontent.",
+    "description": "Planète-réserve privée conçue pour des chasses de milliardaires où Machiko Noguchi, chasseurs cybernétiques, Xénomorphes libérés et Yautja s'affrontent.",
+    "tacticalNotes": "Les balises de périmètre révèlent brièvement le camouflage optique ; détruisez les relais avant de charger les chasseurs Livermore.",
+    "dimensionsM": {
+      "width": 580,
+      "length": 580,
+      "height": 70
+    },
+    "elevationRangeM": [
+      0,
+      70
+    ],
+    "tacticalSectors": [
+      "Pavillon de Safari Livermore",
+      "Enclos Électromagnétique des Ruches",
+      "Ravin Tropical Artificiel",
+      "Aire d’Atterrissage du Vaisseau Yautja"
+    ],
+    "keyLandmarks": [
+      "Dôme géodésique fissuré",
+      "Trophée cybernétique du pavillon central",
+      "Cage éventrée de la Reine"
+    ],
+    "environmentalHazards": [
+      "Barrières électriques à haute tension",
+      "Détraquement climatique produisant des pluies acides"
+    ],
+    "signatureHazards": [
+      "Libération simultanée de faune cyber-augmentée"
+    ],
+    "ambientProfile": "Bourdonnement des champs de confinement, cris de bêtes hybrides et claquements de fusils express",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_xeno_warrior"
+    ],
+    "heroSquadId": "squad_avp_hunters_planet_livermore_hunters",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_shining_star_luxury_liner_2019",
+    "name": "Paquebot Spatial Shining Star — Pont Royal & Coursives de Crise (2019)",
+    "universe": "AVP",
+    "originMedia": "Aliens vs. Predator: Thicker Than Blood (Dark Horse Comics 2019)",
+    "sourceMedia": "AVP: Thicker Than Blood (2019)",
+    "sourceType": "COMIC",
+    "releaseYear": 2019,
+    "year": 2188,
+    "biomeId": "stargazer_blacksite",
+    "biome": "SPACE_LUXURY_CRUISER",
+    "recommendedBiomeLabel": "Paquebot Spatial Shining Star (Thicker Than Blood 2019)",
+    "weather": "Atmosphère climatisée envahie de fumée d’incendie et de vapeur des conduites rompues",
+    "lighting": "Lustres brisés vacillants, néons dorés d’atrium et éclats bleus de plasma Yautja",
+    "verticality": "ÉLEVÉE (Grand atrium sur quatre ponts, balcons panoramiques et gaines techniques)",
+    "destructibility": "Colonnes de marbre synthétique, baies vitrées de croisière et comptoirs de salon",
+    "interactables": [
+      "Ascenseurs panoramiques de l’atrium",
+      "Sas des navettes de sauvetage VIP",
+      "Cloisons coupe-feu"
+    ],
+    "environmentSummary": "Paquebot de croisière spatiale de luxe abordé par un chasseur Yautja tandis qu’une infestation xénomorphe décime les ponts passagers.",
+    "description": "Paquebot de croisière spatiale de luxe abordé par un chasseur Yautja tandis qu’une infestation xénomorphe décime les ponts passagers.",
+    "tacticalNotes": "Les balcons supérieurs du grand atrium offrent une vue dégagée sur les gardes de sécurité du paquebot.",
+    "dimensionsM": {
+      "width": 500,
+      "length": 540,
+      "height": 50
+    },
+    "elevationRangeM": [
+      0,
+      50
+    ],
+    "tacticalSectors": [
+      "Grand Atrium Doré des Passagers",
+      "Pont des Suites Impériales",
+      "Coursives Techniques & Salle des Machines",
+      "Baie des Navettes de Sauvetage"
+    ],
+    "keyLandmarks": [
+      "Fontaine sèche de l’atrium maculée de sang acide",
+      "Brèche d’abordage Yautja dans la coque",
+      "Poste de sécurité de bord"
+    ],
+    "environmentalHazards": [
+      "Incendies électriques sur les ponts supérieurs",
+      "Rupture de cloisons pressurisées"
+    ],
+    "signatureHazards": [
+      "Fermeture soudaine des portes coupe-feu divisant l’arène"
+    ],
+    "ambientProfile": "Musique d’ambiance de croisière distordue, alarmes d’évacuation et hurlements réverbérés dans le marbre",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_weyland_combat_android"
+    ],
+    "heroSquadId": "squad_avp_thicker_than_blood_cruiser_guard",
+    "villainSquadId": null
   }
 ]);
 
@@ -8153,6 +8862,174 @@ export const NPC_ARSENAL_CATALOG = Object.freeze([
       "wieldedBy": "Arbitres suprêmes et gardes du corps des Douze Anciens de Yautja Prime",
       "yautjaCounterplay": "Parade parfaite au combistick trempé et désengagement d'esquive acrobatique.",
       "description": "Arme d'hégémonie sculptée dans les alliages les plus rares de la galaxie, réservée aux jugements et à l'exécution des sentences martiales."
+  },
+  {
+    "id": "wpn_strange_roux_bayou_flintlock_punt_gun",
+    "name": "Canardière Lourde de Bayou Calibre 4 à Silex",
+    "universe": "PREDATOR",
+    "faction": "Louisiana Cajun Trappers",
+    "originMedia": "Predator: Strange Roux (1916)",
+    "caliber": "Calibre 4 lourd (1.05 pouce / 26.7mm), charge massive de chevrotine et poudre noire",
+    "damageType": "HEAVY_PELLET_CONCUSSION",
+    "effectiveRangeMeters": 25,
+    "rateOfFire": "Coup par coup à rechargement manuel par la bouche (4.5s)",
+    "wieldedBy": "Trappeurs cadiens d'élite et maîtres de pirogue du delta",
+    "yautjaCounterplay": "Plongeon sous l'eau ou esquive haute dans les branches de cyprès avant la mise à feu lente du bassinet.",
+    "description": "Pièce d'artillerie portative fixée à l'origine sur l'avant des pirogues pour la chasse aux oiseaux de marais, capable de déchiqueter des troncs d'arbres à courte portée."
+  },
+  {
+    "id": "wpn_pellucidar_obsidian_spear_primitive",
+    "name": "Épieu Primordial de Pellucidar en Obsidienne & Bois Pétrifié",
+    "universe": "PREDATOR",
+    "faction": "Pellucidar Primal Hunters",
+    "originMedia": "Tarzan vs. Predator: At the Earth's Core (1996)",
+    "caliber": "Lame d'obsidienne volcanique brute taillée de 45cm sur fût de bois pétrifié",
+    "damageType": "PIERCING_PRIMITIVE_LACERATION",
+    "effectiveRangeMeters": 4,
+    "rateOfFire": "Estocs puissants à deux mains et lancers lourds perforants",
+    "wieldedBy": "Guerriers tribaux de Pellucidar et chasseurs de grands sauriens",
+    "yautjaCounterplay": "Blocage de fer au gantelet et contre-attaque tranchante pour briser la hampe en bois.",
+    "description": "Arme de chasse ancestrale conçue pour pénétrer les cuirasses écailleuses des prédateurs colossaux du monde intérieur."
+  },
+  {
+    "id": "wpn_pig_livestock_pneumatic_bolt_pistol",
+    "name": "Pistolet d'Abattage Pneumatique Industriel à Cheville Perforante",
+    "universe": "ALIEN",
+    "faction": "Dos Muñoz Colonial Agri-Security",
+    "originMedia": "Aliens: Pig (1997)",
+    "caliber": "Cheville d'acier cémenté de 12mm propulsée à 120 bars d'air comprimé",
+    "damageType": "CRANIAL_PNEUMATIC_PUNCTURE",
+    "effectiveRangeMeters": 3,
+    "rateOfFire": "Percussion pneumatique unitaire avec rappel automatique du vérin (1.2s)",
+    "wieldedBy": "Contremaîtres d'abattoir et équipes d'intervention agro-industrielles",
+    "yautjaCounterplay": "Maintien de la distance à portée de combistick ou immobilisation du bras au fouet.",
+    "description": "Outil industriel lourd conçu pour l'abattage instantané du bétail lourd, détourné comme arme de défense désespérée à bout portant."
+  },
+  {
+    "id": "wpn_dust_to_dust_emergency_flare_blaster",
+    "name": "Lance-Fusées de Détresse Industriel à Magnésium Pyrotechnique",
+    "universe": "ALIEN",
+    "faction": "Tronn Colony Evacuation Guard",
+    "originMedia": "Aliens: Dust to Dust (2018)",
+    "caliber": "Cartouche de magnésium pyrotechnique 40mm brûlant à 2200°C",
+    "damageType": "INCENDIARY_MAGNESIUM_BLIND",
+    "effectiveRangeMeters": 45,
+    "rateOfFire": "Monocoup basculant à percussion mécanique (2.5s)",
+    "wieldedBy": "Agents de sécurité civile et conducteurs de convois maglev rescapés",
+    "yautjaCounterplay": "Passage instantané en filtre optique ultraviolet pour neutraliser l'éblouissement thermique et riposte au plasmacaster.",
+    "description": "Dispositif d'urgence minier produisant un éclat lumineux insoutenable et une torche incendiaire capable de désorienter les sens biomécaniques."
+  },
+  {
+    "id": "wpn_sand_trap_desert_vickers_carbine",
+    "name": "Mitrailleuse Légère Vickers .303 Refroidie par Eau Modèle Saharien",
+    "universe": "AVP",
+    "faction": "Long Range Desert Group / Commonwealth Forces",
+    "originMedia": "Aliens vs. Predator: Sand Trap (1942)",
+    "caliber": ".303 British (7.7x56mmR) à manchon de condensation de sable",
+    "damageType": "KINETIC_BALLISTIC_SUPPRESSION",
+    "effectiveRangeMeters": 90,
+    "rateOfFire": "Tir automatique continu à bande de toile (500-600 cpm)",
+    "wieldedBy": "Mitrailleurs d'élite du LRDG et équipages de camionnettes de désert armées",
+    "yautjaCounterplay": "Contournement furtif sous le vent de la tempête de sable et tranchage du manchon de refroidissement.",
+    "description": "Mitrailleuse robuste modifiée pour résister aux tempêtes de silice du désert libyen, capable de maintenir un tir de barrage impénétrable."
+  },
+  {
+    "id": "wpn_chokehold_zero_g_pneumatic_grapple_gun",
+    "name": "Fusil Grappin Pneumatique sous Vide & Câble Haute Tension",
+    "universe": "AVP",
+    "faction": "Weyland-Yutani Orbital Rig Maintenance Detail",
+    "originMedia": "Aliens vs. Predator: Chokehold (2012)",
+    "caliber": "Harpon d'ancrage en titane avec électro-aimant et câble kevlar-bore 50m",
+    "damageType": "MAGNETIC_TETHER_DISRUPTION",
+    "effectiveRangeMeters": 40,
+    "rateOfFire": "Tir d'ancrage pneumatique et rembobinage motorisé à 15 m/s",
+    "wieldedBy": "Spécialistes de maintenance sous vide et gardes d'intervention orbitale",
+    "yautjaCounterplay": "Section immédiate du filin au smart-disc en rotation et décharge de contre-impulsion.",
+    "description": "Outil de mobilité orbitale conçu pour arrimer les techniciens aux parois des stations en dérive, servant à neutraliser l'inertie des cibles mobiles."
+  },
+  {
+    "id": "wpn_hell_hot_water_bathysphere_harpoon",
+    "name": "Lance-Harpon Hydropneumatique Abyssal du Loch Ness",
+    "universe": "PREDATOR",
+    "faction": "Loch Ness Oceanographic Expedition",
+    "originMedia": "Predator: Hell & Hot Water (1997)",
+    "caliber": "Harpon titane 22mm à charge propulsive pneumatique 450 bars",
+    "damageType": "kinetic",
+    "effectiveRangeMeters": 42,
+    "rateOfFire": "Tir simple haute pression avec treuil de rappel rapide (2.1s)",
+    "wieldedBy": "Plongeurs océanographiques d’élite et marins du Loch Ness",
+    "yautjaCounterplay": "Déviation au combistick ou tranchage du câble de rappel en plein saut.",
+    "description": "Lance-harpon lourd conçu pour repousser les céphalopodes géants des fosses chiliennes, redoutable même hors de l’eau."
+  },
+  {
+    "id": "wpn_invictus_arena_shock_trident",
+    "name": "Trident Énergétique de Gladiateur de l’Arène Invictus",
+    "universe": "PREDATOR",
+    "faction": "Invictus Orbital Colosseum Champions",
+    "originMedia": "Predator: Invictus",
+    "caliber": "Trois pointes d’alliage stellaire chargées à 40 000 volts",
+    "damageType": "electric",
+    "effectiveRangeMeters": 5,
+    "rateOfFire": "Estocs électriques rapides et balayages de parade d’arène",
+    "wieldedBy": "Gladiateurs vétérans et gardiens de la fosse Invictus",
+    "yautjaCounterplay": "Briser la garde à la massue ou désactiver la bobine par frappe de précision.",
+    "description": "Arme d’hast cérémonielle utilisée dans les combats sanglants du Colisée orbital Invictus pour bloquer les lames de poignet et paralyser les proies."
+  },
+  {
+    "id": "wpn_charybdis_upp_plasma_carbine_ak50",
+    "name": "Carabine Tactique UPP AK-50 « Shānhǎi » à Munitions Thermiques",
+    "universe": "ALIEN",
+    "faction": "Union of Progressive Peoples (UPP)",
+    "originMedia": "Alien: Into Charybdis (2021)",
+    "caliber": "7.62mm sans étui à noyau thermite anti-chitine",
+    "damageType": "thermal",
+    "effectiveRangeMeters": 105,
+    "rateOfFire": "Rafales contrôlées de 4 coups / automatique 680 cpm",
+    "wieldedBy": "Commandos spéciaux de l’UPP déployés dans la cité de Charybdis",
+    "yautjaCounterplay": "Contourner les lignes de tir dans les arches souterraines et neutraliser la visée thermique.",
+    "description": "Évolution robuste des fusils spatiaux UPP, chambrée pour percer la carapace des Xénomorphes sans provoquer d’éclaboussures acides excessives."
+  },
+  {
+    "id": "wpn_bloodlines_epsilon_security_pulse_smg",
+    "name": "Pistolet-Mitrailleur de Confinement Weyland M39-E (Station Epsilon)",
+    "universe": "ALIEN",
+    "faction": "Weyland-Yutani Epsilon Security",
+    "originMedia": "Alien: Bloodlines (2021)",
+    "caliber": "9mm haute vélocité frangible anti-brèche de coque",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 58,
+    "rateOfFire": "Cadence ultra-rapide 950 cpm à faible recul en couloir",
+    "wieldedBy": "Agents de sécurité tactiques de la station orbitale Epsilon",
+    "yautjaCounterplay": "Exploiter le blindage d’armure Yautja contre les ogives frangibles et réduire la distance.",
+    "description": "Arme compacte réglementaire des équipes de confinement de la station Epsilon, calibrée pour neutraliser les cibles sans percer les hublots."
+  },
+  {
+    "id": "wpn_hunters_planet_livermore_nitro_rifle",
+    "name": "Fusil Cyber-Safari Haute Vélocité Livermore .500 Express",
+    "universe": "AVP",
+    "faction": "Livermore Reserve Cyber-Hunters",
+    "originMedia": "Aliens vs. Predator: Hunter's Planet (1994)",
+    "caliber": ".500 Nitro Express stabilisé par viseur balistique cybernétique",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 135,
+    "rateOfFire": "Double coup express ultra-lourd à rechargement assisté",
+    "wieldedBy": "Chasseurs mercenaires d’élite et guides de la réserve Hunter's Planet",
+    "yautjaCounterplay": "Déclencher le camouflage optique après avoir brisé les balises de traque du dôme.",
+    "description": "Fusil de gros gibier futuriste combinant puissance d’arrêt colossale contre les mégafaunes et télémétrie laser de haute précision."
+  },
+  {
+    "id": "wpn_thicker_than_blood_cruiser_plasma_cutter",
+    "name": "Découpeur Industriel à Arc Plasma de Bord (Paquebot Shining Star)",
+    "universe": "AVP",
+    "faction": "Shining Star Liner Security Detail",
+    "originMedia": "Aliens vs. Predator: Thicker Than Blood (2019)",
+    "caliber": "Faisceau d’arc plasma confiné de 3200°C (portée courte)",
+    "damageType": "plasma",
+    "effectiveRangeMeters": 24,
+    "rateOfFire": "Impulsions tranchantes soutenues à refroidissement rapide",
+    "wieldedBy": "Officiers de sécurité et ingénieurs de crise du paquebot Shining Star",
+    "yautjaCounterplay": "Maintenir une portée supérieure à 25 mètres ou neutraliser la cellule énergétique au disque.",
+    "description": "Outil de découpe de cloisons de secours reconverti en arme anti-xénomorphe redoutable dans les coursives étroites du paquebot."
   }
 ]);
 

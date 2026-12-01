@@ -13,12 +13,13 @@ import {
 } from '../src/data/MediaMapsAndArsenalCatalog.js';
 import {
   ARMOR_PRESET_WEAPON_VARIANTS,
+  PLAYABLE_WEAPONS,
   getWeaponTechVariantById,
 } from '../src/data/RuntimeEquipment.js';
-import { getNpcWeaponProfile } from '../src/entities/HuntNPC.js';
+import { getNpcWeaponProfile, NPC_WEAPON_BALLISTIC_PROFILES } from '../src/entities/HuntNPC.js';
 import { SQUAD_ENCOUNTERS } from '../src/data/SquadEncountersCatalog.js';
 import { CANON_PREY_CATALOG } from '../src/data/PreyTaxonomyAndCrossoverCatalog.js';
-import { LORE_CODEX_ENTRIES, getLoreEntryUniverse } from '../src/data/LoreCodex.js';
+import { LORE_CODEX_ENTRIES, LORE_SOURCE_TIERS, HUNT_LOCATIONS, getLoreEntryUniverse, formatLoreSourceTitle } from '../src/data/LoreCodex.js';
 
 test('le catalogue des univers contient exactement PREDATOR, ALIEN et AVP', () => {
   assert.equal(Object.keys(FRANCHISE_UNIVERSES).length, 3);
@@ -35,16 +36,16 @@ test('le catalogue des univers contient exactement PREDATOR, ALIEN et AVP', () =
 });
 
 test('le catalogue des cartes contient les 30 cartes canoniques réparties sur les 3 univers', () => {
-  assert.equal(MEDIA_MAPS_CATALOG.length, 156);
+  assert.equal(MEDIA_MAPS_CATALOG.length, 168);
   assert.ok(Object.isFrozen(MEDIA_MAPS_CATALOG));
 
   const predatorMaps = getMediaMapsByUniverse('PREDATOR');
   const alienMaps = getMediaMapsByUniverse('ALIEN');
   const avpMaps = getMediaMapsByUniverse('AVP');
 
-  assert.equal(predatorMaps.length, 52, '52 cartes pour l\'univers Predator');
-  assert.equal(alienMaps.length, 54, '54 cartes pour l\'univers Alien');
-  assert.equal(avpMaps.length, 50, '50 cartes pour l\'univers AVP');
+  assert.equal(predatorMaps.length, 56, '56 cartes pour l\'univers Predator');
+  assert.equal(alienMaps.length, 58, '58 cartes pour l\'univers Alien');
+  assert.equal(avpMaps.length, 54, '54 cartes pour l\'univers AVP');
 
   const mapIds = new Set();
   for (const map of MEDIA_MAPS_CATALOG) {
@@ -70,9 +71,15 @@ test('le catalogue des cartes contient les 30 cartes canoniques réparties sur l
     }
 
     // Vérification de la cohérence avec le catalogue des escouades
+    const validBiomeIds = new Set(HUNT_LOCATIONS.map((l) => l.id));
+    assert.ok(validBiomeIds.has(map.biomeId), `Biome 3D non canonique pour ${map.id}: ${map.biomeId}`);
     if (map.heroSquadId) {
       const squad = SQUAD_ENCOUNTERS.find((s) => s.id === map.heroSquadId);
       assert.ok(squad, `L'escouade héro ${map.heroSquadId} de la carte ${map.id} n'a pas été trouvée dans SQUAD_ENCOUNTERS`);
+    }
+    if (map.villainSquadId) {
+      const villainSquad = SQUAD_ENCOUNTERS.find((s) => s.id === map.villainSquadId);
+      assert.ok(villainSquad, `L'escouade antagoniste ${map.villainSquadId} de la carte ${map.id} n'a pas été trouvée dans SQUAD_ENCOUNTERS`);
     }
   }
 
@@ -83,16 +90,16 @@ test('le catalogue des cartes contient les 30 cartes canoniques réparties sur l
 });
 
 test('le catalogue d\'arsenal PNJ contient les 34 armes emblématiques de chaque média', () => {
-  assert.equal(NPC_ARSENAL_CATALOG.length, 160);
+  assert.equal(NPC_ARSENAL_CATALOG.length, 172);
   assert.ok(Object.isFrozen(NPC_ARSENAL_CATALOG));
 
   const predatorWeps = getNpcWeaponsByUniverse('PREDATOR');
   const alienWeps = getNpcWeaponsByUniverse('ALIEN');
   const avpWeps = getNpcWeaponsByUniverse('AVP');
 
-  assert.equal(predatorWeps.length, 54, '54 armes pour l\'univers Predator');
-  assert.equal(alienWeps.length, 57, '57 armes pour l\'univers Alien');
-  assert.equal(avpWeps.length, 49, '49 armes pour l\'univers AVP');
+  assert.equal(predatorWeps.length, 58, '58 armes pour l\'univers Predator');
+  assert.equal(alienWeps.length, 61, '61 armes pour l\'univers Alien');
+  assert.equal(avpWeps.length, 53, '53 armes pour l\'univers AVP');
 
   const wepIds = new Set();
   for (const wep of NPC_ARSENAL_CATALOG) {
@@ -111,6 +118,7 @@ test('le catalogue d\'arsenal PNJ contient les 34 armes emblématiques de chaque
     assert.ok(wep.wieldedBy, `Porteur manquant pour ${wep.id}`);
     assert.ok(wep.yautjaCounterplay, `Contre-mesure manquante pour ${wep.id}`);
     assert.ok(wep.description, `Description manquante pour ${wep.id}`);
+    assert.ok(NPC_WEAPON_BALLISTIC_PROFILES[wep.id], `Profil balistique 1:1 manquant dans HuntNPC pour ${wep.id}`);
   }
 
   // Vérification des helpers
@@ -126,7 +134,7 @@ test('le catalogue d\'arsenal PNJ contient les 34 armes emblématiques de chaque
 });
 
 test('les 30 variantes d\'armes Yautja liées aux presets sont actives et immuables', () => {
-  assert.equal(ARMOR_PRESET_WEAPON_VARIANTS.length, 150);
+  assert.equal(ARMOR_PRESET_WEAPON_VARIANTS.length, 162);
   assert.ok(Object.isFrozen(ARMOR_PRESET_WEAPON_VARIANTS));
 
   const variantIds = new Set();
@@ -136,7 +144,7 @@ test('les 30 variantes d\'armes Yautja liées aux presets sont actives et immuab
     variantIds.add(variant.id);
 
     assert.ok(variant.armorPresetId);
-    assert.ok(variant.baseWeaponId);
+    assert.ok(variant.baseWeaponId && PLAYABLE_WEAPONS.some((pw) => pw.id === variant.baseWeaponId), `baseWeaponId non canonique pour ${variant.id}: ${variant.baseWeaponId}`);
     assert.ok(variant.name);
     assert.ok(variant.behavior);
     assert.ok(variant.modifiers && Object.keys(variant.modifiers).length > 0);
@@ -185,7 +193,7 @@ test('les 30 variantes d\'armes Yautja liées aux presets sont actives et immuab
 });
 
 test('le catalogue du Lore Codex contient les 42 dossiers répartis sur les 3 univers', () => {
-  assert.equal(LORE_CODEX_ENTRIES.length, 294);
+  assert.equal(LORE_CODEX_ENTRIES.length, 318);
   assert.ok(Object.isFrozen(LORE_CODEX_ENTRIES));
 
   const byU = { PREDATOR: 0, ALIEN: 0, AVP: 0 };
@@ -198,7 +206,7 @@ test('le catalogue du Lore Codex contient les 42 dossiers répartis sur les 3 un
     assert.ok(entry.title);
     assert.ok(entry.summary);
     assert.ok(entry.body);
-    assert.ok(entry.sourceTier);
+    assert.ok(entry.sourceTier && LORE_SOURCE_TIERS[entry.sourceTier], `sourceTier inconnu sur ${entry.id}: ${entry.sourceTier}`);
     assert.ok(Array.isArray(entry.sources) && entry.sources.length > 0);
 
     const universe = getLoreEntryUniverse(entry);
@@ -206,7 +214,10 @@ test('le catalogue du Lore Codex contient les 42 dossiers répartis sur les 3 un
     byU[universe]++;
   }
 
-  assert.equal(byU.PREDATOR, 108);
-  assert.equal(byU.ALIEN, 97);
-  assert.equal(byU.AVP, 89);
+  assert.equal(byU.PREDATOR, 116);
+  assert.equal(byU.ALIEN, 105);
+  assert.equal(byU.AVP, 97);
+  assert.equal(formatLoreSourceTitle('predator1_1987'), 'Predator (1987)');
+  assert.equal(formatLoreSourceTitle('dark_horse_comics'), 'Dark Horse Comics — Canon Étendu');
+  assert.equal(formatLoreSourceTitle('alienIntoCharybdis2021'), 'Alien: Into Charybdis (Titan Books 2021)');
 });

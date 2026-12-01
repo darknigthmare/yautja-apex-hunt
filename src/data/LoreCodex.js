@@ -5,9 +5,12 @@ import { getAlienBaseArchiveCodexEntries } from './AlienBaseFederation.js';
 import {getAlienRegistryResearchCodexEntries} from './AlienBaseRegistryV2.js';
 export const LORE_SOURCE_TIERS = Object.freeze({
   SCREEN: Object.freeze({ id: 'SCREEN', label: 'ÉCRAN PRINCIPAL PREDATOR / ALIEN', shortLabel: 'ÉCRAN', color: '#55e6a5', priority: 1 }),
+  CANON_FILM: Object.freeze({ id: 'CANON_FILM', label: 'FILM CANON OFFICIEL', shortLabel: 'FILM', color: '#55e6a5', priority: 1 }),
+  PREDATOR_SCREEN: Object.freeze({ id: 'PREDATOR_SCREEN', label: 'ÉCRAN CANON PREDATOR', shortLabel: 'ÉCRAN', color: '#55e6a5', priority: 1 }),
   AVP_SCREEN: Object.freeze({ id: 'AVP_SCREEN', label: 'ÉCRAN AVP', shortLabel: 'AVP', color: '#e9b949', priority: 2 }),
   LICENSED_SCREEN_DESIGN: Object.freeze({ id: 'LICENSED_SCREEN_DESIGN', label: 'DESIGN ÉCRAN DOCUMENTÉ SOUS LICENCE', shortLabel: 'DESIGN', color: '#8dd7c6', priority: 3 }),
   LICENSED_EU: Object.freeze({ id: 'LICENSED_EU', label: 'UNIVERS ÉTENDU SOUS LICENCE', shortLabel: 'EU', color: '#7aa2f7', priority: 4 }),
+  EXPANDED_LORE: Object.freeze({ id: 'EXPANDED_LORE', label: 'UNIVERS ÉTENDU CANON & ARCHIVES', shortLabel: 'EU', color: '#7aa2f7', priority: 4 }),
   MERCH_CONCEPT: Object.freeze({ id: 'MERCH_CONCEPT', label: 'CONCEPT DE COLLECTION SOUS LICENCE', shortLabel: 'MERCH', color: '#d6a75c', priority: 5 }),
   ORIGINAL: Object.freeze({ id: 'ORIGINAL', label: 'CRÉATION APEX HUNT', shortLabel: 'ORIGINAL', color: '#ff7a8a', priority: 6 }),
   RESEARCH: Object.freeze({ id: 'RESEARCH', label: 'RECHERCHE INTER-JEUX À VÉRIFIER', shortLabel: 'RECH.', color: '#9baab6', priority: 7 })
@@ -40,13 +43,8 @@ export const LORE_SOURCES = Object.freeze({
   predatorBadBloodComics: { title: 'Predator: Bad Blood — catalogue Dark Horse', tier: 'LICENSED_EU', url: 'https://images.darkhorse.com/common/salestools/catalogs/DH_Backlist_2009.pdf' },
   lostTribeDesigns: { title: 'Predator 2 — Lost Tribe, designs documentés par NECA', tier: 'LICENSED_SCREEN_DESIGN', url: 'https://store.necaonline.com/blogs/news/predators-introducing-the-lost-tribe-from-our-series-6-action-figures' },
   wolfArsenalDesigns: { title: 'AVP:R — arsenal du Wolf documenté par NECA', tier: 'LICENSED_SCREEN_DESIGN', url: 'https://necaonline.com/2011/03/the-predators-deadly-arsenal/' },
-  alien1979: { title: 'Alien (1979)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/alien' },
   alien3_1992: { title: 'Alien³ (1992)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/alien-3' },
   alienResurrection1997: { title: 'Alien: Resurrection (1997)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/alien-resurrection' },
-  prometheus2012: { title: 'Prometheus (2012)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/prometheus' },
-  alienCovenant2017: { title: 'Alien: Covenant (2017)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/alien-covenant' },
-  alienRomulus2024: { title: 'Alien: Romulus (2024)', tier: 'SCREEN', url: 'https://www.20thcenturystudios.com/movies/alien-romulus' },
-  alienIsolation2014: { title: 'Alien: Isolation (2014)', tier: 'LICENSED_EU', url: 'https://www.alienisolation.com' },
   aliensFireteamElite2021: { title: 'Aliens: Fireteam Elite (2021)', tier: 'LICENSED_EU', url: 'https://www.aliensfireteamelite.com' },
   aliensDarkDescent2023: { title: 'Aliens: Dark Descent (2023)', tier: 'LICENSED_EU', url: 'https://www.focus-entmt.com/en/games/aliens-dark-descent' },
   comicsDarkHorse1989: { title: 'Dark Horse Comics — Aliens / Predator / AVP Canon (1989-2020)', tier: 'LICENSED_EU', url: 'https://digital.darkhorse.com' },
@@ -4248,6 +4246,602 @@ export const LORE_CODEX_ENTRIES = freezeEntries([
       "locationIds": []
   },
   {
+    "id": "lore_pred_strange_roux_bayou_1916",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Strange Roux — Brumes Vénéneuses et Marécages de Louisiane (1916)",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "predatorStrangeRoux1916",
+      "predatorDarkHorseAnthology"
+    ],
+    "unlockCondition": "Traquer et neutraliser le traqueur Yautja des bayous dans les cyprès de Louisiane",
+    "summary": "Au cœur des marécages suffocants de Louisiane en 1916, un trappeur cadien vétéran et son équipage de chasseurs de ragondins sont pris pour cibles par un Yautja adapté aux eaux saumâtres et aux brumes stagnantes.",
+    "body": "Les méandres boueux du delta du Mississippi offrent une couverture idéale aux tactiques d'embuscade Yautja. Équipé d'une bio-armure traitée contre la corrosion des eaux acides et armé de griffes composites imitant les mâchoires d'alligators fossiles, le chasseur exploite les racines aériennes des cyprès chauves pour dominer les pirogues des trappeurs et moissonner des crânes noircis par la vase.",
+    "content": "Les méandres boueux du delta du Mississippi offrent une couverture idéale aux tactiques d'embuscade Yautja. Équipé d'une bio-armure traitée contre la corrosion des eaux acides et armé de griffes composites imitant les mâchoires d'alligators fossiles, le chasseur exploite les racines aériennes des cyprès chauves pour dominer les pirogues des trappeurs et moissonner des crânes noircis par la vase.",
+    "tags": [
+      "strange_roux",
+      "louisiana_bayou",
+      "cypress",
+      "mud_camouflage",
+      "cadien",
+      "ww1_era"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_primal_hunt_pellucidar_earth_core",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Les Gouffres Primordiaux de Pellucidar — Traque à l'Épicentre Terrestre",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "tarzanVsPredator1996",
+      "darkHorseCrossover1996"
+    ],
+    "unlockCondition": "Triompher des prédateurs titanesques et des bêtes préhistoriques de Pellucidar",
+    "summary": "Dans les profondeurs du monde creux de Pellucidar où le soleil central ne se couche jamais, les guerriers Yautja s'adonnent à la chasse suprême contre la mégafaune reptilienne et les seigneurs primitifs.",
+    "body": "Pellucidar constitue le terrain d'épreuve le plus brutal de la Terre intérieure. Les Yautja y délaissent volontairement leurs canons à plasma pour privilégier le combat rapproché au combistick d'obsidienne et aux massues de guerre osseuses, mesurant leur agilité contre des théropodes titanesques et des tribus indigènes maniant des sagaies durcies au feu.",
+    "content": "Pellucidar constitue le terrain d'épreuve le plus brutal de la Terre intérieure. Les Yautja y délaissent volontairement leurs canons à plasma pour privilégier le combat rapproché au combistick d'obsidienne et aux massues de guerre osseuses, mesurant leur agilité contre des théropodes titanesques et des tribus indigènes maniant des sagaies durcies au feu.",
+    "tags": [
+      "pellucidar",
+      "earth_core",
+      "dinosaurs",
+      "primal_hunt",
+      "obsidian",
+      "dark_horse"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_blood_feud_heian_dan_no_ura_1185",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Dan-no-ura 1185 — Le Démon d'Écume et les Lames du Clan Taira",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "predatorFeudalJapanLore",
+      "heianWarChronicles",
+      "darkHorsePredatorJapan"
+    ],
+    "unlockCondition": "Participer au duel naval des détroits de Shimonoseki et récupérer le kabuto d'honneur",
+    "summary": "Lors de l'affrontement maritime décisif de Dan-no-ura opposant les clans Minamoto et Taira, un Yautja solitaire émerge des flots pour défier les plus grands maîtres d'armes du Japon médiéval.",
+    "body": "La tragédie de Dan-no-ura s'est jouée sous le regard impitoyable d'un Yautja que les chroniques japonaises qualifièrent d'Oni des Tempêtes. Bondissant de jonque en jonque à travers les carènes enflammées, le chasseur croisa le fer avec les généraux samouraïs en armure o-yoroi, échangeant des coups de naginata contre ses lames de poignet d'acier forgé dans les étoiles.",
+    "content": "La tragédie de Dan-no-ura s'est jouée sous le regard impitoyable d'un Yautja que les chroniques japonaises qualifièrent d'Oni des Tempêtes. Bondissant de jonque en jonque à travers les carènes enflammées, le chasseur croisa le fer avec les généraux samouraïs en armure o-yoroi, échangeant des coups de naginata contre ses lames de poignet d'acier forgé dans les étoiles.",
+    "tags": [
+      "heian_era",
+      "dan_no_ura",
+      "samurai",
+      "taira_clan",
+      "oni",
+      "masamune"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_bad_blood_enforcer_mandate",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Protocole Enforcer — La Loi Martiale des Chasses Galactiques",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "predatorBadBloodComics",
+      "predatorHuntingGroundsLore",
+      "avpPreyOmnibus"
+    ],
+    "unlockCondition": "Éliminer un renégat Bad Blood avec un verdict irrévocable de l'Enforcer",
+    "summary": "Mandatés par les patriarches des clans suprêmes, les Enforcers Yautja sont des magistrats de guerre chargés de traquer et d'exécuter sans sommation les renégats coupables de meurtre fratricide ou de profanation de gibier.",
+    "body": "Lorsqu'un Yautja viole le code sacré d'honneur en massacrant des proies sans défense ou en assassinant ses frères d'armes pour s'approprier leurs trophées, la cour d'arbitrage déploie un Enforcer. Doté d'une bio-armure renforcée d'alliage titane-bore et de canons d'épaule à visée orbitale, cet inquisiteur traque sa cible à travers les secteurs stellaires jusqu'à la décapitation rituelle.",
+    "content": "Lorsqu'un Yautja viole le code sacré d'honneur en massacrant des proies sans défense ou en assassinant ses frères d'armes pour s'approprier leurs trophées, la cour d'arbitrage déploie un Enforcer. Doté d'une bio-armure renforcée d'alliage titane-bore et de canons d'épaule à visée orbitale, cet inquisiteur traque sa cible à travers les secteurs stellaires jusqu'à la décapitation rituelle.",
+    "tags": [
+      "enforcer",
+      "bad_blood",
+      "honor_code",
+      "execution",
+      "galactic_mandate",
+      "yautja_prime"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_pig_dos_munoz_facility",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Dos Muñoz — Leurre Sonore et Holocauste Porcin",
+    "universe": "ALIEN",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "aliensPig1997",
+      "darkHorseAliensPigSpecial"
+    ],
+    "unlockCondition": "Repousser la harde de Xénomorphes dans les couloirs automatisés de Dos Muñoz",
+    "summary": "Sur le monde agraire aride de Dos Muñoz, un détachement de colons tente d'échapper à une infestation de Xénomorphes en utilisant un transporteur d'élevage porcin truffé d'explosifs et d'émetteurs acoustiques.",
+    "body": "Le récit d'Aliens: Pig illustre l'ingéniosité désespérée face à la prédation xénomorphe. En exploitant la sensibilité acoustique extrême des ouvriers et guerriers de la ruche, les survivants chargèrent un cochon d'élevage d'un transpondeur sonique et d'une charge thermobarite afin d'attirer les essaims au centre d'un hangar de transformation avant détonation.",
+    "content": "Le récit d'Aliens: Pig illustre l'ingéniosité désespérée face à la prédation xénomorphe. En exploitant la sensibilité acoustique extrême des ouvriers et guerriers de la ruche, les survivants chargèrent un cochon d'élevage d'un transpondeur sonique et d'une charge thermobarite afin d'attirer les essaims au centre d'un hangar de transformation avant détonation.",
+    "tags": [
+      "dos_munoz",
+      "pig_decoy",
+      "acoustic_lure",
+      "thermobarite",
+      "colonial_survival"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_purge_quarantine_zealots",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Purge 2182 — Les Martyrs de la Quarantaine et l'Ange Noir",
+    "universe": "ALIEN",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "aliensPurge1997",
+      "darkHorseAliensPurgeSpecial"
+    ],
+    "unlockCondition": "Survivre aux couloirs de confinement de la colonie de lèpre orbitale",
+    "summary": "Dans une station médicale de quarantaine où sont isolés des patients incurables, une secte d'illuminés voit dans les Facehuggers l'instrument d'une absolution divine et d'une renaissance biologique.",
+    "body": "Aliens: Purge dévoile les dérives fanatiques suscitées par la créature de Giger. Les malades, rejetés par la société corporative Weyland-Yutani, accueillent l'implantation parasitaire comme une délivrance sacrée de leur corps souffrant, combattant les équipes de nettoyage corporatives pour protéger leur couveuse clandestine.",
+    "content": "Aliens: Purge dévoile les dérives fanatiques suscitées par la créature de Giger. Les malades, rejetés par la société corporative Weyland-Yutani, accueillent l'implantation parasitaire comme une délivrance sacrée de leur corps souffrant, combattant les équipes de nettoyage corporatives pour protéger leur couveuse clandestine.",
+    "tags": [
+      "purge_1997",
+      "quarantine",
+      "cult_zealots",
+      "facehugger_worship",
+      "orbital_isolation"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_dust_to_dust_tronn_colony",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Dust to Dust — La Tragédie Évacuée de la Colonie Tronn (2214)",
+    "universe": "ALIEN",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "aliensDustToDust2018",
+      "gabrielHardmanDarkHorse"
+    ],
+    "unlockCondition": "Escorter les civils rescapés à bord du transporteur maglev de Tronn",
+    "summary": "Attaque foudroyante sur la colonie minière de Tronn : une mère et son jeune fils tentent de fuir la ruche émergente à travers un réseau de monorail maglev ravagé par les acides et les Runners.",
+    "body": "L'horreur intime d'Aliens: Dust to Dust met en scène une évacuation panique dans un environnement industriel brutaliste. Les Xénomorphes, particulièrement agiles et véloces, traquent les wagons pressurisés en déchirant les toitures métalliques, forçant les défenseurs civils à recourir à des fusées de magnésium éclairantes et des outils de secours improvisés.",
+    "content": "L'horreur intime d'Aliens: Dust to Dust met en scène une évacuation panique dans un environnement industriel brutaliste. Les Xénomorphes, particulièrement agiles et véloces, traquent les wagons pressurisés en déchirant les toitures métalliques, forçant les défenseurs civils à recourir à des fusées de magnésium éclairantes et des outils de secours improvisés.",
+    "tags": [
+      "dust_to_dust",
+      "tronn_colony",
+      "maglev_monorail",
+      "runner_xeno",
+      "evacuation",
+      "gabriel_hardman"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_crucible_colonial_marine_proving",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: The Crucible — Centre d'Endurance et de Tactiques Anti-Xénomorphes",
+    "universe": "ALIEN",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "colonialMarinesTechnicalManual",
+      "aliensCrucibleLore",
+      "uscmFieldDirectives"
+    ],
+    "unlockCondition": "Valider les exercices de confinement d'acide sous gravité variable",
+    "summary": "Station d'entraînement orbital hautement sécurisée de l'USCM, le Creuset prépare les escouades de Marines aux tactiques de choc, aux pulvérisations acides sous apesanteur et aux assauts de ruche.",
+    "body": "Le centre d'entraînement Crucible reproduit les conditions létales rencontrées lors des désastres d'Acheron et de Fiorina 161. Les recrues y affrontent des drones synthétiques bio-mimétiques et des simulations de projections d'acide fluorhydrique, perfectionnant le tir coordonné au fusil à impulsions M41A et la pose de tourelles UA 571-C en couloir aveugle.",
+    "content": "Le centre d'entraînement Crucible reproduit les conditions létales rencontrées lors des désastres d'Acheron et de Fiorina 161. Les recrues y affrontent des drones synthétiques bio-mimétiques et des simulations de projections d'acide fluorhydrique, perfectionnant le tir coordonné au fusil à impulsions M41A et la pose de tourelles UA 571-C en couloir aveugle.",
+    "tags": [
+      "crucible",
+      "uscm_proving_grounds",
+      "zero_g_tactics",
+      "acid_simulation",
+      "m41a_training"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_sand_trap_sahara_desert_1942",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Sand Trap — La Chasse de Silice au Cœur du Sahara (1942)",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpSandTrapLore",
+      "avpHistoricalChronicles",
+      "darkHorseAvpWarAnthology"
+    ],
+    "unlockCondition": "Triompher de l'embuscade dans les tempêtes de sable sahariennes",
+    "summary": "Pendant la Seconde Guerre mondiale en 1942, une unité britannique du Long Range Desert Group et une colonne blindée de l'Afrika Korps s'entretuent dans le désert libyen avant d'être encerclées par des Xénomorphes et un traqueur Yautja du désert.",
+    "body": "Les tempêtes de sable aveuglantes et la chaleur accablante du Sahara ont servi de théâtre à un carnage oublié de 1942. Attiré par les détonations d'artillerie et la fureur des combats terrestres, un Predator équipé d'un masque à filtration de quartz s'est infiltré dans les fortifications coloniales, moissonnant officiers et belligérants tandis qu'une ruche souterraine s'éveillait sous les dunes.",
+    "content": "Les tempêtes de sable aveuglantes et la chaleur accablante du Sahara ont servi de théâtre à un carnage oublié de 1942. Attiré par les détonations d'artillerie et la fureur des combats terrestres, un Predator équipé d'un masque à filtration de quartz s'est infiltré dans les fortifications coloniales, moissonnant officiers et belligérants tandis qu'une ruche souterraine s'éveillait sous les dunes.",
+    "tags": [
+      "sand_trap",
+      "sahara_1942",
+      "ww2_era",
+      "desert_rats",
+      "afrika_korps",
+      "silica_storm"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_chokehold_deep_orbital_station",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Chokehold — Mutinerie et Affrontement en Microgravité Orbitale",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpChokeholdLore",
+      "weylandYutaniOrbitalSurveys",
+      "darkHorseAvpSpecial"
+    ],
+    "unlockCondition": "Neutraliser la menace à bord des anneaux de rotation en gravité zéro",
+    "summary": "À bord d'une station spatiale de transfert Weyland-Yutani privée de propulsion, des scientifiques, des ouvriers révoltés, des Xénomorphes en fuite et un Yautja s'affrontent dans des coursives en apesanteur.",
+    "body": "L'absence de gravité transforme le combat en cauchemar tridimensionnel : le sang acide des Xénomorphes flotte en sphères corrosives dérivantes capables de ronger les parois de la coque, tandis que le Yautja utilise son propulseur dorsal et des grappins magnétiques pour bondir d'un panneau à l'autre et décocher ses dards sous vide.",
+    "content": "L'absence de gravité transforme le combat en cauchemar tridimensionnel : le sang acide des Xénomorphes flotte en sphères corrosives dérivantes capables de ronger les parois de la coque, tandis que le Yautja utilise son propulseur dorsal et des grappins magnétiques pour bondir d'un panneau à l'autre et décocher ses dards sous vide.",
+    "tags": [
+      "chokehold",
+      "zero_g",
+      "orbital_station",
+      "floating_acid",
+      "vacuum_combat",
+      "microgravity"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_honor_bound_yautja_code_pillars",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Honor Bound — Les Six Piliers Fondamentaux du Code d'Honneur Yautja",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpPreyOmnibus",
+      "predator1987",
+      "predator2_1990",
+      "yautjaPrimeLore"
+    ],
+    "unlockCondition": "Accomplir 20 chasses sans blesser de civils désarmés ni d'entités non menaçantes",
+    "summary": "Exégèse détaillée des dogmes stricts régissant la société Yautja : immunité des proies gestantes et malades, proscription de l'armement supérieur contre les adversaires au corps-à-corps et sanctification du trophée loyal.",
+    "body": "Le code d'honneur Yautja ne relève pas de la miséricorde mais de la valeur de l'épreuve. Épargner une femelle humaine enceinte ou un adversaire frappé d'une maladie terminale garantit que seule la lignée la plus robuste continue de proliférer, préservant ainsi la qualité génétique du gibier pour les générations de chasseurs à venir.",
+    "content": "Le code d'honneur Yautja ne relève pas de la miséricorde mais de la valeur de l'épreuve. Épargner une femelle humaine enceinte ou un adversaire frappé d'une maladie terminale garantit que seule la lignée la plus robuste continue de proliférer, préservant ainsi la qualité génétique du gibier pour les générations de chasseurs à venir.",
+    "tags": [
+      "honor_bound",
+      "yautja_code",
+      "rules_of_engagement",
+      "trophy_ethics",
+      "prey_selection"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_feral_matriarch_nursery_sanctuary",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: La Couveuse de la Reine Sauvage — Cœur Biologique des Ruches Abyssales",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "aliens1986",
+      "avp2004",
+      "aliensLabyrinth1994",
+      "xenoBiologyCompendium"
+    ],
+    "unlockCondition": "Pénétrer dans la chambre d'oviposition et analyser les sécrétions de résine royale",
+    "summary": "Au plus profond des ruches anciennes, la nurserie de la Matriarche abrite les pontes royales sous une atmosphère sursaturée de phéromones de commandement et de spores mutagènes.",
+    "body": "La chambre royale constitue le saint des saints de l'écosystème xénomorphe. La Reine y suspend son ovipositeur colossal soutenu par des piliers de biomatière résineuse, tandis que des cohortes de prétoriens montent une garde inébranlable. Pour un Yautja, franchir ce sanctuaire et prélever un œuf royal ou une crête maternelle représente l'accomplissement ultime d'un statut d'Ancien.",
+    "content": "La chambre royale constitue le saint des saints de l'écosystème xénomorphe. La Reine y suspend son ovipositeur colossal soutenu par des piliers de biomatière résineuse, tandis que des cohortes de prétoriens montent une garde inébranlable. Pour un Yautja, franchir ce sanctuaire et prélever un œuf royal ou une crête maternelle représente l'accomplissement ultime d'un statut d'Ancien.",
+    "tags": [
+      "feral_matriarch",
+      "royal_nursery",
+      "ovipositor",
+      "praetorian_guard",
+      "queen_crest",
+      "resin_chamber"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_loch_ness_chile_trench_1997",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Hell & Hot Water — Expédition Bathyscaphe du Loch Ness (1997)",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "comicsDarkHorse1989",
+      "predatorHellHotWater1997"
+    ],
+    "unlockCondition": "Survivre à la traque sous-marine du navire océanographique Loch Ness",
+    "summary": "Au large des côtes chiliennes, l'équipage scientifique et les plongeurs du navire océanographique Loch Ness croisent un Yautja aquatique chassant les grands prédateurs des profondeurs.",
+    "body": "Dans Predator: Hell & Hot Water (Mark Schultz, Gene Colan, 1997), un chasseur Yautja doté d'une combinaison hydrodynamique et d'armes à haute pression traque un calmar géant avant d'affronter l'équipage du Loch Ness pris au piège au-dessus d'une faille abyssale.",
+    "content": "Dans Predator: Hell & Hot Water (Mark Schultz, Gene Colan, 1997), un chasseur Yautja doté d'une combinaison hydrodynamique et d'armes à haute pression traque un calmar géant avant d'affronter l'équipage du Loch Ness pris au piège au-dessus d'une faille abyssale.",
+    "tags": [
+      "hell_and_hot_water",
+      "chile_trench",
+      "loch_ness",
+      "aquatic_yautja",
+      "deep_sea"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_invictus_orbital_colosseum",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Invictus — Le Colisée Orbital des Champions Yautja",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "comicsDarkHorse1989",
+      "predatorInvictusLore"
+    ],
+    "unlockCondition": "Remporter trois duels consécutifs sans subir de rupture d’armure dans l’arène Invictus",
+    "summary": "Station-arène lourdement blindée où les clans Yautja rassemblent les guerriers les plus redoutables de la galaxie pour des combats rituels en gravité calibrée.",
+    "body": "Le Colisée Orbital Invictus perpétue la tradition millénaire des jeux de sang. Sous les gradins de basalte noir, les combattants capturés et les aspirants Blooded s'affrontent à armes blanches énergisées, chaque victoire gravant un nouveau glyphe de lignée sur la stèle du clan.",
+    "content": "Le Colisée Orbital Invictus perpétue la tradition millénaire des jeux de sang. Sous les gradins de basalte noir, les combattants capturés et les aspirants Blooded s'affrontent à armes blanches énergisées, chaque victoire gravant un nouveau glyphe de lignée sur la stèle du clan.",
+    "tags": [
+      "invictus",
+      "orbital_arena",
+      "gladiator",
+      "blood_games",
+      "yautja_prime"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_stalking_shadows_owlf_2020",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Stalking Shadows — Les Campagnes Secrètes de Dutch & de l’OWLF (2020)",
+    "universe": "PREDATOR",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "predatorStalkingShadows2020",
+      "huntingGrounds",
+      "predator1987"
+    ],
+    "unlockCondition": "Compléter 10 chasses furtives sous vision thermique intégrale",
+    "summary": "Roman canonique pont entre Predator (1987), Predator 2 (1990) et Hunting Grounds : l'ascension secrète de l'OWLF, la traque mondiale des Yautja et le retour de Dutch Schaefer.",
+    "body": "Écrit par Mark Morris (Titan Books 2020), Predator: Stalking Shadows documente les opérations clandestines de l'agent Sean Keyes, de la Marine Scott Devlin et du Major Dutch Schaefer sur trois décennies d'affrontements contre les chasseurs stellaires.",
+    "content": "Écrit par Mark Morris (Titan Books 2020), Predator: Stalking Shadows documente les opérations clandestines de l'agent Sean Keyes, de la Marine Scott Devlin et du Major Dutch Schaefer sur trois décennies d'affrontements contre les chasseurs stellaires.",
+    "tags": [
+      "stalking_shadows",
+      "owlf",
+      "dutch_schaefer",
+      "sean_keyes",
+      "titan_books"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_if_it_bleeds_anthology_2017",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: If It Bleeds — Si ça Saigne, on Peut le Tuer (2017)",
+    "universe": "PREDATOR",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "predatorIfItBleeds2017",
+      "predator1987"
+    ],
+    "unlockCondition": "Collecter des archives de chasse couvrant 5 siècles historiques",
+    "summary": "Recueil officiel d'enquêtes et de témoignages de terrain documentant les apparitions de Yautja depuis les guerres vikings et la guerre de Sécession jusqu'au XXIe siècle.",
+    "body": "De la campagne de la guerre de Sécession aux confins du Japon féodal et aux opérations secrètes contemporaines, If It Bleeds compile les affrontements où des soldats d'exception réussirent à faire couler le sang vert fluorescent du chasseur stellaire.",
+    "content": "De la campagne de la guerre de Sécession aux confins du Japon féodal et aux opérations secrètes contemporaines, If It Bleeds compile les affrontements où des soldats d'exception réussirent à faire couler le sang vert fluorescent du chasseur stellaire.",
+    "tags": [
+      "if_it_bleeds",
+      "titan_books",
+      "historical_hunts",
+      "green_blood",
+      "anthology"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_into_charybdis_lv351_2021",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Alien: Into Charybdis — La Cité Souterraine de Shānhǎi (LV-351, 2021)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "alienIntoCharybdis2021",
+      "prometheus2012"
+    ],
+    "unlockCondition": "Explorer les galeries souterraines des Ingénieurs et survivre à la souche Charybdis",
+    "summary": "Sur la colonie iranienne-UPP de Shānhǎi (LV-351), des scientifiques découvrent une ancienne cité des Ingénieurs renfermant une souche mutagène foudroyante et une ruche affamée.",
+    "body": "Dans le roman d'Alex White (2021), la base secrète de Shānhǎi devient le théâtre d'une guerre clandestine entre forces spéciales de l'UPP, agents corporatifs et une lignée xénomorphe issue d'expériences sur le Pathogène Noir dans les caves cyclopéennes de Charybdis.",
+    "content": "Dans le roman d'Alex White (2021), la base secrète de Shānhǎi devient le théâtre d'une guerre clandestine entre forces spéciales de l'UPP, agents corporatifs et une lignée xénomorphe issue d'expériences sur le Pathogène Noir dans les caves cyclopéennes de Charybdis.",
+    "tags": [
+      "into_charybdis",
+      "shanhai",
+      "lv351",
+      "upp",
+      "engineers",
+      "alex_white"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_vasquez_legacy_2022",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Vasquez — L’Héritage Martial de la Légende USCM (2022)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "aliensVasquez2022",
+      "aliens1986"
+    ],
+    "unlockCondition": "Affronter une escouade USCM armée de Smartgun M56 sans reculer",
+    "summary": "Portrait biographique de Jenette Vasquez avant Hadley's Hope et destin de ses enfants Leticia et Ramón confrontés à leur tour aux machinations biologiques de Weyland-Yutani.",
+    "body": "Écrit par Violetta Castro (Titan Books 2022), Aliens: Vasquez retrace le parcours impitoyable de la mitrailleuse Smartgun la plus célèbre de l'USCM, depuis les rues de la colonie jusqu'au sacrifice héroïque dans les conduits d'Hadley's Hope et l'héritage militaire qu'elle laisse à la génération suivante.",
+    "content": "Écrit par Violetta Castro (Titan Books 2022), Aliens: Vasquez retrace le parcours impitoyable de la mitrailleuse Smartgun la plus célèbre de l'USCM, depuis les rues de la colonie jusqu'au sacrifice héroïque dans les conduits d'Hadley's Hope et l'héritage militaire qu'elle laisse à la génération suivante.",
+    "tags": [
+      "vasquez",
+      "uscm",
+      "m56_smartgun",
+      "hadleys_hope",
+      "titan_books"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_bloodlines_epsilon_station_2021",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Alien: Bloodlines — Rupture de Confinement sur la Station Epsilon (2021)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "alienBloodlines2021",
+      "aliens1986"
+    ],
+    "unlockCondition": "Neutraliser l’escouade de sécurité de la station orbitale Epsilon",
+    "summary": "Ancien chef de sécurité de Weyland-Yutani hanté par ses cicatrices, Gabriel Cruz retourne sur la station orbitale Epsilon infestée par une lignée Alpha de Xénomorphes pour sauver son fils.",
+    "body": "Premier arc majeur de la relance Marvel (Phillip Kennedy Johnson & Salvador Larroca, 2021), Alien: Bloodlines met en lumière les protocoles de sacrifice des cadres corporatifs et l'intelligence prédatrice effroyable de l'Alpha Xénomorphe évoluant dans les jardins hydroponiques d'Epsilon.",
+    "content": "Premier arc majeur de la relance Marvel (Phillip Kennedy Johnson & Salvador Larroca, 2021), Alien: Bloodlines met en lumière les protocoles de sacrifice des cadres corporatifs et l'intelligence prédatrice effroyable de l'Alpha Xénomorphe évoluant dans les jardins hydroponiques d'Epsilon.",
+    "tags": [
+      "bloodlines",
+      "epsilon_station",
+      "gabriel_cruz",
+      "alpha_xeno",
+      "marvel_alien"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_bug_hunt_uscm_archives_2017",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Bug Hunt — Opérations Classifiées du Corps des Marines Coloniaux (2017)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "aliensBugHunt2017",
+      "aliens1986"
+    ],
+    "unlockCondition": "Accomplir 5 directives de neutralisation contre des unités USCM",
+    "summary": "Dossiers déclassifiés des interventions de choc USCM contre des ruches xénomorphes, incluant les missions de Hicks, Hudson, Vasquez et Bishop avant LV-426.",
+    "body": "Anthologie dirigée par Jonathan Maberry (2017), Aliens: Bug Hunt détaille la doctrine de déploiement rapide par drop-ship Cheyenne, l'emploi tactique des détecteurs M314 dans les mines souterraines et la létalité des opérations de purge en milieu clos.",
+    "content": "Anthologie dirigée par Jonathan Maberry (2017), Aliens: Bug Hunt détaille la doctrine de déploiement rapide par drop-ship Cheyenne, l'emploi tactique des détecteurs M314 dans les mines souterraines et la létalité des opérations de purge en milieu clos.",
+    "tags": [
+      "bug_hunt",
+      "uscm_archives",
+      "colonial_marines",
+      "cheyenne_dropship",
+      "titan_books"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_hunters_planet_livermore_1994",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Hunter's Planet — La Réserve Artificielle de Livermore (1994)",
+    "universe": "AVP",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "avpHuntersPlanet1994",
+      "avpPreyOmnibus"
+    ],
+    "unlockCondition": "Déjouer les chasseurs corporatifs de la réserve artificielle Hunter's Planet",
+    "summary": "Après avoir quitté son clan Yautja, Machiko Noguchi est engagée sur Hunter's Planet, une réserve de chasse conçue par le magnat Livermore où Xénomorphes, cyborgs et Predators s'entredéchirent.",
+    "body": "Dans le roman de David Bischoff (1994), les dômes climatiques artificiels de Hunter's Planet transforment un safari de milliardaires en champ de bataille apocalyptique lorsque les Xénomorphes brisent les cages électromagnétiques et qu'un vaisseau de chasse Yautja débarque pour reprendre ses droits.",
+    "content": "Dans le roman de David Bischoff (1994), les dômes climatiques artificiels de Hunter's Planet transforment un safari de milliardaires en champ de bataille apocalyptique lorsque les Xénomorphes brisent les cages électromagnétiques et qu'un vaisseau de chasse Yautja débarque pour reprendre ses droits.",
+    "tags": [
+      "hunters_planet",
+      "machiko_noguchi",
+      "livermore",
+      "safari_dome",
+      "bantam"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_thicker_than_blood_shining_star_2019",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Thicker Than Blood — Carnage à Bord du Paquebot Shining Star (2019)",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpThickerThanBlood2019",
+      "comicsDarkHorse1989"
+    ],
+    "unlockCondition": "Intercepter l’escouade de sécurité à bord du paquebot spatial Shining Star",
+    "summary": "Le paquebot de croisière spatial de luxe Shining Star devient un piège mortel lorsqu'un vaisseau Yautja s'y arrime en plein transit, libérant simultanément une traque clanique et une éclosion xénomorphe.",
+    "body": "Signé Jeremy Barlow et Doug Wheatley (Dark Horse 2019), Thicker Than Blood oppose les ponts opulents en marbre synthétique d'un paquebot civil à la brutalité chirurgicale d'un Yautja implacable pourchassant des Xénomorphes à travers les suites royales et les coursives techniques.",
+    "content": "Signé Jeremy Barlow et Doug Wheatley (Dark Horse 2019), Thicker Than Blood oppose les ponts opulents en marbre synthétique d'un paquebot civil à la brutalité chirurgicale d'un Yautja implacable pourchassant des Xénomorphes à travers les suites royales et les coursives techniques.",
+    "tags": [
+      "thicker_than_blood",
+      "shining_star",
+      "luxury_cruiser",
+      "dark_horse",
+      "ship_breach"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_civilised_beasts_victorian_2008",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Civilised Beasts — Expédition Victorienne et Sauvagerie Primordiale (2008)",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpCivilisedBeasts2008",
+      "comicsDarkHorse1989"
+    ],
+    "unlockCondition": "Traquer un adversaire dans la jungle nocturne sans arme énergétique",
+    "summary": "Une expédition d'aristocrates et de naturalistes victoriens découvrant des ruines précolombiennes réveille l'équilibre mortel entre un temple xénomorphe et un chasseur Yautja.",
+    "body": "Civilised Beasts confronte l'arrogance coloniale de l'époque victorienne à l'ordre naturel absolu de la chaîne alimentaire interstellaire : face aux Xénomorphes et au Yautja, les fusils à percussion et les conventions mondaines cèdent vite place à l'instinct brut de survie.",
+    "content": "Civilised Beasts confronte l'arrogance coloniale de l'époque victorienne à l'ordre naturel absolu de la chaîne alimentaire interstellaire : face aux Xénomorphes et au Yautja, les fusils à percussion et les conventions mondaines cèdent vite place à l'instinct brut de survie.",
+    "tags": [
+      "civilised_beasts",
+      "victorian_era",
+      "expedition",
+      "jungle_ruins",
+      "dark_horse"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_annihilation_hive_armada",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Annihilation — Doctrine de Purge Planétaire contre les Ruches-Mondes",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avp2004",
+      "avpPreyOmnibus",
+      "comicsDarkHorse1989"
+    ],
+    "unlockCondition": "Triompher d’une Reine Xénomorphe et de sa garde Prétorienne dans la même chasse",
+    "summary": "Lorsqu'une planète-réserve bascule hors de contrôle et devient une Ruche-Monde intégrale, les Clans Suprêmes Yautja déploient des escadrilles de purge orbitale et des détachements de Cleaners.",
+    "body": "Le protocole d'Annihilation représente le recours ultime du Haut Conseil Yautja. Avant d'engager la stérilisation orbitale, des commandos d'élite descendent au cœur de la ruche pour extraire le crâne de l'Impératrice et préserver la sacralité du trophée face à la contamination totale.",
+    "content": "Le protocole d'Annihilation représente le recours ultime du Haut Conseil Yautja. Avant d'engager la stérilisation orbitale, des commandos d'élite descendent au cœur de la ruche pour extraire le crâne de l'Impératrice et préserver la sacralité du trophée face à la contamination totale.",
+    "tags": [
+      "annihilation",
+      "hive_world",
+      "orbital_purge",
+      "cleaner_protocol",
+      "empress"
+    ],
+    "locationIds": []
+  },
+  {
       "id": "lore_avp_elder_council_yautja_prime",
       "entryType": "codex",
       "category": "chroniques",
@@ -4470,4 +5064,64 @@ export function getLoreEntryUniverse(entry) {
   if (id.includes('avp') || id.includes('bouvetoya') || id.includes('cleaner') || title.includes('bouvetøya') || title.includes('avp') || title.includes('ryushi')) return 'AVP';
   if (entry?.category === 'xenomorphes' || title.includes('alien') || title.includes('romulus') || title.includes('fiorina') || title.includes('ingénieur') || title.includes('uscm') || title.includes('synthétique') || title.includes('pathogène') || title.includes('ordre spécial')) return 'ALIEN';
   return 'PREDATOR';
+}
+
+
+const LORE_SOURCE_TITLE_ALIASES = Object.freeze({
+  dark_horse_comics: 'Dark Horse Comics — Canon Étendu',
+  predator1_1987: 'Predator (1987)',
+  predator2_1990: 'Predator 2 (1990)',
+  aliens_1986: 'Aliens (1986)',
+  alien_1979: 'Alien (1979)',
+  alien_resurrection_1997: 'Alien: Resurrection (1997)',
+  alien_isolation_2014: 'Alien: Isolation (2014)',
+  predatorLore: 'Archives Canoniques Yautja',
+  alienTechManual: 'Aliens: Colonial Marines Technical Manual',
+  uscmTechnicalManual: 'USCM Technical Manual',
+  predatorHuntingGrounds: 'Predator: Hunting Grounds (2020)',
+  predatorHuntingGroundsLore: 'Predator: Hunting Grounds — Enregistrements OWLF',
+  avpDeadliestOfTheSpecies1993: 'Aliens vs. Predator: Deadliest of the Species (1993)',
+  avpPrey1994: 'Aliens vs. Predator: Prey (1994)',
+  avpWar1995: 'Aliens vs. Predator: War (1995)',
+  avpExtinction2003: 'Aliens vs. Predator: Extinction (2003)',
+  avpThreeWorldWar2010: 'Aliens vs. Predator: Three World War (2010)',
+  predator1718: 'Predator: 1718 (1996)',
+  predatorPrimal1997: 'Predator: Primal (1997)',
+  predatorXenogenesis1999: 'Predator: Xenogenesis (1999)',
+  predatorBloodFeud1993: 'Predator: Blood Feud (1993)',
+  predatorStrangeRoux1916: 'Predator: Strange Roux (1996)',
+  predatorHellHotWater1997: 'Predator: Hell & Hot Water (1997)',
+  predatorInvictusLore: 'Predator: Invictus (Archives Gladiateur)',
+  predatorEyesOfTheDemon2022: 'Predator: Eyes of the Demon (Titan Books 2022)',
+  predatorStalkingShadows2020: 'Predator: Stalking Shadows (Titan Books 2020)',
+  predatorIfItBleeds2017: 'Predator: If It Bleeds (Titan Books 2017)',
+  tarzanVsPredator1996: "Tarzan vs. Predator: At the Earth's Core (1996)",
+  aliensDefianceComics: 'Aliens: Defiance (2016)',
+  aliensResistance: 'Aliens: Resistance (2019)',
+  aliensNightmareAsylum1989: 'Aliens: Nightmare Asylum (1989)',
+  aliensBerserker1995: 'Aliens: Berserker (1995)',
+  aliensStronghold1994: 'Aliens: Stronghold (1994)',
+  aliensPig1997: 'Aliens: Pig (1997)',
+  aliensPurge1997: 'Aliens: Purge (1997)',
+  aliensDustToDust2018: 'Aliens: Dust to Dust (2018)',
+  alienIntoCharybdis2021: 'Alien: Into Charybdis (Titan Books 2021)',
+  aliensVasquez2022: 'Aliens: Vasquez (Titan Books 2022)',
+  alienBloodlines2021: 'Alien: Bloodlines (Marvel 2021)',
+  aliensBugHunt2017: 'Aliens: Bug Hunt (Titan Books 2017)',
+  avpHuntersPlanet1994: "Aliens vs. Predator: Hunter's Planet (1994)",
+  avpThickerThanBlood2019: 'Aliens vs. Predator: Thicker Than Blood (2019)',
+  avpCivilisedBeasts2008: 'Aliens vs. Predator: Civilised Beasts (2008)',
+  yautjaPrimeLore: 'Archives Yautja Prime',
+  aliensRogue1993: 'Aliens: Rogue (1993)',
+});
+
+export function formatLoreSourceTitle(sourceId) {
+  if (!sourceId) return 'Archive Canonique';
+  if (LORE_SOURCES[sourceId]?.title) return LORE_SOURCES[sourceId].title;
+  if (LORE_SOURCE_TITLE_ALIASES[sourceId]) return LORE_SOURCE_TITLE_ALIASES[sourceId];
+  return String(sourceId)
+    .replace(/_/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-zA-Z])(\d{4})/g, '$1 ($2)')
+    .replace(/^./, (c) => c.toUpperCase());
 }

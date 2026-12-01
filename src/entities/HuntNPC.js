@@ -3416,6 +3416,216 @@ export const NPC_WEAPON_BALLISTIC_PROFILES = Object.freeze({
   wpn_elder_council_ceremonial_halberd: makeWeaponBallisticProfile('wpn_elder_council_ceremonial_halberd', {
     damage: 75, cooldown: 0.35, rangeM: 5, soundRadiusM: 25, projectileColor: 0xeab308, archetype: 'supreme_council_golden_plasma_halberd', cadence: 'golden_plasma_verdict_slash', damageType: 'plasma',
   }),
+  wpn_strange_roux_bayou_flintlock_punt_gun: makeWeaponBallisticProfile('wpn_strange_roux_bayou_flintlock_punt_gun', {
+    damage: 95, cooldown: 1.8, rangeM: 40, soundRadiusM: 110, projectileColor: 0xd97706, archetype: 'bayou_cajun_punt_gun', cadence: 'massive_buckshot_spread', damageType: 'ballistic',
+  }),
+  wpn_pellucidar_obsidian_spear_primitive: makeWeaponBallisticProfile('wpn_pellucidar_obsidian_spear_primitive', {
+    damage: 65, cooldown: 0.5, rangeM: 4.5, soundRadiusM: 15, projectileColor: 0x1e293b, archetype: 'pellucidar_primitive_obsidian_lance', cadence: 'primal_thrust_heavy', damageType: 'kinetic',
+  }),
+  wpn_pig_livestock_pneumatic_bolt_pistol: makeWeaponBallisticProfile('wpn_pig_livestock_pneumatic_bolt_pistol', {
+    damage: 70, cooldown: 0.35, rangeM: 3.5, soundRadiusM: 35, projectileColor: 0xa855f7, archetype: 'industrial_pneumatic_bolt_gun', cadence: 'compressed_piston_slam', damageType: 'kinetic',
+  }),
+  wpn_dust_to_dust_emergency_flare_blaster: makeWeaponBallisticProfile('wpn_dust_to_dust_emergency_flare_blaster', {
+    damage: 45, cooldown: 0.9, rangeM: 55, soundRadiusM: 70, projectileColor: 0xf97316, archetype: 'emergency_flare_incendiary_blaster', cadence: 'magnesium_pyrotechnic_arc', damageType: 'incendiary',
+  }),
+  wpn_sand_trap_desert_vickers_carbine: makeWeaponBallisticProfile('wpn_sand_trap_desert_vickers_carbine', {
+    damage: 32, cooldown: 0.12, rangeM: 95, soundRadiusM: 90, projectileColor: 0xfacc15, archetype: 'desert_watercooled_vickers_mg', cadence: 'sustained_suppression_fire', damageType: 'ballistic',
+  }),
+  wpn_chokehold_zero_g_pneumatic_grapple_gun: makeWeaponBallisticProfile('wpn_chokehold_zero_g_pneumatic_grapple_gun', {
+    damage: 38, cooldown: 0.6, rangeM: 45, soundRadiusM: 25, projectileColor: 0x38bdf8, archetype: 'vacuum_grapple_tether_gun', cadence: 'magnetic_tether_pull', damageType: 'kinetic',
+  }),
+  npc_wep_m240_incinerator: makeWeaponBallisticProfile('npc_wep_m240_incinerator', {
+    damage: 34, cooldown: 0.22, rangeM: 22, soundRadiusM: 55, projectileColor: 0xff6b1a, archetype: 'uscm_m240_napalm_flamethrower', cadence: 'continuous_napalm_stream', damageType: 'thermal',
+  }),
+  npc_wep_ua_571c_sentry: makeWeaponBallisticProfile('npc_wep_ua_571c_sentry', {
+    damage: 22, cooldown: 0.08, rangeM: 120, soundRadiusM: 105, projectileColor: 0xffd166, archetype: 'automated_sentry_turret_571c', cadence: 'radar_locked_high_rpm_burst', damageType: 'ballistic',
+  }),
+  npc_wep_ithaca_shotgun: makeWeaponBallisticProfile('npc_wep_ithaca_shotgun', {
+    damage: 64, cooldown: 0.95, rangeM: 26, soundRadiusM: 88, projectileColor: 0xffaa33, archetype: 'hicks_ithaca37_pump_12ga', cadence: 'heavy_pump_buckshot_blast', damageType: 'ballistic',
+  }),
+  npc_wep_f44aa_pulse_rifle: makeWeaponBallisticProfile('npc_wep_f44aa_pulse_rifle', {
+    damage: 26, cooldown: 0.14, rangeM: 95, soundRadiusM: 76, projectileColor: 0x38bdf8, archetype: 'romulus_f44aa_auto_aim_pulse', cadence: 'smart_assisted_pulse_burst', damageType: 'ballistic',
+  }),
+  npc_wep_cattle_prod_stun: makeWeaponBallisticProfile('npc_wep_cattle_prod_stun', {
+    damage: 28, cooldown: 0.55, rangeM: 3.5, soundRadiusM: 22, projectileColor: 0x60a5fa, archetype: 'nostromo_high_voltage_prod', cadence: 'arc_discharge_jab', damageType: 'electric',
+  }),
+  npc_wep_vp70_biohazard: makeWeaponBallisticProfile('npc_wep_vp70_biohazard', {
+    damage: 20, cooldown: 0.16, rangeM: 45, soundRadiusM: 64, projectileColor: 0xfef08a, archetype: 'weyland_vp70_three_round_burst', cadence: 'tri_burst_9mm_sidearm', damageType: 'ballistic',
+  }),
+  npc_wep_thales_f90_covenant: makeWeaponBallisticProfile('npc_wep_thales_f90_covenant', {
+    damage: 28, cooldown: 0.15, rangeM: 110, soundRadiusM: 80, projectileColor: 0xfbbf24, archetype: 'covenant_thales_f90_bullpup', cadence: 'tactical_bullpup_burst', damageType: 'ballistic',
+  }),
+  npc_wep_krampus_m42a3: makeWeaponBallisticProfile('npc_wep_krampus_m42a3', {
+    damage: 30, cooldown: 0.17, rangeM: 105, soundRadiusM: 82, projectileColor: 0xf59e0b, archetype: 'krampus_m42a3_assault_carbine', cadence: 'controlled_colonist_burst', damageType: 'ballistic',
+  }),
+  npc_wep_m60e3_lmg: makeWeaponBallisticProfile('npc_wep_m60e3_lmg', {
+    damage: 32, cooldown: 0.11, rangeM: 115, soundRadiusM: 102, projectileColor: 0xfacc15, archetype: 'mac_val_verde_m60e3_lmg', cadence: 'belt_fed_762_suppression', damageType: 'ballistic',
+  }),
+  npc_wep_adolini_flintlock_1715: makeWeaponBallisticProfile('npc_wep_adolini_flintlock_1715', {
+    damage: 78, cooldown: 2.1, rangeM: 32, soundRadiusM: 92, projectileColor: 0xf59e0b, archetype: 'adolini_1715_miquelet_flintlock', cadence: 'single_heavy_black_powder_ball', damageType: 'ballistic',
+  }),
+  npc_wep_aa12_frag12: makeWeaponBallisticProfile('npc_wep_aa12_frag12', {
+    damage: 58, cooldown: 0.34, rangeM: 42, soundRadiusM: 112, projectileColor: 0xff4500, archetype: 'royce_aa12_explosive_frag12', cadence: 'full_auto_he_frag_slugs', damageType: 'explosive',
+  }),
+  npc_wep_dshk_heavy_mg: makeWeaponBallisticProfile('npc_wep_dshk_heavy_mg', {
+    damage: 46, cooldown: 0.13, rangeM: 130, soundRadiusM: 118, projectileColor: 0xff8c00, archetype: 'nikolai_spetsnaz_dshk_127mm', cadence: 'heavy_anti_materiel_stream', damageType: 'ballistic',
+  }),
+  npc_wep_avp_ice_axe_spear: makeWeaponBallisticProfile('npc_wep_avp_ice_axe_spear', {
+    damage: 54, cooldown: 0.48, rangeM: 4, soundRadiusM: 18, projectileColor: 0x22c55e, archetype: 'lex_xeno_tail_ice_spear', cadence: 'acid_tempered_piercing_thrust', damageType: 'kinetic',
+  }),
+  npc_wep_avpr_remington_hunting: makeWeaponBallisticProfile('npc_wep_avpr_remington_hunting', {
+    damage: 66, cooldown: 1.15, rangeM: 145, soundRadiusM: 96, projectileColor: 0xfde047, archetype: 'gunnison_remington700_30_06', cadence: 'bolt_action_precision_hunting', damageType: 'ballistic',
+  }),
+  npc_wep_borgia_emp_rifle: makeWeaponBallisticProfile('npc_wep_borgia_emp_rifle', {
+    damage: 40, cooldown: 0.62, rangeM: 80, soundRadiusM: 48, projectileColor: 0x6b6d4, archetype: 'borgia_emp_cloak_disruptor', cadence: 'electromagnetic_pulse_lance', damageType: 'electric',
+  }),
+  npc_wep_ryushi_frontier_rifle: makeWeaponBallisticProfile('npc_wep_ryushi_frontier_rifle', {
+    damage: 52, cooldown: 0.72, rangeM: 115, soundRadiusM: 88, projectileColor: 0xd97706, archetype: 'ryushi_rancher_mark4_carbine', cadence: 'heavy_frontier_slug_shot', damageType: 'ballistic',
+  }),
+  npc_wep_uscm_m78_plasma: makeWeaponBallisticProfile('npc_wep_uscm_m78_plasma', {
+    damage: 44, cooldown: 0.32, rangeM: 90, soundRadiusM: 72, projectileColor: 0x38bdf8, archetype: 'uscm_m78_pig_plasma_cannon', cadence: 'sustained_superheated_plasma', damageType: 'plasma',
+  }),
+  npc_wep_dogcatcher_stun_prod: makeWeaponBallisticProfile('npc_wep_dogcatcher_stun_prod', {
+    damage: 30, cooldown: 0.52, rangeM: 3.5, soundRadiusM: 24, projectileColor: 0x3b82f6, archetype: 'fiorina_dogcatcher_shock_prod', cadence: 'high_voltage_containment_jab', damageType: 'electric',
+  }),
+  npc_wep_corbelan_rivet_gun: makeWeaponBallisticProfile('npc_wep_corbelan_rivet_gun', {
+    damage: 42, cooldown: 0.55, rangeM: 28, soundRadiusM: 40, projectileColor: 0x94a3b8, archetype: 'corbelan_industrial_rivet_driver', cadence: 'pneumatic_steel_rivet_punch', damageType: 'kinetic',
+  }),
+  npc_wep_owlf_cryo_cannon: makeWeaponBallisticProfile('npc_wep_owlf_cryo_cannon', {
+    damage: 38, cooldown: 0.42, rangeM: 36, soundRadiusM: 52, projectileColor: 0x7dd3fc, archetype: 'owlf_1997_liquid_nitrogen_cannon', cadence: 'pressurized_cryo_cone_blast', damageType: 'cryo',
+  }),
+  npc_wep_betty_concussion_gun: makeWeaponBallisticProfile('npc_wep_betty_concussion_gun', {
+    damage: 48, cooldown: 0.65, rangeM: 45, soundRadiusM: 68, projectileColor: 0xa855f7, archetype: 'betty_christie_sonic_concussion', cadence: 'acoustic_shockwave_pulse', damageType: 'kinetic',
+  }),
+  npc_wep_machiko_hunting_bow: makeWeaponBallisticProfile('npc_wep_machiko_hunting_bow', {
+    damage: 56, cooldown: 0.78, rangeM: 75, soundRadiusM: 14, projectileColor: 0x84cc16, archetype: 'machiko_ryushi_acid_compound_bow', cadence: 'silent_acid_tipped_arrow', damageType: 'acid',
+  }),
+  npc_wep_upp_ak4047_pulse: makeWeaponBallisticProfile('npc_wep_upp_ak4047_pulse', {
+    damage: 28, cooldown: 0.14, rangeM: 95, soundRadiusM: 82, projectileColor: 0xef4444, archetype: 'upp_ak4047_caseless_pulse', cadence: 'rugged_soviet_space_burst', damageType: 'ballistic',
+  }),
+  npc_wep_uscm_m90_minigun: makeWeaponBallisticProfile('npc_wep_uscm_m90_minigun', {
+    damage: 24, cooldown: 0.06, rangeM: 110, soundRadiusM: 115, projectileColor: 0xfbbf24, archetype: 'uscm_m90_rotary_minigun', cadence: 'rotary_3000rpm_hailstorm', damageType: 'ballistic',
+  }),
+  npc_wep_ahab_engineer_rifle: makeWeaponBallisticProfile('npc_wep_ahab_engineer_rifle', {
+    damage: 88, cooldown: 1.25, rangeM: 135, soundRadiusM: 95, projectileColor: 0x22d3ee, archetype: 'malakak_engineer_particle_rifle', cadence: 'high_energy_particle_lance', damageType: 'plasma',
+  }),
+  npc_wep_weyland_railgun_sniper: makeWeaponBallisticProfile('npc_wep_weyland_railgun_sniper', {
+    damage: 92, cooldown: 1.45, rangeM: 180, soundRadiusM: 108, projectileColor: 0x60a5fa, archetype: 'weyland_vp78r_hypersonic_railgun', cadence: 'armor_piercing_mach7_slug', damageType: 'kinetic',
+  }),
+  npc_wep_nakai_navajo_carbine: makeWeaponBallisticProfile('npc_wep_nakai_navajo_carbine', {
+    damage: 74, cooldown: 1.05, rangeM: 165, soundRadiusM: 98, projectileColor: 0xf59e0b, archetype: 'enoch_nakai_338_lapua_carbine', cadence: 'long_range_desert_sniper_shot', damageType: 'ballistic',
+  }),
+  npc_wep_borgia_plasma_katana: makeWeaponBallisticProfile('npc_wep_borgia_plasma_katana', {
+    damage: 64, cooldown: 0.36, rangeM: 3.5, soundRadiusM: 22, projectileColor: 0xec4899, archetype: 'borgia_cyber_hf_plasma_katana', cadence: 'high_frequency_thermal_slash', damageType: 'plasma',
+  }),
+  npc_wep_dutch_cyborg_arm_cannon: makeWeaponBallisticProfile('npc_wep_dutch_cyborg_arm_cannon', {
+    damage: 54, cooldown: 0.24, rangeM: 85, soundRadiusM: 96, projectileColor: 0x38bdf8, archetype: 'capcom_dutch_cyber_vulcan_plasma', cadence: 'hybrid_vulcan_plasma_barrage', damageType: 'plasma',
+  }),
+  npc_wep_kurosawa_katana_pistol: makeWeaponBallisticProfile('npc_wep_kurosawa_katana_pistol', {
+    damage: 58, cooldown: 0.3, rangeM: 40, soundRadiusM: 60, projectileColor: 0xf43f5e, archetype: 'linn_kurosawa_katana_sidearm', cadence: 'martial_combo_slash_and_burst', damageType: 'ballistic',
+  }),
+  npc_wep_usm_auriga_lacrima99: makeWeaponBallisticProfile('npc_wep_usm_auriga_lacrima99', {
+    damage: 27, cooldown: 0.14, rangeM: 90, soundRadiusM: 76, projectileColor: 0x93c5fd, archetype: 'usm_auriga_lacrima99_pulse', cadence: 'military_station_pulse_burst', damageType: 'ballistic',
+  }),
+  npc_wep_prodigy_hybrid_arc_rifle: makeWeaponBallisticProfile('npc_wep_prodigy_hybrid_arc_rifle', {
+    damage: 42, cooldown: 0.45, rangeM: 65, soundRadiusM: 50, projectileColor: 0x2dd4bf, archetype: 'prodigy_corp_bio_arc_rifle', cadence: 'chained_bio_electric_discharge', damageType: 'electric',
+  }),
+  npc_wep_cia_trent_heavy_revolver: makeWeaponBallisticProfile('npc_wep_cia_trent_heavy_revolver', {
+    damage: 62, cooldown: 0.68, rangeM: 75, soundRadiusM: 94, projectileColor: 0xf59e0b, archetype: 'cia_john_trent_454_casull_m16', cadence: 'heavy_magnum_and_commando_burst', damageType: 'ballistic',
+  }),
+  npc_wep_schaefer_ny_magnum_shotgun: makeWeaponBallisticProfile('npc_wep_schaefer_ny_magnum_shotgun', {
+    damage: 68, cooldown: 0.85, rangeM: 30, soundRadiusM: 95, projectileColor: 0xf97316, archetype: 'schaefer_concrete_jungle_shotgun', cadence: 'sawed_off_12ga_and_357_magnum', damageType: 'ballistic',
+  }),
+  npc_wep_killer_clan_xeno_shock_leash: makeWeaponBallisticProfile('npc_wep_killer_clan_xeno_shock_leash', {
+    damage: 52, cooldown: 0.42, rangeM: 6, soundRadiusM: 28, projectileColor: 0xdc2626, archetype: 'killer_clan_serrated_shock_glaive', cadence: 'neural_lash_and_glaive_cleave', damageType: 'electric',
+  }),
+  npc_wep_marion_trimonite_plasma_cutter: makeWeaponBallisticProfile('npc_wep_marion_trimonite_plasma_cutter', {
+    damage: 48, cooldown: 0.38, rangeM: 18, soundRadiusM: 44, projectileColor: 0xf97316, archetype: 'marion_trimonite_arc_cutter', cadence: 'industrial_plasma_beam_slice', damageType: 'thermal',
+  }),
+  npc_wep_upp_ak4047_pulse_assault: makeWeaponBallisticProfile('npc_wep_upp_ak4047_pulse_assault', {
+    damage: 29, cooldown: 0.14, rangeM: 98, soundRadiusM: 84, projectileColor: 0xef4444, archetype: 'upp_ak4047_assault_variant', cadence: 'heavy_orbital_assault_burst', damageType: 'ballistic',
+  }),
+  npc_wep_hasdrubal_m41a_mk2_paget: makeWeaponBallisticProfile('npc_wep_hasdrubal_m41a_mk2_paget', {
+    damage: 30, cooldown: 0.13, rangeM: 100, soundRadiusM: 80, projectileColor: 0xfde047, archetype: 'uss_hasdrubal_m41a_mk2_paget', cadence: 'veteran_marine_controlled_burst', damageType: 'ballistic',
+  }),
+  npc_wep_suwa_reverse_engineered_laser: makeWeaponBallisticProfile('npc_wep_suwa_reverse_engineered_laser', {
+    damage: 64, cooldown: 0.58, rangeM: 110, soundRadiusM: 46, projectileColor: 0xef4444, archetype: 'suwa_syndicate_yautja_laser', cadence: 'reverse_engineered_photon_beam', damageType: 'plasma',
+  }),
+  npc_wep_ww2_thompson_m1a1_corsair: makeWeaponBallisticProfile('npc_wep_ww2_thompson_m1a1_corsair', {
+    damage: 28, cooldown: 0.11, rangeM: 65, soundRadiusM: 86, projectileColor: 0xfbbf24, archetype: 'ww2_1942_m1a1_thompson_45acp', cadence: 'rapid_45acp_submachine_burst', damageType: 'ballistic',
+  }),
+  npc_wep_nemesis_webley_service_revolver: makeWeaponBallisticProfile('npc_wep_nemesis_webley_service_revolver', {
+    damage: 54, cooldown: 0.72, rangeM: 45, soundRadiusM: 82, projectileColor: 0xd97706, archetype: 'victorian_1896_webley_455_saber', cadence: 'heavy_455_revolver_and_saber', damageType: 'ballistic',
+  }),
+  npc_wep_south_china_sea_dragunov_sniper: makeWeaponBallisticProfile('npc_wep_south_china_sea_dragunov_sniper', {
+    damage: 76, cooldown: 0.92, rangeM: 165, soundRadiusM: 98, projectileColor: 0xfacc15, archetype: 'south_china_sea_svd_dragunov', cadence: 'semi_auto_762x54r_marksman', damageType: 'ballistic',
+  }),
+  npc_wep_genocide_m42b_rifle_xeno_zip: makeWeaponBallisticProfile('npc_wep_genocide_m42b_rifle_xeno_zip', {
+    damage: 34, cooldown: 0.14, rangeM: 105, soundRadiusM: 84, projectileColor: 0xef4444, archetype: 'grant_cargo_m42b_xeno_zip', cadence: 'stim_boosted_hyper_burst', damageType: 'ballistic',
+  }),
+  npc_wep_cold_forge_neuro_dart_pistol: makeWeaponBallisticProfile('npc_wep_cold_forge_neuro_dart_pistol', {
+    damage: 32, cooldown: 0.45, rangeM: 38, soundRadiusM: 22, projectileColor: 0xa855f7, archetype: 'cold_forge_rb323_neuro_dart', cadence: 'silent_paralytic_micro_needle', damageType: 'toxin',
+  }),
+  npc_wep_machiko_bunda_wristblades_bow: makeWeaponBallisticProfile('npc_wep_machiko_bunda_wristblades_bow', {
+    damage: 64, cooldown: 0.44, rangeM: 65, soundRadiusM: 16, projectileColor: 0x10b981, archetype: 'machiko_bunda_yautja_blades_bow', cadence: 'ceremonial_slash_and_hunting_arrow', damageType: 'kinetic',
+  }),
+  npc_wep_lv1201_iron_bear_heavy_cannon: makeWeaponBallisticProfile('npc_wep_lv1201_iron_bear_heavy_cannon', {
+    damage: 72, cooldown: 0.62, rangeM: 120, soundRadiusM: 112, projectileColor: 0xf97316, archetype: 'lv1201_iron_bear_anti_armor_cannon', cadence: 'depleted_uranium_autocannon_thump', damageType: 'explosive',
+  }),
+  npc_wep_andolini_1718_flintlock_cutlass: makeWeaponBallisticProfile('npc_wep_andolini_1718_flintlock_cutlass', {
+    damage: 74, cooldown: 1.85, rangeM: 30, soundRadiusM: 90, projectileColor: 0xf59e0b, archetype: 'andolini_1718_golden_flintlock', cadence: 'corsair_flintlock_and_cutlass_lunge', damageType: 'ballistic',
+  }),
+  npc_wep_alaska_4570_marlin_bear_rifle: makeWeaponBallisticProfile('npc_wep_alaska_4570_marlin_bear_rifle', {
+    damage: 70, cooldown: 0.88, rangeM: 110, soundRadiusM: 96, projectileColor: 0xca8a04, archetype: 'alaska_primal_marlin_4570_guide', cadence: 'heavy_lever_action_bear_stopper', damageType: 'ballistic',
+  }),
+  npc_wep_defiance_davis01_neural_pulse_carbine: makeWeaponBallisticProfile('npc_wep_defiance_davis01_neural_pulse_carbine', {
+    damage: 31, cooldown: 0.13, rangeM: 95, soundRadiusM: 76, projectileColor: 0x38bdf8, archetype: 'davis01_m41a_mkv_tactical_carbine', cadence: 'android_stabilized_precision_burst', damageType: 'ballistic',
+  }),
+  npc_wep_spears_asylum_heavy_particle_rifle: makeWeaponBallisticProfile('npc_wep_spears_asylum_heavy_particle_rifle', {
+    damage: 66, cooldown: 0.54, rangeM: 115, soundRadiusM: 74, projectileColor: 0x818cf8, archetype: 'spears_asylum_weyland_particle_rifle', cadence: 'experimental_particle_discharge', damageType: 'plasma',
+  }),
+  npc_wep_big_mama_trophy_combistick_spear: makeWeaponBallisticProfile('npc_wep_big_mama_trophy_combistick_spear', {
+    damage: 70, cooldown: 0.4, rangeM: 6.5, soundRadiusM: 24, projectileColor: 0x38bdf8, archetype: 'big_mama_electro_plated_combistick', cadence: 'matriarch_sweeping_spear_combo', damageType: 'electric',
+  }),
+  npc_wep_three_world_war_plasma_pulse_combo: makeWeaponBallisticProfile('npc_wep_three_world_war_plasma_pulse_combo', {
+    damage: 46, cooldown: 0.22, rangeM: 105, soundRadiusM: 84, projectileColor: 0x22d3ee, archetype: 'machiko_m41a2_micro_plasmacaster', cadence: 'synchronized_pulse_and_plasma_bolt', damageType: 'plasma',
+  }),
+  npc_wep_xenogenesis_subzero_cryo_rifle: makeWeaponBallisticProfile('npc_wep_xenogenesis_subzero_cryo_rifle', {
+    damage: 44, cooldown: 0.46, rangeM: 55, soundRadiusM: 48, projectileColor: 0x67e8f9, archetype: 'spearhead_1999_subzero_cryo_rifle', cadence: 'cryogenic_beam_and_laser_snap', damageType: 'cryo',
+  }),
+  npc_wep_blood_feud_muramasa_katana: makeWeaponBallisticProfile('npc_wep_blood_feud_muramasa_katana', {
+    damage: 72, cooldown: 0.34, rangeM: 3.5, soundRadiusM: 16, projectileColor: 0xdc2626, archetype: 'juta_cursed_muramasa_katana', cadence: 'iaijutsu_lightning_draw_slash', damageType: 'kinetic',
+  }),
+  npc_wep_berserker_max_plasma_cannon_gauntlet: makeWeaponBallisticProfile('npc_wep_berserker_max_plasma_cannon_gauntlet', {
+    damage: 84, cooldown: 0.72, rangeM: 85, soundRadiusM: 100, projectileColor: 0x38bdf8, archetype: 'berserker_max_exosuit_plasma_cannon', cadence: 'heavy_exo_plasma_and_hydraulic_slam', damageType: 'plasma',
+  }),
+  npc_wep_jeri_synthetic_combat_shotgun: makeWeaponBallisticProfile('npc_wep_jeri_synthetic_combat_shotgun', {
+    damage: 56, cooldown: 0.48, rangeM: 32, soundRadiusM: 86, projectileColor: 0xf59e0b, archetype: 'jeri_synth_xeno_auto_shotgun', cadence: 'cigar_chewing_auto_12ga_salvo', damageType: 'ballistic',
+  }),
+  npc_wep_ryushi_vault_subsurface_seismic_laser: makeWeaponBallisticProfile('npc_wep_ryushi_vault_subsurface_seismic_laser', {
+    damage: 60, cooldown: 0.56, rangeM: 75, soundRadiusM: 62, projectileColor: 0xf97316, archetype: 'ryushi_mining_seismic_laser_drill', cadence: 'continuous_thermal_boring_beam', damageType: 'thermal',
+  }),
+  npc_wep_lv742_extinction_hydra_launcher: makeWeaponBallisticProfile('npc_wep_lv742_extinction_hydra_launcher', {
+    damage: 76, cooldown: 0.85, rangeM: 115, soundRadiusM: 92, projectileColor: 0xc084fc, archetype: 'lv742_hydra_multi_plasma_launcher', cadence: 'triple_tracking_plasma_barrage', damageType: 'plasma',
+  }),
+  wpn_hell_hot_water_bathysphere_harpoon: makeWeaponBallisticProfile('wpn_hell_hot_water_bathysphere_harpoon', {
+    damage: 74, cooldown: 1.15, rangeM: 42, soundRadiusM: 48, projectileColor: 0x06b6d4, archetype: 'loch_ness_bathysphere_harpoon', cadence: 'high_pressure_titanium_impale', damageType: 'kinetic',
+  }),
+  wpn_invictus_arena_shock_trident: makeWeaponBallisticProfile('wpn_invictus_arena_shock_trident', {
+    damage: 68, cooldown: 0.42, rangeM: 5, soundRadiusM: 28, projectileColor: 0x38bdf8, archetype: 'invictus_arena_40kv_trident', cadence: 'gladiator_electric_thrust_parry', damageType: 'electric',
+  }),
+  wpn_charybdis_upp_plasma_carbine_ak50: makeWeaponBallisticProfile('wpn_charybdis_upp_plasma_carbine_ak50', {
+    damage: 34, cooldown: 0.14, rangeM: 105, soundRadiusM: 84, projectileColor: 0xf97316, archetype: 'shanhai_upp_ak50_thermite_carbine', cadence: 'anti_chitin_thermal_burst', damageType: 'thermal',
+  }),
+  wpn_bloodlines_epsilon_security_pulse_smg: makeWeaponBallisticProfile('wpn_bloodlines_epsilon_security_pulse_smg', {
+    damage: 22, cooldown: 0.09, rangeM: 58, soundRadiusM: 68, projectileColor: 0x93c5fd, archetype: 'epsilon_m39e_frangible_smg', cadence: 'corridor_950rpm_saturation', damageType: 'ballistic',
+  }),
+  wpn_hunters_planet_livermore_nitro_rifle: makeWeaponBallisticProfile('wpn_hunters_planet_livermore_nitro_rifle', {
+    damage: 86, cooldown: 1.1, rangeM: 135, soundRadiusM: 104, projectileColor: 0xfbbf24, archetype: 'livermore_cyber_500_nitro_express', cadence: 'telemetry_locked_double_express', damageType: 'ballistic',
+  }),
+  wpn_thicker_than_blood_cruiser_plasma_cutter: makeWeaponBallisticProfile('wpn_thicker_than_blood_cruiser_plasma_cutter', {
+    damage: 56, cooldown: 0.36, rangeM: 24, soundRadiusM: 46, projectileColor: 0x22d3ee, archetype: 'shining_star_3200c_plasma_cutter', cadence: 'bulkhead_arc_plasma_slice', damageType: 'plasma',
+  }),
 });
 
 function resolveNpcRoleWeaponId(npcType) {

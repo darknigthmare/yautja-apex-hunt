@@ -10,6 +10,7 @@ import {
   resolveDirectiveBiome,
   resolveDirectiveReward,
 } from '../src/gameplay/HuntDirectiveSystem.js';
+import { AVAILABLE_HUNT_NPC_ARCHETYPES, resolveHuntNpcType } from '../src/entities/HuntNPC.js';
 
 function completeDirective(id) {
   const directive = getHuntDirective(id);
@@ -205,6 +206,18 @@ test('les douze directives et leurs collections imbriquées sont immuables', () 
     'squad_alien_defiance_weyland_security_detail',
     'squad_avp_tethys_deep_dive_harpooners',
     'squad_avp_elder_council_honor_arbiters',
+    'squad_pred_strange_roux_bayou_trappers',
+    'squad_pred_pellucidar_primal_warriors',
+    'squad_alien_pig_livestock_handlers',
+    'squad_alien_dust_to_dust_evac_defenders',
+    'squad_avp_sand_trap_desert_patrol',
+    'squad_avp_chokehold_orbital_station_crew',
+    'squad_pred_hell_hot_water_loch_ness_crew',
+    'squad_pred_invictus_arena_gladiators',
+    'squad_alien_charybdis_shanhai_upp_unit',
+    'squad_alien_bloodlines_epsilon_security',
+    'squad_avp_hunters_planet_livermore_hunters',
+    'squad_avp_thicker_than_blood_cruiser_guard',
   ]);
   assert.ok(Object.isFrozen(HUNT_DIRECTIVES));
 
@@ -318,6 +331,13 @@ test('chaque planning est trié, immuable et couvre exactement ses objectifs', (
       if (index > 0) assert.ok(entry.at > schedule[index - 1].at, directive.id);
     });
     assert.throws(() => schedule.push({ at: 999, kind: 'directive_wave' }), TypeError);
+    // Vérification stricte 1:1 : objectifs uniques (0 collision d'ID) et archétypes PNJ réels
+    const objIds = directive.objectives.map((o) => o.id);
+    assert.equal(new Set(objIds).size, objIds.length, `Objectifs en doublon dans ${directive.id}: ${objIds.join(', ')}`);
+    for (const o of directive.objectives) {
+      const resolvedType = resolveHuntNpcType(o.npcType);
+      assert.ok(resolvedType && AVAILABLE_HUNT_NPC_ARCHETYPES[resolvedType], `Archétype PNJ inconnu dans ${directive.id}: ${o.npcType}`);
+    }
   }
 });
 

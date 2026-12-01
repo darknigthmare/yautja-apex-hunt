@@ -10,10 +10,12 @@ import {
 import { CANON_PREY_CATALOG } from '../src/data/PreyTaxonomyAndCrossoverCatalog.js';
 import { HUNT_DIRECTIVES, getHuntDirective } from '../src/gameplay/HuntDirectiveSystem.js';
 import { getSquadLogo } from '../src/ui/CanonLogosAndEmblems.js';
-import { resolveSimulationSelection } from '../src/gameplay/SimulationHuntRuntime.js';
+import { resolveSimulationSelection, resolvePlayableBiomeId } from '../src/gameplay/SimulationHuntRuntime.js';
+import { NPC_ARSENAL_CATALOG } from '../src/data/MediaMapsAndArsenalCatalog.js';
+import { HUNT_LOCATIONS } from '../src/data/LoreCodex.js';
 
 test('le catalogue des escouades contient les 40 groupes légendaires canoniques (héros & antagonistes)', () => {
-  assert.equal(SQUAD_ENCOUNTERS.length, 168);
+  assert.equal(SQUAD_ENCOUNTERS.length, 180);
   assert.ok(Object.isFrozen(SQUAD_ENCOUNTERS));
 
   const expectedSquadIds = [
@@ -185,6 +187,18 @@ test('le catalogue des escouades contient les 40 groupes légendaires canoniques
     'squad_alien_defiance_weyland_security_detail',
     'squad_avp_tethys_deep_dive_harpooners',
     'squad_avp_elder_council_honor_arbiters',
+    'squad_pred_strange_roux_bayou_trappers',
+    'squad_pred_pellucidar_primal_warriors',
+    'squad_alien_pig_livestock_handlers',
+    'squad_alien_dust_to_dust_evac_defenders',
+    'squad_avp_sand_trap_desert_patrol',
+    'squad_avp_chokehold_orbital_station_crew',
+    'squad_pred_hell_hot_water_loch_ness_crew',
+    'squad_pred_invictus_arena_gladiators',
+    'squad_alien_charybdis_shanhai_upp_unit',
+    'squad_alien_bloodlines_epsilon_security',
+    'squad_avp_hunters_planet_livermore_hunters',
+    'squad_avp_thicker_than_blood_cruiser_guard',
   ];
 
   assert.deepEqual(SQUAD_ENCOUNTERS.map((s) => s.id), expectedSquadIds);
@@ -200,6 +214,7 @@ test('le catalogue des escouades contient les 40 groupes légendaires canoniques
     assert.equal(squad.members.length, squad.totalMembers, `Incohérence membres/totalMembers pour ${squad.id}`);
     assert.ok(squad.totalHonorReward > 0, `Récompense d'honneur invalide pour ${squad.id}`);
     assert.ok(squad.soloVariantId, `Variante solo manquante pour ${squad.id}`);
+    assert.ok(HUNT_LOCATIONS.some((l) => l.id === squad.biomeId), `Biome 3D non canonique pour l'escouade ${squad.id}: ${squad.biomeId}`);
   }
 });
 
@@ -245,6 +260,9 @@ test('chaque membre d’escouade possède un profil de combat complet', () => {
       assert.ok(member.hp > 0, `PV membre invalides (${member.name}) dans ${squad.id}`);
       assert.ok(member.armor >= 0, `Armure membre invalide (${member.name}) dans ${squad.id}`);
       assert.ok(member.trophy, `Trophée membre manquant (${member.name}) dans ${squad.id}`);
+      if (member.weaponId) {
+        assert.ok(NPC_ARSENAL_CATALOG.some((w) => w.id === member.weaponId), `weaponId inconnu (${member.weaponId}) sur ${member.id} dans ${squad.id}`);
+      }
     }
   }
 });
@@ -267,7 +285,7 @@ test('les fonctions d’interrogation et de filtrage d’escouade sont fonctionn
   assert.equal(commandos[0].id, 'squad_dutch_val_verde_1987');
 
   const allSquads = filterSquadsByCategory('all');
-  assert.equal(allSquads.length, 168);
+  assert.equal(allSquads.length, 180);
 });
 
 test('chaque escouade génère un insigne vectoriel SVG valide', () => {
@@ -288,4 +306,9 @@ test('le runtime de simulation résout correctement les contextes d’escouade',
   assert.equal(simulation.target.id, 'squad_dutch_val_verde_1987');
   assert.equal(simulation.planetType, 'jungle');
   assert.equal(simulation.directiveId, 'squad_dutch_val_verde_1987');
+  assert.equal(resolvePlayableBiomeId('colony'), 'hive_lv426');
+  assert.equal(resolvePlayableBiomeId('antarctic'), 'bouvetoya_pyramid');
+  assert.equal(resolvePlayableBiomeId('desert'), 'ryushi_desert');
+  assert.equal(resolvePlayableBiomeId('space_hulk'), 'stargazer_blacksite');
+  assert.equal(resolvePlayableBiomeId('temple'), 'yautja_prime');
 });

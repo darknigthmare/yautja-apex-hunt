@@ -6,18 +6,35 @@ import { getSquadById } from '../data/SquadEncountersCatalog.js';
 import { getVisualBounds, metersToWorldUnits } from '../utils/worldScale.js';
 import { getPreySimulationModelReference, getDocumentedPreySubjectModelId } from '../data/PreyReferenceMetadata.js';
 
+const PLAYABLE_BIOME_ALIASES = Object.freeze({
+  colony: 'hive_lv426',
+  mothership: 'stargazer_blacksite',
+  space_hulk: 'stargazer_blacksite',
+  antarctic: 'bouvetoya_pyramid',
+  tethys: 'bouvetoya_pyramid',
+  temple: 'yautja_prime',
+  desert: 'ryushi_desert',
+});
+
+export function resolvePlayableBiomeId(biomeId) {
+  if (!biomeId) return 'jungle';
+  return PLAYABLE_BIOME_ALIASES[biomeId] ?? biomeId;
+}
+
 /** A dossier selects a training proxy, never impersonates the referenced model. */
 export function resolveSimulationSelection(context) {
   if (!context || !['prey', 'crossover', 'squad'].includes(context.kind)) return null;
   if (context.kind === 'squad') {
     const squad = getSquadById(context.id);
     if (!squad) return null;
-    const huntType = squad.biomeId === 'hive_lv426' ? 'grid_alien'
-      : squad.biomeId === 'bouvetoya_pyramid' ? 'grid_alien'
-      : squad.biomeId === 'stargazer_blacksite' ? 'upgrade_predator'
-      : squad.biomeId === 'los_angeles_1997' ? 'city_hunter'
+    const planetType = resolvePlayableBiomeId(squad.biomeId);
+    const huntType = planetType === 'hive_lv426' ? 'grid_alien'
+      : planetType === 'bouvetoya_pyramid' ? 'grid_alien'
+      : planetType === 'stargazer_blacksite' ? 'upgrade_predator'
+      : planetType === 'los_angeles_1997' ? 'city_hunter'
+      : planetType === 'gunnison_outbreak' ? 'predalien'
+      : planetType === 'genna_deathworld' ? 'kalisk'
       : 'jungle_hunter_1987';
-    const planetType = squad.biomeId === 'colony' ? 'hive_lv426' : squad.biomeId;
     return {
       kind: 'squad',
       target: {

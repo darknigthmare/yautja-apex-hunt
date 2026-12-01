@@ -1789,13 +1789,13 @@ const directiveDefinitions = [
       objective('jungle_trapper', 'Neutraliser les clochettes d\'alerte du Moine Guerrier Sohei'),
       objective('jungle_scout', 'Désarmer l\'archer ronin Tatsu au grand arc Yumi'),
       objective('era_feudal_duelist', 'Triompher de l\'ombre shinobi Kenji dans les bambous'),
-      objective('era_feudal_duelist', 'S\'incliner devant le Maître Aveugle Juta après un duel d\'anthologie'),
+      objective('era_viking_raider', 'S\'incliner devant le Maître Aveugle Juta après un duel d\'anthologie'),
     ],
     schedule: [
       wave(8, 'jungle_trapper'),
       wave(26, 'jungle_scout'),
       wave(50, 'era_feudal_duelist'),
-      wave(75, 'era_feudal_duelist'),
+      wave(75, 'era_viking_raider'),
     ],
   },
   {
@@ -1809,13 +1809,13 @@ const directiveDefinitions = [
       objective('thermal_trapper', 'Interrompre les injections de furie du Dr. Kline'),
       objective('stargazer_rifleman', 'Neutraliser les incendiaires du Canonnier Machida'),
       objective('colonial_marine_smartgunner', 'Abattre la Commandante Lori en première ligne'),
-      objective('colonial_marine_smartgunner', 'Terrasser le titan mécanisé MAX piloté par le Sergent Ellis'),
+      objective('owlf_cryo_commando', 'Terrasser le titan mécanisé MAX piloté par le Sergent Ellis'),
     ],
     schedule: [
       wave(10, 'thermal_trapper'),
       wave(28, 'stargazer_rifleman'),
       wave(52, 'colonial_marine_smartgunner'),
-      wave(78, 'colonial_marine_smartgunner'),
+      wave(78, 'owlf_cryo_commando'),
     ],
   },
   {
@@ -2529,12 +2529,12 @@ const directiveDefinitions = [
     objectives: [
       objective('human_fireteam', 'Éliminer le poseur de pièges MacLeod'),
       objective('thermal_trapper', 'Neutraliser le tireur d\'observation Cole'),
-      objective('human_fireteam', 'Vaincre Ray Vance au sommet de la tour de guet'),
+      objective('jungle_scout', 'Vaincre Ray Vance au sommet de la tour de guet'),
     ],
     schedule: [
       wave(14, 'human_fireteam'),
       wave(42, 'thermal_trapper'),
-      wave(76, 'human_fireteam'),
+      wave(76, 'jungle_scout'),
     ],
   },
   {
@@ -3070,12 +3070,12 @@ const directiveDefinitions = [
     objectives: [
       objective('era_feudal_duelist', "Neutraliser l'Éclaireur Condor Rumi et ses javelots"),
       objective('era_viking_raider', "Désactiver le Guerrier Puma Huascar et sa massue"),
-      objective('era_feudal_duelist', "Terrasser le Général Atoc et son macuahuitl lourd"),
+      objective('jungle_trapper', "Terrasser le Général Atoc et son macuahuitl lourd"),
     ],
     schedule: [
       wave(15, 'era_feudal_duelist'),
       wave(45, 'era_viking_raider'),
-      wave(80, 'era_feudal_duelist'),
+      wave(80, 'jungle_trapper'),
     ],
   },
   {
@@ -3124,12 +3124,12 @@ const directiveDefinitions = [
     objectives: [
       objective('human_fireteam', "Neutraliser Sœur Judith et ses embuscades de couloir"),
       objective('jungle_trapper', "Éliminer Frère Gideon et ses tromblons lourds"),
-      objective('human_fireteam', "Exécuter le Père Malachi devant l'autel de la bête"),
+      objective('subway_armed_hunter', "Exécuter le Père Malachi devant l'autel de la bête"),
     ],
     schedule: [
       wave(15, 'human_fireteam'),
       wave(45, 'jungle_trapper'),
-      wave(80, 'human_fireteam'),
+      wave(80, 'subway_armed_hunter'),
     ],
   },
   {
@@ -3142,12 +3142,12 @@ const directiveDefinitions = [
     objectives: [
       objective('colonial_marine_smartgunner', "Neutraliser le Caporal-Chef Rios sur les passerelles"),
       objective('weyland_expedition_guard', "Désactiver le Sergent Artilleur Vance et son fusil lourd"),
-      objective('colonial_marine_smartgunner', "Terrasser le Capitaine Gabriel Herrera sur le pont d'envol"),
+      objective('stargazer_rifleman', "Terrasser le Capitaine Gabriel Herrera sur le pont d'envol"),
     ],
     schedule: [
       wave(15, 'colonial_marine_smartgunner'),
       wave(45, 'weyland_expedition_guard'),
-      wave(80, 'colonial_marine_smartgunner'),
+      wave(80, 'stargazer_rifleman'),
     ],
   },
   {
@@ -3160,12 +3160,12 @@ const directiveDefinitions = [
     objectives: [
       objective('gunnison_national_guard', "Neutraliser l'Officier Dawson derrière son bouclier"),
       objective('subway_armed_hunter', "Éliminer l'Officier Ray Stevens et ses tirs de précision"),
-      objective('gunnison_national_guard', "Désarmer le Sergent Chef Morales au centre des urgences"),
+      objective('human_fireteam', "Désarmer le Sergent Chef Morales au centre des urgences"),
     ],
     schedule: [
       wave(15, 'gunnison_national_guard'),
       wave(45, 'subway_armed_hunter'),
-      wave(80, 'gunnison_national_guard'),
+      wave(80, 'human_fireteam'),
     ],
   },
   {
@@ -3178,12 +3178,12 @@ const directiveDefinitions = [
     objectives: [
       objective('jungle_scout', "Éliminer le voltigeur Castillo en éclaireur de rivière"),
       objective('jungle_gunner', "Neutraliser le pisteur Da Silva et sa puissance d'appui"),
-      objective('jungle_scout', "Terrasser le sergent-chef Mendez armé de sa machette de combat"),
+      objective('jungle_trapper', "Terrasser le sergent-chef Mendez armé de sa machette de combat"),
     ],
     schedule: [
       wave(15, 'jungle_scout'),
       wave(45, 'jungle_gunner'),
-      wave(80, 'jungle_scout'),
+      wave(80, 'jungle_trapper'),
     ],
   },
   {
@@ -3195,13 +3195,13 @@ const directiveDefinitions = [
     rewardMultiplier: 2.9,
     objectives: [
       objective('subway_armed_hunter', "Neutraliser le trappeur Hank Vance embusqué derrière les grumes"),
-      objective('subway_armed_hunter', "Éliminer l'adjoint Cole Harper et son fusil de chasse"),
-      objective('subway_armed_hunter', "Désarmer l'adjoint principal Bob Mathis au hangar de sciage"),
+      objective('gunnison_national_guard', "Éliminer l'adjoint Cole Harper et son fusil de chasse"),
+      objective('thermal_trapper', "Désarmer l'adjoint principal Bob Mathis au hangar de sciage"),
     ],
     schedule: [
       wave(15, 'subway_armed_hunter'),
-      wave(45, 'subway_armed_hunter'),
-      wave(80, 'subway_armed_hunter'),
+      wave(45, 'gunnison_national_guard'),
+      wave(80, 'thermal_trapper'),
     ],
   },
   {
@@ -3213,13 +3213,13 @@ const directiveDefinitions = [
     rewardMultiplier: 3.05,
     objectives: [
       objective('stargazer_rifleman', "Éliminer l'opératrice Reyes prélevant les poches d'œufs"),
-      objective('stargazer_rifleman', "Neutraliser l'artificier Vance et ses bonbonnes napalm"),
-      objective('stargazer_rifleman', "Exécuter le capitaine Daniels et son lance-flammes lourd Charon"),
+      objective('colonial_marine_smartgunner', "Neutraliser l'artificier Vance et ses bonbonnes napalm"),
+      objective('owlf_cryo_commando', "Exécuter le capitaine Daniels et son lance-flammes lourd Charon"),
     ],
     schedule: [
       wave(15, 'stargazer_rifleman'),
-      wave(45, 'stargazer_rifleman'),
-      wave(80, 'stargazer_rifleman'),
+      wave(45, 'colonial_marine_smartgunner'),
+      wave(80, 'owlf_cryo_commando'),
     ],
   },
   {
@@ -3231,13 +3231,13 @@ const directiveDefinitions = [
     rewardMultiplier: 3.0,
     objectives: [
       objective('combat_synthetic', "Désactiver l'unité androïde chirurgicale M-03"),
-      objective('combat_synthetic', "Détruire l'unité androïde d'injection neurotoxique M-02"),
-      objective('combat_synthetic', "Vaincre le superviseur cyber-neural prototype Norbert-Proto"),
+      objective('weyland_field_synthetic', "Détruire l'unité androïde d'injection neurotoxique M-02"),
+      objective('clan_sentry_drone', "Vaincre le superviseur cyber-neural prototype Norbert-Proto"),
     ],
     schedule: [
       wave(15, 'combat_synthetic'),
-      wave(45, 'combat_synthetic'),
-      wave(80, 'combat_synthetic'),
+      wave(45, 'weyland_field_synthetic'),
+      wave(80, 'clan_sentry_drone'),
     ],
   },
   {
@@ -3250,12 +3250,12 @@ const directiveDefinitions = [
     objectives: [
       objective('colonial_marine_smartgunner', "Éliminer la sentinelle Sonam postée sur l'arête rocheuse"),
       objective('weyland_expedition_guard', "Neutraliser le guetteur télémétreur Khorlo dans la tempête"),
-      objective('colonial_marine_smartgunner', "Abattre le maître tireur capitaine Tsering Dorje"),
+      objective('era_feudal_duelist', "Abattre le maître tireur capitaine Tsering Dorje"),
     ],
     schedule: [
       wave(15, 'colonial_marine_smartgunner'),
       wave(45, 'weyland_expedition_guard'),
-      wave(80, 'colonial_marine_smartgunner'),
+      wave(80, 'era_feudal_duelist'),
     ],
   },
   {
@@ -3268,12 +3268,12 @@ const directiveDefinitions = [
     objectives: [
       objective('combat_synthetic', "Neutraliser l'opérateur Sinclair tentant de sceller les sas hermétiques"),
       objective('stargazer_net_trapper', "Neutraliser l'opérateur Keller et son lanceur de polymère"),
-      objective('combat_synthetic', "Éliminer le contremaître Ross au poste central de confinement"),
+      objective('owlf_cryo_commando', "Éliminer le contremaître Ross au poste central de confinement"),
     ],
     schedule: [
       wave(15, 'combat_synthetic'),
       wave(45, 'stargazer_net_trapper'),
-      wave(80, 'combat_synthetic'),
+      wave(80, 'owlf_cryo_commando'),
     ],
   },
   {
@@ -3286,12 +3286,12 @@ const directiveDefinitions = [
     objectives: [
       objective('jungle_trapper', "Neutraliser Marcel Babineaux tendant des pièges à mâchoires"),
       objective('jungle_scout', "Éliminer Remy Thibodeaux sur ses échasses de marais"),
-      objective('jungle_trapper', "Terrasser Jean-Luc Boudreaux armé de son fusil de calibre 10"),
+      objective('jungle_gunner', "Terrasser Jean-Luc Boudreaux armé de son fusil de calibre 10"),
     ],
     schedule: [
       wave(15, 'jungle_trapper'),
       wave(45, 'jungle_scout'),
-      wave(80, 'jungle_trapper'),
+      wave(80, 'jungle_gunner'),
     ],
   },
   {
@@ -3303,12 +3303,12 @@ const directiveDefinitions = [
     rewardMultiplier: 3.0,
     objectives: [
       objective('subway_armed_hunter', "Éliminer le tireur Elija Vance embusqué sur la corniche"),
-      objective('subway_armed_hunter', "Neutraliser le pisteur Svend Lindqvist sous le blizzard"),
+      objective('thermal_trapper', "Neutraliser le pisteur Svend Lindqvist sous le blizzard"),
       objective('grizzly_territorial', "Terrasser la menace territoriale colossale de la gorge"),
     ],
     schedule: [
       wave(15, 'subway_armed_hunter'),
-      wave(45, 'subway_armed_hunter'),
+      wave(45, 'thermal_trapper'),
       wave(80, 'grizzly_territorial'),
     ],
   },
@@ -3322,12 +3322,12 @@ const directiveDefinitions = [
     objectives: [
       objective('stargazer_rifleman', "Neutraliser le contremaître Graves armé de charges explosives"),
       objective('combat_synthetic', "Détruire le synthétique de forage lourd Otto-4"),
-      objective('stargazer_rifleman', "Éliminer le Dr Paul Quarry au centre du bunker de confinement"),
+      objective('weyland_field_synthetic', "Éliminer le Dr Paul Quarry au centre du bunker de confinement"),
     ],
     schedule: [
       wave(15, 'stargazer_rifleman'),
       wave(45, 'combat_synthetic'),
-      wave(80, 'stargazer_rifleman'),
+      wave(80, 'weyland_field_synthetic'),
     ],
   },
   {
@@ -3340,12 +3340,12 @@ const directiveDefinitions = [
     objectives: [
       objective('urban_cartel_enforcer', "Neutraliser la sentinelle Kane gardant le sas hermétique"),
       objective('combat_synthetic', "Désactiver l'officier de brèche Vogel et son tir de saturation"),
-      objective('urban_cartel_enforcer', "Exécuter le commandant de bord Holmes au pupitre de pressurisation"),
+      objective('weyland_expedition_guard', "Exécuter le commandant de bord Holmes au pupitre de pressurisation"),
     ],
     schedule: [
       wave(15, 'urban_cartel_enforcer'),
       wave(45, 'combat_synthetic'),
-      wave(80, 'urban_cartel_enforcer'),
+      wave(80, 'weyland_expedition_guard'),
     ],
   },
   {
@@ -3358,12 +3358,12 @@ const directiveDefinitions = [
     objectives: [
       objective('weyland_expedition_guard', "Éliminer la guetteuse Dara Vance sur la tour d'enceinte"),
       objective('colonial_marine_smartgunner', "Neutraliser le dresseur Josh Sterling et ses harpons barbelés"),
-      objective('colonial_marine_smartgunner', "Désarmer le contremaître Clayton McCrea au portail du ranch"),
+      objective('human_fireteam', "Désarmer le contremaître Clayton McCrea au portail du ranch"),
     ],
     schedule: [
       wave(15, 'weyland_expedition_guard'),
       wave(45, 'colonial_marine_smartgunner'),
-      wave(80, 'colonial_marine_smartgunner'),
+      wave(80, 'human_fireteam'),
     ],
   },
   {
@@ -3376,12 +3376,12 @@ const directiveDefinitions = [
     objectives: [
       objective('modified_predator_hound', "Abattre le pillard Drak et ses bêtes d'assaut lancées"),
       objective('stargazer_net_trapper', "Neutraliser le bourreau Vorok et son lanceur d'épines neurotoxiques"),
-      objective('modified_predator_hound', "Terrasser le seigneur de meute Kragh sur son trône de métal"),
+      objective('colonial_marine_smartgunner', "Terrasser le seigneur de meute Kragh sur son trône de métal"),
     ],
     schedule: [
       wave(15, 'modified_predator_hound'),
       wave(45, 'stargazer_net_trapper'),
-      wave(80, 'modified_predator_hound'),
+      wave(80, 'colonial_marine_smartgunner'),
     ],
   },
   {
@@ -3430,12 +3430,12 @@ const directiveDefinitions = [
     objectives: [
       objective('weyland_expedition_guard', "Désamorcer la purificatrice Elena et ses réservoirs d'ozone"),
       objective('combat_synthetic', "Démanteler l'unité synthétique Sigma-4 ignifugée"),
-      objective('weyland_expedition_guard', "Neutraliser le superviseur Vance au centre de tri"),
+      objective('weyland_field_synthetic', "Neutraliser le superviseur Vance au centre de tri"),
     ],
     schedule: [
       wave(15, 'weyland_expedition_guard'),
       wave(45, 'combat_synthetic'),
-      wave(80, 'weyland_expedition_guard'),
+      wave(80, 'weyland_field_synthetic'),
     ],
   },
   {
@@ -3448,12 +3448,12 @@ const directiveDefinitions = [
     objectives: [
       objective('colonial_marine_smartgunner', "Désarmer l'artificière Sonia et ses charges de dégivrage"),
       objective('subway_armed_hunter', "Neutraliser le foreur Petrenko et son pic pneumatique lourd"),
-      objective('colonial_marine_smartgunner', "Terrasser le contremaître Karpov au fond de la fosse de glace"),
+      objective('thermal_trapper', "Terrasser le contremaître Karpov au fond de la fosse de glace"),
     ],
     schedule: [
       wave(15, 'colonial_marine_smartgunner'),
       wave(45, 'subway_armed_hunter'),
-      wave(80, 'colonial_marine_smartgunner'),
+      wave(80, 'thermal_trapper'),
     ],
   },
   {
@@ -3466,12 +3466,12 @@ const directiveDefinitions = [
     objectives: [
       objective('jungle_trapper', "Neutraliser l'acolyte Huitzilin et le brasero sacré"),
       objective('urban_cartel_enforcer', "Vaincre le champion-jaguar Tlaloc sur les marches vertigineuses"),
-      objective('jungle_trapper', "Terrasser le grand prêtre Cuauhtemoc au sommet de la pyramide"),
+      objective('era_feudal_duelist', "Terrasser le grand prêtre Cuauhtemoc au sommet de la pyramide"),
     ],
     schedule: [
       wave(15, 'jungle_trapper'),
       wave(45, 'urban_cartel_enforcer'),
-      wave(80, 'jungle_trapper'),
+      wave(80, 'era_feudal_duelist'),
     ],
   },
   {
@@ -3484,12 +3484,12 @@ const directiveDefinitions = [
     objectives: [
       objective('stargazer_net_trapper', "Neutraliser le gardien Shok et ses grenades électrostatiques"),
       objective('modified_predator_hound', "Désarmer le maître d'armes Vhol et ses doubles dagues plasma"),
-      objective('stargazer_net_trapper', "Terrasser la sentinelle ancestrale Gorgor devant l'estrade des Anciens"),
+      objective('clan_sentry_drone', "Terrasser la sentinelle ancestrale Gorgor devant l'estrade des Anciens"),
     ],
     schedule: [
       wave(15, 'stargazer_net_trapper'),
       wave(45, 'modified_predator_hound'),
-      wave(80, 'stargazer_net_trapper'),
+      wave(80, 'clan_sentry_drone'),
     ],
   },
   {
@@ -3538,12 +3538,12 @@ const directiveDefinitions = [
     objectives: [
       objective('colonial_marine_smartgunner', "Désamorcer l'acolyte Judas et ses bombes de soufre"),
       objective('subway_armed_hunter', "Neutraliser le carrier Gideon et son ciseau pneumatique lourd"),
-      objective('colonial_marine_smartgunner', "Terrasser le prieur Malachi devant la cathédrale de résine"),
+      objective('weyland_expedition_guard', "Terrasser le prieur Malachi devant la cathédrale de résine"),
     ],
     schedule: [
       wave(15, 'colonial_marine_smartgunner'),
       wave(45, 'subway_armed_hunter'),
-      wave(80, 'colonial_marine_smartgunner'),
+      wave(80, 'weyland_expedition_guard'),
     ],
   },
   {
@@ -3556,12 +3556,12 @@ const directiveDefinitions = [
     objectives: [
       objective('weyland_expedition_guard', "Neutraliser l'exécuteur Reyes et ses grenades choc"),
       objective('combat_synthetic', "Démanteler l'unité synthétique Davis-09 autonome"),
-      objective('weyland_expedition_guard', "Abattre le commandant Tate sur la passerelle de sécurité"),
+      objective('stargazer_rifleman', "Abattre le commandant Tate sur la passerelle de sécurité"),
     ],
     schedule: [
       wave(15, 'weyland_expedition_guard'),
       wave(45, 'combat_synthetic'),
-      wave(80, 'weyland_expedition_guard'),
+      wave(80, 'stargazer_rifleman'),
     ],
   },
   {
@@ -3574,12 +3574,12 @@ const directiveDefinitions = [
     objectives: [
       objective('stargazer_net_trapper', "Neutraliser la plongeuse Yoko et ses balises sonar"),
       objective('modified_predator_hound', "Désarmer le harponneur Kruger et son dard à cavitation"),
-      objective('stargazer_net_trapper', "Terrasser le capitaine Finch près des fumerolles abyssales"),
+      objective('owlf_cryo_commando', "Terrasser le capitaine Finch près des fumerolles abyssales"),
     ],
     schedule: [
       wave(15, 'stargazer_net_trapper'),
       wave(45, 'modified_predator_hound'),
-      wave(80, 'stargazer_net_trapper'),
+      wave(80, 'owlf_cryo_commando'),
     ],
   },
   {
@@ -3592,14 +3592,230 @@ const directiveDefinitions = [
     objectives: [
       objective('stargazer_net_trapper', "Vaincre le héraut Kaail et ses émetteurs de glyphes"),
       objective('modified_predator_hound', "Désarmer le justicier Thwei et sa hallebarde de plasma doré"),
-      objective('stargazer_net_trapper', "Terrasser le grand arbitre Drakh au sommet du parvis"),
+      objective('clan_sentry_drone', "Terrasser le grand arbitre Drakh au sommet du parvis"),
     ],
     schedule: [
       wave(15, 'stargazer_net_trapper'),
       wave(45, 'modified_predator_hound'),
+      wave(80, 'clan_sentry_drone'),
+    ],
+  },
+  {
+    id: 'squad_pred_strange_roux_bayou_trappers',
+    title: "Louisiane 1916 — Trappeurs Cadiens du Bayou",
+    summary: "Neutraliser l'équipage de trappeurs cadiens et leurs canardières calibre 4 dans les eaux saumâtres.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'jungle',
+    rewardMultiplier: 3.1,
+    objectives: [
+      objective('jungle_trapper', "Désarmer le canonnier Baptiste et sa canardière à silex"),
+      objective('jungle_scout', "Abattre le pisteur Boudreaux embusqué dans les racines de cyprès"),
+      objective('jungle_gunner', "Terrasser le capitaine Jean Lafitte sur sa pirogue blindée"),
+    ],
+    schedule: [
+      wave(15, 'jungle_trapper'),
+      wave(45, 'jungle_scout'),
+      wave(80, 'jungle_gunner'),
+    ],
+  },
+  {
+    id: 'squad_pred_pellucidar_primal_warriors',
+    title: "Pellucidar — Chasseurs Primordiaux du Cœur Terrestre",
+    summary: "Vaincre la tribu de chasseurs géants de Pellucidar armés d'épieux d'obsidienne sous le soleil éternel.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'jungle',
+    rewardMultiplier: 3.2,
+    objectives: [
+      objective('era_viking_raider', "Éliminer le frondeur Dango et ses dards d'obsidienne"),
+      objective('era_feudal_duelist', "Neutraliser le pisteur Opar dans les fougères arborescentes"),
+      objective('jungle_trapper', "Vaincre le chef Korak et son plastron de dinosaure doré"),
+    ],
+    schedule: [
+      wave(15, 'era_viking_raider'),
+      wave(45, 'era_feudal_duelist'),
+      wave(80, 'jungle_trapper'),
+    ],
+  },
+  {
+    id: 'squad_alien_pig_livestock_handlers',
+    title: "Dos Muñoz — Sécurité Agro-Porcine & Confinement (1997)",
+    summary: "Contenir l'équipe d'abattage de Dos Muñoz maniant des pistolets pneumatiques à 120 bars.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'stargazer_blacksite',
+    rewardMultiplier: 3.1,
+    objectives: [
+      objective('weyland_field_synthetic', "Désactiver l'opérateur Ruiz et son pistolet d'abattage"),
+      objective('weyland_expedition_guard', "Neutraliser le Dr Gomez et son boîtier transpondeur sonore"),
+      objective('thermal_trapper', "Terrasser le contremaître Sanchez dans la baie de chargement"),
+    ],
+    schedule: [
+      wave(15, 'weyland_field_synthetic'),
+      wave(45, 'weyland_expedition_guard'),
+      wave(80, 'thermal_trapper'),
+    ],
+  },
+  {
+    id: 'squad_alien_dust_to_dust_evac_defenders',
+    title: "Tronn 2214 — Sentinelles d'Évacuation Maglev (Dust to Dust)",
+    summary: "Repousser les sentinelles de Tronn équipées de lance-fusées magnésium sur le convoi maglev.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'stargazer_blacksite',
+    rewardMultiplier: 3.2,
+    objectives: [
+      objective('human_fireteam', "Désarmer le soldat Hoyt sur la toiture du wagon maglev"),
+      objective('combat_synthetic', "Neutraliser le caporal Reyes et ses fusées éclairantes à 2200°C"),
+      objective('colonial_marine_smartgunner', "Vaincre le sergent MacCallum au terminus d'évacuation"),
+    ],
+    schedule: [
+      wave(15, 'human_fireteam'),
+      wave(45, 'combat_synthetic'),
+      wave(80, 'colonial_marine_smartgunner'),
+    ],
+  },
+  {
+    id: 'squad_avp_sand_trap_desert_patrol',
+    title: "Sahara 1942 — Patrouille Saharienne Long Range Desert Group",
+    summary: "Percer la ligne de défense fortifiée des Desert Rats britanniques et leurs mitrailleuses Vickers.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'jungle',
+    rewardMultiplier: 3.3,
+    objectives: [
+      objective('era_wartime_pilot', "Neutraliser le mitrailleur Davies et son poste Vickers .303"),
+      objective('gunnison_national_guard', "Éliminer le sergent Briggs embusqué derrière les sacs de sable"),
+      objective('jungle_gunner', "Terrasser le capitaine Sterling sur la tour crénelée du fortin"),
+    ],
+    schedule: [
+      wave(15, 'era_wartime_pilot'),
+      wave(45, 'gunnison_national_guard'),
+      wave(80, 'jungle_gunner'),
+    ],
+  },
+  {
+    id: 'squad_avp_chokehold_orbital_station_crew',
+    title: "Chokehold — Équipage de Confinement sous Microgravité (2012)",
+    summary: "Triompher des spécialistes de maintenance orbitale Weyland-Yutani manœuvrant au fusil grappin.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'stargazer_blacksite',
+    rewardMultiplier: 3.3,
+    objectives: [
+      objective('weyland_field_synthetic', "Désarmer le mécanicien O'Connor et sa valve de dépressurisation"),
+      objective('combat_synthetic', "Neutraliser l'ingénieure Tanaka et ses aimants de bottes magnétiques"),
+      objective('stargazer_net_trapper', "Terrasser le superviseur Chen dans le hub gyroscopique de la station"),
+    ],
+    schedule: [
+      wave(15, 'weyland_field_synthetic'),
+      wave(45, 'combat_synthetic'),
       wave(80, 'stargazer_net_trapper'),
     ],
-  }
+  },
+  {
+    id: 'squad_pred_hell_hot_water_loch_ness_crew',
+    title: "Fosse du Chili 1997 — Équipage Océanographique du Loch Ness",
+    summary: "Neutraliser les plongeurs abyssaux du Loch Ness et leurs lance-harpons hydropneumatiques 450 bars.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'bouvetoya_pyramid',
+    rewardMultiplier: 3.2,
+    objectives: [
+      objective('owlf_cryo_commando', "Désarmer le maître d'équipage Kerr au portique du bathyscaphe"),
+      objective('weyland_expedition_guard', "Neutraliser la plongeuse Elena Silva près du sonar actif"),
+      objective('jungle_gunner', "Terrasser le capitaine Maddox sur la passerelle battue par la houle"),
+    ],
+    schedule: [
+      wave(15, 'owlf_cryo_commando'),
+      wave(45, 'weyland_expedition_guard'),
+      wave(80, 'jungle_gunner'),
+    ],
+  },
+  {
+    id: 'squad_pred_invictus_arena_gladiators',
+    title: "Colisée Orbital Invictus — Champions Gladiateurs",
+    summary: "Triompher du trio de gladiateurs vétérans maniant des tridents énergétiques 40kV dans la fosse de basalte.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'yautja_prime',
+    rewardMultiplier: 3.4,
+    objectives: [
+      objective('era_feudal_duelist', "Vaincre la duelliste Kaela dans la fosse centrale"),
+      objective('stargazer_net_trapper', "Désarmer le gardien Throk devant les herses à bêtes"),
+      objective('era_viking_raider', "Terrasser le champion Vrax l'Invaincu sous les gradins du Conseil"),
+    ],
+    schedule: [
+      wave(15, 'era_feudal_duelist'),
+      wave(45, 'stargazer_net_trapper'),
+      wave(80, 'era_viking_raider'),
+    ],
+  },
+  {
+    id: 'squad_alien_charybdis_shanhai_upp_unit',
+    title: "Shānhǎi LV-351 — Commandos Spéciaux UPP de Charybdis",
+    summary: "Percer les lignes des commandos UPP équipés de carabines thermiques AK-50 dans la cité des Ingénieurs.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'hive_lv426',
+    rewardMultiplier: 3.3,
+    objectives: [
+      objective('thermal_trapper', "Neutraliser le spécialiste Reza près de la chambre des urnes"),
+      objective('colonial_marine_smartgunner', "Abattre le sergent Volkov dans la nef cyclopéenne"),
+      objective('stargazer_rifleman', "Terrasser la commandante Shams à l'avant-poste UPP"),
+    ],
+    schedule: [
+      wave(15, 'thermal_trapper'),
+      wave(45, 'colonial_marine_smartgunner'),
+      wave(80, 'stargazer_rifleman'),
+    ],
+  },
+  {
+    id: 'squad_alien_bloodlines_epsilon_security',
+    title: "Station Epsilon — Escouade de Confinement Bloodlines",
+    summary: "Affronter Gabriel Cruz et son détachement Weyland-Yutani au cœur des dômes hydroponiques.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'stargazer_blacksite',
+    rewardMultiplier: 3.2,
+    objectives: [
+      objective('weyland_expedition_guard', "Éliminer l'agent Iris dans les serres hydroponiques"),
+      objective('weyland_field_synthetic', "Désactiver le synthétique Bishop en soutien tactique"),
+      objective('human_fireteam', "Terrasser le chef Gabriel Cruz devant le bloc de confinement Alpha"),
+    ],
+    schedule: [
+      wave(15, 'weyland_expedition_guard'),
+      wave(45, 'weyland_field_synthetic'),
+      wave(80, 'human_fireteam'),
+    ],
+  },
+  {
+    id: 'squad_avp_hunters_planet_livermore_hunters',
+    title: "Hunter's Planet — Chasseurs Cyber-Safari de Livermore",
+    summary: "Démanteler le détachement cyber-augmenté de la réserve artificielle armé de fusils .500 Express.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'genna_deathworld',
+    rewardMultiplier: 3.3,
+    objectives: [
+      objective('jungle_scout', "Neutraliser la pisteuse cyber-augmentée Vera dans le ravin tropical"),
+      objective('subway_armed_hunter', "Abattre le tireur Vance sur son mirador géodésique"),
+      objective('combat_synthetic', "Terrasser le directeur de chasse Kane au pavillon Livermore"),
+    ],
+    schedule: [
+      wave(15, 'jungle_scout'),
+      wave(45, 'subway_armed_hunter'),
+      wave(80, 'combat_synthetic'),
+    ],
+  },
+  {
+    id: 'squad_avp_thicker_than_blood_cruiser_guard',
+    title: "Paquebot Shining Star — Garde de Crise (Thicker Than Blood)",
+    summary: "Briser la résistance des officiers de sécurité du Shining Star armés de découpeurs plasma de bord.",
+    category: 'squad_encounter',
+    recommendedBiomeId: 'stargazer_blacksite',
+    rewardMultiplier: 3.3,
+    objectives: [
+      objective('urban_cartel_enforcer', "Neutraliser le garde Torres sur les balcons des suites VIP"),
+      objective('weyland_field_synthetic', "Désarmer l'ingénieure Marisol aux cloisons coupe-feu"),
+      objective('gunnison_national_guard', "Terrasser l'officier en chef Keller dans le grand atrium doré"),
+    ],
+    schedule: [
+      wave(15, 'urban_cartel_enforcer'),
+      wave(45, 'weyland_field_synthetic'),
+      wave(80, 'gunnison_national_guard'),
+    ],
+  },
 ];
 
 export const HUNT_DIRECTIVES = Object.freeze(Object.fromEntries(

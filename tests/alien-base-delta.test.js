@@ -16,7 +16,7 @@ test('Changed record requires manual review and does not claim a dirty commit',(
  assert.equal(d.policy.noAutomaticDeletion,true);
 });
 test('Source hash uses current file bytes rather than historic constant',()=>{
- assert.equal(gitBlobShaForFile('src/data/RuntimeEquipment.js'),'bff5f67babadff56b56b7f22a810b148dea344ed');
+ assert.equal(gitBlobShaForFile('src/data/RuntimeEquipment.js'),'8a6a4fbb7fcb6ed9e6a2a3c7c20a73b9ae114baf');
  assert.throws(()=>gitBlobShaForFile('../package.json'),/Unsafe source path/);
 });
 

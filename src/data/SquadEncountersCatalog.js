@@ -175,7 +175,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 8,
     originMedia: 'Aliens (1986, James Cameron)',
-    biomeId: 'colony',
+    biomeId: 'hive_lv426',
     recommendedBiome: 'Complexe Atmosphérique de LV-426',
     description: 'La section de Marines Coloniaux envoyée enquêter sur la rupture de contact de la colonie minière Hadley\'s Hope.',
     tactics: 'Balayage au détecteur de mouvement M314, tir de saturation aux Smartguns M56 jumelés et couloirs de feu au lance-flammes M240.',
@@ -266,7 +266,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 7,
     originMedia: 'Alien (1979, Ridley Scott)',
-    biomeId: 'mothership',
+    biomeId: 'stargazer_blacksite',
     recommendedBiome: 'Couloirs Métalliques & Conduits de Vapeur',
     description: 'L\'équipage complet du remorqueur interstellaire Nostromo réveillé de cryo-sommeil, tentant d\'endiguer la menace du Big Chap.',
     tactics: 'Chasse aux conduits avec aiguillons électriques pour bétail, lance-flammes artisanaux et détecteur de détresse acoustique.',
@@ -350,7 +350,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 6,
     originMedia: 'Alien: Resurrection (1997, Jean-Pierre Jeunet)',
-    biomeId: 'colony',
+    biomeId: 'stargazer_blacksite',
     recommendedBiome: 'Station Orbitale USM Auriga',
     description: 'Les contrebandiers sans scrupules du Betty alliés au clone hybride Ripley 8 pour s\'enfuir de l\'USM Auriga submergée de Xénos.',
     tactics: 'Tir acrobatique aux pistolets Draco jumelés, armes lourdes de mercenaires et réflexes hybrides à sang acide.',
@@ -424,7 +424,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 5,
     originMedia: 'Alien: Isolation (2014, Creative Assembly)',
-    biomeId: 'mothership',
+    biomeId: 'stargazer_blacksite',
     recommendedBiome: 'Station Spatiale Sébastopol — Noyau Réacteur',
     description: 'Une unité de patrouille d\'androïdes Seegson déréglés appliquant les protocoles meurtriers de l\'IA Apollo, comprenant des unités Hazmat électrifiées.',
     tactics: 'Avancée lente et implacable en ligne, insensibilité totale aux tirs légers, étranglement bionique et décharges de 10 000 volts.',
@@ -554,7 +554,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 5,
     originMedia: 'Alien vs. Predator (2004, Paul W.S. Anderson)',
-    biomeId: 'colony',
+    biomeId: 'bouvetoya_pyramid',
     recommendedBiome: 'Station Baleinière de Bouvetøya & Pyramide Souterraine',
     description: 'L\'équipe scientifique et de mercenaires de Charles Bishop Weyland découvrant le terrain de chasse rituel des Yautja sous 700 mètres de glace.',
     tactics: 'Mitraillage aux fusils H&K G36, cartographie thermique satellite et guidage de terrain par Lex Woods.',
@@ -618,7 +618,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 5,
     originMedia: 'Aliens: Dark Descent (2023) / Aliens: Defiance',
-    biomeId: 'colony',
+    biomeId: 'stargazer_blacksite',
     recommendedBiome: 'Laboratoire Secret de Quarantaine Orbitale',
     description: 'Unité d\'intervention secrète envoyée pour neutraliser tout témoin et capturer des spécimens vivants pour les divisions d\'armes biologiques.',
     tactics: 'Grenades IEM anti-bio-masque, tirs de barrage aux munitions perforantes de tungstène et blindages composites absorbant le plasma.',
@@ -2193,7 +2193,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Predator: Cold War (Comics Dark Horse 1991)',
-    biomeId: 'antarctic',
+    biomeId: 'bouvetoya_pyramid',
     recommendedBiome: 'Toundra Glaciale Soviétique',
     description: 'Commandos soviétiques d\'élite survivant dans le blizzard de Sibérie face à un chasseur Yautja écrasé dans la toundra.',
     tactics: 'Tirs croisés lourds en tenaille, fusées éclairantes dans le blizzard et tirs de mortier de tranchée.',
@@ -2235,7 +2235,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Aliens: Dark Descent (Focus Home / Tindalos 2023)',
-    biomeId: 'space_hulk',
+    biomeId: 'stargazer_blacksite',
     recommendedBiome: 'Port Hills sous Blocus Cerberus',
     description: 'Escouade de Marines coloniaux sous blocus orbital Cerberus sur la planète Lethe, coordonnée par radio tactique.',
     tactics: 'Verrouillage de sas, tourelles sentinelles UA 571-C en couverture et tir de suppression continu.',
@@ -2256,7 +2256,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Aliens: Rogue (Comics Dark Horse 1993)',
-    biomeId: 'temple',
+    biomeId: 'hive_lv426',
     recommendedBiome: 'Station de Recherche Charon',
     description: 'Scientifiques fanatiques et gardes génétiques protégeant le King Alien géant synthétisé en laboratoire.',
     tactics: 'Nuages de gaz neurotoxique, barrières d\'énergie et lâcher de bêtes mutants en première ligne.',
@@ -2277,7 +2277,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Aliens vs. Predator (Comics Dark Horse 1990)',
-    biomeId: 'desert',
+    biomeId: 'ryushi_desert',
     recommendedBiome: 'Plaines Arides de Prosperity Wells',
     description: 'Pionniers de la colonie agricole de Ryushi guidés par Machiko Noguchi pour repousser la ruche xénomorphe.',
     tactics: 'Charges de bétail Rhynths pour disperser les lignes ennemies et tir de précision longue portée.',
@@ -3246,15 +3246,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     originMedia: 'Aliens vs. Predator: War (Dark Horse Comics 1995)',
     biomeId: 'ryushi_desert',
     recommendedBiomeLabel: 'Désert de Silicate de Ryushi (AVP: War 1995)',
+    weaponLoadout: ['npc_wep_machiko_bunda_wristblades_bow', 'npc_wep_big_mama_trophy_combistick_spear'],
     description: 'Cercle de compagnons d\'honneur Yautja et combattants d\'élite respectant la marque de clan gravée sur Machiko par Dachande.',
     tactics: 'Duels au Naginata, projections de shurikens cérémoniaux et attaques combinées coordonnées sous camouflage optique.',
     totalHonorReward: 6200,
     soloVariantId: 'prey_young_blood_initiate',
     members: [
-      { id: 'machiko_da_ishii_warrior', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Chasseresse Trans-Espèce Marquée', weapon: 'Naginata Yautja Cérémonial & Masque Optique de Dachande', weaponId: 'npc_wep_yautja_naginata_plasma', vitalityRatio: 1.3, hp: 700, armor: 70, trophy: 'Marque de Clan Gravée au Sang de Reine sur le Front' },
-      { id: 'top_knot_veteran_hunter', name: 'Vétéran du Clan de Top-Knot', role: 'Garde d\'Honneur Yautja', weapon: 'Combistick Télescopique & Plasmacaster d\'Épaule', weaponId: 'npc_wep_yautja_naginata_plasma', vitalityRatio: 1.2, hp: 650, armor: 75, trophy: 'Tresse Cérémoniale d\'Ancien du Clan de Top-Knot' },
-      { id: 'ryushi_blooded_young_blood', name: 'Jeune Sang Sanglant de Ryushi', role: 'Assaillant Agile', weapon: 'Doubles Lames de Poignet & Smart Disc', weaponId: 'npc_wep_yautja_naginata_plasma', vitalityRatio: 1.0, hp: 560, armor: 60, trophy: 'Disque Intelligent Gravé du Sceau de Ryushi' },
-      { id: 'bunda_rebel_tactician', name: 'Éclaireur Dissident de Bunda', role: 'Pisteur Embusqué', weapon: 'Fusil Harponneur & Filet de Câbles Invisibles', weaponId: 'npc_wep_yautja_naginata_plasma', vitalityRatio: 0.95, hp: 530, armor: 55, trophy: 'Gantelet Informatique reprogrammé pour la Rébellion' }
+      { id: 'machiko_da_ishii_warrior', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Chasseresse Trans-Espèce Marquée', weapon: 'Naginata Yautja Cérémonial & Masque Optique de Dachande', weaponId: 'npc_wep_machiko_bunda_wristblades_bow', vitalityRatio: 1.3, hp: 700, armor: 70, trophy: 'Marque de Clan Gravée au Sang de Reine sur le Front' },
+      { id: 'top_knot_veteran_hunter', name: 'Vétéran du Clan de Top-Knot', role: 'Garde d\'Honneur Yautja', weapon: 'Combistick Télescopique & Plasmacaster d\'Épaule', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', vitalityRatio: 1.2, hp: 650, armor: 75, trophy: 'Tresse Cérémoniale d\'Ancien du Clan de Top-Knot' },
+      { id: 'ryushi_blooded_young_blood', name: 'Jeune Sang Sanglant de Ryushi', role: 'Assaillant Agile', weapon: 'Doubles Lames de Poignet & Smart Disc', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', vitalityRatio: 1.0, hp: 560, armor: 60, trophy: 'Disque Intelligent Gravé du Sceau de Ryushi' },
+      { id: 'bunda_rebel_tactician', name: 'Éclaireur Dissident de Bunda', role: 'Pisteur Embusqué', weapon: 'Fusil Harponneur & Filet de Câbles Invisibles', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', vitalityRatio: 0.95, hp: 530, armor: 55, trophy: 'Gantelet Informatique reprogrammé pour la Rébellion' }
     ]
   },
   {
@@ -3410,7 +3411,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Predator: Big Game (Dark Horse Comics 1991)',
-    biomeId: 'desert',
+    biomeId: 'ryushi_desert',
     recommendedBiomeLabel: 'Désert de Corpse Creek (Big Game 1991)',
     primaryMapId: 'map_pred_corpse_creek_desert',
     weaponLoadout: ['wpn_nakai_desert_hunting_rifle'],
@@ -3458,7 +3459,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     scale: 'MOYEN',
     totalMembers: 4,
     originMedia: 'Alien: Romulus (20th Century Studios 2024)',
-    biomeId: 'space_hulk',
+    biomeId: 'stargazer_blacksite',
     recommendedBiomeLabel: 'Station Renaissance (Romulus 2024)',
     primaryMapId: 'map_alien_renaissance_romulus_module',
     weaponLoadout: ['wpn_romulus_f44aa_pulse_rifle'],
@@ -4836,7 +4837,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     "originMedia": "Predator: Strange Roux (1998)",
     "biomeId": "jungle",
     "recommendedBiomeLabel": "Marécages du Bayou Cajun (1998)",
-    "primaryMapId": "map_pred_african_savanna_safari_reserve",
+    "primaryMapId": "map_pred_louisiana_bayou_swamp",
     "weaponLoadout": [
       "wpn_louisiana_flintlock_double_shotgun"
     ],
@@ -5772,49 +5773,49 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     "scale": "MOYEN",
     "totalMembers": 3,
     "originMedia": "Predator: No Safari (1998)",
-    "biomeId": "jungle",
-    "recommendedBiomeLabel": "Savane Africaine & Baobabs (1998)",
-    "primaryMapId": "map_pred_louisiana_bayou_swamp",
+    "biomeId": "ryushi_desert",
+    "recommendedBiomeLabel": "Savane Africaine & Baobabs (No Safari 1998)",
+    "primaryMapId": "map_pred_african_savanna_safari_reserve",
     "weaponLoadout": [
       "wpn_no_safari_heavy_elephant_gun"
     ],
-    "description": "Pisteurs et braconniers cajuns nés dans les marécages de Louisiane usant de pièges à mâchoires et de fusils lourds pour traquer le monstre des marais.",
-    "tactics": "Navigation silencieuse en barque à fond plat, dispersion dans la mangrove moussue et tirs de barrage simultanés au calibre 10 lourd.",
+    "description": "Braconniers de gros gibier et mercenaires de safari opérant dans la savane est-africaine avec des fusils express .600 Nitro et des véhicules 4x4.",
+    "tactics": "Embuscades depuis les miradors d'acacias, tirs d'arrêt massifs au calibre .600 Nitro et encerclement motorisé autour des points d'eau.",
     "totalHonorReward": 7500,
     "soloVariantId": "prey_feral_predator_1719",
     "members": [
       {
         "id": "trapper_jean_roux",
-        "name": "Jean-Luc \"Gator\" Boudreaux",
-        "role": "Maître Trappeur de la Rivière Rouge",
-        "weapon": "Fusil Double Calibre 10 des Marais & Dague de Poing",
+        "name": "Commandant Hendrik Van Der Merwe",
+        "role": "Chef de Safari & Chasseur de Gros Gibier",
+        "weapon": "Fusil Express Double .600 Nitro & Couteau Bowie",
         "weaponId": "wpn_no_safari_heavy_elephant_gun",
         "vitalityRatio": 1.5,
-        "hp": 840,
-        "armor": 65,
-        "trophy": "Mâchoire d'Alligator Fossile Sculptée aux Runes Cajuns"
+        "hp": 860,
+        "armor": 70,
+        "trophy": "Crosse Gravée en Ivoire de Fusil Express .600 Nitro"
       },
       {
         "id": "tracker_remy_roux",
-        "name": "Remy Thibodeaux",
-        "role": "Guetteur d'Échasses & Pêcheur de Fosse",
-        "weapon": "Fusil Double Calibre 10 des Marais & Câbles Métalliques",
+        "name": "Pisteur Ndongo",
+        "role": "Éclaireur de Brousse & Maître des Pistes",
+        "weapon": "Carabine de Chasse Lourde .600 Nitro & Machette",
         "weaponId": "wpn_no_safari_heavy_elephant_gun",
         "vitalityRatio": 1.4,
         "hp": 780,
         "armor": 60,
-        "trophy": "Giberne en Cuir d'Alligator Maculée de Limon Épais"
+        "trophy": "Collier de Griffes de Lion & Jumelles de Campagne"
       },
       {
         "id": "scout_marcel_roux",
-        "name": "Marcel Babineaux",
-        "role": "Tireur d'Embuscade Fluvial",
-        "weapon": "Fusil Double Calibre 10 des Marais & Pièges Mâchoires",
-        "weaponId": "wpn_strange_roux_bayou_shotgun",
-        "vitalityRatio": 1.35,
-        "hp": 740,
-        "armor": 55,
-        "trophy": "Chapeau de Feutre Tressé Étoilé de Plumes de Héron Sanglantes"
+        "name": "Tireur Marcel Vance",
+        "role": "Observateur de Mirador & Artificier",
+        "weapon": "Fusil Express Double .600 Nitro à Lunette",
+        "weaponId": "wpn_no_safari_heavy_elephant_gun",
+        "vitalityRatio": 1.45,
+        "hp": 810,
+        "armor": 65,
+        "trophy": "Cartouchière en Cuir de Buffle Garnie d'Ogives Cuivre"
       }
     ]
   },
@@ -6752,6 +6753,667 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
               "trophy": "Gantelet Cérémoniel Ancestral Porteur des Décrets Royaux"
           }
       ]
+  }
+,
+  {
+    "id": "squad_pred_strange_roux_bayou_trappers",
+    "name": "Trappeurs Cadiens du Bayou — Louisiane 1916",
+    "universe": "PREDATOR",
+    "shortName": "Trappeurs du Bayou (3 Chasseurs)",
+    "category": "COLONIAL_MILITIA",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Predator: Strange Roux (1916)",
+    "biomeId": "jungle",
+    "recommendedBiomeLabel": "Bayous de Louisiane (1916)",
+    "primaryMapId": "map_pred_louisiana_cypress_bayou",
+    "weaponLoadout": [
+      "wpn_strange_roux_bayou_flintlock_punt_gun"
+    ],
+    "description": "Équipage de chasseurs cadiens vétérans du delta, experts des eaux saumâtres et maniant de lourdes canardières calibre 4.",
+    "tactics": "Tirs croisés d'artillerie légère depuis des pirogues dissimulées sous la mousse espagnole et harcèlement dans la boue.",
+    "totalHonorReward": 7800,
+    "soloVariantId": "prey_feral_predator_1719",
+    "members": [
+      {
+        "id": "cajun_jean_lafitte",
+        "name": "Capitaine Jean Lafitte",
+        "role": "Maître de Pirogue Vétéran",
+        "weapon": "Canardière Lourde de Bayou Calibre 4",
+        "weaponId": "wpn_strange_roux_bayou_flintlock_punt_gun",
+        "vitalityRatio": 1.5,
+        "hp": 860,
+        "armor": 65,
+        "trophy": "Mire en Cuivre de Canardière & Dent d'Alligator Gravée"
+      },
+      {
+        "id": "cajun_boudreaux",
+        "name": "Pisteur Boudreaux",
+        "role": "Traqueur des Eaux Profondes",
+        "weapon": "Canardière Calibre 4 & Machette Maraîchère",
+        "weaponId": "wpn_strange_roux_bayou_flintlock_punt_gun",
+        "vitalityRatio": 1.4,
+        "hp": 780,
+        "armor": 55,
+        "trophy": "Collier de Griffes de Castor & Gourde d'Alcool de Canne"
+      },
+      {
+        "id": "cajun_baptiste",
+        "name": "Canonnier Baptiste",
+        "role": "Artificier de Marais",
+        "weapon": "Canardière Lourde Calibre 4 à Silex",
+        "weaponId": "wpn_strange_roux_bayou_flintlock_punt_gun",
+        "vitalityRatio": 1.45,
+        "hp": 810,
+        "armor": 60,
+        "trophy": "Corne à Poudre Noire Pyrogravée de Motifs Vaudous"
+      }
+    ]
+  },
+  {
+    "id": "squad_pred_pellucidar_primal_warriors",
+    "name": "Chasseurs Primordiaux de Pellucidar — At the Earth's Core",
+    "universe": "PREDATOR",
+    "shortName": "Guerriers de Pellucidar (3 Chasseurs)",
+    "category": "TRIBAL_HUNTERS",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Tarzan vs. Predator: At the Earth's Core (1996)",
+    "biomeId": "jungle",
+    "recommendedBiomeLabel": "Jungle Préhistorique de Pellucidar (1996)",
+    "primaryMapId": "map_pred_pellucidar_prehistoric_jungle",
+    "weaponLoadout": [
+      "wpn_pellucidar_obsidian_spear_primitive"
+    ],
+    "description": "Guerriers colossaux du monde intérieur, aguerris par des générations de traques contre les théropodes et les bêtes géantes.",
+    "tactics": "Encerclement rapide au sprint, lancers d'épieux lourds en cloche et assauts circulaires coordonnés à l'obsidienne.",
+    "totalHonorReward": 7900,
+    "soloVariantId": "prey_young_blood_initiate",
+    "members": [
+      {
+        "id": "pellucidar_korak",
+        "name": "Chef Korak",
+        "role": "Seigneur de la Meute Primordiale",
+        "weapon": "Épieu Primordial d'Obsidienne & Bouclier d'Écailles",
+        "weaponId": "wpn_pellucidar_obsidian_spear_primitive",
+        "vitalityRatio": 1.55,
+        "hp": 920,
+        "armor": 70,
+        "trophy": "Plastron en Cuirassé de Pachycéphalosaure Doré"
+      },
+      {
+        "id": "pellucidar_opar",
+        "name": "Pisteur Opar",
+        "role": "Pisteur des Gouffres Basaltiques",
+        "weapon": "Épieu d'Obsidienne & Lame de Silex",
+        "weaponId": "wpn_pellucidar_obsidian_spear_primitive",
+        "vitalityRatio": 1.4,
+        "hp": 800,
+        "armor": 60,
+        "trophy": "Mâchoire Inférieure de Vélociraptor Fossilisée"
+      },
+      {
+        "id": "pellucidar_dango",
+        "name": "Frondeur Dango",
+        "role": "Traqueur de Ptérosaures",
+        "weapon": "Épieu d'Obsidienne & Fronde de Cuir Lourd",
+        "weaponId": "wpn_pellucidar_obsidian_spear_primitive",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 65,
+        "trophy": "Pointe d'Épieu d'Obsidienne Taillée dans le Feu Magmatique"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_pig_livestock_handlers",
+    "name": "Détachement Agro-Sécurité de Dos Muñoz — Mission Porcine (1997)",
+    "universe": "ALIEN",
+    "shortName": "Sécurité Dos Muñoz (3 Gardes)",
+    "category": "CORPORATE_SECURITY",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens: Pig (1997)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Usine d'Élevage de Dos Muñoz (1997)",
+    "primaryMapId": "map_alien_dos_munoz_livestock_facility",
+    "weaponLoadout": [
+      "wpn_pig_livestock_pneumatic_bolt_pistol"
+    ],
+    "description": "Équipe de contention agro-industrielle de Dos Muñoz, utilisant des pistolets d'abattage à 120 bars et des transpondeurs de bétail pour piéger les ruches.",
+    "tactics": "Utilisation d'appâts sonores pour orienter les créatures vers des goulots d'étranglement suivis de tirs pneumatiques perforants à bout portant.",
+    "totalHonorReward": 7600,
+    "soloVariantId": "prey_weyland_combat_android",
+    "members": [
+      {
+        "id": "handler_sanchez",
+        "name": "Contremaître Sanchez",
+        "role": "Chef des Opérations de Confinement",
+        "weapon": "Pistolet d'Abattage Pneumatique Lourd",
+        "weaponId": "wpn_pig_livestock_pneumatic_bolt_pistol",
+        "vitalityRatio": 1.5,
+        "hp": 870,
+        "armor": 70,
+        "trophy": "Manomètre de Pression 120 Bars Plaqué Chrome"
+      },
+      {
+        "id": "veterinarian_gomez",
+        "name": "Dr Gomez",
+        "role": "Vétérinaire en Chef & Spécialiste Leurre",
+        "weapon": "Pistolet d'Abattage Pneumatique & Émetteur Ultrasons",
+        "weaponId": "wpn_pig_livestock_pneumatic_bolt_pistol",
+        "vitalityRatio": 1.35,
+        "hp": 760,
+        "armor": 55,
+        "trophy": "Boîtier de Transpondeur de Bétail avec Fréquence Sonique"
+      },
+      {
+        "id": "operator_ruiz",
+        "name": "Opérateur Ruiz",
+        "role": "Mécanicien des Rampes Hydrauliques",
+        "weapon": "Pistolet d'Abattage Pneumatique & Clé à Chocs",
+        "weaponId": "wpn_pig_livestock_pneumatic_bolt_pistol",
+        "vitalityRatio": 1.45,
+        "hp": 820,
+        "armor": 65,
+        "trophy": "Cheville d'Acier Cémenté Perforée d'Acide Xénomorphe"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_dust_to_dust_evac_defenders",
+    "name": "Garde d'Évacuation Maglev de Tronn — Dust to Dust (2214)",
+    "universe": "ALIEN",
+    "shortName": "Défenseurs de Tronn (3 Soldats)",
+    "category": "USCM_TACTICAL_SQUAD",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens: Dust to Dust (2018)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Tunnel Maglev de Tronn (2214)",
+    "primaryMapId": "map_alien_tronn_maglev_transit_tunnel",
+    "weaponLoadout": [
+      "wpn_dust_to_dust_emergency_flare_blaster"
+    ],
+    "description": "Sentinelles coloniales défendant les rames monorail maglev contre les Runners, armées de lance-fusées magnésium aveuglantes et de munitions incendiaires.",
+    "tactics": "Éclairage stroboscopique des coursives pour aveugler les xénomorphes et tirs de barrage incendiaires pour bloquer les toits de wagons.",
+    "totalHonorReward": 7800,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "sgt_maccallum",
+        "name": "Sergent MacCallum",
+        "role": "Commandant du Dernier Convoi",
+        "weapon": "Lance-Fusées Industriel & Fusil d'Appui",
+        "weaponId": "wpn_dust_to_dust_emergency_flare_blaster",
+        "vitalityRatio": 1.55,
+        "hp": 900,
+        "armor": 75,
+        "trophy": "Plaque d'Identité Militaire Rétro-Éclairée de Tronn"
+      },
+      {
+        "id": "cpl_reyes",
+        "name": "Caporal Reyes",
+        "role": "Artificier Pyrotechnique",
+        "weapon": "Lance-Fusées Magnésium & Grenades Éclairantes",
+        "weaponId": "wpn_dust_to_dust_emergency_flare_blaster",
+        "vitalityRatio": 1.4,
+        "hp": 810,
+        "armor": 65,
+        "trophy": "Douille Calibre 40mm Consumée au Magnésium Pur"
+      },
+      {
+        "id": "pvt_hoyt",
+        "name": "Soldat Hoyt",
+        "role": "Guetteur de Toiture Maglev",
+        "weapon": "Lance-Fusées Industriel & Mousqueton de Sécurité",
+        "weaponId": "wpn_dust_to_dust_emergency_flare_blaster",
+        "vitalityRatio": 1.45,
+        "hp": 830,
+        "armor": 65,
+        "trophy": "Harnais de Sécurité Déchiré par des Griffes de Runner"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_sand_trap_desert_patrol",
+    "name": "Patrouille Saharienne Long Range Desert Group — Sand Trap (1942)",
+    "universe": "AVP",
+    "shortName": "Desert Rats du Sahara (3 Soldats)",
+    "category": "PARAMILITARY_INSURGENTS",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens vs. Predator: Sand Trap (1942)",
+    "biomeId": "jungle",
+    "recommendedBiomeLabel": "Fortin Saharien sous Tempête (1942)",
+    "primaryMapId": "map_avp_sahara_dune_sea_outpost",
+    "weaponLoadout": [
+      "wpn_sand_trap_desert_vickers_carbine"
+    ],
+    "description": "Vétérans endurcis du LRDG britannique maniant des mitrailleuses Vickers refroidies par eau, combattant simultanément les troupes de l'Axe, les xénomorphes et un traqueur Yautja.",
+    "tactics": "Tirs de saturation à cadence élevée protégés par des murets de sacs de sable et réorientation tactique face aux tourbillons de silice.",
+    "totalHonorReward": 8000,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "cpt_sterling_desert",
+        "name": "Capitaine Sterling",
+        "role": "Commandant de Patrouille LRDG",
+        "weapon": "Mitrailleuse Légère Vickers .303 Saharienne",
+        "weaponId": "wpn_sand_trap_desert_vickers_carbine",
+        "vitalityRatio": 1.55,
+        "hp": 910,
+        "armor": 75,
+        "trophy": "Boussole Solaire de Navigation Saharienne Gravée LRDG"
+      },
+      {
+        "id": "sgt_briggs",
+        "name": "Sergent Briggs",
+        "role": "Pisteur des Dunes Libyennes",
+        "weapon": "Vickers .303 & Baïonnette Enfield",
+        "weaponId": "wpn_sand_trap_desert_vickers_carbine",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 70,
+        "trophy": "Lunettes Anti-Poussière de Tankiste au Verre Ébréché"
+      },
+      {
+        "id": "gunner_davies",
+        "name": "Mitrailleur Davies",
+        "role": "Servant de Pièce Vickers",
+        "weapon": "Mitrailleuse Vickers .303 Refroidie par Eau",
+        "weaponId": "wpn_sand_trap_desert_vickers_carbine",
+        "vitalityRatio": 1.4,
+        "hp": 820,
+        "armor": 65,
+        "trophy": "Bouchon en Laiton de Manchon de Condensation Vickers"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_chokehold_orbital_station_crew",
+    "name": "Équipage d'Intervention Gravité Zéro — Station Chokehold (2012)",
+    "universe": "AVP",
+    "shortName": "Équipage Gravité Zéro (3 Spécialistes)",
+    "category": "CORPORATE_SECURITY",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens vs. Predator: Chokehold (2012)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Anneau d'Amarrage en Microgravité (Chokehold)",
+    "primaryMapId": "map_avp_chokehold_zero_g_docking_ring",
+    "weaponLoadout": [
+      "wpn_chokehold_zero_g_pneumatic_grapple_gun"
+    ],
+    "description": "Spécialistes de maintenance et de sécurité orbitale Weyland-Yutani manœuvrant en apesanteur avec des fusils grappins pneumatiques et des bottes magnétiques.",
+    "tactics": "Traction pneumatique à grande vitesse pour désaxer les ennemis en chute libre et tirs électrostatiques de perturbation inertielle.",
+    "totalHonorReward": 8200,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "sup_chen_zero_g",
+        "name": "Superviseur Chen",
+        "role": "Officier de Confinement Orbital",
+        "weapon": "Fusil Grappin Pneumatique sous Vide & Taser",
+        "weaponId": "wpn_chokehold_zero_g_pneumatic_grapple_gun",
+        "vitalityRatio": 1.55,
+        "hp": 920,
+        "armor": 80,
+        "trophy": "Girocompas Inertiel de Combinaison Orbitale Scellée"
+      },
+      {
+        "id": "eng_tanaka",
+        "name": "Ingénieure Tanaka",
+        "role": "Spécialiste Magnéto-Inertielle",
+        "weapon": "Fusil Grappin & Chalumeau Plasma Sous Vide",
+        "weaponId": "wpn_chokehold_zero_g_pneumatic_grapple_gun",
+        "vitalityRatio": 1.45,
+        "hp": 850,
+        "armor": 75,
+        "trophy": "Aimant Supraconducteur de Botte Magnétique Weyland"
+      },
+      {
+        "id": "mech_oconnor",
+        "name": "Mécanicien O'Connor",
+        "role": "Technicien de Baie d'Évacuation",
+        "weapon": "Fusil Grappin Pneumatique & Clé d'Amarrage",
+        "weaponId": "wpn_chokehold_zero_g_pneumatic_grapple_gun",
+        "vitalityRatio": 1.4,
+        "hp": 810,
+        "armor": 70,
+        "trophy": "Valve de Dépressurisation d'Urgence en Titane Érodé"
+      }
+    ]
+  },
+  {
+    "id": "squad_pred_hell_hot_water_loch_ness_crew",
+    "name": "Équipage Océanographique du Loch Ness — Hell & Hot Water (1997)",
+    "universe": "PREDATOR",
+    "shortName": "Équipage Loch Ness (3 Marins)",
+    "category": "SCIENTIFIC_EXPEDITION",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Predator: Hell & Hot Water (1997)",
+    "biomeId": "bouvetoya_pyramid",
+    "recommendedBiomeLabel": "Fosse du Chili — Navire Loch Ness (1997)",
+    "primaryMapId": "map_pred_chile_abyssal_loch_ness_1997",
+    "weaponLoadout": [
+      "wpn_hell_hot_water_bathysphere_harpoon"
+    ],
+    "description": "Plongeurs des grandes profondeurs et marins aguerris du navire Loch Ness maniant des lance-harpons hydropneumatiques 450 bars.",
+    "tactics": "Défense coordonnée autour du portique de bathyscaphe, balayage sonar actif et tirs d’arrêt au harpon titane.",
+    "totalHonorReward": 8100,
+    "soloVariantId": "prey_feral_predator_1719",
+    "members": [
+      {
+        "id": "capt_maddox_lochness",
+        "name": "Capitaine Maddox",
+        "role": "Commandant du Loch Ness",
+        "weapon": "Lance-Harpon Hydropneumatique Abyssal & Fusil de Pont",
+        "weaponId": "wpn_hell_hot_water_bathysphere_harpoon",
+        "vitalityRatio": 1.5,
+        "hp": 880,
+        "armor": 70,
+        "trophy": "Compas Marin en Laiton Gravé du Loch Ness"
+      },
+      {
+        "id": "diver_silva",
+        "name": "Plongeuse Elena Silva",
+        "role": "Pilote de Bathyscaphe & Océanographe",
+        "weapon": "Lance-Harpon Titane 22mm",
+        "weaponId": "wpn_hell_hot_water_bathysphere_harpoon",
+        "vitalityRatio": 1.4,
+        "hp": 810,
+        "armor": 65,
+        "trophy": "Manomètre Abyssal 600 Bars Fissuré par Griffes"
+      },
+      {
+        "id": "bosun_kerr",
+        "name": "Maître d’Équipage Kerr",
+        "role": "Opérateur de Treuil & Artilleur Harpon",
+        "weapon": "Lance-Harpon Hydropneumatique Lourd",
+        "weaponId": "wpn_hell_hot_water_bathysphere_harpoon",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 65,
+        "trophy": "Pointe de Harpon Titane Maculée de Sang Fluorescent"
+      }
+    ]
+  },
+  {
+    "id": "squad_pred_invictus_arena_gladiators",
+    "name": "Champions Gladiateurs du Colisée Orbital — Invictus",
+    "universe": "PREDATOR",
+    "shortName": "Gladiateurs Invictus (3 Champions)",
+    "category": "HONOR_CLAN",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Predator: Invictus",
+    "biomeId": "yautja_prime",
+    "recommendedBiomeLabel": "Colisée Orbital Invictus",
+    "primaryMapId": "map_pred_invictus_orbital_colosseum",
+    "weaponLoadout": [
+      "wpn_invictus_arena_shock_trident"
+    ],
+    "description": "Trio de vétérans survivants de la fosse Invictus, rompus aux duels rituels au trident énergétique et aux parades coordonnées.",
+    "tactics": "Formation triangulaire d’arène, verrouillage électrique à distance d’allonge et frappes circulaires synchronisées.",
+    "totalHonorReward": 8600,
+    "soloVariantId": "prey_young_blood_initiate",
+    "members": [
+      {
+        "id": "champion_vrax",
+        "name": "Champion Vrax l’Invaincu",
+        "role": "Maître d’Armes du Colisée",
+        "weapon": "Trident Énergétique 40kV & Bouclier d’Alliage",
+        "weaponId": "wpn_invictus_arena_shock_trident",
+        "vitalityRatio": 1.6,
+        "hp": 960,
+        "armor": 90,
+        "trophy": "Couronne de Basalte des Dix Victoires Invictus"
+      },
+      {
+        "id": "duelist_kaela",
+        "name": "Duelliste Kaela",
+        "role": "Spécialiste d’Esquive & Contre-Estoc",
+        "weapon": "Trident Énergétique Léger",
+        "weaponId": "wpn_invictus_arena_shock_trident",
+        "vitalityRatio": 1.5,
+        "hp": 890,
+        "armor": 80,
+        "trophy": "Épaulière Gravée de Glyphes d’Arène"
+      },
+      {
+        "id": "warden_throk",
+        "name": "Gardien Throk",
+        "role": "Dompteur des Fosses à Bêtes",
+        "weapon": "Trident Énergétique de Maîtrise",
+        "weaponId": "wpn_invictus_arena_shock_trident",
+        "vitalityRatio": 1.55,
+        "hp": 920,
+        "armor": 85,
+        "trophy": "Chaîne d’Alliage Stellaire de la Grande Herse"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_charybdis_shanhai_upp_unit",
+    "name": "Commandos Spéciaux UPP de Shānhǎi — Into Charybdis (2021)",
+    "universe": "ALIEN",
+    "shortName": "Commandos UPP Shānhǎi (3 Soldats)",
+    "category": "USCM_TACTICAL_SQUAD",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Alien: Into Charybdis (2021)",
+    "biomeId": "hive_lv426",
+    "recommendedBiomeLabel": "Cité Souterraine Charybdis — Shānhǎi LV-351 (2021)",
+    "primaryMapId": "map_alien_shanhai_charybdis_citadel_2021",
+    "weaponLoadout": [
+      "wpn_charybdis_upp_plasma_carbine_ak50"
+    ],
+    "description": "Détachement d’intervention secrète de l’Union des Peuples Progressistes déployé dans les ruines des Ingénieurs sous Shānhǎi.",
+    "tactics": "Avance disciplinée en binômes, couverture thermique anti-chitine à l’AK-50 et sécurisation des sas de confinement.",
+    "totalHonorReward": 8200,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "cmdr_shams_upp",
+        "name": "Commandante Shams",
+        "role": "Chef d’Unité Spéciale UPP",
+        "weapon": "Carabine UPP AK-50 Thermique & Scanner Bio",
+        "weaponId": "wpn_charybdis_upp_plasma_carbine_ak50",
+        "vitalityRatio": 1.55,
+        "hp": 910,
+        "armor": 80,
+        "trophy": "Insigne Étoile Rouge UPP de Shānhǎi LV-351"
+      },
+      {
+        "id": "sgt_volkov_upp",
+        "name": "Sergent Volkov",
+        "role": "Tireur d’Appui Anti-Ruche",
+        "weapon": "Carabine AK-50 à Chargeur Tambour",
+        "weaponId": "wpn_charybdis_upp_plasma_carbine_ak50",
+        "vitalityRatio": 1.45,
+        "hp": 850,
+        "armor": 75,
+        "trophy": "Viseur Thermique UPP Calibré Charybdis"
+      },
+      {
+        "id": "tech_reza_upp",
+        "name": "Spécialiste Reza",
+        "role": "Sapeur de Confinement Ingénieur",
+        "weapon": "Carabine AK-50 & Charges de Scellement",
+        "weaponId": "wpn_charybdis_upp_plasma_carbine_ak50",
+        "vitalityRatio": 1.4,
+        "hp": 820,
+        "armor": 70,
+        "trophy": "Fragment d’Urne Scellée des Ingénieurs de LV-351"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_bloodlines_epsilon_security",
+    "name": "Escouade de Sécurité de la Station Epsilon — Bloodlines (2021)",
+    "universe": "ALIEN",
+    "shortName": "Sécurité Epsilon (3 Agents)",
+    "category": "CORPORATE_SECURITY",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Alien: Bloodlines (2021)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Station Orbitale Epsilon (Bloodlines 2021)",
+    "primaryMapId": "map_alien_epsilon_station_bloodlines_2021",
+    "weaponLoadout": [
+      "wpn_bloodlines_epsilon_security_pulse_smg"
+    ],
+    "description": "Vétérans de la sécurité Weyland-Yutani menés par Gabriel Cruz dans les dômes hydroponiques infestés par le spécimen Alpha.",
+    "tactics": "Tirs saturants à 950 cpm en milieu clos, fermeture des sas de quarantaine et coordination avec le synthétique Bishop.",
+    "totalHonorReward": 8100,
+    "soloVariantId": "prey_weyland_combat_android",
+    "members": [
+      {
+        "id": "chief_gabriel_cruz",
+        "name": "Chef Gabriel Cruz",
+        "role": "Ancien Directeur de Sécurité Epsilon",
+        "weapon": "Pistolet-Mitrailleur M39-E & Fusil de Secours",
+        "weaponId": "wpn_bloodlines_epsilon_security_pulse_smg",
+        "vitalityRatio": 1.55,
+        "hp": 920,
+        "armor": 75,
+        "trophy": "Badge Magnétique d’Accès Niveau 5 de la Station Epsilon"
+      },
+      {
+        "id": "synth_bishop_epsilon",
+        "name": "Synthétique Bishop (Modèle Epsilon)",
+        "role": "Support Tactique & Médical",
+        "weapon": "Pistolet-Mitrailleur M39-E Stabilisé",
+        "weaponId": "wpn_bloodlines_epsilon_security_pulse_smg",
+        "vitalityRatio": 1.5,
+        "hp": 890,
+        "armor": 80,
+        "trophy": "Module Mémoire Optique Intact d’Epsilon"
+      },
+      {
+        "id": "guard_iris_epsilon",
+        "name": "Agent Iris",
+        "role": "Sentinelle des Serres Hydroponiques",
+        "weapon": "Pistolet-Mitrailleur M39-E à Lampe UV",
+        "weaponId": "wpn_bloodlines_epsilon_security_pulse_smg",
+        "vitalityRatio": 1.4,
+        "hp": 810,
+        "armor": 65,
+        "trophy": "Casque Tactique Weyland-Yutani Lacéré par l’Alpha"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_hunters_planet_livermore_hunters",
+    "name": "Chasseurs Cyber-Safari de Livermore — Hunter's Planet (1994)",
+    "universe": "AVP",
+    "shortName": "Chasseurs Livermore (3 Tireurs)",
+    "category": "PARAMILITARY_INSURGENTS",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens vs. Predator: Hunter's Planet (1994)",
+    "biomeId": "genna_deathworld",
+    "recommendedBiomeLabel": "Dômes de Safari — Hunter's Planet (1994)",
+    "primaryMapId": "map_avp_hunters_planet_safari_dome_1994",
+    "weaponLoadout": [
+      "wpn_hunters_planet_livermore_nitro_rifle"
+    ],
+    "description": "Mercenaires cyber-augmentés et gardes-chasse de la réserve privée Livermore, armés de fusils express .500 assistés par télémétrie.",
+    "tactics": "Traque guidée par les balises du dôme géodésique, tirs de précision à longue portée et appâts de gibier génétique.",
+    "totalHonorReward": 8400,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "warden_kane_livermore",
+        "name": "Directeur de Chasse Kane",
+        "role": "Maître de la Réserve Livermore",
+        "weapon": "Fusil Cyber-Safari .500 Express & Optique Laser",
+        "weaponId": "wpn_hunters_planet_livermore_nitro_rifle",
+        "vitalityRatio": 1.55,
+        "hp": 930,
+        "armor": 80,
+        "trophy": "Monocle Télémétrique Cybernétique de Livermore"
+      },
+      {
+        "id": "tracker_vera_livermore",
+        "name": "Pisteur Vera",
+        "role": "Éclaireuse Cyber-Augmentée",
+        "weapon": "Fusil .500 Express Léger",
+        "weaponId": "wpn_hunters_planet_livermore_nitro_rifle",
+        "vitalityRatio": 1.45,
+        "hp": 860,
+        "armor": 75,
+        "trophy": "Balise de Contrôle des Cages de la Réserve"
+      },
+      {
+        "id": "sniper_vance_livermore",
+        "name": "Tireur Vance",
+        "role": "Sentinelle de Mirador Géodésique",
+        "weapon": "Fusil Cyber-Safari .500 Express Long",
+        "weaponId": "wpn_hunters_planet_livermore_nitro_rifle",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 70,
+        "trophy": "Douille Gravée .500 Nitro de Trophée Royal"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_thicker_than_blood_cruiser_guard",
+    "name": "Garde d’Intervention du Paquebot Shining Star — Thicker Than Blood (2019)",
+    "universe": "AVP",
+    "shortName": "Garde Shining Star (3 Officiers)",
+    "category": "CORPORATE_SECURITY",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens vs. Predator: Thicker Than Blood (2019)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Paquebot Spatial Shining Star (2019)",
+    "primaryMapId": "map_avp_shining_star_luxury_liner_2019",
+    "weaponLoadout": [
+      "wpn_thicker_than_blood_cruiser_plasma_cutter"
+    ],
+    "description": "Officiers de sécurité de croisière et ingénieurs de crise retranchés dans le grand atrium du Shining Star avec des découpeurs plasma de bord.",
+    "tactics": "Verrouillage des cloisons coupe-feu, embuscades en balcon sur l’atrium et tirs tranchants au découpeur plasma 3200°C.",
+    "totalHonorReward": 8300,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "chief_officer_keller",
+        "name": "Officier en Chef Keller",
+        "role": "Commandant de Sécurité du Shining Star",
+        "weapon": "Découpeur Plasma de Bord 3200°C & Pistolet",
+        "weaponId": "wpn_thicker_than_blood_cruiser_plasma_cutter",
+        "vitalityRatio": 1.55,
+        "hp": 910,
+        "armor": 75,
+        "trophy": "Galon Doré d’Officier du Paquebot Shining Star"
+      },
+      {
+        "id": "eng_marisol_cruiser",
+        "name": "Ingénieure Marisol",
+        "role": "Spécialiste Cloisons & Confinement",
+        "weapon": "Découpeur Industriel à Arc Plasma",
+        "weaponId": "wpn_thicker_than_blood_cruiser_plasma_cutter",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 70,
+        "trophy": "Cellule de Confinement Plasma Surchargée"
+      },
+      {
+        "id": "guard_torres_cruiser",
+        "name": "Garde Torres",
+        "role": "Escorte des Suites VIP",
+        "weapon": "Découpeur Plasma & Bouclier Anti-Émeute",
+        "weaponId": "wpn_thicker_than_blood_cruiser_plasma_cutter",
+        "vitalityRatio": 1.4,
+        "hp": 820,
+        "armor": 70,
+        "trophy": "Clé Magnétique des Navettes de Sauvetage VIP"
+      }
+    ]
   }
 ]);
 

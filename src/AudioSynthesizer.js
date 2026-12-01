@@ -38542,6 +38542,252 @@ class AudioSynthesizer {
     return descriptor;
   }
 
+  playBayouPuntGunBlast() {
+    const descriptor = {
+      event: 'bayou_punt_gun_blast',
+      synthesis: 'heavy_black_powder_boom_and_swamp_rumble',
+      powderBoomHz: 48,
+      leadSpreadHissHz: 380,
+      durationSeconds: 0.55,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const boomOsc = this.ctx.createOscillator();
+    const boomGain = this.ctx.createGain();
+    boomOsc.type = 'sawtooth';
+    boomOsc.frequency.setValueAtTime(descriptor.powderBoomHz, now);
+    boomOsc.frequency.exponentialRampToValueAtTime(18, now + 0.52);
+
+    boomGain.gain.setValueAtTime(0.85, now);
+    boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
+    boomOsc.connect(boomGain);
+    boomGain.connect(this.ctx.destination);
+    boomOsc.start(now);
+    boomOsc.stop(now + 0.55);
+
+    const hissOsc = this.ctx.createOscillator();
+    const hissGain = this.ctx.createGain();
+    hissOsc.type = 'triangle';
+    hissOsc.frequency.setValueAtTime(descriptor.leadSpreadHissHz, now + 0.05);
+    hissOsc.frequency.linearRampToValueAtTime(95, now + 0.45);
+
+    hissGain.gain.setValueAtTime(0.4, now + 0.05);
+    hissGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+    hissOsc.connect(hissGain);
+    hissGain.connect(this.ctx.destination);
+    hissOsc.start(now + 0.05);
+    hissOsc.stop(now + 0.48);
+
+    return descriptor;
+  }
+
+  playPneumaticBoltPistolThud() {
+    const descriptor = {
+      event: 'pneumatic_bolt_pistol_thud',
+      synthesis: 'high_pressure_pneumatic_slam_and_recoil_click',
+      slamHz: 195,
+      clickHz: 1250,
+      durationSeconds: 0.22,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const slamOsc = this.ctx.createOscillator();
+    const slamGain = this.ctx.createGain();
+    slamOsc.type = 'square';
+    slamOsc.frequency.setValueAtTime(descriptor.slamHz, now);
+    slamOsc.frequency.exponentialRampToValueAtTime(45, now + 0.18);
+
+    slamGain.gain.setValueAtTime(0.75, now);
+    slamGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+    slamOsc.connect(slamGain);
+    slamGain.connect(this.ctx.destination);
+    slamOsc.start(now);
+    slamOsc.stop(now + 0.2);
+
+    const clickOsc = this.ctx.createOscillator();
+    const clickGain = this.ctx.createGain();
+    clickOsc.type = 'sine';
+    clickOsc.frequency.setValueAtTime(descriptor.clickHz, now + 0.08);
+    clickOsc.frequency.linearRampToValueAtTime(650, now + 0.21);
+
+    clickGain.gain.setValueAtTime(0.35, now + 0.08);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+    clickOsc.connect(clickGain);
+    clickGain.connect(this.ctx.destination);
+    clickOsc.start(now + 0.08);
+    clickOsc.stop(now + 0.22);
+
+    return descriptor;
+  }
+
+  playMagnesiumEmergencyFlareHiss() {
+    const descriptor = {
+      event: 'magnesium_emergency_flare_hiss',
+      synthesis: 'pyrotechnic_ignition_pop_and_searing_flare_crackle',
+      ignitionPopHz: 320,
+      flareHissHz: 1450,
+      durationSeconds: 0.48,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const popOsc = this.ctx.createOscillator();
+    const popGain = this.ctx.createGain();
+    popOsc.type = 'sawtooth';
+    popOsc.frequency.setValueAtTime(descriptor.ignitionPopHz, now);
+    popOsc.frequency.exponentialRampToValueAtTime(75, now + 0.15);
+
+    popGain.gain.setValueAtTime(0.65, now);
+    popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+    popOsc.connect(popGain);
+    popGain.connect(this.ctx.destination);
+    popOsc.start(now);
+    popOsc.stop(now + 0.18);
+
+    const hissOsc = this.ctx.createOscillator();
+    const hissGain = this.ctx.createGain();
+    hissOsc.type = 'triangle';
+    hissOsc.frequency.setValueAtTime(descriptor.flareHissHz, now + 0.06);
+    hissOsc.frequency.exponentialRampToValueAtTime(540, now + 0.45);
+
+    hissGain.gain.setValueAtTime(0.55, now + 0.06);
+    hissGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+    hissOsc.connect(hissGain);
+    hissGain.connect(this.ctx.destination);
+    hissOsc.start(now + 0.06);
+    hissOsc.stop(now + 0.48);
+
+    return descriptor;
+  }
+
+  playBathysphereHarpoonLaunch() {
+    const descriptor = {
+      event: 'bathysphere_harpoon_launch',
+      synthesis: 'hydropneumatic_450bar_discharge_and_cable_whine',
+      pressureThumpHz: 115,
+      cableWhineHz: 1180,
+      durationSeconds: 0.44,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const thumpOsc = this.ctx.createOscillator();
+    const thumpGain = this.ctx.createGain();
+    thumpOsc.type = 'sawtooth';
+    thumpOsc.frequency.setValueAtTime(descriptor.pressureThumpHz, now);
+    thumpOsc.frequency.exponentialRampToValueAtTime(34, now + 0.24);
+    thumpGain.gain.setValueAtTime(0.72, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    thumpOsc.connect(thumpGain);
+    thumpGain.connect(this.ctx.destination);
+    thumpOsc.start(now);
+    thumpOsc.stop(now + 0.26);
+
+    const cableOsc = this.ctx.createOscillator();
+    const cableGain = this.ctx.createGain();
+    cableOsc.type = 'sine';
+    cableOsc.frequency.setValueAtTime(descriptor.cableWhineHz, now + 0.04);
+    cableOsc.frequency.exponentialRampToValueAtTime(420, now + 0.42);
+    cableGain.gain.setValueAtTime(0.42, now + 0.04);
+    cableGain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+    cableOsc.connect(cableGain);
+    cableGain.connect(this.ctx.destination);
+    cableOsc.start(now + 0.04);
+    cableOsc.stop(now + 0.44);
+
+    return descriptor;
+  }
+
+  playCharybdisEngineerResonancePulse() {
+    const descriptor = {
+      event: 'charybdis_engineer_resonance_pulse',
+      synthesis: 'cyclopean_subharmonic_hum_and_thermite_snap',
+      subHarmonicHz: 62,
+      resonanceOverToneHz: 740,
+      durationSeconds: 0.52,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const subOsc = this.ctx.createOscillator();
+    const subGain = this.ctx.createGain();
+    subOsc.type = 'triangle';
+    subOsc.frequency.setValueAtTime(descriptor.subHarmonicHz, now);
+    subOsc.frequency.linearRampToValueAtTime(42, now + 0.5);
+    subGain.gain.setValueAtTime(0.68, now);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+    subOsc.connect(subGain);
+    subGain.connect(this.ctx.destination);
+    subOsc.start(now);
+    subOsc.stop(now + 0.52);
+
+    const overOsc = this.ctx.createOscillator();
+    const overGain = this.ctx.createGain();
+    overOsc.type = 'sine';
+    overOsc.frequency.setValueAtTime(descriptor.resonanceOverToneHz, now + 0.05);
+    overOsc.frequency.exponentialRampToValueAtTime(290, now + 0.48);
+    overGain.gain.setValueAtTime(0.38, now + 0.05);
+    overGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+    overOsc.connect(overGain);
+    overGain.connect(this.ctx.destination);
+    overOsc.start(now + 0.05);
+    overOsc.stop(now + 0.5);
+
+    return descriptor;
+  }
+
+  playShiningStarBulkheadPlasmaCutter() {
+    const descriptor = {
+      event: 'shining_star_bulkhead_plasma_cutter',
+      synthesis: 'confined_3200c_plasma_arc_and_steel_sizzle',
+      arcHumHz: 240,
+      plasmaSizzleHz: 1680,
+      durationSeconds: 0.38,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const arcOsc = this.ctx.createOscillator();
+    const arcGain = this.ctx.createGain();
+    arcOsc.type = 'sawtooth';
+    arcOsc.frequency.setValueAtTime(descriptor.arcHumHz, now);
+    arcOsc.frequency.linearRampToValueAtTime(360, now + 0.35);
+    arcGain.gain.setValueAtTime(0.58, now);
+    arcGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    arcOsc.connect(arcGain);
+    arcGain.connect(this.ctx.destination);
+    arcOsc.start(now);
+    arcOsc.stop(now + 0.38);
+
+    const sizzleOsc = this.ctx.createOscillator();
+    const sizzleGain = this.ctx.createGain();
+    sizzleOsc.type = 'square';
+    sizzleOsc.frequency.setValueAtTime(descriptor.plasmaSizzleHz, now + 0.03);
+    sizzleOsc.frequency.exponentialRampToValueAtTime(620, now + 0.36);
+    sizzleGain.gain.setValueAtTime(0.32, now + 0.03);
+    sizzleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    sizzleOsc.connect(sizzleGain);
+    sizzleGain.connect(this.ctx.destination);
+    sizzleOsc.start(now + 0.03);
+    sizzleOsc.stop(now + 0.38);
+
+    return descriptor;
+  }
+
 }
 
 export const audioSynth = new AudioSynthesizer();
