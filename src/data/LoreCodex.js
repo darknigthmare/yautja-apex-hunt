@@ -4842,6 +4842,288 @@ export const LORE_CODEX_ENTRIES = freezeEntries([
     "locationIds": []
   },
   {
+    "id": "lore_pred_hell_come_a_walkin_1863",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Hell Come a Walkin' — Les Bois Sanglants du Tennessee (1863)",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "comicsDarkHorse1989",
+      "predatorHellComeAWalkin1998"
+    ],
+    "unlockCondition": "Neutraliser les éclaireurs confédérés et unionistes dans les bois du Tennessee",
+    "summary": "En pleine guerre de Sécession (1863), des soldats confédérés et unionistes survivants d'une escarmouche dans le Tennessee s'unissent face à un chasseur Yautja attiré par la chaleur des batailles.",
+    "body": "Publié par Dark Horse en 1998 (Nancy A. Collins & Dean Ormston), Hell Come a Walkin' oppose des carabines Sharps à percussion et des sabres de cavalerie à un Yautja impitoyable traquant les guerriers les plus braves au cœur de la guerre civile américaine.",
+    "content": "Publié par Dark Horse en 1998 (Nancy A. Collins & Dean Ormston), Hell Come a Walkin' oppose des carabines Sharps à percussion et des sabres de cavalerie à un Yautja impitoyable traquant les guerriers les plus braves au cœur de la guerre civile américaine.",
+    "tags": [
+      "hell_come_a_walkin",
+      "civil_war_1863",
+      "tennessee",
+      "sharps_carbine",
+      "dark_horse"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_day_of_the_hunter_2022",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Day of the Hunter — La Traque de Theta Berwick (2022)",
+    "universe": "PREDATOR",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "predatorDayOfTheHunter2022"
+    ],
+    "unlockCondition": "Vaincre l’équipage chasseur du Sandpiper sur la planète glacée",
+    "summary": "Orpheline après le massacre de ses parents par un Yautja, Theta Berwick sillonne la galaxie à bord du Sandpiper pour traquer et abattre des Predators à l'aide de leur propre technologie récupérée.",
+    "body": "Premier arc de l'ère Marvel (Ed Brisson & Kev Walker, 2022), Day of the Hunter inverse les rôles de la chasse : armée d'une armure composite et d'un canon plasma reconfiguré, Theta traque les vaisseaux Yautja jusque sur les lunes glacées de la Bordure.",
+    "content": "Premier arc de l'ère Marvel (Ed Brisson & Kev Walker, 2022), Day of the Hunter inverse les rôles de la chasse : armée d'une armure composite et d'un canon plasma reconfiguré, Theta traque les vaisseaux Yautja jusque sur les lunes glacées de la Bordure.",
+    "tags": [
+      "day_of_the_hunter",
+      "theta_berwick",
+      "sandpiper",
+      "marvel_predator",
+      "glacial_world"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_the_preserve_marvel_2023",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: The Preserve — La Réserve Interstellaire des Captifs (2023)",
+    "universe": "PREDATOR",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "predatorThePreserve2023"
+    ],
+    "unlockCondition": "Triompher de trois escouades successives en zone de réserve hostile",
+    "summary": "Une nouvelle planète-réserve de chasse où des proies humaines enlevées à différentes époques et colonies sont larguées pour éprouver les guerriers d'élite Yautja.",
+    "body": "Dans Predator: The Preserve (Marvel 2023), des soldats, chasseurs et civils arrachés à leur monde découvrent les règles impitoyables du terrain de chasse et l'intervention de Theta Berwick venue briser les cages cryogéniques.",
+    "content": "Dans Predator: The Preserve (Marvel 2023), des soldats, chasseurs et civils arrachés à leur monde découvrent les règles impitoyables du terrain de chasse et l'intervention de Theta Berwick venue briser les cages cryogéniques.",
+    "tags": [
+      "the_preserve",
+      "game_preserve",
+      "marvel_predator",
+      "abducted_prey",
+      "theta"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_pred_rite_of_passage_1992",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Predator: Rite of Passage — L’Épreuve Solitaire du Jeune Sang (1992)",
+    "universe": "PREDATOR",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "comicsDarkHorse1989",
+      "predatorRiteOfPassage1992"
+    ],
+    "unlockCondition": "Accomplir une chasse en mêlée pure sans déclencher le canon à plasma",
+    "summary": "Récit initiatique Dark Horse centré sur un aspirant Un-Blooded abandonné sans armement plasma pour conquérir sa première marque d'honneur face à la faune mortelle.",
+    "body": "Rite of Passage illustre l'austérité du passage à l'âge adulte Yautja : chaque cicatrice est une leçon gravée dans la chair, et seul le guerrier qui maîtrise sa peur et son instinct de pisteur mérite de revêtir le bio-masque des Blooded.",
+    "content": "Rite of Passage illustre l'austérité du passage à l'âge adulte Yautja : chaque cicatrice est une leçon gravée dans la chair, et seul le guerrier qui maîtrise sa peur et son instinct de pisteur mérite de revêtir le bio-masque des Blooded.",
+    "tags": [
+      "rite_of_passage",
+      "unblooded",
+      "initiation",
+      "dark_horse",
+      "honor_trial"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_rogue_incursion_purdan_2024",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Alien: Rogue Incursion — Station Castor's Cradle sur Purdan (2024)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "alienRogueIncursion2024",
+      "aliensDefianceComics"
+    ],
+    "unlockCondition": "Enquêter sur les expériences de Gemini Exoplanet Solutions et affronter une ruche en quarantaine sur Purdan",
+    "summary": "L'ex-Marine coloniale Zula Hendricks et son synthétique Davis 01 répondent à un signal de détresse sur la planète glaciale Purdan, découvrant la station clandestine Castor's Cradle envahie par les Xénomorphes.",
+    "body": "Développé par Survios en partenariat avec 20th Century Games (2024), Alien: Rogue Incursion prolonge directement la croisade de Zula Hendricks et Davis 01 (Aliens: Defiance). Au cœur du complexe scientifique Gemini Exoplanet Solutions sur LV-354 (Purdan), ils mettent au jour un programme de bio-armement illégal ayant déchaîné une ruche particulièrement agressive et coordonnée.",
+    "content": "Développé par Survios en partenariat avec 20th Century Games (2024), Alien: Rogue Incursion prolonge directement la croisade de Zula Hendricks et Davis 01 (Aliens: Defiance). Au cœur du complexe scientifique Gemini Exoplanet Solutions sur LV-354 (Purdan), ils mettent au jour un programme de bio-armement illégal ayant déchaîné une ruche particulièrement agressive et coordonnée.",
+    "tags": [
+      "rogue_incursion",
+      "purdan",
+      "castors_cradle",
+      "zula_hendricks",
+      "davis_01",
+      "gemini_exoplanet"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_icarus_tobler9_steel_team_2022",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Alien: Icarus — Tobler-9 & l’Escouade Synthétique Steel Team (2022)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "alienIcarus2022"
+    ],
+    "unlockCondition": "Affronter les synthétiques de combat Steel Team dans le caveau génétique de Tobler-9",
+    "summary": "Sur la colonie dévastée de Tobler-9, l'escouade de synthétiques militaires Steel Team est déployée pour extraire une banque génétique vitale au cœur d'une ruche xénomorphe.",
+    "body": "Signé Phillip Kennedy Johnson et Julius Ohta (Marvel 2022), Alien: Icarus oppose des synthétiques de combat lourdement armés — immunisés à l'implantation parasitaire mais vulnérables à l'acide — à des vagues de guerriers xénomorphes affamés.",
+    "content": "Signé Phillip Kennedy Johnson et Julius Ohta (Marvel 2022), Alien: Icarus oppose des synthétiques de combat lourdement armés — immunisés à l'implantation parasitaire mais vulnérables à l'acide — à des vagues de guerriers xénomorphes affamés.",
+    "tags": [
+      "icarus",
+      "tobler_9",
+      "steel_team",
+      "combat_synthetics",
+      "marvel_alien"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_alchemy_1997",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Aliens: Alchemy — Le Culte Alchimique d’Eros (1997)",
+    "universe": "ALIEN",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "comicsDarkHorse1989",
+      "aliensAlchemy1997"
+    ],
+    "unlockCondition": "Analyser les mutations biochimiques d’une ruche souterraine",
+    "summary": "Sur la colonie minière d'Eros, une secte millénariste et des chercheurs corrompus tentent de transmuter la biologie xénomorphe en élixir d'immortalité.",
+    "body": "Illustré par le légendaire Richard Corben sur un scénario de John Arcudi (Dark Horse 1997), Aliens: Alchemy dépeint l'horreur viscérale d'une ruche infiltrée au cœur d'une cité industrielle en déliquescence.",
+    "content": "Illustré par le légendaire Richard Corben sur un scénario de John Arcudi (Dark Horse 1997), Aliens: Alchemy dépeint l'horreur viscérale d'une ruche infiltrée au cœur d'une cité industrielle en déliquescence.",
+    "tags": [
+      "alchemy",
+      "eros_colony",
+      "richard_corben",
+      "dark_horse",
+      "bio_mutation"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_alien_uncivil_war_2024",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "Alien: Uncivil War — Guerre Civile sur LV-1213 (2024)",
+    "universe": "ALIEN",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "alienUncivilWar2024"
+    ],
+    "unlockCondition": "Survivre à un conflit croisé entre colons armés et ruche xénomorphe",
+    "summary": "Sur le monde agricole forestier de LV-1213, une guerre civile entre colons indépendantistes et forces corporatives tourne au cauchemar lorsqu'un cargo contaminé s'écrase dans la vallée.",
+    "body": "Publié par Titan Books en 2024 (Brendan Deneen), Alien: Uncivil War montre la vitesse foudroyante avec laquelle un seul vaisseau infesté transforme un conflit humain en lutte désespérée pour l'extinction ou la survie.",
+    "content": "Publié par Titan Books en 2024 (Brendan Deneen), Alien: Uncivil War montre la vitesse foudroyante avec laquelle un seul vaisseau infesté transforme un conflit humain en lutte désespérée pour l'extinction ou la survie.",
+    "tags": [
+      "uncivil_war",
+      "lv1213",
+      "colonial_civil_war",
+      "titan_books",
+      "crash_outbreak"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_jaguar_1994_golgotha_base",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP (Atari Jaguar 1994) — La Base Militaire Golgotha & Lance Lewis",
+    "universe": "AVP",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "avpJaguar1994"
+    ],
+    "unlockCondition": "Prendre d’assaut la garnison USCM de la base militaire Golgotha",
+    "summary": "Le jeu vidéo fondateur de Rebellion (1994) : la base d'entraînement militaire Golgotha est envahie par une ruche xénomorphe tandis qu'un Yautja y mène une chasse d'honneur et que le soldat Lance Lewis tente d'activer l'autodestruction.",
+    "body": "Chef-d'œuvre historique de la franchise, Alien vs. Predator (1994) établit la trinité asymétrique parfaite : traque furtive et code d'honneur Yautja, horreur de ruche et cocons Xénomorphes, et survie tactique au détecteur de mouvement USCM dans les cinq niveaux de la base Golgotha.",
+    "content": "Chef-d'œuvre historique de la franchise, Alien vs. Predator (1994) établit la trinité asymétrique parfaite : traque furtive et code d'honneur Yautja, horreur de ruche et cocons Xénomorphes, et survie tactique au détecteur de mouvement USCM dans les cinq niveaux de la base Golgotha.",
+    "tags": [
+      "avp_jaguar_1994",
+      "golgotha_base",
+      "lance_lewis",
+      "rebellion",
+      "classic_game"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_armageddon_rage_war_finale_2017",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Armageddon — L’Assaut Final de la Guerre de la Rage (2017)",
+    "universe": "AVP",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "avpArmageddon2017"
+    ],
+    "unlockCondition": "Briser l’avant-garde de la Guerre de la Rage à bord du Dreadnought",
+    "summary": "Conclusion apocalyptique de la trilogie The Rage War (Tim Lebbon) : l'humanité et les clans Yautja livrent leur ultime bataille contre les armées xénomorphes contrôlées par la Rage.",
+    "body": "Dans Alien vs. Predator: Armageddon (Titan Books 2017), les cuirassés Yautja et les croiseurs humains convergent pour empêcher la Rage de lâcher des milliards de Xénomorphes sur les mondes cœurs, scellant une alliance de sang sans précédent.",
+    "content": "Dans Alien vs. Predator: Armageddon (Titan Books 2017), les cuirassés Yautja et les croiseurs humains convergent pour empêcher la Rage de lâcher des milliards de Xénomorphes sur les mondes cœurs, scellant une alliance de sang sans précédent.",
+    "tags": [
+      "armageddon",
+      "rage_war",
+      "tim_lebbon",
+      "dreadnought",
+      "titan_books"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_evolution_super_predator_war_2013",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Evolution — La Guerre de Sang contre les Super Predators (2013)",
+    "universe": "AVP",
+    "sourceTier": "LICENSED_EU",
+    "sources": [
+      "avpEvolution2013"
+    ],
+    "unlockCondition": "Vaincre le Super Predator Berserker en duel d’honneur",
+    "summary": "Conflit brutal opposant le Jungle Hunter Clan aux Super Predators ayant asservi une Reine Xénomorphe pour exterminer leurs rivaux traditionnels.",
+    "body": "AVP: Evolution (2013) met en scène la lutte acharnée d'un jeune guerrier Jungle Hunter pour libérer son clan de l'emprise des Super Predators, tout en affrontant les castes xénomorphes modifiées déployées dans le temple-forteresse.",
+    "content": "AVP: Evolution (2013) met en scène la lutte acharnée d'un jeune guerrier Jungle Hunter pour libérer son clan de l'emprise des Super Predators, tout en affrontant les castes xénomorphes modifiées déployées dans le temple-forteresse.",
+    "tags": [
+      "avp_evolution",
+      "super_predators",
+      "jungle_hunter_clan",
+      "blood_feud",
+      "enslaved_queen"
+    ],
+    "locationIds": []
+  },
+  {
+    "id": "lore_avp_blood_debt_chronicles",
+    "entryType": "codex",
+    "category": "chroniques",
+    "title": "AVP: Blood Debt — Le Serment Sacré de la Dette de Sang Inter-Espèces",
+    "universe": "AVP",
+    "sourceTier": "EXPANDED_LORE",
+    "sources": [
+      "avpPreyOmnibus",
+      "avp2004"
+    ],
+    "unlockCondition": "Atteindre le rang d’Honneur Élite dans l’encyclopédie du vaisseau-mère",
+    "summary": "Lorsque deux guerriers d'espèces différentes combattent côte à côte contre une ruche xénomorphe, le Code Yautja reconnaît une dette de sang sacrée scellée par une marque d'acide ou un présent ancestral.",
+    "body": "De Raphael Adolini (1715) à Lex Woods (Bouvetøya 2004) et Machiko Noguchi (Ryushi), la Dette de Sang incarne le plus haut respect qu'un Ancien Yautja puisse témoigner à un guerrier humain ayant prouvé sa valeur face à la Hard Meat.",
+    "content": "De Raphael Adolini (1715) à Lex Woods (Bouvetøya 2004) et Machiko Noguchi (Ryushi), la Dette de Sang incarne le plus haut respect qu'un Ancien Yautja puisse témoigner à un guerrier humain ayant prouvé sa valeur face à la Hard Meat.",
+    "tags": [
+      "blood_debt",
+      "honor_code",
+      "adolini",
+      "lex_woods",
+      "machiko_noguchi"
+    ],
+    "locationIds": []
+  },
+  {
       "id": "lore_avp_elder_council_yautja_prime",
       "entryType": "codex",
       "category": "chroniques",
@@ -5094,6 +5376,18 @@ const LORE_SOURCE_TITLE_ALIASES = Object.freeze({
   predatorInvictusLore: 'Predator: Invictus (Archives Gladiateur)',
   predatorEyesOfTheDemon2022: 'Predator: Eyes of the Demon (Titan Books 2022)',
   predatorStalkingShadows2020: 'Predator: Stalking Shadows (Titan Books 2020)',
+  predatorHellComeAWalkin1998: "Predator: Hell Come a Walkin' (Dark Horse 1998)",
+  predatorDayOfTheHunter2022: 'Predator: Day of the Hunter (Marvel 2022)',
+  predatorThePreserve2023: 'Predator: The Preserve (Marvel 2023)',
+  predatorRiteOfPassage1992: 'Predator: Rite of Passage (Dark Horse 1992)',
+  aliensApocalypse1999: 'Aliens: Apocalypse — The Destroying Angels (Dark Horse 1999)',
+  alienRogueIncursion2024: 'Alien: Rogue Incursion (Survios 2024)',
+  alienIcarus2022: 'Alien: Icarus (Marvel 2022)',
+  aliensAlchemy1997: 'Aliens: Alchemy (Dark Horse 1997)',
+  alienUncivilWar2024: 'Alien: Uncivil War (Titan Books 2024)',
+  avpJaguar1994: 'Alien vs. Predator (Atari Jaguar / Rebellion 1994)',
+  avpArmageddon2017: 'Alien vs. Predator: Armageddon (Titan Books 2017)',
+  avpEvolution2013: 'AVP: Evolution (2013)',
   predatorIfItBleeds2017: 'Predator: If It Bleeds (Titan Books 2017)',
   tarzanVsPredator1996: "Tarzan vs. Predator: At the Earth's Core (1996)",
   aliensDefianceComics: 'Aliens: Defiance (2016)',

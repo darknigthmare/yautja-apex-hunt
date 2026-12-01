@@ -38788,6 +38788,123 @@ class AudioSynthesizer {
     return descriptor;
   }
 
+  playSharpsPercussionCarbineCrack() {
+    const descriptor = {
+      event: 'sharps_percussion_carbine_crack',
+      synthesis: 'caliber52_black_powder_crack_and_woodland_tail',
+      powderCrackHz: 110,
+      percussionCapHz: 1320,
+      durationSeconds: 0.46,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const boomOsc = this.ctx.createOscillator();
+    const boomGain = this.ctx.createGain();
+    boomOsc.type = 'sawtooth';
+    boomOsc.frequency.setValueAtTime(descriptor.powderCrackHz, now);
+    boomOsc.frequency.exponentialRampToValueAtTime(28, now + 0.42);
+    boomGain.gain.setValueAtTime(0.8, now);
+    boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+    boomOsc.connect(boomGain);
+    boomGain.connect(this.ctx.destination);
+    boomOsc.start(now);
+    boomOsc.stop(now + 0.46);
+
+    const capOsc = this.ctx.createOscillator();
+    const capGain = this.ctx.createGain();
+    capOsc.type = 'square';
+    capOsc.frequency.setValueAtTime(descriptor.percussionCapHz, now);
+    capOsc.frequency.exponentialRampToValueAtTime(340, now + 0.12);
+    capGain.gain.setValueAtTime(0.45, now);
+    capGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    capOsc.connect(capGain);
+    capGain.connect(this.ctx.destination);
+    capOsc.start(now);
+    capOsc.stop(now + 0.14);
+
+    return descriptor;
+  }
+
+  playSteelTeamHeavyPulseVolley() {
+    const descriptor = {
+      event: 'steel_team_heavy_pulse_volley',
+      synthesis: 'stabilized_m56s_synthetic_burst_and_cryo_vent',
+      pulseRateHz: 185,
+      cryoVentHz: 1540,
+      durationSeconds: 0.4,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const pulseOsc = this.ctx.createOscillator();
+    const pulseGain = this.ctx.createGain();
+    pulseOsc.type = 'sawtooth';
+    pulseOsc.frequency.setValueAtTime(descriptor.pulseRateHz, now);
+    pulseOsc.frequency.linearRampToValueAtTime(92, now + 0.32);
+    pulseGain.gain.setValueAtTime(0.68, now);
+    pulseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    pulseOsc.connect(pulseGain);
+    pulseGain.connect(this.ctx.destination);
+    pulseOsc.start(now);
+    pulseOsc.stop(now + 0.36);
+
+    const ventOsc = this.ctx.createOscillator();
+    const ventGain = this.ctx.createGain();
+    ventOsc.type = 'triangle';
+    ventOsc.frequency.setValueAtTime(descriptor.cryoVentHz, now + 0.1);
+    ventOsc.frequency.exponentialRampToValueAtTime(480, now + 0.38);
+    ventGain.gain.setValueAtTime(0.32, now + 0.1);
+    ventGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+    ventOsc.connect(ventGain);
+    ventGain.connect(this.ctx.destination);
+    ventOsc.start(now + 0.1);
+    ventOsc.stop(now + 0.4);
+
+    return descriptor;
+  }
+
+  playRageWarRailgunDischarge() {
+    const descriptor = {
+      event: 'rage_war_railgun_discharge',
+      synthesis: 'electromagnetic_rail_charge_and_mach6_crack',
+      chargeHumHz: 260,
+      hypersonicCrackHz: 1920,
+      durationSeconds: 0.48,
+      played: Boolean(this.ctx && !this.muted),
+    };
+    if (!this.ctx || this.muted) return descriptor;
+
+    const now = this.ctx.currentTime;
+    const chargeOsc = this.ctx.createOscillator();
+    const chargeGain = this.ctx.createGain();
+    chargeOsc.type = 'sine';
+    chargeOsc.frequency.setValueAtTime(descriptor.chargeHumHz, now);
+    chargeOsc.frequency.exponentialRampToValueAtTime(980, now + 0.18);
+    chargeGain.gain.setValueAtTime(0.45, now);
+    chargeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    chargeOsc.connect(chargeGain);
+    chargeGain.connect(this.ctx.destination);
+    chargeOsc.start(now);
+    chargeOsc.stop(now + 0.22);
+
+    const crackOsc = this.ctx.createOscillator();
+    const crackGain = this.ctx.createGain();
+    crackOsc.type = 'sawtooth';
+    crackOsc.frequency.setValueAtTime(descriptor.hypersonicCrackHz, now + 0.18);
+    crackOsc.frequency.exponentialRampToValueAtTime(64, now + 0.46);
+    crackGain.gain.setValueAtTime(0.82, now + 0.18);
+    crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+    crackOsc.connect(crackGain);
+    crackGain.connect(this.ctx.destination);
+    crackOsc.start(now + 0.18);
+    crackOsc.stop(now + 0.48);
+
+    return descriptor;
+  }
+
 }
 
 export const audioSynth = new AudioSynthesizer();

@@ -1,6 +1,6 @@
 import {YautjaContentCatalog} from '../data/YautjaContentCatalog.js';
 import {MEDIA_COVERAGE_CATALOG, MEDIA_PROVENANCE_TIERS, MEDIA_RELEASE_STATUSES} from '../data/MediaCoverageCatalog.js';
-import {LORE_SOURCE_TIERS, LORE_SOURCES} from '../data/LoreCodex.js';
+import {LORE_SOURCE_TIERS, LORE_SOURCES, formatLoreSourceTitle} from '../data/LoreCodex.js';
 import {getAlienRegistryForLocal,getAlienRegistryInspirationForLocal} from '../data/AlienBaseRegistryV2.js';
 import {getAlienBaseMediaByLocalId} from '../data/AlienBaseMediaV2.js';
 import {getVaultCardMiniatureSvg, getCategoryIconSvg} from './CanonLogosAndEmblems.js';
@@ -52,7 +52,7 @@ function appendSource(doc,card,entry){
   if(ref?.url?.startsWith('https://')){
    const link=element(doc,'a','media-coverage-source',ref.title);
    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';block.append(link);
-  }else block.append(element(doc,'small','reference-source-name',id));
+  }else block.append(element(doc,'small','reference-source-name',formatLoreSourceTitle(id)));
  }
  card.append(block);
 }

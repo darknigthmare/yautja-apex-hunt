@@ -6414,6 +6414,361 @@ export const MEDIA_MAPS_CATALOG = Object.freeze([
     "heroSquadId": "squad_avp_thicker_than_blood_cruiser_guard",
     "villainSquadId": null
   }
+,
+  {
+    "id": "map_pred_tennessee_civil_war_woods_1863",
+    "name": "Bois du Tennessee — Front de Sécession & Clairière Fumante (1863)",
+    "universe": "PREDATOR",
+    "originMedia": "Predator: Hell Come a Walkin' (Dark Horse Comics 1998)",
+    "sourceMedia": "Predator: Hell Come a Walkin' (1998)",
+    "sourceType": "COMIC",
+    "releaseYear": 1998,
+    "year": 1863,
+    "biomeId": "jungle",
+    "biome": "CIVIL_WAR_BATTLEFIELD",
+    "recommendedBiomeLabel": "Forêt du Tennessee — Guerre de Sécession (1863)",
+    "weather": "Fumée de poudre noire persistante, bruine d’automne et brume basse",
+    "lighting": "Feux de bivouac orangés perçant la forêt sombre et lueurs d’incendies de forêt",
+    "verticality": "MOYENNE (Chênes centenaires, crêtes rocheuses et pont de bois en ruine)",
+    "destructibility": "Barricades de rondins, caissons d’artillerie en bois et tentes de campagne",
+    "interactables": [
+      "Caissons de poudre noire inflammables",
+      "Pont couvert en bois",
+      "Bivouac abandonné"
+    ],
+    "environmentSummary": "Bois ravagés du Tennessee en 1863 où soldats nordistes et sudistes s'allient désespérément face à un chasseur Yautja invisible.",
+    "description": "Bois ravagés du Tennessee en 1863 où soldats nordistes et sudistes s'allient désespérément face à un chasseur Yautja invisible.",
+    "tacticalNotes": "La fumée dense des tirs à poudre noire révèle les déplacements des tireurs en vision thermique.",
+    "dimensionsM": {
+      "width": 520,
+      "length": 520,
+      "height": 38
+    },
+    "elevationRangeM": [
+      0,
+      38
+    ],
+    "tacticalSectors": [
+      "Clairière de l’Escarmouche",
+      "Ravine du Pont Brûlé",
+      "Campement de Cavalerie en Ruine",
+      "Crête des Chênes Rouges"
+    ],
+    "keyLandmarks": [
+      "Canon de campagne renversé",
+      "Vieux pont de bois criblé de mitraille",
+      "Arbre d’observation calciné"
+    ],
+    "environmentalHazards": [
+      "Explosions de barils de poudre noire",
+      "Sous-bois incendiés réduisant la visibilité"
+    ],
+    "signatureHazards": [
+      "Écrans de fumée épaisse et pièges à baïonnette"
+    ],
+    "ambientProfile": "Crépitement des feux de bivouac, hennissements lointains et détonations sèches de carabines Sharps",
+    "keyPreyIds": [
+      "prey_feral_predator_1719",
+      "prey_jungle_hunter_1987"
+    ],
+    "heroSquadId": "squad_pred_hell_come_a_walkin_scouts",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_pred_theta_frost_outpost_2022",
+    "name": "Avant-Poste Glaciaire de Theta — Épave du Sandpiper (2022)",
+    "universe": "PREDATOR",
+    "originMedia": "Predator: Day of the Hunter (Marvel Comics 2022)",
+    "sourceMedia": "Predator: Day of the Hunter (2022)",
+    "sourceType": "COMIC",
+    "releaseYear": 2022,
+    "year": 2056,
+    "biomeId": "bouvetoya_pyramid",
+    "biome": "GLACIAL_HUNTING_WORLD",
+    "recommendedBiomeLabel": "Avant-Poste Glaciaire — Day of the Hunter (2022)",
+    "weather": "Blizzard polaire intense, rafales de cristaux de glace et -45°C",
+    "lighting": "Aurores boréales cyan et projecteurs de survie du vaisseau Sandpiper",
+    "verticality": "ÉLEVÉE (Falaises de glace vive, coque inclinée du Sandpiper et crevasses)",
+    "destructibility": "Modules de survie préfabriqués, antennes de balise et ponts de glace",
+    "interactables": [
+      "Tourelle de défense du Sandpiper",
+      "Balises thermiques de leurre",
+      "Coffre d’arsenal récupéré"
+    ],
+    "environmentSummary": "Monde glacé isolé où Theta Berwick tend des pièges mortels aux chasseurs Yautja à l’aide d’armes plasma récupérées.",
+    "description": "Monde glacé isolé où Theta Berwick tend des pièges mortels aux chasseurs Yautja à l’aide d’armes plasma récupérées.",
+    "tacticalNotes": "Le froid polaire fait ressortir chaque signature thermique ; méfiez-vous des mines-leurres posées par Theta.",
+    "dimensionsM": {
+      "width": 540,
+      "length": 500,
+      "height": 60
+    },
+    "elevationRangeM": [
+      -20,
+      40
+    ],
+    "tacticalSectors": [
+      "Site d’Atterrissage du Sandpiper",
+      "Crevasse des Balises Thermiques",
+      "Bastion de Glace de Theta",
+      "Cimetière de Bio-Masques"
+    ],
+    "keyLandmarks": [
+      "Vaisseau Sandpiper partiellement enseveli",
+      "Stèle de trophées Yautja inversée",
+      "Arche de glace bleue"
+    ],
+    "environmentalHazards": [
+      "Blizzards aveuglants",
+      "Effondrements de ponts de neige au-dessus des crevasses"
+    ],
+    "signatureHazards": [
+      "Pièges thermiques anti-Yautja calibrés par Theta"
+    ],
+    "ambientProfile": "Hurlement continu du vent arctique, craquements des glaciers et ronronnement des générateurs du Sandpiper",
+    "keyPreyIds": [
+      "prey_young_blood_initiate",
+      "prey_feral_predator_1719"
+    ],
+    "heroSquadId": "squad_pred_day_of_the_hunter_theta_crew",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_destroying_angels_jockey_world_1999",
+    "name": "Monde des Space Jockeys — Citadelle des Anges Destructeurs (1999)",
+    "universe": "ALIEN",
+    "originMedia": "Aliens: Apocalypse — The Destroying Angels (Dark Horse Comics 1999)",
+    "sourceMedia": "Aliens: Apocalypse (1999)",
+    "sourceType": "COMIC",
+    "releaseYear": 1999,
+    "year": 2186,
+    "biomeId": "yautja_prime",
+    "biome": "SPACE_JOCKEY_CITADEL",
+    "recommendedBiomeLabel": "Citadelle des Space Jockeys (Apocalypse 1999)",
+    "weather": "Atmosphère sulfureuse lourde, cendres sombres et bourrasques telluriques",
+    "lighting": "Rayons crépusculaires filtrant les voûtes osseuses géantes et bioluminescence verte",
+    "verticality": "EXTRÊME (Arches cyclopéennes de 110m, fosses sacrificielles et trône du Pilote)",
+    "destructibility": "Modules de campement scientifique, capsules de stase antiques et colonnes de résine",
+    "interactables": [
+      "Siège de navigation du Space Jockey",
+      "Sonde sismique de Keitel",
+      "Chambre des œufs géants"
+    ],
+    "environmentSummary": "Monde antique des Space Jockeys exploré par le Dr Keitel, dominé par une citadelle biomécanique abritant un Xénomorphe issu d’un Géant.",
+    "description": "Monde antique des Space Jockeys exploré par le Dr Keitel, dominé par une citadelle biomécanique abritant un Xénomorphe issu d’un Géant.",
+    "tacticalNotes": "Exploitez la verticalité colossale des côtes architecturales pour dominer les équipes d’exploration.",
+    "dimensionsM": {
+      "width": 640,
+      "length": 640,
+      "height": 110
+    },
+    "elevationRangeM": [
+      -40,
+      70
+    ],
+    "tacticalSectors": [
+      "Parvis des Monolithes Osseux",
+      "Campement Archéologique Keitel",
+      "Nef du Pilote Pétrifié",
+      "Fosse de la Reine Mala’kak"
+    ],
+    "keyLandmarks": [
+      "Vaisseau croissant à demi enfoui",
+      "Trône géant du Space Jockey",
+      "Autel d’œufs biomécaniques"
+    ],
+    "environmentalHazards": [
+      "Fuites de vapeur sulfureuse",
+      "Mares d’acide géantes rongeant les dalles"
+    ],
+    "signatureHazards": [
+      "Résonances infrasonores déstabilisant l’orientation"
+    ],
+    "ambientProfile": "Souffle caverneux à travers les arcs osseux géants, cliquetis des capteurs sismiques et rugissements profonds",
+    "keyPreyIds": [
+      "prey_xeno_warrior",
+      "prey_weyland_combat_android"
+    ],
+    "heroSquadId": "squad_alien_apocalypse_keitel_expedition",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_alien_tobler9_icarus_vault_2022",
+    "name": "Tobler-9 — Caveau Génétique Icarus & Ruines de Colonie (2022)",
+    "universe": "ALIEN",
+    "originMedia": "Alien: Icarus (Marvel Comics 2022)",
+    "sourceMedia": "Alien: Icarus (2022)",
+    "sourceType": "COMIC",
+    "releaseYear": 2022,
+    "year": 2204,
+    "biomeId": "hive_lv426",
+    "biome": "RUINED_GENETIC_VAULT",
+    "recommendedBiomeLabel": "Caveau Génétique de Tobler-9 (Alien: Icarus 2022)",
+    "weather": "Pluie grise corrosive, cendres industrielles et brume de résine",
+    "lighting": "Projecteurs tactiques blancs de Steel Team et lueurs de secours ambre",
+    "verticality": "MOYENNE (Toits de la colonie effondrée, silos de stockage et chambre cryogénique)",
+    "destructibility": "Parois de laboratoire blindées, cuves cryogéniques et passerelles corrodées",
+    "interactables": [
+      "Chambre cryogénique de la banque génétique",
+      "Sas d’extraction du dropship",
+      "Caisses de munitions M56-S"
+    ],
+    "environmentSummary": "Colonie dévastée de Tobler-9 où les synthétiques militaires de Steel Team percent une ruche dense pour sécuriser le caveau génétique.",
+    "description": "Colonie dévastée de Tobler-9 où les synthétiques militaires de Steel Team percent une ruche dense pour sécuriser le caveau génétique.",
+    "tacticalNotes": "Les synthétiques de Steel Team n’émettent presque aucune signature thermique ; basculez sur le spectre électromagnétique.",
+    "dimensionsM": {
+      "width": 520,
+      "length": 540,
+      "height": 48
+    },
+    "elevationRangeM": [
+      -18,
+      30
+    ],
+    "tacticalSectors": [
+      "Avenue Effondrée de Tobler-9",
+      "Complexe Cryo-Génétique Icarus",
+      "Zone de Largage Steel Team",
+      "Sous-Sol Infesté de Résine"
+    ],
+    "keyLandmarks": [
+      "Porte blindée éventrée du caveau",
+      "Silos agricoles recouverts de cocons",
+      "Épave de transporteur colonial"
+    ],
+    "environmentalHazards": [
+      "Nuages d’azote liquide des cuves percées",
+      "Chutes de débris métalliques"
+    ],
+    "signatureHazards": [
+      "Tirs coordonnés haute précision de l’escouade synthétique"
+    ],
+    "ambientProfile": "Pluie battante sur les tôles effondrées, communications synthétiques froides et grondements de ruche",
+    "keyPreyIds": [
+      "prey_weyland_combat_android",
+      "prey_xeno_warrior"
+    ],
+    "heroSquadId": "squad_alien_icarus_steel_team_synthetics",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_jaguar_1994_golgotha_training_base",
+    "name": "Base Militaire Golgotha — Niveaux Sub-Deck 1 à 5 (AVP Jaguar 1994)",
+    "universe": "AVP",
+    "originMedia": "Alien vs. Predator (Atari Jaguar / Rebellion 1994)",
+    "sourceMedia": "AVP Atari Jaguar (1994)",
+    "sourceType": "VIDEO_GAME",
+    "releaseYear": 1994,
+    "year": 2179,
+    "biomeId": "stargazer_blacksite",
+    "biome": "GOLGOTHA_MILITARY_BASE",
+    "recommendedBiomeLabel": "Base d’Entraînement USCM Golgotha (AVP 1994)",
+    "weather": "Atmosphère confinée chargée de vapeur d’huile, gaz de refroidissement et odeur d’acide",
+    "lighting": "Coursives néon vert-acier rétro-futuristes, gyrophares d’autodestruction et couloirs obscurs",
+    "verticality": "MOYENNE (Cinq sous-niveaux reliés par ascenseurs blindés et gaines de ventilation)",
+    "destructibility": "Consoles de sécurité à carte magnétique, conduites de vapeur et cocons de résine",
+    "interactables": [
+      "Terminaux de cartes d’accès USCM",
+      "Ascenseurs inter-niveaux",
+      "Réacteur d’autodestruction de Golgotha"
+    ],
+    "environmentSummary": "Base d’entraînement USCM Golgotha infestée simultanément par une ruche xénomorphe et un chasseur Yautja lors du jeu culte de 1994.",
+    "description": "Base d’entraînement USCM Golgotha infestée simultanément par une ruche xénomorphe et un chasseur Yautja lors du jeu culte de 1994.",
+    "tacticalNotes": "Les angles droits des couloirs blindés favorisent les embuscades au combistick et les mines plasma.",
+    "dimensionsM": {
+      "width": 560,
+      "length": 560,
+      "height": 52
+    },
+    "elevationRangeM": [
+      -30,
+      22
+    ],
+    "tacticalSectors": [
+      "Sub-Deck 1 — Caserne USCM & Cellules",
+      "Sub-Deck 3 — Armurerie & Infirmerie",
+      "Sub-Deck 4 — Générateur & Conduits",
+      "Sub-Deck 5 — Nid Royal du Vaisseau"
+    ],
+    "keyLandmarks": [
+      "Poste de garde de Lance Lewis",
+      "Ascenseur blindé central",
+      "Salle de commande du réacteur"
+    ],
+    "environmentalHazards": [
+      "Fuites de vapeur brûlante dans les couloirs",
+      "Poches d’acide au pied des cocons"
+    ],
+    "signatureHazards": [
+      "Verrouillage sécuritaire des portes par niveau d’accréditation"
+    ],
+    "ambientProfile": "Bips réguliers du détecteur de mouvement M314, portes pneumatiques lourdes et bourdonnement du réacteur",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_xeno_warrior"
+    ],
+    "heroSquadId": "squad_avp_jaguar_1994_golgotha_marines",
+    "villainSquadId": null
+  },
+  {
+    "id": "map_avp_armageddon_rage_dreadnought_2017",
+    "name": "Dreadnought de la Rage — Pont d’Assaut Final (Armageddon 2017)",
+    "universe": "AVP",
+    "originMedia": "Alien vs. Predator: Armageddon (Tim Lebbon, Titan Books 2017)",
+    "sourceMedia": "AVP: Armageddon (2017)",
+    "sourceType": "NOVEL",
+    "releaseYear": 2017,
+    "year": 2692,
+    "biomeId": "stargazer_blacksite",
+    "biome": "RAGE_WAR_DREADNOUGHT",
+    "recommendedBiomeLabel": "Cuirassé Dreadnought — AVP: Armageddon (2017)",
+    "weather": "Vide orbital extérieur, fumées d’incendies de pont et secousses de bombardement",
+    "lighting": "Éclairs bleus de boucliers énergétiques, incendies orange et alarmes de brèche",
+    "verticality": "ÉLEVÉE (Pont de hangar géant, passerelles de tir et cœur de commande de la Rage)",
+    "destructibility": "Tourelles de défense de hangar, caissons de transport xénomorphes et cloisons blindées",
+    "interactables": [
+      "Sas d’abordage Yautja",
+      "Batteries de canons railgun de pont",
+      "Noyau de commande neuronal"
+    ],
+    "environmentSummary": "Cuirassé colossal de l’Armada de la Rage abordé simultanément par les commandos humains et les guerriers d’élite Yautja lors de la bataille finale.",
+    "description": "Cuirassé colossal de l’Armada de la Rage abordé simultanément par les commandos humains et les guerriers d’élite Yautja lors de la bataille finale.",
+    "tacticalNotes": "Les rafales de railgun percent les couverts légers ; utilisez les poutres porteuses du hangar pour progresser.",
+    "dimensionsM": {
+      "width": 620,
+      "length": 580,
+      "height": 68
+    },
+    "elevationRangeM": [
+      0,
+      68
+    ],
+    "tacticalSectors": [
+      "Hangar d’Abordage Principal",
+      "Coursives des Cages de la Rage",
+      "Batterie Railgun Tribord",
+      "Passerelle de Commandement"
+    ],
+    "keyLandmarks": [
+      "Vaisseau d’assaut Yautja encastré dans le blindage",
+      "Cages brisées de Xénomorphes de guerre",
+      "Noyau énergétique du Dreadnought"
+    ],
+    "environmentalHazards": [
+      "Secousses de tirs orbitaux",
+      "Arcs plasma à haute tension des conduites percées"
+    ],
+    "signatureHazards": [
+      "Dépressurisation localisée des baies d’abordage"
+    ],
+    "ambientProfile": "Grondement titanesque des moteurs de cuirassé, décharges hypersoniques de railgun et sirènes d’abordage",
+    "keyPreyIds": [
+      "prey_colonial_marine_heavy",
+      "prey_weyland_combat_android"
+    ],
+    "heroSquadId": "squad_avp_armageddon_rage_vanguard",
+    "villainSquadId": null
+  }
 ]);
 
 // =========================================================================
@@ -9030,6 +9385,91 @@ export const NPC_ARSENAL_CATALOG = Object.freeze([
     "wieldedBy": "Officiers de sécurité et ingénieurs de crise du paquebot Shining Star",
     "yautjaCounterplay": "Maintenir une portée supérieure à 25 mètres ou neutraliser la cellule énergétique au disque.",
     "description": "Outil de découpe de cloisons de secours reconverti en arme anti-xénomorphe redoutable dans les coursives étroites du paquebot."
+  }
+,
+  {
+    "id": "wpn_hell_come_a_walkin_sharps_carbine",
+    "name": "Carabine de Cavalerie Sharps 1859 Calibre .52 à Percussion",
+    "universe": "PREDATOR",
+    "faction": "Tennessee Civil War Scouts (1863)",
+    "originMedia": "Predator: Hell Come a Walkin' (1998)",
+    "caliber": ".52 papier combustible (13.2mm), balle Minié lourde de 475 grains",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 120,
+    "rateOfFire": "Chargement par la culasse tombante (8-10 coups/min)",
+    "wieldedBy": "Éclaireurs vétérans de la guerre de Sécession dans le Tennessee",
+    "yautjaCounterplay": "Exploiter le nuage épais de poudre noire pour se rapprocher sous couvert des chênes.",
+    "description": "Carabine de cavalerie précise et redoutable à bloc tombant, capable de percer un tronc d’arbre et d’entamer une armure légère."
+  },
+  {
+    "id": "wpn_day_of_the_hunter_theta_plasma_rifle",
+    "name": "Fusil Plasma Yautja Reconfiguré de Theta Berwick",
+    "universe": "PREDATOR",
+    "faction": "Theta Berwick Sandpiper Hunters",
+    "originMedia": "Predator: Day of the Hunter (2022)",
+    "caliber": "Cellule plasma Yautja récupérée couplée à une optique de traque humaine",
+    "damageType": "plasma",
+    "effectiveRangeMeters": 115,
+    "rateOfFire": "Décharges plasma concentrées semi-automatiques à forte pénétration",
+    "wieldedBy": "Theta Berwick et chasseurs spécialisés dans l’abattage de Yautja",
+    "yautjaCounterplay": "Briser la ligne de visée dans le blizzard et forcer le corps-à-corps avant le rechargement thermique.",
+    "description": "Plasmacaster Yautja détourné en fusil d’épaule par Theta Berwick pour percer les bio-armures des chasseurs interstellaires."
+  },
+  {
+    "id": "wpn_apocalypse_keitel_seismic_pulse_carbine",
+    "name": "Carabine d'Exploration Sismique à Impulsions de Keitel",
+    "universe": "ALIEN",
+    "faction": "Dr. Lucien Keitel Space Jockey Expedition",
+    "originMedia": "Aliens: Apocalypse — The Destroying Angels (1999)",
+    "caliber": "10mm explosif perforant & sonde de résonance sismique intégrée",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 95,
+    "rateOfFire": "Rafales de 3 coups stabilisées et impulsion sonique de repérage",
+    "wieldedBy": "Escorte armée de l’expédition archéologique du Dr Lucien Keitel",
+    "yautjaCounterplay": "Rester silencieux en hauteur pour éviter les pings sismiques et couper la retraite.",
+    "description": "Carabine d’expédition renforcée contre la corrosion sulfureuse, conçue pour survivre dans les citadelles antiques des Space Jockeys."
+  },
+  {
+    "id": "wpn_icarus_steel_team_heavy_pulse_lmg",
+    "name": "Mitrailleuse Lourde Synthétique Steel Team M56-S",
+    "universe": "ALIEN",
+    "faction": "Steel Team Combat Synthetics (Tobler-9)",
+    "originMedia": "Alien: Icarus (2022)",
+    "caliber": "10x28mm sans étui haute vélocité à refroidissement cryo-assisté",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 125,
+    "rateOfFire": "Tir automatique stabilisé par bras cybernétiques (1100 cpm)",
+    "wieldedBy": "Synthétiques de combat militaire de l’escouade Steel Team sur Tobler-9",
+    "yautjaCounterplay": "Utiliser des tirs plasma sur les articulations et neutraliser le verrouillage optique synthétique.",
+    "description": "Évolution lourde du Smartgun opérée sans harnais par la force brute et la précision algorithmique des synthétiques militaires."
+  },
+  {
+    "id": "wpn_jaguar_1994_golgotha_pulse_shotgun",
+    "name": "Fusil à Impulsion & Pompe Tactique de la Base Golgotha (1994)",
+    "universe": "AVP",
+    "faction": "USCM Golgotha Training Base Garrison",
+    "originMedia": "Alien vs. Predator (Atari Jaguar 1994)",
+    "caliber": "10mm explosif & calibre 12 buckshot anti-ruche",
+    "damageType": "ballistic",
+    "effectiveRangeMeters": 85,
+    "rateOfFire": "Rafales courtes d’assaut en couloir et tirs de barrage rapprochés",
+    "wieldedBy": "Soldat Lance Lewis et garnison USCM des Sub-Decks de Golgotha",
+    "yautjaCounterplay": "Exploiter le camouflage optique dans les coursives sombres avant d’être détecté au M314.",
+    "description": "Combinaison emblématique de l’arsenal de survie de la base Golgotha, redoutable dans les couloirs étroits des sous-niveaux."
+  },
+  {
+    "id": "wpn_armageddon_rage_war_rail_rifle",
+    "name": "Fusil Railgun Anti-Armada de la Guerre de la Rage",
+    "universe": "AVP",
+    "faction": "Rage War Combined Human-Yautja Vanguard",
+    "originMedia": "Alien vs. Predator: Armageddon (2017)",
+    "caliber": "Fléchette en tungstène-uranium propulsée à Mach 6 par rails magnétiques",
+    "damageType": "kinetic",
+    "effectiveRangeMeters": 175,
+    "rateOfFire": "Tir électromagnétique perforant à rechargement capacitif (1.3s)",
+    "wieldedBy": "Commandos d’abordage de l’avant-garde finale d’Armageddon",
+    "yautjaCounterplay": "Se déplacer latéralement durant la montée en charge des condensateurs et contre-attaquer au disque.",
+    "description": "Fusil électromagnétique lourd forgé durant la Guerre de la Rage pour percer les blindages de cuirassé et les carapaces royales."
   }
 ]);
 

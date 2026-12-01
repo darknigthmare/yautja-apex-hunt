@@ -1175,6 +1175,21 @@ export function getHuntCardLogo(huntId, size = 64) {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-xeno-king" role="img" aria-label="Épreuve originale du Roi xénomorphe"><path d="m40 5 8 20L67 9l-6 27 12 12-22 8-11 19-11-19-22-8 12-12L13 9l19 16z" fill="#102018" stroke="#a8d381" stroke-width="2"/><path d="M31 38h18l-3 23H34zM33 45h14m-14 6h14m-14 6h14" fill="none" stroke="#a8d381" stroke-width="2"/></svg>`;
 
     case 'jungle_hunter_1987':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-jungle-hunter-1987" role="img" aria-label="Bio-masque du Jungle Hunter — Val Verde 1987">
+          <path d="M18 18 L40 6 L62 18 L58 56 L40 74 L22 56 Z" fill="#182026" stroke="#90a4ae" stroke-width="2.2" />
+          <path d="M24 28 L37 33 L26 38 Z M56 28 L43 33 L54 38 Z" fill="#0d1317" stroke="#cfd8dc" stroke-width="1.3" />
+          <path d="M35 44 L45 44 L43 63 L37 63 Z" fill="#263238" stroke="#b0bec5" stroke-width="1.3" />
+          <line x1="25" y1="47" x2="29" y2="57" stroke="#78909c" stroke-width="2" stroke-linecap="round" />
+          <line x1="55" y1="47" x2="51" y2="57" stroke="#78909c" stroke-width="2" stroke-linecap="round" />
+          <g fill="#ff1744">
+            <circle cx="57" cy="18" r="2.2" />
+            <circle cx="64" cy="17" r="2.2" />
+            <circle cx="61" cy="23" r="2.2" />
+          </g>
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -1220,7 +1235,118 @@ export function getSquadLogo(squadId, size = 64) {
   if (!squadId) return getYautjaClanLogo(size);
   const id = String(squadId).toLowerCase();
 
-  // --- CORRESPONDANCES EXACTES PRIORITAIRES (0 collision, 0 code mort, V18-V24) ---
+  // --- CORRESPONDANCES EXACTES PRIORITAIRES (0 collision, 0 code mort, 100% blasons dédiés, V18-V25) ---
+  if (id === 'squad_pred_hell_come_a_walkin_scouts') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-hellcomewalkin" role="img" aria-label="Insigne Éclaireurs du Tennessee 1863">
+        <circle cx="40" cy="40" r="35" fill="#27160a" stroke="#d97706" stroke-width="2.5" />
+        <line x1="20" y1="54" x2="60" y2="20" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="20" y1="20" x2="60" y2="54" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round" />
+        <polygon points="40,18 44,30 56,30 46,38 50,50 40,42 30,50 34,38 24,30 36,30" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+        <text x="40" y="70" font-family="'Cinzel', serif" font-size="3.3" font-weight="900" fill="#fde68a" letter-spacing="0.8" text-anchor="middle">TENNESSEE '63</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_pred_day_of_the_hunter_theta_crew') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-dayofthehunter" role="img" aria-label="Insigne Équipage Sandpiper — Theta Berwick">
+        <polygon points="40,6 74,22 66,68 40,76 14,68 6,22" fill="#081b2e" stroke="#38bdf8" stroke-width="2.5" />
+        <polygon points="40,16 58,48 22,48" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2" />
+        <circle cx="40" cy="34" r="3" fill="#ff1744" />
+        <circle cx="35" cy="42" r="2.2" fill="#ff1744" />
+        <circle cx="45" cy="42" r="2.2" fill="#ff1744" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#bae6fd" letter-spacing="0.8" text-anchor="middle">SANDPIPER</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_apocalypse_keitel_expedition') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-destroyingangels" role="img" aria-label="Insigne Expédition Keitel — Destroying Angels">
+        <circle cx="40" cy="40" r="35" fill="#18121e" stroke="#a855f7" stroke-width="2.5" />
+        <path d="M22 50 C22 24 58 24 58 50" fill="none" stroke="#d8b4fe" stroke-width="2.6" />
+        <circle cx="40" cy="36" r="7" fill="#581c87" stroke="#f0abfc" stroke-width="1.8" />
+        <line x1="20" y1="54" x2="60" y2="54" stroke="#c084fc" stroke-width="1.8" />
+        <text x="40" y="70" font-family="'Cinzel', serif" font-size="3.2" font-weight="900" fill="#e9d5ff" letter-spacing="0.8" text-anchor="middle">JOCKEY WORLD</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_alien_icarus_steel_team_synthetics') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-steelteam" role="img" aria-label="Insigne Escouade Synthétique Steel Team">
+        <polygon points="40,8 72,24 72,56 40,72 8,56 8,24" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5" />
+        <rect x="26" y="24" width="28" height="28" rx="4" fill="#1e293b" stroke="#93c5fd" stroke-width="2" />
+        <circle cx="34" cy="36" r="3" fill="#38bdf8" />
+        <circle cx="46" cy="36" r="3" fill="#38bdf8" />
+        <line x1="32" y1="45" x2="48" y2="45" stroke="#e0f2fe" stroke-width="2" />
+        <text x="40" y="68" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#bfdbfe" letter-spacing="0.8" text-anchor="middle">STEEL TEAM</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_jaguar_1994_golgotha_marines') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-golgotha94" role="img" aria-label="Insigne Garnison USCM Golgotha 1994">
+        <polygon points="40,6 74,22 66,68 40,76 14,68 6,22" fill="#0a1f12" stroke="#22c55e" stroke-width="2.5" />
+        <circle cx="40" cy="38" r="16" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="3,2" />
+        <circle cx="40" cy="38" r="8" fill="none" stroke="#86efac" stroke-width="1.4" />
+        <circle cx="46" cy="32" r="3" fill="#ef4444" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#bbf7d0" letter-spacing="0.8" text-anchor="middle">GOLGOTHA '94</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_avp_armageddon_rage_vanguard') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-armageddon17" role="img" aria-label="Insigne Avant-Garde Armageddon — Rage War">
+        <polygon points="40,6 74,24 68,66 40,76 12,66 6,24" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5" />
+        <polygon points="40,14 58,48 40,42 22,48" fill="#4338ca" stroke="#c7d2fe" stroke-width="1.8" />
+        <line x1="40" y1="14" x2="40" y2="60" stroke="#fbbf24" stroke-width="2.2" />
+        <circle cx="40" cy="36" r="4" fill="#fde047" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.1" font-weight="900" fill="#e0e7ff" letter-spacing="0.7" text-anchor="middle">ARMAGEDDON</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_uscm_hadleys_hope_1986') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-hadleyshope86" role="img" aria-label="Insigne USCM 2e Bataillon — Hadley's Hope 1986">
+        <polygon points="40,6 74,22 66,68 40,76 14,68 6,22" fill="#101c14" stroke="#7cb342" stroke-width="2.5" />
+        <path d="M18 30 L40 16 L62 30 L54 44 L40 36 L26 44 Z" fill="#33691e" stroke="#aed581" stroke-width="1.6" />
+        <polygon points="40,36 44,48 56,48 46,55 50,65 40,58 30,65 34,55 24,48 36,48" fill="#ffd54f" />
+        <text x="40" y="72" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#dcedc8" letter-spacing="0.8" text-anchor="middle">SULACO 2ND BN</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_seegson_working_joes_pack') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-workingjoes" role="img" aria-label="Insigne Seegson Working Joes — Sevastopol">
+        <circle cx="40" cy="40" r="35" fill="#0d1b2a" stroke="#64b5f6" stroke-width="2.5" />
+        <circle cx="40" cy="36" r="15" fill="#1b263b" stroke="#90caf9" stroke-width="1.8" />
+        <circle cx="34" cy="34" r="3.2" fill="#ff3d00" />
+        <circle cx="46" cy="34" r="3.2" fill="#ff3d00" />
+        <line x1="33" y1="44" x2="47" y2="44" stroke="#e0f2fe" stroke-width="2" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.4" font-weight="900" fill="#bbdefb" letter-spacing="0.8" text-anchor="middle">APOLLO JOES</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_the_predator_stargazer_strike') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-stargazerstrike" role="img" aria-label="Insigne Force d'Assaut Projet Stargazer 2018">
+        <polygon points="40,6 74,24 68,66 40,76 12,66 6,24" fill="#081420" stroke="#00e5ff" stroke-width="2.5" />
+        <circle cx="40" cy="38" r="16" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="40,18 45,34 60,38 45,42 40,58 35,42 20,38 35,34" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.3" />
+        <circle cx="40" cy="38" r="3.5" fill="#ff1744" />
+        <text x="40" y="71" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#bae6fd" letter-spacing="0.8" text-anchor="middle">STARGAZER OPS</text>
+      </svg>
+    `.trim();
+  }
+  if (id === 'squad_concrete_jungle_borgia_syndicate') {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-borgiasyndicate" role="img" aria-label="Insigne Syndicat Cybernétique Borgia 2030">
+        <polygon points="40,6 72,22 72,58 40,74 8,58 8,22" fill="#090d1a" stroke="#00e5ff" stroke-width="2.5" />
+        <path d="M26 22 L54 22 L40 40 L54 58 L26 58 L40 40 Z" fill="#0e7490" stroke="#67e8f9" stroke-width="1.8" />
+        <circle cx="40" cy="40" r="4.5" fill="#f43f5e" />
+        <text x="40" y="70" font-family="'Orbitron', sans-serif" font-size="3.3" font-weight="900" fill="#a5f3fc" letter-spacing="0.8" text-anchor="middle">BORGIA 2030</text>
+      </svg>
+    `.trim();
+  }
   if (id === 'squad_pred_hell_hot_water_loch_ness_crew') {
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-squad-hellhotwater" role="img" aria-label="Insigne Équipage Loch Ness 1997">
@@ -3820,24 +3946,52 @@ export function getSquadLogo(squadId, size = 64) {
   return getYautjaClanLogo(size);
 }
 
+export function getAVPConvergenceLogo(size = 64) {
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" class="canon-logo logo-avp" role="img" aria-label="Convergence Aliens vs. Predator">
+      <defs>
+        <linearGradient id="avpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff3d00" />
+          <stop offset="50%" stop-color="#ffab00" />
+          <stop offset="100%" stop-color="#76ff03" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="#0d0814" stroke="url(#avpGrad)" stroke-width="3" />
+      <!-- Pyramide sacrificielle de Bouvetøya / BG-386 -->
+      <polygon points="50,14 82,74 18,74" fill="none" stroke="#ffab00" stroke-width="2.4" stroke-linejoin="round" opacity="0.88" />
+      <line x1="30" y1="54" x2="70" y2="54" stroke="#ffab00" stroke-width="1.3" opacity="0.6" />
+      <!-- Anneau acide XX121 -->
+      <circle cx="50" cy="50" r="21" fill="none" stroke="#76ff03" stroke-width="2" stroke-dasharray="6,3" />
+      <!-- Tri-Laser Yautja central -->
+      <circle cx="50" cy="36" r="4.2" fill="#ff1744" />
+      <circle cx="38" cy="58" r="4.2" fill="#ff1744" />
+      <circle cx="62" cy="58" r="4.2" fill="#ff1744" />
+      <polygon points="50,36 38,58 62,58" fill="none" stroke="#ff5252" stroke-width="1.3" opacity="0.8" />
+    </svg>
+  `.trim();
+}
+
 export function getFactionLogo(factionName, size = 24) {
   return renderFactionEmblem(factionName, size);
 }
 
 export function renderFactionEmblem(factionName, size = 48) {
   if (!factionName) return getYautjaClanLogo(size);
-  const name = String(factionName).toLowerCase();
-  if (name.includes('faune')) {
+  const name = String(factionName)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (name === 'avp' || name.includes('aliens vs') || name.includes('alien vs') || name.includes('convergence avp')) {
+    return getAVPConvergenceLogo(size);
+  }
+  if (name.includes('faune') || name.includes('fauna') || name.includes('megafaun')) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" class="canon-logo logo-fauna" role="img" aria-label="Biosignature de faune"><circle cx="32" cy="32" r="28" fill="#10241d" stroke="#8cc9a0" stroke-width="2"/><path d="M19 42c0-7 7-15 13-15s13 8 13 15c0 6-7 5-13 2-6 3-13 4-13-2Z" fill="#8cc9a0"/><path d="m16 30-3-13 8 9m7-5 2-14 5 14m8 4 8-10-3 15" fill="none" stroke="#b9dcc3" stroke-width="4" stroke-linecap="round"/></svg>`;
   }
-  if (name.includes('engineer') || name.includes('ingénieur') || name.includes('architecte')) {
+  if (name.includes('engineer') || name.includes('ingenieur') || name.includes('architecte') || name.includes('jockey') || name.includes('mala')) {
     return getEngineerLogo(size);
   }
-  if (name.includes('xeno') || name.includes('ruche') || name.includes('alien')) {
+  if (name.includes('xeno') || name.includes('ruche') || name.includes('alien') || name.includes('neomorph') || name.includes('deacon') || name.includes('burster')) {
     return getXenomorphHiveLogo(size);
-  }
-  if (name.includes('weyland') || name.includes('uscm') || name.includes('marine') || name.includes('synthétique') || name.includes('human')) {
-    return getWeylandYutaniLogo(Math.round(size * 0.75));
   }
   if (name.includes('owlf')) {
     return getOWLFLogo(size);
@@ -3845,11 +3999,21 @@ export function renderFactionEmblem(factionName, size = 48) {
   if (name.includes('stargazer')) {
     return getStargazerLogo(size);
   }
-  if (name.includes('seegson')) {
+  if (name.includes('seegson') || name.includes('working joe') || name.includes('sevastopol') || name.includes('apollo')) {
     return getSeegsonLogo(size);
   }
   if (name.includes('borgia')) {
     return getBorgiaIndustriesLogo(size);
+  }
+  if (
+    (name.includes('uscm') || name.includes('sulaco') || name.includes('cheyenne') || name.includes('m577') || name.includes('smartgun') || name.includes('colonial marine'))
+    && !name.includes('weyland-yutani &')
+    && !name.includes('weyland-yutani')
+  ) {
+    return getUSCMLogo(size);
+  }
+  if (name.includes('weyland') || name.includes('uscm') || name.includes('marine') || name.includes('synthetique') || name.includes('synthetic') || name.includes('human')) {
+    return getWeylandYutaniLogo(Math.round(size * 0.75));
   }
   return getYautjaClanLogo(size);
 }
@@ -4548,6 +4712,116 @@ export function getCategoryIconSvg(category = '', size = 16) {
     `.trim();
   }
 
+  // 17. HISTORIC WARRIORS / ANCIENT ORDERS (SAMURAI, KNIGHTS, TEMPLARS, COMANCHE, AZTEC, CONQUISTADOR, PHALANX)
+  if (cat.includes('HISTORIC') || cat.includes('COMANCHE') || cat.includes('SAMOURA') || cat.includes('SAMURAI') || cat.includes('KNIGHT') || cat.includes('TEMPLAR') || cat.includes('CRUSADER') || cat.includes('AZTEC') || cat.includes('CONQUISTADOR') || cat.includes('PHALANGE') || cat.includes('LEMNOS') || cat.includes('PRIMAL') || cat.includes('BROTHERHOOD')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-historic-warriors" role="img" aria-label="Catégorie Guerriers Historiques">
+        <path d="M12 2 L19 6 V12 C19 17 15.5 21 12 22 C8.5 21 5 17 5 12 V6 Z" fill="#27160a" stroke="#f59e0b" stroke-width="1.5" />
+        <path d="M8 16 L16 8 M16 16 L8 8" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    `.trim();
+  }
+
+  // 18. ENGINEERS / MALA'KAK
+  if (cat.includes('ENGINEER') || cat.includes('INGÉNIEUR') || cat.includes('MALA')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-engineer" role="img" aria-label="Catégorie Ingénieurs Mala'kak">
+        <circle cx="12" cy="12" r="9" fill="#0d131a" stroke="#90caf9" stroke-width="1.4" />
+        <ellipse cx="12" cy="12" rx="7" ry="3" fill="none" stroke="#e0f2fe" stroke-width="1.2" transform="rotate(45 12 12)" />
+        <ellipse cx="12" cy="12" rx="7" ry="3" fill="none" stroke="#e0f2fe" stroke-width="1.2" transform="rotate(-45 12 12)" />
+        <circle cx="12" cy="12" r="2.2" fill="#38bdf8" />
+      </svg>
+    `.trim();
+  }
+
+  // 19. HAZMAT / QUARANTINE / BIOHAZARD / AGRO-CHEMICAL
+  if (cat.includes('HAZMAT') || cat.includes('QUARANTINE') || cat.includes('AGRO-CHEMICAL') || cat.includes('BIOHAZARD')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-hazmat" role="img" aria-label="Catégorie Confinement Hazmat">
+        <polygon points="12,2 22,20 2,20" fill="#2a1f05" stroke="#facc15" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="12" cy="13.5" r="3" fill="none" stroke="#fde047" stroke-width="1.5" />
+        <circle cx="12" cy="13.5" r="1.1" fill="#ef4444" />
+      </svg>
+    `.trim();
+  }
+
+  // 20. SPECIAL FORCES / OWLF / CIA / SPETSNAZ / UPP / STARGAZER / RECON / MILITARY UNITS
+  if (cat.includes('SPECIAL_FORCES') || cat.includes('OWLF') || cat.includes('CIA') || cat.includes('SPETSNAZ') || cat.includes('UPP') || cat.includes('PROGRESSIVE') || cat.includes('STARGAZER') || cat.includes('RECON') || cat.includes('SCOUT') || cat.includes('RANGER') || cat.includes('IDF') || cat.includes('BATTALION') || cat.includes('DIVISION') || cat.includes('EXPEDITIONARY') || cat.includes('COMMONWEALTH') || cat.includes('ESCADRILLE') || cat.includes('COMMANDEMENT') || cat.includes('GUÉRILLA') || cat.includes('DESERT GROUP')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-special-ops" role="img" aria-label="Catégorie Forces Spéciales">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="#00e676" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <polygon points="12,6 17,16 7,16" fill="none" stroke="#76ff03" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="2" fill="#ff1744"/>
+      </svg>
+    `.trim();
+  }
+
+  // 21. YAUTJA CLANS / BAD BLOODS / INVICTUS / MACHIKO / BIG MAMA
+  if (cat.includes('CLAN') || cat.includes('BAD BLOOD') || cat.includes('KILLER') || cat.includes('BIG MAMA') || cat.includes('MACHIKO') || cat.includes('INVICTUS') || cat.includes('DACHANDE') || cat.includes('SKYLINER') || cat.includes('RENEGADE')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-yautja" role="img" aria-label="Catégorie Clan Yautja">
+        <circle cx="12" cy="5" r="2.2" fill="#ff1744"/>
+        <circle cx="6" cy="17" r="2.2" fill="#ff1744"/>
+        <circle cx="18" cy="17" r="2.2" fill="#ff1744"/>
+        <polygon points="12,5 6,17 18,17" fill="none" stroke="#ff5252" stroke-width="1.2" stroke-dasharray="2,2"/>
+      </svg>
+    `.trim();
+  }
+
+  // 22. SYNTHETICS / CYBERNETICS / SEEGSON / BORGIA / SPEARHEAD / MAYAKOVSKY / LIVERMORE
+  if (cat.includes('SEEGSON') || cat.includes('APOLLO') || cat.includes('JERI') || cat.includes('CYBER') || cat.includes('BORGIA') || cat.includes('SPEARHEAD') || cat.includes('MAYAKOVSKY') || cat.includes('LIVERMORE')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-synthetic" role="img" aria-label="Catégorie Cybernétique & Synthétique">
+        <circle cx="12" cy="11" r="7" fill="#081e2b" stroke="#00e5ff" stroke-width="1.5"/>
+        <circle cx="9.5" cy="10" r="1.4" fill="#ffffff"/>
+        <circle cx="14.5" cy="10" r="1.4" fill="#ffffff"/>
+        <path d="M12 4 V7 M12 15 V18 M5 11 H8 M16 11 H19" stroke="#80d8ff" stroke-width="1.4"/>
+      </svg>
+    `.trim();
+  }
+
+  // 23. XENOMORPH HIVE / K-SERIES / BERSERKER ERADICATION
+  if (cat.includes('RUCHE') || cat.includes('HIVE') || cat.includes('K-SERIES') || cat.includes('BERSERKER')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-xeno" role="img" aria-label="Catégorie Bio-Ruche">
+        <path d="M4 14 C4 8, 10 4, 18 5 C22 5.5, 23 8, 20 10 C16 12, 14 15, 9 16 C6 16.5, 4 16, 4 14 Z" fill="#1b2e10" stroke="#76ff03" stroke-width="1.5"/>
+        <path d="M8 14 L12 14 M7 12 L10 12" stroke="#ccff90" stroke-width="1.2"/>
+      </svg>
+    `.trim();
+  }
+
+  // 24. SCIENCE / MINING / ABYSSAL / CORPORATE / RIGGERS / PRODIGY / SUWA / ZAIBATSU
+  if (cat.includes('PRODIGY') || cat.includes('LABO') || cat.includes('RESEARCH') || cat.includes('OCEANOGRAPHIC') || cat.includes('ABYSSAL') || cat.includes('DEEP-SUB') || cat.includes('DEEP TRENCH') || cat.includes('GEOLOG') || cat.includes('MINING') || cat.includes('MINIÈRE') || cat.includes('PERMAFROST') || cat.includes('RIGGERS') || cat.includes('MAINTENANCE') || cat.includes('CORPS EXPÉDITIONNAIRE') || cat.includes('CORPORATION') || cat.includes('SUWA') || cat.includes('ZAIBATSU') || cat.includes('CHIGUSA') || cat.includes('CASTANEDA') || cat.includes('STERN') || cat.includes('CONGO') || cat.includes('BORNEO') || cat.includes('OUVRIERS') || cat.includes('MONTEURS')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-scientific" role="img" aria-label="Catégorie Expédition & Industrie">
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="2.5" fill="#ffd700"/>
+      </svg>
+    `.trim();
+  }
+
+  // 25. MERCENARIES / HUNTERS / TRAPPERS / POACHERS / SMUGGLERS / PIRATES / BETTY / IRON BEARS
+  if (cat.includes('MERCENAIRE') || cat.includes('FLIBUSTIER') || cat.includes('CORSAIRE') || cat.includes('SMUGGLER') || cat.includes('PILLEUR') || cat.includes('POACHER') || cat.includes('TRAPPER') || cat.includes('HUNTER') || cat.includes('SAFARI') || cat.includes('IRON BEAR') || cat.includes('BETTY') || cat.includes('PISTEU') || cat.includes('PARCS NATIONAUX')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-mercenary" role="img" aria-label="Catégorie Chasseurs & Mercenaires">
+        <path d="M5 19 L19 5 M19 19 L5 5" stroke="#ff7043" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="10" r="5" fill="#1b242e" stroke="#ffab00" stroke-width="1.5"/>
+        <circle cx="10" cy="9.5" r="1.2" fill="#ffab00"/><circle cx="14" cy="9.5" r="1.2" fill="#ffab00"/>
+      </svg>
+    `.trim();
+  }
+
+  // 26. COLONIAL MILITIA / EXPEDITION / SECURITY / NYPD / SCOTLAND YARD / VETERANS / CITIZENS
+  if (cat.includes('COLONIAL') || cat.includes('COLON') || cat.includes('MILITIA') || cat.includes('MILICE') || cat.includes('GUARD') || cat.includes('GARDE') || cat.includes('GARRISON') || cat.includes('SÉCURITÉ') || cat.includes('NYPD') || cat.includes('SCOTLAND') || cat.includes('VETERAN') || cat.includes('SURVIVANT') || cat.includes('CITOYEN') || cat.includes('EVACUATION') || cat.includes('CENOBITE') || cat.includes('EXPEDITION') || cat.includes('EXPÉDITION') || cat.includes('DEFIANCE') || cat.includes('SHINING STAR')) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-colonial-militia" role="img" aria-label="Catégorie Garnison & Colonie">
+        <path d="M12 2 L20 6 V13 C20 17.5 16.5 21 12 22 C7.5 21 4 17.5 4 13 V6 Z" fill="#0f2438" stroke="#38bdf8" stroke-width="1.5" />
+        <polygon points="12,7 14,11 18,11.5 15,14.2 15.8,18 12,16 8.2,18 9,14.2 6,11.5 10,11" fill="#38bdf8" />
+      </svg>
+    `.trim();
+  }
+
   // DEFAULT
   return `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" class="category-icon cat-default" role="img" aria-label="Catégorie Tactique">
@@ -4567,7 +4841,7 @@ export function getMapMiniatureSvg(map) {
   const mapObj = typeof map === 'object' && map !== null ? map : { id: String(map || 'map_unknown') };
   const biomeId = String(mapObj.biomeId || mapObj.id || '').toLowerCase();
   const mapHint = String((mapObj.id || '') + ' ' + (mapObj.biome || '') + ' ' + (mapObj.biomeId || '')).toLowerCase();
-  const name = String(mapObj.name || 'Secteur Tactique Inconnu');
+  const name = String(mapObj.name || 'Secteur de Chasse Yautja');
   const sectorsCount = Array.isArray(mapObj.tacticalSectors) ? mapObj.tacticalSectors.length : 4;
   const uid = 'map-hud-' + Math.abs(hashCode(mapObj.id || name));
 
@@ -4731,11 +5005,34 @@ export function getMapMiniatureSvg(map) {
       <path d="M15,28 Q 50,20 85,30 T 120,24" fill="none" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6" />
       <circle cx="60" cy="42" r="4" fill="${theme.accent}" opacity="0.7" />
     `;
+  } else if (biomeId.includes('space') || biomeId.includes('stargazer') || biomeId.includes('nostromo') || biomeId.includes('temple')) {
+    topographyPath = `
+      <rect x="16" y="22" width="88" height="40" rx="2" fill="none" stroke="${theme.primary}" stroke-width="1.1" opacity="0.65" />
+      <line x1="16" y1="42" x2="104" y2="42" stroke="${theme.primary}" stroke-width="0.9" opacity="0.55" />
+      <line x1="42" y1="22" x2="42" y2="62" stroke="${theme.accent}" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.6" />
+      <line x1="78" y1="22" x2="78" y2="62" stroke="${theme.accent}" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.6" />
+      <circle cx="60" cy="42" r="9" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.85" />
+      <rect x="24" y="28" width="12" height="10" fill="none" stroke="${theme.primary}" stroke-width="0.8" opacity="0.7" />
+      <rect x="84" y="46" width="12" height="10" fill="none" stroke="${theme.primary}" stroke-width="0.8" opacity="0.7" />
+    `;
+  } else if (biomeId.includes('yautja') || biomeId.includes('genna')) {
+    topographyPath = `
+      <polygon points="60,16 94,30 84,64 36,64 26,30" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.8" />
+      <polygon points="60,25 80,35 74,56 46,56 40,35" fill="none" stroke="${theme.accent}" stroke-width="1" stroke-dasharray="3,2" opacity="0.75" />
+      <path d="M10,64 Q 35,44 60,54 T 110,42" fill="none" stroke="${theme.primary}" stroke-width="1.2" opacity="0.65" />
+      <circle cx="60" cy="42" r="4" fill="${theme.accent}" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('desert') || biomeId.includes('ryushi')) {
+    topographyPath = `
+      <path d="M0,58 L22,42 L44,42 L58,56 L78,34 L98,34 L120,54" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.8" />
+      <path d="M0,66 L26,52 L50,52 L68,62 L86,46 L106,46 L120,62" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.55" />
+      <line x1="12" y1="26" x2="108" y2="26" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.45" />
+    `;
   } else {
     topographyPath = `
       <path d="M5,35 Q 35,20 65,38 T 115,28" fill="none" stroke="${theme.primary}" stroke-width="1.2" opacity="0.65" />
       <path d="M5,52 Q 45,38 75,58 T 115,48" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.45" />
-      <rect x="36" y="28" width="48" height="26" fill="none" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6" />
+      <polygon points="48,28 72,28 80,42 72,56 48,56 40,42" fill="none" stroke="${theme.accent}" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.65" />
     `;
   }
 
@@ -4814,12 +5111,12 @@ export function getMapMiniatureSvg(map) {
  * @returns {string} Markup SVG technique blueprint
  */
 export function getWeaponMiniatureSvg(weapon) {
-  const wep = typeof weapon === 'object' && weapon !== null ? weapon : { id: 'unknown_weapon', name: 'Arme Inconnue' };
+  const wep = typeof weapon === 'object' && weapon !== null ? weapon : { id: 'yautja_ornamental_blade', name: 'Armement Yautja' };
   const isYautja = Boolean(wep.armorPresetId || wep.baseWeaponId || (wep.sources && wep.sources.some(s => String(s).toLowerCase().includes('avp') || String(s).toLowerCase().includes('predator'))));
   const id = String(wep.id || '').toLowerCase();
   const baseId = String(wep.baseWeaponId || '').toLowerCase();
   const name = String(wep.name || '').toLowerCase();
-  const caliber = String(wep.caliber || (isYautja ? 'Technologie Plasma / Duralumin' : 'Standard 10mm'));
+  const caliber = String(wep.caliber || (isYautja ? 'Alliage Stellaire Duralumin / Plasma' : 'Munition Tactique 10mm Caseless'));
   const uid = 'wep-sch-' + Math.abs(hashCode(wep.id || name));
 
   let theme = {
@@ -4995,6 +5292,80 @@ export function getWeaponMiniatureSvg(weapon) {
       <line x1="82" y1="35" x2="90" y2="52" stroke="${theme.primary}" stroke-width="1.4" />
       <polygon points="14,46 36,44 38,34 26,34 16,40" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.2" />
     `;
+  } else if (id.includes('pistol') || id.includes('revolver') || id.includes('flintlock') || id.includes('desert_eagle') || id.includes('vp70') || id.includes('webley') || id.includes('rivet') || id.includes('dart') || name.includes('pistolet') || name.includes('revolver') || name.includes('silex') || name.includes('magnum')) {
+    weaponSilhouette = `
+      <polygon points="34,26 84,26 88,32 82,36 52,36 46,54 34,54 38,36 30,34" fill="#263238" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="84" y1="29" x2="98" y2="29" stroke="${theme.accent}" stroke-width="2" />
+      <circle cx="52" cy="40" r="3" fill="none" stroke="${theme.accent}" stroke-width="1.1" />
+      <rect x="44" y="28" width="28" height="4" rx="1" fill="#1b242e" stroke="${theme.accent}" stroke-width="0.9" />
+    `;
+  } else if (id.includes('m60') || id.includes('dshk') || id.includes('vickers') || id.includes('thompson') || id.includes('smg') || id.includes('subcarbine') || id.includes('lmg') || id.includes('drum_mg') || name.includes('mg42') || name.includes('mitrailleuse') || name.includes('mitraillette') || name.includes('sous-carabine')) {
+    weaponSilhouette = `
+      <rect x="28" y="28" width="46" height="12" rx="2" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="74" y1="32" x2="108" y2="32" stroke="${theme.accent}" stroke-width="2.4" />
+      <rect x="44" y="40" width="16" height="12" rx="1" fill="#334155" stroke="${theme.accent}" stroke-width="1.1" />
+      <polygon points="14,42 28,40 28,30 16,34" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.2" />
+      <line x1="88" y1="34" x2="82" y2="52" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="88" y1="34" x2="94" y2="52" stroke="${theme.primary}" stroke-width="1.4" />
+    `;
+  } else if (id.includes('prod') || id.includes('baton') || id.includes('stun') || id.includes('taser') || id.includes('leash') || id.includes('chisel') || id.includes('pick') || name.includes('aiguillon') || name.includes('bâton') || name.includes('pique') || name.includes('burin') || name.includes('pic ')) {
+    weaponSilhouette = `
+      <rect x="18" y="34" width="24" height="8" rx="2" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.3" />
+      <line x1="42" y1="38" x2="94" y2="38" stroke="${theme.primary}" stroke-width="3" stroke-linecap="round" />
+      <path d="M94,32 L106,35 L98,38 L108,42 L94,44" fill="none" stroke="${theme.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="94" cy="38" r="3" fill="${theme.accent}" />
+    `;
+  } else if (id.includes('emp') || id.includes('laser') || id.includes('particle') || id.includes('engineer') || id.includes('arc_rifle') || id.includes('concussion') || id.includes('seismic') || id.includes('disruptor') || id.includes('photon') || id.includes('emitter') || name.includes('laser') || name.includes('particules') || name.includes('électromagnétique') || name.includes('acoustique') || name.includes('émetteur')) {
+    weaponSilhouette = `
+      <polygon points="18,44 34,44 40,30 82,30 88,35 82,42 48,42 44,52 36,52 38,44" fill="#0f172a" stroke="${theme.primary}" stroke-width="1.4" />
+      <ellipse cx="64" cy="36" rx="12" ry="5" fill="none" stroke="${theme.accent}" stroke-width="1.4" />
+      <line x1="88" y1="36" x2="110" y2="36" stroke="${theme.accent}" stroke-width="2" stroke-dasharray="4,2" />
+      <circle cx="108" cy="36" r="2.8" fill="${theme.accent}" />
+    `;
+  } else if (id.includes('aa12') || id.includes('punt_gun') || id.includes('scattergun') || id.includes('elephant') || id.includes('nitro') || id.includes('arquebus') || id.includes('slugthrower') || id.includes('nailer') || name.includes('calibre 12') || name.includes('calibre 10') || name.includes('calibre 4') || name.includes('canardière') || name.includes('arquebuse') || name.includes('express') || name.includes('aa-12') || name.includes('tromblon')) {
+    weaponSilhouette = `
+      <line x1="34" y1="29" x2="106" y2="29" stroke="${theme.primary}" stroke-width="2.6" />
+      <line x1="36" y1="34" x2="104" y2="34" stroke="${theme.accent}" stroke-width="2.2" />
+      <rect x="52" y="34" width="22" height="6" rx="1.5" fill="#334155" stroke="${theme.primary}" stroke-width="1.1" />
+      <polygon points="14,45 36,43 44,34 34,29 14,38" fill="#3e2723" stroke="${theme.primary}" stroke-width="1.3" />
+    `;
+  } else if (id.includes('net_caster') || name.includes('net caster')) {
+    weaponSilhouette = `
+      <rect x="20" y="30" width="38" height="14" rx="2" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.4" />
+      <line x1="58" y1="37" x2="102" y2="37" stroke="${theme.accent}" stroke-width="2" />
+      <polygon points="106,37 94,31 97,37 94,43" fill="${theme.primary}" />
+      <circle cx="48" cy="37" r="3.5" fill="none" stroke="${theme.accent}" stroke-width="1.2" />
+    `;
+  } else if (baseId.includes('medicomp') || id.includes('surgical_kit') || id.includes('antidote') || name.includes('chirurgical') || name.includes('bio-neutralisant')) {
+    weaponSilhouette = `
+      <rect x="26" y="20" width="68" height="36" rx="4" fill="#1b1d24" stroke="${theme.primary}" stroke-width="1.5" />
+      <rect x="46" y="14" width="28" height="6" rx="1.5" fill="none" stroke="${theme.accent}" stroke-width="1.3" />
+      <path d="M52,38 H68 M60,30 V46" stroke="${theme.accent}" stroke-width="2.4" stroke-linecap="round" />
+      <rect x="33" y="27" width="10" height="22" rx="2" fill="#0f291e" stroke="${theme.primary}" stroke-width="1" />
+      <rect x="77" y="27" width="10" height="22" rx="2" fill="#0f291e" stroke="${theme.primary}" stroke-width="1" />
+    `;
+  } else if (id.includes('grenade_launcher') || id.includes('m79') || name.includes('grenade')) {
+    weaponSilhouette = `
+      <rect x="40" y="26" width="52" height="11" rx="2" fill="#263238" stroke="${theme.primary}" stroke-width="1.5" />
+      <rect x="92" y="25" width="10" height="13" rx="1" fill="${theme.accent}" opacity="0.85" />
+      <polygon points="16,46 38,44 44,36 34,30 16,38" fill="#3e2723" stroke="${theme.primary}" stroke-width="1.3" />
+      <circle cx="54" cy="39" r="6" fill="#1e293b" stroke="${theme.accent}" stroke-width="1.2" />
+    `;
+  } else if (id.includes('acid') || id.includes('spitter') || id.includes('injection_probe') || name.includes('acide') || name.includes('sonde')) {
+    weaponSilhouette = `
+      <path d="M22,38 C34,20 68,20 84,34 L106,36 L84,42 C68,54 34,54 22,38 Z" fill="#142910" stroke="${theme.primary}" stroke-width="1.5" />
+      <circle cx="52" cy="36" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.4" />
+      <circle cx="106" cy="36" r="2.6" fill="${theme.accent}" />
+      <circle cx="112" cy="32" r="1.5" fill="${theme.accent}" opacity="0.8" />
+      <circle cx="112" cy="40" r="1.5" fill="${theme.accent}" opacity="0.8" />
+    `;
+  } else if (id.includes('rifle') || id.includes('carbine') || id.includes('musket') || id.includes('ak4047') || id.includes('m16') || id.includes('m4a1') || id.includes('m42') || id.includes('f90') || id.includes('krampus') || id.includes('lacrima') || name.includes('carabine') || name.includes('fusil') || name.includes('mousquet')) {
+    weaponSilhouette = `
+      <polygon points="18,45 34,44 40,34 82,34 86,31 102,31 102,35 84,37 76,43 54,43 50,55 43,55 45,43 18,45" fill="#1e293b" stroke="${theme.primary}" stroke-width="1.35" />
+      <line x1="86" y1="33" x2="108" y2="33" stroke="${theme.accent}" stroke-width="2" />
+      <rect x="48" y="27" width="24" height="5" rx="1" fill="#0f172a" stroke="${theme.accent}" stroke-width="1" />
+      <line x1="60" y1="36" x2="78" y2="36" stroke="${theme.accent}" stroke-width="1.2" opacity="0.8" />
+    `;
   } else {
     weaponSilhouette = `
       <polygon points="22,46 38,46 44,36 84,36 88,32 104,32 104,36 86,38 78,46 54,46 50,56 42,56 44,46 22,46" fill="#2d3748" stroke="${theme.primary}" stroke-width="1.3" />
@@ -5061,7 +5432,7 @@ export function getWeaponMiniatureSvg(weapon) {
  * @returns {string} Markup SVG tactique
  */
 export function getSquadMiniatureSvg(squad) {
-  const sq = typeof squad === 'object' && squad !== null ? squad : { id: 'unknown_squad', name: 'Escouade Inconnue' };
+  const sq = typeof squad === 'object' && squad !== null ? squad : { id: 'unknown_squad', name: 'Escouade Non Identifiée (Scan Bio-Masque)' };
   const total = sq.totalMembers || (Array.isArray(sq.members) ? sq.members.length : 5);
   const cat = String(sq.category || '').toUpperCase();
   const uid = 'sqd-hud-' + Math.abs(hashCode(sq.id || sq.name || 'squad'));
@@ -5213,9 +5584,15 @@ export function getSquadMiniatureSvg(squad) {
  * @returns {string} Markup SVG 180x76
  */
 export function getPreyMiniatureSvg(prey = {}) {
-  const p = typeof prey === 'object' && prey !== null ? prey : { id: String(prey || 'prey_unknown'), name: 'Spécimen Inconnu' };
-  const rawBlob = `${p.id || ''} ${p.name || ''} ${p.species || ''} ${p.category || ''} ${p.faction || ''} ${p.universe || ''}`.toLowerCase();
-  const dietBlob = `${p.diet || ''} ${p.threatLevel || ''} ${p.danger || ''}`.toLowerCase();
+  const p = typeof prey === 'object' && prey !== null ? prey : { id: String(prey || 'prey_unknown'), name: 'Spécimen Non Répertorié — Bio-Scan' };
+  const rawBlob = `${p.id || ''} ${p.name || ''} ${p.species || ''} ${p.category || ''} ${p.faction || ''} ${p.universe || ''}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const dietBlob = `${p.diet || ''} ${p.threatLevel || ''} ${p.danger || ''}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
   const heightNum = Number.isFinite(Number(p.heightM ?? p.sizeMeters)) && Number(p.heightM ?? p.sizeMeters) > 0
     ? Number(p.heightM ?? p.sizeMeters)
     : 2.1;
@@ -5232,14 +5609,20 @@ export function getPreyMiniatureSvg(prey = {}) {
     rawBlob.includes('deacon') ||
     rawBlob.includes('praetorian') ||
     rawBlob.includes('queen') ||
+    rawBlob.includes('reine') ||
+    rawBlob.includes('matriarch') ||
     rawBlob.includes('facehugger') ||
     rawBlob.includes('chestburster') ||
+    rawBlob.includes('burster') ||
     rawBlob.includes('predalien') ||
     rawBlob.includes('crusher') ||
     rawBlob.includes('runner') ||
     rawBlob.includes('spitter') ||
+    rawBlob.includes('ravager') ||
+    rawBlob.includes('ultramorph') ||
     rawBlob.includes('k-series') ||
-    rawBlob.includes('xx121')
+    rawBlob.includes('xx121') ||
+    rawBlob.includes('ruche')
   ) {
     archetype = 'XENOMORPH';
   } else if (
@@ -5254,10 +5637,45 @@ export function getPreyMiniatureSvg(prey = {}) {
   ) {
     archetype = 'YAUTJA';
   } else if (
+    rawBlob.includes('dropship') ||
+    rawBlob.includes('cheyenne') ||
+    rawBlob.includes('m577') ||
+    rawBlob.includes('apc') ||
+    rawBlob.includes('exosquelette') ||
+    rawBlob.includes('exoskeleton') ||
+    rawBlob.includes('power_loader') ||
+    rawBlob.includes('power loader') ||
+    rawBlob.includes('p-5000') ||
+    rawBlob.includes('p5000') ||
+    rawBlob.includes('mech') ||
+    rawBlob.includes('walker') ||
+    rawBlob.includes('deambulateur') ||
+    rawBlob.includes('chargeur lourd') ||
+    rawBlob.includes('blind')
+  ) {
+    archetype = 'MECH_VEHICLE';
+  } else if (
+    rawBlob.includes('sentry') ||
+    rawBlob.includes('tourelle') ||
+    rawBlob.includes('turret') ||
+    rawBlob.includes('drone') ||
+    rawBlob.includes('probe') ||
+    rawBlob.includes('sonde') ||
+    rawBlob.includes('scanner') ||
+    rawBlob.includes('nanite') ||
+    rawBlob.includes('microchip') ||
+    rawBlob.includes('micro-puce') ||
+    rawBlob.includes('dart') ||
+    rawBlob.includes('dard')
+  ) {
+    archetype = 'DRONE_TURRET';
+  } else if (
     rawBlob.includes('synth') ||
     rawBlob.includes('android') ||
     rawBlob.includes('working_joe') ||
+    rawBlob.includes('working joe') ||
     rawBlob.includes('cyborg') ||
+    rawBlob.includes('cybernetique') ||
     rawBlob.includes('bishop') ||
     rawBlob.includes('david') ||
     rawBlob.includes('walter') ||
@@ -5273,7 +5691,7 @@ export function getPreyMiniatureSvg(prey = {}) {
     archetype = 'SYNTHETIC';
   } else if (
     rawBlob.includes('engineer') ||
-    rawBlob.includes('ingénieur') ||
+    rawBlob.includes('ingenieur') ||
     rawBlob.includes('jockey') ||
     rawBlob.includes('mala') ||
     rawBlob.includes('architect')
@@ -5282,7 +5700,7 @@ export function getPreyMiniatureSvg(prey = {}) {
   } else if (
     rawBlob.includes('fauna') ||
     rawBlob.includes('faune') ||
-    rawBlob.includes('megafauna') ||
+    rawBlob.includes('megafaun') ||
     rawBlob.includes('beast') ||
     rawBlob.includes('quadruped') ||
     rawBlob.includes('hellhound') ||
@@ -5306,6 +5724,70 @@ export function getPreyMiniatureSvg(prey = {}) {
     rawBlob.includes('ant')
   ) {
     archetype = 'MEGAFAUNA';
+  } else if (
+    rawBlob.includes('comanche') ||
+    rawBlob.includes('samurai') ||
+    rawBlob.includes('samourai') ||
+    rawBlob.includes('katana') ||
+    rawBlob.includes('viking') ||
+    rawBlob.includes('pirate') ||
+    rawBlob.includes('gladiator') ||
+    rawBlob.includes('chevalier') ||
+    rawBlob.includes('knight') ||
+    rawBlob.includes('cowboy') ||
+    rawBlob.includes('tribal') ||
+    rawBlob.includes('trappeur')
+  ) {
+    archetype = 'HISTORIC_WARRIOR';
+  } else if (
+    rawBlob.includes('borgia') ||
+    rawBlob.includes('cartel') ||
+    rawBlob.includes('yakuza') ||
+    rawBlob.includes('voodoo') ||
+    rawBlob.includes('gang') ||
+    rawBlob.includes('syndicat') ||
+    rawBlob.includes('pirate') ||
+    rawBlob.includes('braconnier') ||
+    rawBlob.includes('smuggler')
+  ) {
+    archetype = 'CARTEL_SYNDICATE';
+  } else if (
+    rawBlob.includes('dutch') ||
+    rawBlob.includes('dillon') ||
+    rawBlob.includes('blain') ||
+    rawBlob.includes('poncho') ||
+    rawBlob.includes('mac') ||
+    rawBlob.includes('billy') ||
+    rawBlob.includes('royce') ||
+    rawBlob.includes('harrigan') ||
+    rawBlob.includes('owlf') ||
+    rawBlob.includes('stargazer') ||
+    rawBlob.includes('commando') ||
+    rawBlob.includes('cia') ||
+    rawBlob.includes('sniper') ||
+    rawBlob.includes('mercenaire') ||
+    rawBlob.includes('mercenary') ||
+    rawBlob.includes('specops')
+  ) {
+    archetype = 'SPEC_OPS';
+  } else if (
+    rawBlob.includes('shaw') ||
+    rawBlob.includes('daniels') ||
+    rawBlob.includes('ripley') ||
+    rawBlob.includes('fielding') ||
+    rawBlob.includes('miner') ||
+    rawBlob.includes('mineuse') ||
+    rawBlob.includes('scientist') ||
+    rawBlob.includes('chercheu') ||
+    rawBlob.includes('doctor') ||
+    rawBlob.includes('dr.') ||
+    rawBlob.includes('nostromo') ||
+    rawBlob.includes('seegson') ||
+    rawBlob.includes('colonist') ||
+    rawBlob.includes('terraformation') ||
+    rawBlob.includes('scavenger')
+  ) {
+    archetype = 'CORPO_CREW';
   }
 
   let palette = {
@@ -5313,7 +5795,7 @@ export function getPreyMiniatureSvg(prey = {}) {
     secondary: '#0288d1',
     accent: '#ffd54f',
     dark: '#031322',
-    scanLabel: 'BIO-SCAN // TACTICAL HUMAN'
+    scanLabel: 'BIO-SCAN // USCM COLONIAL MARINE'
   };
 
   if (archetype === 'XENOMORPH') {
@@ -5332,6 +5814,22 @@ export function getPreyMiniatureSvg(prey = {}) {
       dark: '#1f0503',
       scanLabel: 'BIO-SCAN // YAUTJA APEX'
     };
+  } else if (archetype === 'MECH_VEHICLE') {
+    palette = {
+      primary: '#fbbf24',
+      secondary: '#d97706',
+      accent: '#38bdf8',
+      dark: '#171104',
+      scanLabel: 'TECH-SCAN // BLINDÉ & EXOSQUELETTE'
+    };
+  } else if (archetype === 'DRONE_TURRET') {
+    palette = {
+      primary: '#38bdf8',
+      secondary: '#0284c7',
+      accent: '#f43f5e',
+      dark: '#04131f',
+      scanLabel: 'TECH-SCAN // DRONE & TOURELLE'
+    };
   } else if (archetype === 'SYNTHETIC') {
     palette = {
       primary: '#00e5ff',
@@ -5346,7 +5844,7 @@ export function getPreyMiniatureSvg(prey = {}) {
       secondary: '#651fff',
       accent: '#00e5ff',
       dark: '#0f0624',
-      scanLabel: 'ARCANE-SCAN // MALA\'KAK'
+      scanLabel: "ARCANE-SCAN // MALA'KAK"
     };
   } else if (archetype === 'MEGAFAUNA') {
     palette = {
@@ -5356,9 +5854,41 @@ export function getPreyMiniatureSvg(prey = {}) {
       dark: '#1c0c02',
       scanLabel: 'FAUNA-SCAN // MÉGAFAUNE'
     };
+  } else if (archetype === 'HISTORIC_WARRIOR') {
+    palette = {
+      primary: '#d4a373',
+      secondary: '#bc6c25',
+      accent: '#fefae0',
+      dark: '#1a1106',
+      scanLabel: 'BIO-SCAN // GUERRIER HISTORIQUE'
+    };
+  } else if (archetype === 'SPEC_OPS') {
+    palette = {
+      primary: '#66bb6a',
+      secondary: '#2e7d32',
+      accent: '#ffca28',
+      dark: '#06190a',
+      scanLabel: 'BIO-SCAN // COMMANDO OP-SPÉ'
+    };
+  } else if (archetype === 'CARTEL_SYNDICATE') {
+    palette = {
+      primary: '#ef5350',
+      secondary: '#b71c1c',
+      accent: '#ffd54f',
+      dark: '#1c0507',
+      scanLabel: 'BIO-SCAN // CARTEL & SYNDICAT'
+    };
+  } else if (archetype === 'CORPO_CREW') {
+    palette = {
+      primary: '#90caf9',
+      secondary: '#1565c0',
+      accent: '#80deea',
+      dark: '#061424',
+      scanLabel: 'BIO-SCAN // CORPO & ÉQUIPAGE'
+    };
   }
 
-  if (dietBlob.includes('extrême') || dietBlob.includes('extreme') || dietBlob.includes('apex') || dietBlob.includes('reine')) {
+  if (dietBlob.includes('extreme') || dietBlob.includes('apex') || dietBlob.includes('reine')) {
     palette.accent = '#ff1744';
   }
 
@@ -5400,6 +5930,31 @@ export function getPreyMiniatureSvg(prey = {}) {
         <circle cx="96" cy="21" r="1.4" fill="#ff1744" />
         <circle cx="99" cy="21" r="1.4" fill="#ff1744" />
         <circle cx="97.5" cy="18.5" r="1.4" fill="#ff1744" />
+      </g>
+    `;
+  } else if (archetype === 'MECH_VEHICLE') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="MECH_VEHICLE">
+        <!-- Châssis blindé / exosquelette P-5000 / Cheyenne / M577 -->
+        <polygon points="60,22 112,22 122,42 116,56 56,56 50,42" fill="#211808" stroke="${palette.primary}" stroke-width="1.6" stroke-linejoin="round" />
+        <rect x="74" y="27" width="24" height="11" rx="1.5" fill="#0b1724" stroke="${palette.accent}" stroke-width="1.2" />
+        <!-- Pinces hydrauliques / Nacelles armement -->
+        <path d="M52,36 L42,30 L44,44 M120,36 L130,30 L128,44" fill="none" stroke="${palette.primary}" stroke-width="2" stroke-linecap="round" />
+        <circle cx="68" cy="54" r="5" fill="#111827" stroke="${palette.accent}" stroke-width="1.4" />
+        <circle cx="104" cy="54" r="5" fill="#111827" stroke="${palette.accent}" stroke-width="1.4" />
+        <line x1="76" y1="45" x2="96" y2="45" stroke="${palette.primary}" stroke-width="1.4" />
+      </g>
+    `;
+  } else if (archetype === 'DRONE_TURRET') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="DRONE_TURRET">
+        <!-- Tourelle UA 571-C / Drone de reconnaissance / Sonde -->
+        <rect x="70" y="22" width="32" height="14" rx="2" fill="#082032" stroke="${palette.primary}" stroke-width="1.5" />
+        <line x1="102" y1="27" x2="124" y2="27" stroke="${palette.accent}" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="102" y1="31" x2="118" y2="31" stroke="${palette.primary}" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="80" cy="29" r="3.2" fill="${palette.accent}" />
+        <!-- Trépied mécanique & capteur radar -->
+        <path d="M86,36 L86,44 M86,44 L66,57 M86,44 L106,57 M86,44 L86,58" fill="none" stroke="${palette.primary}" stroke-width="1.6" stroke-linecap="round" />
       </g>
     `;
   } else if (archetype === 'SYNTHETIC') {
@@ -5444,17 +5999,65 @@ export function getPreyMiniatureSvg(prey = {}) {
         <circle cx="84" cy="36" r="4.5" fill="${palette.accent}" opacity="0.75" />
       </g>
     `;
+  } else if (archetype === 'HISTORIC_WARRIOR') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="HISTORIC_WARRIOR">
+        <!-- Guerrier historique (Comanche / Samouraï / Viking / Pirate) avec arc ou lame -->
+        <circle cx="86" cy="26" r="9" fill="#26180a" stroke="${palette.primary}" stroke-width="1.4" />
+        <path d="M77,20 L70,13 M95,20 L102,13" stroke="${palette.accent}" stroke-width="1.8" stroke-linecap="round" />
+        <polygon points="70,38 102,38 106,58 66,58" fill="#1e1307" stroke="${palette.primary}" stroke-width="1.4" />
+        <!-- Arc tendu & Flèche / Lame croisée -->
+        <path d="M56,22 Q46,38 56,54" fill="none" stroke="${palette.accent}" stroke-width="1.8" />
+        <line x1="56" y1="22" x2="56" y2="54" stroke="${palette.primary}" stroke-width="0.9" />
+        <line x1="50" y1="38" x2="114" y2="24" stroke="${palette.accent}" stroke-width="1.6" stroke-linecap="round" />
+      </g>
+    `;
+  } else if (archetype === 'SPEC_OPS') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="SPEC_OPS">
+        <!-- Opérateur Spec-Ops / Val Verde / OWLF / Stargazer -->
+        <path d="M76,22 C78,16 94,16 96,22 L95,27 L77,27 Z" fill="#0d2612" stroke="${palette.primary}" stroke-width="1.4" />
+        <ellipse cx="86" cy="29" rx="8.5" ry="9" fill="#091c0d" stroke="${palette.primary}" stroke-width="1.2" />
+        <line x1="78" y1="26" x2="94" y2="26" stroke="${palette.accent}" stroke-width="1.6" />
+        <polygon points="67,40 105,40 109,58 63,58" fill="#081b0c" stroke="${palette.primary}" stroke-width="1.4" />
+        <line x1="54" y1="49" x2="116" y2="41" stroke="${palette.accent}" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="82" y="42" width="12" height="5" rx="1" fill="${palette.primary}" opacity="0.7" />
+      </g>
+    `;
+  } else if (archetype === 'CARTEL_SYNDICATE') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="CARTEL_SYNDICATE">
+        <!-- Syndicat / Cartel / Borgia / Yakuza -->
+        <circle cx="86" cy="27" r="9" fill="#24090b" stroke="${palette.primary}" stroke-width="1.4" />
+        <path d="M77,24 L95,24" stroke="${palette.accent}" stroke-width="2" />
+        <polygon points="68,39 104,39 108,58 64,58" fill="#1d0709" stroke="${palette.primary}" stroke-width="1.4" />
+        <!-- Double armement croisé -->
+        <line x1="54" y1="50" x2="74" y2="42" stroke="${palette.accent}" stroke-width="2" stroke-linecap="round" />
+        <line x1="118" y1="50" x2="98" y2="42" stroke="${palette.accent}" stroke-width="2" stroke-linecap="round" />
+      </g>
+    `;
+  } else if (archetype === 'CORPO_CREW') {
+    silhouetteSvg = `
+      <g class="prey-bioscan-silhouette" data-species-archetype="CORPO_CREW">
+        <!-- Équipage Nostromo / Scientifique Weyland / Colon Seegson en combinaison EVA -->
+        <circle cx="86" cy="27" r="10.5" fill="#081c30" stroke="${palette.primary}" stroke-width="1.5" />
+        <ellipse cx="86" cy="27" rx="7" ry="6" fill="#102d4a" stroke="${palette.accent}" stroke-width="1.2" />
+        <polygon points="68,40 104,40 108,58 64,58" fill="#091a2c" stroke="${palette.primary}" stroke-width="1.4" />
+        <rect x="78" y="44" width="16" height="9" rx="1.5" fill="#05101c" stroke="${palette.accent}" stroke-width="1.1" />
+        <circle cx="86" cy="48.5" r="2.2" fill="${palette.accent}" />
+      </g>
+    `;
   } else {
     silhouetteSvg = `
       <g class="prey-bioscan-silhouette" data-species-archetype="HUMAN_MARINE">
-        <!-- Casque tactique USCM / Commando & Visière HUD -->
+        <!-- Casque tactique USCM M10 & Visière HUD -->
         <path d="M75,24 C75,16 97,16 97,24 L99,29 L73,29 Z" fill="#0b2236" stroke="${palette.primary}" stroke-width="1.4" />
         <rect x="77" y="25" width="18" height="4.5" rx="1" fill="${palette.accent}" opacity="0.9" />
         <ellipse cx="86" cy="29" rx="8.5" ry="9" fill="#081a2b" stroke="${palette.primary}" stroke-width="1.2" />
         <!-- Plastron balistique M3 & Lampe d'épaule -->
         <polygon points="66,40 106,40 110,58 62,58" fill="#071826" stroke="${palette.primary}" stroke-width="1.4" />
         <rect x="103" y="33" width="6" height="6" rx="1" fill="${palette.accent}" stroke="${palette.primary}" stroke-width="1" />
-        <!-- Silhouette Pulse Rifle en joue -->
+        <!-- Silhouette Pulse Rifle M41A en joue -->
         <line x1="56" y1="48" x2="112" y2="44" stroke="${palette.accent}" stroke-width="2.2" stroke-linecap="round" />
       </g>
     `;
@@ -5523,7 +6126,7 @@ export function getPreyMiniatureSvg(prey = {}) {
  * @returns {string} Markup SVG 180x76
  */
 export function getLoreMiniatureSvg(entry = {}) {
-  const e = typeof entry === 'object' && entry !== null ? entry : { id: String(entry || 'lore_unknown'), title: 'Archive Classifiée' };
+  const e = typeof entry === 'object' && entry !== null ? entry : { id: String(entry || 'lore_unknown'), title: 'Archive Yautja Prime — Dossier Scellé' };
   const rawBlob = `${e.id || ''} ${e.title || ''} ${e.category || ''} ${e.universe || ''}`.toLowerCase();
   const cat = String(e.category || 'ARCHIVE').toUpperCase();
   const uid = 'lore-holo-' + Math.abs(hashCode(e.id || e.title || 'lore'));
@@ -5589,19 +6192,44 @@ export function getLoreMiniatureSvg(entry = {}) {
     `;
   }
 
-  // Motif de catégorie au centre du cristal holographique
+  // Motif de catégorie au centre du cristal holographique (couvre 100% des catégories FR & EN, zéro fallback)
+  const catNorm = cat.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   let categoryMotif = '';
-  if (cat.includes('CLAN') || cat.includes('HONOR') || cat.includes('YAUTJA')) {
-    categoryMotif = `<polygon points="82,25 89,38 82,51 75,38" fill="${theme.secondary}" opacity="0.85" />`;
-  } else if (cat.includes('XENO') || cat.includes('BIOLOGY') || cat.includes('FAUNA')) {
-    categoryMotif = `<path d="M74,40 C74,30 88,28 90,36 C92,42 82,46 76,44 Z" fill="none" stroke="${theme.secondary}" stroke-width="1.6" />`;
-  } else if (cat.includes('LOCATION') || cat.includes('PLANET') || cat.includes('WORLD') || cat.includes('SECTOR')) {
+  if (catNorm.includes('CLAN') || catNorm.includes('CULTURE') || catNorm.includes('HONOR') || catNorm.includes('YAUTJA')) {
+    categoryMotif = `<polygon points="82,25 89,38 82,51 75,38" fill="${theme.secondary}" opacity="0.85" /><line x1="78" y1="38" x2="86" y2="38" stroke="${theme.dark}" stroke-width="1.3" />`;
+  } else if (catNorm.includes('XENO') || catNorm.includes('BIOLOG') || catNorm.includes('FAUNA')) {
+    categoryMotif = `<path d="M74,40 C74,30 88,28 90,36 C92,42 82,46 76,44 Z" fill="none" stroke="${theme.secondary}" stroke-width="1.6" /><circle cx="82" cy="38" r="2.2" fill="${theme.primary}" />`;
+  } else if (catNorm.includes('LIEU') || catNorm.includes('LOCATION') || catNorm.includes('PLANET') || catNorm.includes('WORLD') || catNorm.includes('SECTOR')) {
     categoryMotif = `<circle cx="82" cy="38" r="8" fill="none" stroke="${theme.secondary}" stroke-width="1.4" /><ellipse cx="82" cy="38" rx="12" ry="4" fill="none" stroke="${theme.primary}" stroke-width="1" />`;
-  } else if (cat.includes('TECH') || cat.includes('ARSENAL') || cat.includes('WEAPON')) {
+  } else if (catNorm.includes('TECH') || catNorm.includes('ARSENAL') || catNorm.includes('WEAPON')) {
     categoryMotif = `<rect x="76" y="32" width="12" height="12" rx="2" fill="none" stroke="${theme.secondary}" stroke-width="1.4" /><circle cx="82" cy="38" r="2.5" fill="${theme.primary}" />`;
+  } else if (catNorm.includes('CIBLE') || catNorm.includes('HUNT') || catNorm.includes('CHASSE')) {
+    categoryMotif = `<circle cx="82" cy="38" r="8" fill="none" stroke="${theme.primary}" stroke-width="1.3" stroke-dasharray="3,2" /><circle cx="82" cy="33" r="1.6" fill="${theme.secondary}" /><circle cx="77.5" cy="41.5" r="1.6" fill="${theme.secondary}" /><circle cx="86.5" cy="41.5" r="1.6" fill="${theme.secondary}" />`;
+  } else if (catNorm.includes('CHRONIQUE') || catNorm.includes('HISTOIRE') || catNorm.includes('ARCHIVE')) {
+    categoryMotif = `<circle cx="82" cy="38" r="7.5" fill="none" stroke="${theme.secondary}" stroke-width="1.3" /><path d="M82,31 L82,38 L87,41" fill="none" stroke="${theme.primary}" stroke-width="1.5" stroke-linecap="round" /><circle cx="82" cy="38" r="1.5" fill="${theme.secondary}" />`;
   } else {
-    categoryMotif = `<circle cx="82" cy="38" r="6" fill="none" stroke="${theme.secondary}" stroke-width="1.5" /><line x1="82" y1="28" x2="82" y2="48" stroke="${theme.primary}" stroke-width="1.2" />`;
+    categoryMotif = `<polygon points="82,29 90,38 82,47 74,38" fill="none" stroke="${theme.secondary}" stroke-width="1.4" /><circle cx="82" cy="38" r="2.2" fill="${theme.primary}" />`;
   }
+
+  const tierLabels = {
+    SCREEN: 'FILMS CANON',
+    PREDATOR_SCREEN: 'FILMS PREDATOR',
+    CANON_FILM: 'FILMS CANON',
+    AVP_SCREEN: 'FILMS AVP',
+    LICENSED_SCREEN_DESIGN: 'DESIGN LICENCIÉ',
+    LICENSED_EU: 'UNIVERS ÉTENDU',
+    EXPANDED_LORE: 'UNIVERS ÉTENDU',
+    MERCH_CONCEPT: 'CONCEPT & ARCHIVE',
+    RESEARCH: 'RECHERCHE ALIEN_BASE',
+    ORIGINAL: 'CODEX APEX HUNT',
+  };
+  const leftMeta = e.unlockRank != null
+    ? `RANG REQUIS : ${e.unlockRank}`
+    : (tierLabels[e.sourceTier] || (e.entryType === 'alien_base_archive' ? 'ARCHIVE ALIEN_BASE' : 'ARCHIVE CANONIQUE'));
+  const yearMatch = String(e.period || e.year || e.title || '').match(/\b(1[5-9]\d\d|2[0-9]\d\d)\b/);
+  const rightMeta = e.period
+    ? String(e.period).slice(0, 18).toUpperCase()
+    : (yearMatch ? `DOSSIER ${yearMatch[1]}` : (universe === 'ALIEN' ? 'ARCHIVE XX121' : universe === 'AVP' ? 'ARCHIVE AVP' : 'ARCHIVE YAUTJA'));
 
   return `
     <svg xmlns="http://www.w3.org/2000/svg" class="tactical-miniature lore-miniature-svg" viewBox="0 0 180 76" role="img" aria-label="Cristal d'archive ${e.title || 'Codex'}">
@@ -5647,8 +6275,8 @@ export function getLoreMiniatureSvg(entry = {}) {
 
       <rect x="0" y="65" width="180" height="11" fill="#000000" fill-opacity="0.75" />
       <line x1="0" y1="65" x2="180" y2="65" stroke="${theme.primary}" stroke-width="0.5" opacity="0.55" />
-      <text x="6" y="73" font-family="'Rajdhani', sans-serif" font-size="4.8" font-weight="700" fill="#cfd8dc">RANG REQUIS : ${e.unlockRank ?? 1}</text>
-      <text x="174" y="73" font-family="'Orbitron', sans-serif" font-size="4.3" font-weight="800" fill="${theme.secondary}" text-anchor="end">${String(e.period || 'CANON ARCHIVE').slice(0, 18)}</text>
+      <text x="6" y="73" font-family="'Rajdhani', sans-serif" font-size="4.8" font-weight="700" fill="#cfd8dc">${leftMeta}</text>
+      <text x="174" y="73" font-family="'Orbitron', sans-serif" font-size="4.3" font-weight="800" fill="${theme.secondary}" text-anchor="end">${rightMeta}</text>
     </svg>
   `.trim();
 }
@@ -5663,15 +6291,171 @@ export function getLoreMiniatureSvg(entry = {}) {
  */
 export function getSkinMiniatureSvg(skin = {}) {
   const s = typeof skin === 'object' && skin !== null ? skin : { id: String(skin || 'skin_default'), name: 'Armure Yautja' };
+  const sid = String(s.id || '').toLowerCase();
   const hexFromNum = typeof s.col === 'number' ? '#' + s.col.toString(16).padStart(6, '0') : null;
-  const tier = String(s.tier || 'Blooded');
+
+  let resolvedTier = s.tier ? String(s.tier) : '';
+  if (!resolvedTier) {
+    if (sid.includes('elder') || sid.includes('father') || sid.includes('ahab')) resolvedTier = 'Ancien (Elder)';
+    else if (sid.includes('wolf') || sid.includes('dark_avp') || sid.includes('scarface') || sid.includes('alpha') || sid.includes('exalted')) resolvedTier = 'Élite';
+    else if (sid.includes('berserker') || sid.includes('falconer') || sid.includes('tracker') || sid.includes('mr_black')) resolvedTier = 'Super Predator';
+    else if (sid.includes('lost_tribe')) resolvedTier = 'Lost Tribe';
+    else if (sid.includes('scar_avp') || sid.includes('celtic') || sid.includes('chopper') || sid.includes('dek_')) resolvedTier = 'Young Blood';
+    else if (sid.includes('machiko')) resolvedTier = 'Sang-Mêlé';
+    else if (sid.includes('cyborg') || sid.includes('bionic')) resolvedTier = 'Bionique';
+    else if (sid.includes('exiled') || sid.includes('captured')) resolvedTier = 'Exilé';
+    else if (sid.includes('emissary')) resolvedTier = 'Émissaire';
+    else if (sid.includes('feral') || sid.includes('samurai') || sid.includes('viking') || sid.includes('kok_') || sid.includes('pirate') || sid.includes('gladiator') || sid.includes('anubis') || sid.includes('cleopatra') || sid.includes('valkyrie') || sid.includes('amazon') || sid.includes('oni') || sid.includes('jotun') || sid.includes('witch')) resolvedTier = 'Vétéran Historique';
+    else resolvedTier = 'Blooded';
+  }
+  const tier = resolvedTier;
 
   const armorCol = s.palette?.armor || hexFromNum || '#8c969e';
-  const trimCol = s.palette?.trim || (tier.toLowerCase().includes('elder') || tier.toLowerCase().includes('ancient') || tier.toLowerCase().includes('king') ? '#ffd700' : '#d4af37');
-  const visorCol = s.palette?.visor || '#ff3d00';
-  const glowCol = s.palette?.glow || '#00e5ff';
+  const trimCol = s.palette?.trim || (tier.toLowerCase().includes('elder') || tier.toLowerCase().includes('ancien') || tier.toLowerCase().includes('king') || sid.includes('cleopatra') || sid.includes('anubis') ? '#ffd700' : '#d4af37');
+  const visorCol = s.palette?.visor || (sid.includes('wolf') || sid.includes('fugitive') || sid.includes('bionic') || sid.includes('cyborg') ? '#00e5ff' : sid.includes('feral') ? '#ff9100' : '#ff3d00');
+  const glowCol = s.palette?.glow || (sid.includes('berserker') || sid.includes('mr_black') || sid.includes('oni') ? '#ff1744' : '#00e5ff');
   const skinCol = s.palette?.skin || '#4a5d3f';
   const uid = 'skin-bust-' + Math.abs(hashCode(s.id || s.name || 'skin'));
+
+  // Silhouette de biomasque & ornements 1:1 spécifique à chaque lignée de chasseur
+  let maskProfile = 'classic';
+  let shoulderGear = `
+    <rect x="56" y="31" width="13" height="7" rx="1.5" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.1" />
+    <circle cx="56" cy="34.5" r="2.2" fill="${glowCol}" />
+  `;
+  let maskMarkup = `
+    <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" stroke-linejoin="round" />
+    <line x1="90" y1="14" x2="90" y2="25" stroke="${trimCol}" stroke-width="1.3" />
+    <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+    <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+    <path d="M83,35 L87,41 M97,35 L93,41 M86,39 L94,39" stroke="${trimCol}" stroke-width="1.2" stroke-linecap="round" />
+    <circle cx="100" cy="21" r="1.2" fill="${glowCol}" />
+    <circle cx="103" cy="21" r="1.2" fill="${glowCol}" />
+    <circle cx="101.5" cy="18.8" r="1.2" fill="${glowCol}" />
+  `;
+
+  if (sid.includes('feral')) {
+    maskProfile = 'feral_bone';
+    shoulderGear = `
+      <polygon points="48,38 58,28 65,42 54,48" fill="#d7ccb8" stroke="${trimCol}" stroke-width="1.2" />
+      <line x1="53" y1="33" x2="59" y2="43" stroke="${visorCol}" stroke-width="1.1" />
+    `;
+    maskMarkup = `
+      <path d="M74,21 C76,13 104,13 106,21 L104,35 L96,44 L90,42 L84,44 L76,35 Z" fill="#dfd2bc" stroke="${trimCol}" stroke-width="1.5" />
+      <path d="M77,34 L82,42 M103,34 L98,42 M85,37 L95,37" stroke="#5d4037" stroke-width="1.3" />
+      <polygon points="79,25 87,27 85,30 78,28" fill="${visorCol}" />
+      <polygon points="101,25 93,27 95,30 102,28" fill="${visorCol}" />
+      <circle cx="88" cy="19" r="1.2" fill="${glowCol}" /><circle cx="92" cy="19" r="1.2" fill="${glowCol}" /><circle cx="90" cy="16.5" r="1.2" fill="${glowCol}" />
+    `;
+  } else if (sid.includes('wolf')) {
+    maskProfile = 'wolf_dual_plasma';
+    shoulderGear = `
+      <rect x="54" y="30" width="13" height="6.5" rx="1.5" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.1" />
+      <circle cx="54" cy="33.2" r="2.1" fill="${glowCol}" />
+      <rect x="113" y="30" width="13" height="6.5" rx="1.5" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.1" />
+      <circle cx="126" cy="33.2" r="2.1" fill="${glowCol}" />
+    `;
+    maskMarkup = `
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+      <line x1="76" y1="22" x2="88" y2="39" stroke="#ff5252" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M84,36 L88,42 M96,36 L92,42" stroke="${trimCol}" stroke-width="1.2" />
+      <circle cx="100" cy="21" r="1.2" fill="${glowCol}" /><circle cx="103" cy="21" r="1.2" fill="${glowCol}" /><circle cx="101.5" cy="18.8" r="1.2" fill="${glowCol}" />
+    `;
+  } else if (sid.includes('berserker') || sid.includes('mr_black')) {
+    maskProfile = 'berserker_jaw';
+    maskMarkup = `
+      <polygon points="90,13 108,19 105,36 90,46 75,36 72,19" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.6" />
+      <polygon points="78,25 87,27 86,30 77,28" fill="${visorCol}" />
+      <polygon points="102,25 93,27 94,30 103,28" fill="${visorCol}" />
+      <path d="M77,34 L84,43 L90,40 L96,43 L103,34" fill="none" stroke="#e7dcc8" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="101" cy="20" r="1.3" fill="${glowCol}" /><circle cx="104" cy="20" r="1.3" fill="${glowCol}" /><circle cx="102.5" cy="17.8" r="1.3" fill="${glowCol}" />
+    `;
+  } else if (sid.includes('tracker')) {
+    maskProfile = 'tracker_tusks';
+    maskMarkup = `
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <path d="M76,34 Q68,38 69,28 M104,34 Q112,38 111,28" fill="none" stroke="#e7dcc8" stroke-width="2.2" stroke-linecap="round" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+      <circle cx="100" cy="21" r="1.2" fill="${glowCol}" /><circle cx="103" cy="21" r="1.2" fill="${glowCol}" /><circle cx="101.5" cy="18.8" r="1.2" fill="${glowCol}" />
+    `;
+  } else if (sid.includes('falconer')) {
+    maskProfile = 'falconer_beak';
+    maskMarkup = `
+      <polygon points="90,13 107,21 101,37 90,46 79,37 73,21" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <path d="M90,13 L90,45" stroke="${glowCol}" stroke-width="1.2" opacity="0.85" />
+      <polygon points="77,25 88,28 86,31 76,28" fill="${visorCol}" />
+      <polygon points="103,25 92,28 94,31 104,28" fill="${visorCol}" />
+    `;
+  } else if (sid.includes('samurai') || sid.includes('oni') || sid.includes('kok_feudal')) {
+    maskProfile = 'samurai_kabuto';
+    maskMarkup = `
+      <path d="M74,20 L65,12 L84,18 M106,20 L115,12 L96,18" fill="none" stroke="${trimCol}" stroke-width="2" stroke-linejoin="round" />
+      <polygon points="90,15 106,21 103,37 90,45 77,37 74,21" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+      <path d="M78,36 Q90,42 102,36" fill="none" stroke="${glowCol}" stroke-width="1.4" />
+    `;
+  } else if (sid.includes('viking') || sid.includes('valkyrie') || sid.includes('jotun') || sid.includes('kok_viking')) {
+    maskProfile = 'nordic_helm';
+    maskMarkup = `
+      <path d="M74,22 Q64,17 66,11 M106,22 Q116,17 114,11" fill="none" stroke="${trimCol}" stroke-width="2.2" stroke-linecap="round" />
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <line x1="90" y1="14" x2="90" y2="33" stroke="${trimCol}" stroke-width="1.8" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+    `;
+  } else if (sid.includes('anubis') || sid.includes('cleopatra')) {
+    maskProfile = 'egyptian_nemes';
+    maskMarkup = `
+      <polygon points="78,19 74,9 84,16" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.3" />
+      <polygon points="102,19 106,9 96,16" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.3" />
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <circle cx="90" cy="20" r="2.2" fill="${glowCol}" stroke="${trimCol}" stroke-width="0.9" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+    `;
+  } else if (sid.includes('elder') || sid.includes('father') || sid.includes('ahab')) {
+    maskProfile = 'elder_crest';
+    maskMarkup = `
+      <path d="M80,15 L77,10 M85,14 L84,9 M90,14 L90,8 M95,14 L96,9 M100,15 L103,10" stroke="${trimCol}" stroke-width="1.4" stroke-linecap="round" />
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.6" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${sid.includes('ahab') ? '#37474f' : visorCol}" />
+      ${sid.includes('ahab') ? '<line x1="94" y1="23" x2="103" y2="34" stroke="#ff5252" stroke-width="1.4" />' : ''}
+      <path d="M83,36 L87,42 M97,36 L93,42" stroke="${trimCol}" stroke-width="1.3" />
+    `;
+  } else if (sid.includes('scar_avp') || sid.includes('celtic') || sid.includes('chopper')) {
+    maskProfile = 'avp_blooded';
+    shoulderGear = sid.includes('chopper')
+      ? `<path d="M62,38 L52,18 M118,38 L128,18" stroke="${trimCol}" stroke-width="2" stroke-linecap="round" /><circle cx="52" cy="18" r="2.2" fill="#e7dcc8" /><circle cx="128" cy="18" r="2.2" fill="#e7dcc8" />`
+      : shoulderGear;
+    maskMarkup = `
+      <polygon points="90,14 107,20 104,37 90,45 76,37 73,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.6" />
+      <path d="M86,18 L94,18 L90,24 Z" fill="none" stroke="#76ff03" stroke-width="1.1" />
+      <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
+      <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
+      <path d="M82,35 L87,41 M98,35 L93,41" stroke="${trimCol}" stroke-width="1.3" />
+    `;
+  } else if (sid.includes('alpha')) {
+    maskProfile = 'alpha_chitin';
+    maskMarkup = `
+      <path d="M73,22 L80,12 L90,15 L100,12 L107,22 L104,38 L90,46 L76,38 Z" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <polygon points="79,26 87,28 86,31 78,29" fill="${visorCol}" />
+      <polygon points="101,26 93,28 94,31 102,29" fill="${visorCol}" />
+      <path d="M84,35 L90,42 L96,35" fill="none" stroke="${glowCol}" stroke-width="1.3" />
+    `;
+  } else if (sid.includes('bionic') || sid.includes('cyborg')) {
+    maskProfile = 'bionic_optic';
+    maskMarkup = `
+      <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" />
+      <rect x="76" y="25" width="28" height="4.5" rx="1" fill="${visorCol}" opacity="0.92" />
+      <circle cx="96" cy="27.2" r="2.2" fill="${glowCol}" />
+      <path d="M90,14 L90,25 M96,31 L101,37" stroke="${glowCol}" stroke-width="1.1" />
+    `;
+  }
 
   return `
     <svg xmlns="http://www.w3.org/2000/svg" class="tactical-miniature skin-miniature-svg" viewBox="0 0 180 76" role="img" aria-label="Portrait d'armure ${s.name || 'Yautja'}">
@@ -5694,8 +6478,8 @@ export function getSkinMiniatureSvg(skin = {}) {
         <path d="M4,21 L4,13 L12,13 M168,13 L176,13 L176,21 M4,55 L4,63 L12,63 M168,63 L176,63 L176,55" fill="none" stroke="${glowCol}" stroke-width="1.6" />
       </g>
 
-      <!-- Buste Yautja Dynamique (Biomasque, Dreadlocks, Cuirasse & Épaulières) -->
-      <g class="yautja-armor-bust">
+      <!-- Buste Yautja Dynamique (Biomasque 1:1, Dreadlocks, Cuirasse & Épaulières) -->
+      <g class="yautja-armor-bust" data-mask-profile="${maskProfile}">
         <!-- Dreadlocks & Anneaux Cérémoniels -->
         <path d="M72,20 C60,28 58,44 60,58 M68,25 C56,34 54,48 56,60 M108,20 C120,28 122,44 120,58 M112,25 C124,34 126,48 124,60" fill="none" stroke="#181412" stroke-width="4" stroke-linecap="round" />
         <path d="M72,20 C60,28 58,44 60,58 M108,20 C120,28 122,44 120,58" fill="none" stroke="${trimCol}" stroke-width="1.2" stroke-dasharray="2,5" />
@@ -5709,21 +6493,11 @@ export function getSkinMiniatureSvg(skin = {}) {
         <line x1="54" y1="50" x2="72" y2="48" stroke="${trimCol}" stroke-width="1.3" />
         <line x1="126" y1="50" x2="108" y2="48" stroke="${trimCol}" stroke-width="1.3" />
 
-        <!-- Plasmacaster d'Épaule Gauche -->
-        <rect x="56" y="31" width="13" height="7" rx="1.5" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.1" />
-        <circle cx="56" cy="34.5" r="2.2" fill="${glowCol}" />
+        <!-- Équipement d'épaule spécifique -->
+        ${shoulderGear}
 
-        <!-- Biomasque Sculpté -->
-        <polygon points="90,14 106,20 103,37 90,45 77,37 74,20" fill="${armorCol}" stroke="${trimCol}" stroke-width="1.5" stroke-linejoin="round" />
-        <line x1="90" y1="14" x2="90" y2="25" stroke="${trimCol}" stroke-width="1.3" />
-        <!-- Lentilles de Visière Luminescentes -->
-        <polygon points="78,26 87,28 86,31 77,29" fill="${visorCol}" />
-        <polygon points="102,26 93,28 94,31 103,29" fill="${visorCol}" />
-        <!-- Respirateurs Mandibulaires & Tri-Laser -->
-        <path d="M83,35 L87,41 M97,35 L93,41 M86,39 L94,39" stroke="${trimCol}" stroke-width="1.2" stroke-linecap="round" />
-        <circle cx="100" cy="21" r="1.2" fill="${glowCol}" />
-        <circle cx="103" cy="21" r="1.2" fill="${glowCol}" />
-        <circle cx="101.5" cy="18.8" r="1.2" fill="${glowCol}" />
+        <!-- Biomasque Sculpté 1:1 -->
+        ${maskMarkup}
       </g>
 
       <!-- Échantillons de Palette (Swatches) à Gauche -->
@@ -5738,7 +6512,7 @@ export function getSkinMiniatureSvg(skin = {}) {
       <rect x="0" y="0" width="180" height="11" fill="#000000" fill-opacity="0.7" />
       <line x1="0" y1="11" x2="180" y2="11" stroke="${trimCol}" stroke-width="0.5" opacity="0.6" />
       <text x="6" y="8" font-family="'Orbitron', sans-serif" font-size="4.4" font-weight="800" fill="${trimCol}" letter-spacing="0.5">ARMURERIE // BIOMASQUE</text>
-      <text x="174" y="8" font-family="'Rajdhani', sans-serif" font-size="4.8" font-weight="700" fill="${glowCol}" text-anchor="end">TIER : ${tier.toUpperCase()}</text>
+      <text x="174" y="8" font-family="'Rajdhani', sans-serif" font-size="4.8" font-weight="700" fill="${glowCol}" text-anchor="end">RANG : ${tier.toUpperCase()}</text>
 
       <rect x="0" y="65" width="180" height="11" fill="#000000" fill-opacity="0.75" />
       <line x1="0" y1="65" x2="180" y2="65" stroke="${trimCol}" stroke-width="0.5" opacity="0.6" />

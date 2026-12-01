@@ -9,6 +9,7 @@ import {
   getLoreMiniatureSvg,
   getSkinMiniatureSvg,
   getCategoryIconSvg,
+  getHuntCardLogo,
   getSquadLogo,
   getFactionLogo,
   getYautjaClanLogo,
@@ -20,9 +21,9 @@ import { TROPHY_CRAFT_RECIPES } from '../src/gameplay/YautjaTrophyCraftsmanshipF
 import { getEquipmentIconSvg } from '../src/ui/EquipmentIcons.js';
 import { MEDIA_MAPS_CATALOG, NPC_ARSENAL_CATALOG } from '../src/data/MediaMapsAndArsenalCatalog.js';
 import { SQUAD_ENCOUNTERS } from '../src/data/SquadEncountersCatalog.js';
-import { ARMOR_PRESET_WEAPON_VARIANTS } from '../src/data/RuntimeEquipment.js';
+import { ARMOR_PRESET_WEAPON_VARIANTS, PLAYABLE_WEAPONS, PLAYER_GADGETS, buildYautjaVariantLoreDescription } from '../src/data/RuntimeEquipment.js';
 import { CANON_PREY_CATALOG } from '../src/data/PreyTaxonomyAndCrossoverCatalog.js';
-import { LORE_CODEX_ENTRIES } from '../src/data/LoreCodex.js';
+import { LORE_CODEX_ENTRIES, ALL_LORE_ENTRIES, CURRENT_HUNTS } from '../src/data/LoreCodex.js';
 import { YautjaSkinsDatabase } from '../src/data/YautjaLoreDatabase.js';
 import { YautjaContentCatalog } from '../src/data/YautjaContentCatalog.js';
 import { MEDIA_COVERAGE_CATALOG } from '../src/data/MediaCoverageCatalog.js';
@@ -407,10 +408,10 @@ test('src/main.js intègre les icônes d’équipement vectorielles dans renderH
   assert.ok(mainSource.includes('loadout-core-icon') && mainSource.includes('getEquipmentIconSvg(id, 16)'), 'main.js doit intégrer les icônes sur loadout-core-icon');
   assert.ok(mainSource.includes('loadout-item-icon') && mainSource.includes('getEquipmentIconSvg(item.id, 22)'), 'main.js doit intégrer les icônes sur loadout-item-icon');
   assert.ok(mainSource.includes('choice.append(input, icon, copy, cost)'), 'L\'icône doit être insérée avant l\'élément copy dans loadout-choice');
-  assert.ok(mainSource.includes('.squad-filter-pill') && mainSource.includes('180'), 'setupTaxonomyAndMultiverse doit synchroniser squad-filter-pill à 180');
-  assert.ok(mainSource.includes('.maps-filter-pill') && mainSource.includes('168'), 'setupTaxonomyAndMultiverse doit synchroniser maps-filter-pill à 168');
-  assert.ok(mainSource.includes('.weapons-filter-pill') && mainSource.includes('334'), 'setupTaxonomyAndMultiverse doit synchroniser weapons-filter-pill à 334');
-  assert.ok(mainSource.includes('.codex-filter-pill') && mainSource.includes('318'), 'setupTaxonomyAndMultiverse doit synchroniser codex-filter-pill à 318');
+  assert.ok(mainSource.includes('.squad-filter-pill') && mainSource.includes('186'), 'setupTaxonomyAndMultiverse doit synchroniser squad-filter-pill à 186');
+  assert.ok(mainSource.includes('.maps-filter-pill') && mainSource.includes('174'), 'setupTaxonomyAndMultiverse doit synchroniser maps-filter-pill à 174');
+  assert.ok(mainSource.includes('.weapons-filter-pill') && mainSource.includes('346'), 'setupTaxonomyAndMultiverse doit synchroniser weapons-filter-pill à 346');
+  assert.ok(mainSource.includes('.codex-filter-pill') && mainSource.includes('330'), 'setupTaxonomyAndMultiverse doit synchroniser codex-filter-pill à 330');
 });
 
 test('SharedReferenceVault intègre la miniature et l’icône de catégorie sur chaque carte de catalogue', async () => {
@@ -548,4 +549,82 @@ test('getSquadLogo garantit 0 collision sur les 174 escouades et active les 6 bl
   assert.ok(getMapMiniatureSvg({ id: 'map_pred_louisiana_cypress_bayou', biomeId: 'jungle', name: 'Bayou' }).includes('MARAIS BAYOU CYPRÈS'));
   assert.ok(getMapMiniatureSvg({ id: 'map_avp_chokehold_zero_g_docking_ring', biomeId: 'stargazer_blacksite', name: 'Chokehold' }).includes('ANNEAU ORBITAL ZERO-G'));
   assert.ok(getMapMiniatureSvg({ id: 'map_avp_sahara_dune_sea_outpost', biomeId: 'jungle', name: 'Sahara' }).includes('TEMPÊTE SILICE SAHARA'));
+});
+
+
+test('Zéro fallback générique 1:1 : logos de chasse, icônes équipements, catégories, topographies de cartes, blueprints d’armes et fiches lore Yautja', () => {
+  // 1. 15/15 chasses principales ont un logo dédié (incluant Jungle Hunter 1987)
+  const genericClan = getYautjaClanLogo(64);
+  for (const hunt of CURRENT_HUNTS) {
+    const svg = getHuntCardLogo(hunt.id, 64);
+    assert.notStrictEqual(svg, genericClan, `La chasse ${hunt.id} ne doit pas utiliser le logo clan générique`);
+  }
+  assert.ok(getHuntCardLogo('jungle_hunter_1987', 64).includes('logo-hunt-jungle-hunter-1987'));
+
+  // 2. 100% des armes jouables et gadgets (dont biomask_vision, optical_cloak, voice_mimic) ont une icône unique
+  const seenEquipSvgs = new Map();
+  for (const item of [...PLAYABLE_WEAPONS, ...PLAYER_GADGETS]) {
+    const svg = getEquipmentIconSvg(item.id, 24);
+    assert.ok(!seenEquipSvgs.has(svg), `Icône équipement partagée entre ${seenEquipSvgs.get(svg)} et ${item.id}`);
+    seenEquipSvgs.set(svg, item.id);
+  }
+
+  // 3. 0 escouade et 0 faction d'arme ne retombe sur cat-default, et 186/186 escouades ont logo-squad-*
+  for (const squad of SQUAD_ENCOUNTERS) {
+    assert.ok(!getCategoryIconSvg(squad.category, 16).includes('cat-default'), `Catégorie générique cat-default sur ${squad.id}: ${squad.category}`);
+    assert.ok(getSquadLogo(squad.id, 48).includes('logo-squad-'), `Logo non dédié sur ${squad.id}`);
+  }
+  for (const wep of NPC_ARSENAL_CATALOG) {
+    assert.ok(!getCategoryIconSvg(wep.faction, 16).includes('cat-default'), `Faction d'arme sur cat-default: ${wep.faction}`);
+  }
+
+  // 4. 0 carte ne tombe sur le rectangle générique else, et 0 arme ne tombe sur le fusil générique else
+  for (const map of MEDIA_MAPS_CATALOG) {
+    assert.ok(!getMapMiniatureSvg(map).includes('rect x="36" y="28" width="48" height="26"'), `Topographie générique sur ${map.id}`);
+  }
+  for (const wep of [...NPC_ARSENAL_CATALOG, ...ARMOR_PRESET_WEAPON_VARIANTS]) {
+    assert.ok(!getWeaponMiniatureSvg(wep).includes('points="22,46 38,46 44,36 84,36 88,32 104,32'), `Blueprint générique else sur ${wep.id}`);
+  }
+
+  // 5. Blasons Vague 25 & descriptions lore Yautja riches
+  assert.ok(getSquadLogo('squad_pred_hell_come_a_walkin_scouts', 40).includes('logo-squad-hellcomewalkin'));
+  assert.ok(getSquadLogo('squad_pred_day_of_the_hunter_theta_crew', 40).includes('logo-squad-dayofthehunter'));
+  assert.ok(getSquadLogo('squad_alien_apocalypse_keitel_expedition', 40).includes('logo-squad-destroyingangels'));
+  assert.ok(getSquadLogo('squad_alien_icarus_steel_team_synthetics', 40).includes('logo-squad-steelteam'));
+  assert.ok(getSquadLogo('squad_avp_jaguar_1994_golgotha_marines', 40).includes('logo-squad-golgotha94'));
+  assert.ok(getSquadLogo('squad_avp_armageddon_rage_vanguard', 40).includes('logo-squad-armageddon17'));
+
+  const loreMap = new Map(LORE_CODEX_ENTRIES.map((e) => [e.id, e]));
+  for (const v of ARMOR_PRESET_WEAPON_VARIANTS) {
+    const desc = buildYautjaVariantLoreDescription(v, loreMap);
+    assert.ok(desc.length > 45 && !desc.includes('Variante exclusive liée au preset'), `Description lore insuffisante pour ${v.id}`);
+  }
+
+  // 6. Emblème AVP Convergence dédié & zéro fallback dans getPreyMiniatureSvg, getLoreMiniatureSvg et getSkinMiniatureSvg
+  assert.ok(getFactionLogo('AVP', 24).includes('logo-avp'), 'AVP doit posséder son propre emblème de convergence');
+  assert.ok(getFactionLogo('USCM', 24).includes('logo-uscm'), 'USCM doit retourner son écusson aigle/crâne dédié');
+
+  for (const prey of CANON_PREY_CATALOG) {
+    const pSvg = getPreyMiniatureSvg(prey);
+    assert.ok(!pSvg.includes('TACTICAL HUMAN'), `Libellé générique TACTICAL HUMAN détecté sur ${prey.id}`);
+  }
+  assert.ok(getPreyMiniatureSvg(CANON_PREY_CATALOG.find((p) => p.id === 'prey_bambi_burster_quad')).includes('data-species-archetype="XENOMORPH"'));
+  assert.ok(getPreyMiniatureSvg(CANON_PREY_CATALOG.find((p) => p.id === 'prey_white_hybrid_warrior')).includes('data-species-archetype="XENOMORPH"'));
+  assert.ok(getPreyMiniatureSvg(CANON_PREY_CATALOG.find((p) => p.id === 'alien_base_uscm_cheyenne_dropship_ud4l')).includes('data-species-archetype="MECH_VEHICLE"'));
+  assert.ok(getPreyMiniatureSvg(CANON_PREY_CATALOG.find((p) => p.id === 'prey_sentry_drone_ua571c')).includes('data-species-archetype="DRONE_TURRET"'));
+  assert.ok(getPreyMiniatureSvg(CANON_PREY_CATALOG.find((p) => p.id === 'canon251_chasseur_comanche_cachee')).includes('data-species-archetype="HISTORIC_WARRIOR"'));
+
+  for (const entry of ALL_LORE_ENTRIES) {
+    const lSvg = getLoreMiniatureSvg(entry);
+    assert.ok(!lSvg.includes('CANON ARCHIVE'), `Libellé générique CANON ARCHIVE sur ${entry.id}`);
+    assert.ok(!(lSvg.includes('<circle cx="82" cy="38" r="6"') && lSvg.includes('y1="28" x2="82" y2="48"')), `Motif générique else sur ${entry.id}`);
+  }
+
+  const distinctMaskProfiles = new Set(
+    YautjaSkinsDatabase.map((s) => getSkinMiniatureSvg(s).match(/data-mask-profile="([^"]+)"/)?.[1])
+  );
+  assert.ok(distinctMaskProfiles.size >= 10, `Les 50 armures doivent présenter au moins 10 silhouettes de biomasques 1:1 distinctes (obtenu ${distinctMaskProfiles.size})`);
+  assert.ok(getSkinMiniatureSvg(YautjaSkinsDatabase.find((s) => s.id === 'elder_lost_tribe')).includes('ANCIEN (ELDER)'));
+  assert.ok(getSkinMiniatureSvg(YautjaSkinsDatabase.find((s) => s.id === 'wolf_avpr')).includes('data-mask-profile="wolf_dual_plasma"'));
+  assert.ok(getSkinMiniatureSvg(YautjaSkinsDatabase.find((s) => s.id === 'feral_2022')).includes('data-mask-profile="feral_bone"'));
 });

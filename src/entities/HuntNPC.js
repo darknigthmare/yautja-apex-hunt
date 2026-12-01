@@ -3626,6 +3626,24 @@ export const NPC_WEAPON_BALLISTIC_PROFILES = Object.freeze({
   wpn_thicker_than_blood_cruiser_plasma_cutter: makeWeaponBallisticProfile('wpn_thicker_than_blood_cruiser_plasma_cutter', {
     damage: 56, cooldown: 0.36, rangeM: 24, soundRadiusM: 46, projectileColor: 0x22d3ee, archetype: 'shining_star_3200c_plasma_cutter', cadence: 'bulkhead_arc_plasma_slice', damageType: 'plasma',
   }),
+  wpn_hell_come_a_walkin_sharps_carbine: makeWeaponBallisticProfile('wpn_hell_come_a_walkin_sharps_carbine', {
+    damage: 66, cooldown: 1.05, rangeM: 120, soundRadiusM: 94, projectileColor: 0xd97706, archetype: 'tennessee_1863_sharps_52_carbine', cadence: 'breech_loading_minie_shot', damageType: 'ballistic',
+  }),
+  wpn_day_of_the_hunter_theta_plasma_rifle: makeWeaponBallisticProfile('wpn_day_of_the_hunter_theta_plasma_rifle', {
+    damage: 78, cooldown: 0.72, rangeM: 115, soundRadiusM: 72, projectileColor: 0x38bdf8, archetype: 'theta_berwick_repurposed_plasma_rifle', cadence: 'anti_yautja_plasma_bolt', damageType: 'plasma',
+  }),
+  wpn_apocalypse_keitel_seismic_pulse_carbine: makeWeaponBallisticProfile('wpn_apocalypse_keitel_seismic_pulse_carbine', {
+    damage: 32, cooldown: 0.16, rangeM: 95, soundRadiusM: 80, projectileColor: 0xfbbf24, archetype: 'keitel_seismic_pulse_carbine', cadence: 'three_round_seismic_burst', damageType: 'ballistic',
+  }),
+  wpn_icarus_steel_team_heavy_pulse_lmg: makeWeaponBallisticProfile('wpn_icarus_steel_team_heavy_pulse_lmg', {
+    damage: 28, cooldown: 0.08, rangeM: 125, soundRadiusM: 106, projectileColor: 0x60a5fa, archetype: 'steel_team_m56s_synthetic_lmg', cadence: 'cryo_cooled_1100rpm_stream', damageType: 'ballistic',
+  }),
+  wpn_jaguar_1994_golgotha_pulse_shotgun: makeWeaponBallisticProfile('wpn_jaguar_1994_golgotha_pulse_shotgun', {
+    damage: 42, cooldown: 0.24, rangeM: 85, soundRadiusM: 88, projectileColor: 0x22c55e, archetype: 'golgotha_1994_pulse_and_shotgun', cadence: 'corridor_pulse_and_buckshot', damageType: 'ballistic',
+  }),
+  wpn_armageddon_rage_war_rail_rifle: makeWeaponBallisticProfile('wpn_armageddon_rage_war_rail_rifle', {
+    damage: 94, cooldown: 1.3, rangeM: 175, soundRadiusM: 112, projectileColor: 0x818cf8, archetype: 'rage_war_mach6_rail_rifle', cadence: 'hypersonic_tungsten_flechette', damageType: 'kinetic',
+  }),
 });
 
 function resolveNpcRoleWeaponId(npcType) {

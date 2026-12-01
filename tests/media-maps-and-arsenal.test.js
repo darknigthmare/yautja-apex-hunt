@@ -36,16 +36,16 @@ test('le catalogue des univers contient exactement PREDATOR, ALIEN et AVP', () =
 });
 
 test('le catalogue des cartes contient les 30 cartes canoniques réparties sur les 3 univers', () => {
-  assert.equal(MEDIA_MAPS_CATALOG.length, 168);
+  assert.equal(MEDIA_MAPS_CATALOG.length, 174);
   assert.ok(Object.isFrozen(MEDIA_MAPS_CATALOG));
 
   const predatorMaps = getMediaMapsByUniverse('PREDATOR');
   const alienMaps = getMediaMapsByUniverse('ALIEN');
   const avpMaps = getMediaMapsByUniverse('AVP');
 
-  assert.equal(predatorMaps.length, 56, '56 cartes pour l\'univers Predator');
-  assert.equal(alienMaps.length, 58, '58 cartes pour l\'univers Alien');
-  assert.equal(avpMaps.length, 54, '54 cartes pour l\'univers AVP');
+  assert.equal(predatorMaps.length, 58, '58 cartes pour l\'univers Predator');
+  assert.equal(alienMaps.length, 60, '60 cartes pour l\'univers Alien');
+  assert.equal(avpMaps.length, 56, '56 cartes pour l\'univers AVP');
 
   const mapIds = new Set();
   for (const map of MEDIA_MAPS_CATALOG) {
@@ -90,16 +90,16 @@ test('le catalogue des cartes contient les 30 cartes canoniques réparties sur l
 });
 
 test('le catalogue d\'arsenal PNJ contient les 34 armes emblématiques de chaque média', () => {
-  assert.equal(NPC_ARSENAL_CATALOG.length, 172);
+  assert.equal(NPC_ARSENAL_CATALOG.length, 178);
   assert.ok(Object.isFrozen(NPC_ARSENAL_CATALOG));
 
   const predatorWeps = getNpcWeaponsByUniverse('PREDATOR');
   const alienWeps = getNpcWeaponsByUniverse('ALIEN');
   const avpWeps = getNpcWeaponsByUniverse('AVP');
 
-  assert.equal(predatorWeps.length, 58, '58 armes pour l\'univers Predator');
-  assert.equal(alienWeps.length, 61, '61 armes pour l\'univers Alien');
-  assert.equal(avpWeps.length, 53, '53 armes pour l\'univers AVP');
+  assert.equal(predatorWeps.length, 60, '60 armes pour l\'univers Predator');
+  assert.equal(alienWeps.length, 63, '63 armes pour l\'univers Alien');
+  assert.equal(avpWeps.length, 55, '55 armes pour l\'univers AVP');
 
   const wepIds = new Set();
   for (const wep of NPC_ARSENAL_CATALOG) {
@@ -134,7 +134,7 @@ test('le catalogue d\'arsenal PNJ contient les 34 armes emblématiques de chaque
 });
 
 test('les 30 variantes d\'armes Yautja liées aux presets sont actives et immuables', () => {
-  assert.equal(ARMOR_PRESET_WEAPON_VARIANTS.length, 162);
+  assert.equal(ARMOR_PRESET_WEAPON_VARIANTS.length, 168);
   assert.ok(Object.isFrozen(ARMOR_PRESET_WEAPON_VARIANTS));
 
   const variantIds = new Set();
@@ -193,7 +193,7 @@ test('les 30 variantes d\'armes Yautja liées aux presets sont actives et immuab
 });
 
 test('le catalogue du Lore Codex contient les 42 dossiers répartis sur les 3 univers', () => {
-  assert.equal(LORE_CODEX_ENTRIES.length, 318);
+  assert.equal(LORE_CODEX_ENTRIES.length, 330);
   assert.ok(Object.isFrozen(LORE_CODEX_ENTRIES));
 
   const byU = { PREDATOR: 0, ALIEN: 0, AVP: 0 };
@@ -214,9 +214,9 @@ test('le catalogue du Lore Codex contient les 42 dossiers répartis sur les 3 un
     byU[universe]++;
   }
 
-  assert.equal(byU.PREDATOR, 116);
-  assert.equal(byU.ALIEN, 105);
-  assert.equal(byU.AVP, 97);
+  assert.equal(byU.PREDATOR, 120);
+  assert.equal(byU.ALIEN, 109);
+  assert.equal(byU.AVP, 101);
   assert.equal(formatLoreSourceTitle('predator1_1987'), 'Predator (1987)');
   assert.equal(formatLoreSourceTitle('dark_horse_comics'), 'Dark Horse Comics — Canon Étendu');
   assert.equal(formatLoreSourceTitle('alienIntoCharybdis2021'), 'Alien: Into Charybdis (Titan Books 2021)');

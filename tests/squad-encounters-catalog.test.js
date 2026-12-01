@@ -15,7 +15,7 @@ import { NPC_ARSENAL_CATALOG } from '../src/data/MediaMapsAndArsenalCatalog.js';
 import { HUNT_LOCATIONS } from '../src/data/LoreCodex.js';
 
 test('le catalogue des escouades contient les 40 groupes légendaires canoniques (héros & antagonistes)', () => {
-  assert.equal(SQUAD_ENCOUNTERS.length, 180);
+  assert.equal(SQUAD_ENCOUNTERS.length, 186);
   assert.ok(Object.isFrozen(SQUAD_ENCOUNTERS));
 
   const expectedSquadIds = [
@@ -199,6 +199,12 @@ test('le catalogue des escouades contient les 40 groupes légendaires canoniques
     'squad_alien_bloodlines_epsilon_security',
     'squad_avp_hunters_planet_livermore_hunters',
     'squad_avp_thicker_than_blood_cruiser_guard',
+    'squad_pred_hell_come_a_walkin_scouts',
+    'squad_pred_day_of_the_hunter_theta_crew',
+    'squad_alien_apocalypse_keitel_expedition',
+    'squad_alien_icarus_steel_team_synthetics',
+    'squad_avp_jaguar_1994_golgotha_marines',
+    'squad_avp_armageddon_rage_vanguard',
   ];
 
   assert.deepEqual(SQUAD_ENCOUNTERS.map((s) => s.id), expectedSquadIds);
@@ -215,6 +221,9 @@ test('le catalogue des escouades contient les 40 groupes légendaires canoniques
     assert.ok(squad.totalHonorReward > 0, `Récompense d'honneur invalide pour ${squad.id}`);
     assert.ok(squad.soloVariantId, `Variante solo manquante pour ${squad.id}`);
     assert.ok(HUNT_LOCATIONS.some((l) => l.id === squad.biomeId), `Biome 3D non canonique pour l'escouade ${squad.id}: ${squad.biomeId}`);
+    assert.ok(['PREDATOR', 'ALIEN', 'AVP'].includes(squad.universe), `Univers canonique manquant pour l'escouade ${squad.id}`);
+    assert.ok(squad.primaryMapId, `primaryMapId manquant pour l'escouade ${squad.id}`);
+    assert.ok(Array.isArray(squad.weaponLoadout) && squad.weaponLoadout.length > 0, `weaponLoadout manquant pour l'escouade ${squad.id}`);
   }
 });
 
@@ -260,9 +269,7 @@ test('chaque membre d’escouade possède un profil de combat complet', () => {
       assert.ok(member.hp > 0, `PV membre invalides (${member.name}) dans ${squad.id}`);
       assert.ok(member.armor >= 0, `Armure membre invalide (${member.name}) dans ${squad.id}`);
       assert.ok(member.trophy, `Trophée membre manquant (${member.name}) dans ${squad.id}`);
-      if (member.weaponId) {
-        assert.ok(NPC_ARSENAL_CATALOG.some((w) => w.id === member.weaponId), `weaponId inconnu (${member.weaponId}) sur ${member.id} dans ${squad.id}`);
-      }
+      assert.ok(member.weaponId && NPC_ARSENAL_CATALOG.some((w) => w.id === member.weaponId), `weaponId manquant ou inconnu (${member.weaponId}) sur ${member.id} dans ${squad.id}`);
     }
   }
 });
@@ -285,7 +292,7 @@ test('les fonctions d’interrogation et de filtrage d’escouade sont fonctionn
   assert.equal(commandos[0].id, 'squad_dutch_val_verde_1987');
 
   const allSquads = filterSquadsByCategory('all');
-  assert.equal(allSquads.length, 180);
+  assert.equal(allSquads.length, 186);
 });
 
 test('chaque escouade génère un insigne vectoriel SVG valide', () => {

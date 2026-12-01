@@ -1289,6 +1289,61 @@ export const ARMOR_PRESET_WEAPON_VARIANTS = Object.freeze([
     behavior: 'shining_star_bulkhead_pin_net',
     modifiers: Object.freeze({"damageMultiplier":1.44,"immobilizeDurationSeconds":4.2,"armorPenetrationMultiplier":1.28}),
   })
+,
+  Object.freeze({
+    id: 'yautja_wpn_hell_come_a_walkin_cavalry_blade',
+    armorPresetId: 'hunter',
+    baseWeaponId: 'wristblades',
+    name: "Lames de Poignet de Cavalerie du Tennessee (1863)",
+    loreSourceIds: Object.freeze(["lore_pred_hell_come_a_walkin_1863"]),
+    behavior: 'civil_war_smoke_ambush_slash',
+    modifiers: Object.freeze({"damageMultiplier":1.52,"criticalHitChance":0.3,"honorBonusMultiplier":1.2}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_day_of_the_hunter_glacial_spear',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'combi_stick',
+    name: "Combistick Polaire Anti-Chasseur du Sandpiper",
+    loreSourceIds: Object.freeze(["lore_pred_day_of_the_hunter_2022"]),
+    behavior: 'glacial_blizzard_piercing_charge',
+    modifiers: Object.freeze({"damageMultiplier":1.58,"armorPenetrationMultiplier":1.36,"throwVelocityMultiplier":1.4}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_apocalypse_jockey_relic_caster',
+    armorPresetId: 'tracker',
+    baseWeaponId: 'plasmacaster_single',
+    name: "Plasmacaster Relique de la Citadelle des Space Jockeys",
+    loreSourceIds: Object.freeze(["lore_alien_apocalypse_destroying_angels_1999"]),
+    behavior: 'jockey_citadel_overcharged_bolt',
+    modifiers: Object.freeze({"damageMultiplier":1.6,"splashRadiusM":4.8,"cooldownMultiplier":0.88}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_icarus_tobler_shuriken',
+    armorPresetId: 'scout',
+    baseWeaponId: 'smart_disc',
+    name: "Disque Intelligent Anti-Synthétique de Tobler-9",
+    loreSourceIds: Object.freeze(["lore_alien_icarus_tobler9_steel_team_2022"]),
+    behavior: 'emp_steel_team_ricochet_disc',
+    modifiers: Object.freeze({"damageMultiplier":1.5,"ricochetCount":4,"armorPenetrationMultiplier":1.32}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_jaguar_1994_golgotha_combistick',
+    armorPresetId: 'hunter',
+    baseWeaponId: 'combi_stick',
+    name: "Combistick Classique de la Base Golgotha (1994)",
+    loreSourceIds: Object.freeze(["lore_avp_jaguar_1994_golgotha_base"]),
+    behavior: 'golgotha_corridor_thrust_sweep',
+    modifiers: Object.freeze({"damageMultiplier":1.56,"limbSeveranceChance":0.36,"honorBonusMultiplier":1.25}),
+  }),
+  Object.freeze({
+    id: 'yautja_wpn_armageddon_rage_whip',
+    armorPresetId: 'brawler',
+    baseWeaponId: 'whip_thorns',
+    name: "Fouet Segmenté Dreadnought de la Guerre de la Rage",
+    loreSourceIds: Object.freeze(["lore_avp_armageddon_rage_war_finale_2017"]),
+    behavior: 'rage_war_heavy_cleave_lash',
+    modifiers: Object.freeze({"damageMultiplier":1.64,"staggerDurationSeconds":2.3,"armorPenetrationMultiplier":1.38}),
+  })
 ]);
 const EMPTY_WEAPON_VARIANTS = Object.freeze([]);
 
@@ -1338,3 +1393,83 @@ export const getArmorPresetWeaponTechVariant = (armorPresetId, weaponId = 'wrist
   ARMOR_PRESET_WEAPON_VARIANTS.find((variant) => variant.armorPresetId === armorPresetId && variant.baseWeaponId === weaponId)
   ?? null
 );
+
+
+const ARMOR_PRESET_DISPLAY_LABELS = Object.freeze({
+  hunter: 'Chasseur de Clan (Hunter)',
+  scout: 'Éclaireur Furtif (Scout)',
+  brawler: 'Guerrier d’Assaut Lourd (Brawler)',
+  tracker: 'Traqueur d’Élite (Tracker)',
+  jungle_1987: 'Jungle Hunter (Val Verde 1987)',
+  city_1990: 'City Hunter (Los Angeles 1997)',
+  elder_lost_tribe: 'Ancien Greyback (Lost Tribe)',
+  scar_avp: 'Scar (Pyramide de Bouvetøya 2004)',
+  celtic_avp: 'Celtic (Pyramide de Bouvetøya 2004)',
+  chopper_avp: 'Chopper (Pyramide de Bouvetøya 2004)',
+  wolf_avpr: 'Wolf le Cleaner (Gunnison 2007)',
+  berserker_2010: 'Berserker Mr. Black (Planète-Réserve)',
+  falconer_2010: 'Falconer (Planète-Réserve)',
+  tracker_2010: 'Tracker (Planète-Réserve)',
+  feral_2022: 'Feral Predator (Grandes Plaines 1719)',
+  dek_badlands: 'Dek (Monde Mortel de Genna)',
+  ahab_comic: 'Elder Ahab (Traqueur d’Ingénieurs LV-223)',
+  scarface_game: 'Scarface (Exilé de Neonopolis)',
+  dark_avp2010: 'Élite Dark (BG-386)',
+  alpha_yautja: 'Alpha Predator (Kaail — Premier Chasseur)',
+  cleopatra_hg: 'Cléopâtre (Reine Guerrière Yautja)',
+  samurai_yautja: 'Samouraï Yautja (Japon Féodal)',
+  viking_yautja: 'Viking Yautja (Fjelds Nordiques)',
+  machiko_yautja: 'Machiko Noguchi (Da’dtou-di Marquée)',
+});
+
+const MODIFIER_LORE_LABELS = Object.freeze({
+  damageMultiplier: (v) => `Puissance ×${v}`,
+  damageMult: (v) => `Puissance ×${v}`,
+  armorPenetrationMultiplier: (v) => `Perforation d’armure ×${v}`,
+  armorPenetration: (v) => `Perforation +${Math.round(v * 100)}%`,
+  throwVelocityMultiplier: (v) => `Vélocité de lancer ×${v}`,
+  cooldownMultiplier: (v) => `Cadence ×${v}`,
+  energyCostMultiplier: (v) => `Coût énergétique ×${v}`,
+  criticalHitChance: (v) => `Critique +${Math.round(v * 100)}%`,
+  honorBonusMultiplier: (v) => `Honneur de trophée ×${v}`,
+  splashRadiusM: (v) => `Rayon d’impact ${v} m`,
+  ricochetCount: (v) => `${v} ricochets guidés`,
+  staggerDurationSeconds: (v) => `Étourdissement ${v}s`,
+  slowDurationSeconds: (v) => `Ralentissement ${v}s`,
+  poisonDurationSeconds: (v) => `Neurotoxine ${v}s`,
+  immobilizeDurationSeconds: (v) => `Immobilisation ${v}s`,
+  limbSeveranceChance: (v) => `Démembrement +${Math.round(v * 100)}%`,
+  heavyKnockback: (v) => `Projection cinétique ×${v}`,
+  decoyPulseRadiusM: (v) => `Rayon leurre ${v} m`,
+  tetherPullVelocity: (v) => `Traction câble ${v} m/s`,
+  zeroGHandlingBonus: (v) => `Maniement Zero-G ×${v}`,
+  mudCamouflageDuration: (v) => `Furtivité boue ${v}s`,
+  blindImmunity: () => 'Filtre anti-éblouissement actif',
+});
+
+export function formatYautjaWeaponModifiers(modifiers) {
+  if (!modifiers || typeof modifiers !== 'object') return '';
+  return Object.entries(modifiers).map(([k, v]) => {
+    const formatter = MODIFIER_LORE_LABELS[k];
+    if (formatter) return formatter(v);
+    const cleanKey = k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+    return `${cleanKey}: ${v}`;
+  }).join(' · ');
+}
+
+export function buildYautjaVariantLoreDescription(variant, loreById = null) {
+  if (!variant) return 'Armement rituel forgé dans les arsenaux du vaisseau-mère Yautja.';
+  if (variant.description) return variant.description;
+  const baseWeapon = PLAYABLE_WEAPONS.find((w) => w.id === variant.baseWeaponId);
+  const baseLabel = baseWeapon ? baseWeapon.name : 'équipement Yautja';
+  const presetLabel = ARMOR_PRESET_DISPLAY_LABELS[variant.armorPresetId]
+    || String(variant.armorPresetId || 'Chasseur de Clan').replace(/_/g, ' ');
+  const loreId = Array.isArray(variant.loreSourceIds) && variant.loreSourceIds[0];
+  const loreEntry = loreId && loreById ? (loreById instanceof Map ? loreById.get(loreId) : loreById[loreId]) : null;
+  const loreContext = loreEntry?.title
+    ? ` Calibré d’après les archives de « ${loreEntry.title} ».`
+    : '';
+  const modsSummary = formatYautjaWeaponModifiers(variant.modifiers);
+  const modsClause = modsSummary ? ` Profil de chasse : ${modsSummary}.` : '';
+  return `Armement rituel Yautja dérivé du châssis ${baseLabel}, forgé pour le rang ${presetLabel}.${loreContext}${modsClause}`;
+}

@@ -38,6 +38,8 @@ import {
   PLAYABLE_WEAPONS,
   getPlayableWeaponByKey,
   getPlayerGadgetByKey,
+  buildYautjaVariantLoreDescription,
+  formatYautjaWeaponModifiers,
 } from './data/RuntimeEquipment.js';
 import {
   HuntLoadoutSystem,
@@ -2658,13 +2660,13 @@ export class Game {
 
     // 2. 5-Tier Prey Taxonomy Filtering on Contracts
     const squadFilterPill = document.querySelector?.('.squad-filter-pill');
-    if (squadFilterPill) squadFilterPill.textContent = `⚔️ ESCOUADES & FACTIONS (${Math.max(180, SQUAD_ENCOUNTERS.length)})`;
+    if (squadFilterPill) squadFilterPill.textContent = `⚔️ ESCOUADES & FACTIONS (${Math.max(186, SQUAD_ENCOUNTERS.length)})`;
     const mapsFilterPill = document.querySelector?.('.maps-filter-pill');
-    if (mapsFilterPill) mapsFilterPill.textContent = `🗺️ CARTES & BIOMES (${Math.max(168, MEDIA_MAPS_CATALOG.length)})`;
+    if (mapsFilterPill) mapsFilterPill.textContent = `🗺️ CARTES & BIOMES (${Math.max(174, MEDIA_MAPS_CATALOG.length)})`;
     const weaponsFilterPill = document.querySelector?.('.weapons-filter-pill');
-    if (weaponsFilterPill) weaponsFilterPill.textContent = `🔫 ARSENAL COMPLET (${Math.max(334, NPC_ARSENAL_CATALOG.length + ARMOR_PRESET_WEAPON_VARIANTS.length)})`;
+    if (weaponsFilterPill) weaponsFilterPill.textContent = `🔫 ARSENAL COMPLET (${Math.max(346, NPC_ARSENAL_CATALOG.length + ARMOR_PRESET_WEAPON_VARIANTS.length)})`;
     const codexFilterPill = document.querySelector?.('.codex-filter-pill');
-    if (codexFilterPill) codexFilterPill.textContent = `📜 DOSSIERS LORE (${Math.max(318, LORE_CODEX_ENTRIES.length)})`;
+    if (codexFilterPill) codexFilterPill.textContent = `📜 DOSSIERS LORE (${Math.max(330, LORE_CODEX_ENTRIES.length)})`;
     const filterPills = document.querySelectorAll('.scale-filter-pill[data-scale-filter]');
     filterPills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -2997,33 +2999,45 @@ export class Game {
       </article>
     `;
 
+    const loreEntriesById = new Map(LORE_CODEX_ENTRIES.map((e) => [e.id, e]));
     const renderWeaponCard = (weapon) => {
       const isYautja = Boolean(weapon.armorPresetId || weapon.baseWeaponId);
       const categoryIcon = getCategoryIconSvg(isYautja ? 'PREDATOR' : (weapon.faction || 'ARSENAL'), 22);
+      const sourceText = weapon.originMedia
+        || (weapon.sources && weapon.sources.length ? weapon.sources.map((s) => formatLoreSourceTitle(s)).join(' · ') : '')
+        || (weapon.loreSourceIds && weapon.loreSourceIds.length
+          ? weapon.loreSourceIds.map((lid) => loreEntriesById.get(lid)?.title || formatLoreSourceTitle(lid)).join(' · ')
+          : 'Archives d’Armurerie Yautja Prime');
+      const damageTag = isYautja
+        ? 'YAUTJA'
+        : (weapon.caliber ? 'CALIBRE' : String(weapon.damageType || 'BALISTIQUE').toUpperCase().slice(0, 10));
+      const weaponDesc = weapon.description || buildYautjaVariantLoreDescription(weapon, loreEntriesById);
+      const baseWeaponObj = isYautja ? PLAYABLE_WEAPONS.find((pw) => pw.id === weapon.baseWeaponId) : null;
+      const baseLabel = baseWeaponObj ? baseWeaponObj.name.toUpperCase() : (weapon.baseWeaponId || 'WRISTBLADES').toUpperCase();
       return `
         <article class="taxonomy-card weapon-card" data-weapon-id="${weapon.id}">
           <div class="card-miniature-box weapon-miniature">
             ${getWeaponMiniatureSvg(weapon)}
-            <div class="miniature-corner-tag">${isYautja ? 'YAUTJA' : (weapon.caliber ? 'CALIBRE' : 'ORDNANCE')}</div>
+            <div class="miniature-corner-tag">${damageTag}</div>
           </div>
           <div class="taxonomy-card-header">
             <div style="display:flex; align-items:center; gap:8px;">
               <div class="taxonomy-faction-icon" style="flex-shrink:0;">${categoryIcon}</div>
               <div>
                 <h5 class="taxonomy-card-title">${weapon.name}</h5>
-                <span class="taxonomy-card-source">${weapon.originMedia || (weapon.sources ? weapon.sources.join(', ') : (weapon.loreSourceIds ? weapon.loreSourceIds.join(', ') : 'Arsenal Yautja'))}</span>
+                <span class="taxonomy-card-source">${sourceText}</span>
               </div>
             </div>
-            <span class="spec-tag reward-tag" style="background:${isYautja ? '#b71c1c' : '#1e3a8a'}; color:#fff;">${isYautja ? 'ARME YAUTJA' : (weapon.faction || 'PNJ')}</span>
+            <span class="spec-tag reward-tag" style="background:${isYautja ? '#b71c1c' : '#1e3a8a'}; color:#fff;">${isYautja ? 'ARME YAUTJA' : (weapon.faction || 'USCM')}</span>
           </div>
           <div class="taxonomy-meta-row">
-            <span class="scale-tag" style="background:#263238; color:#ffd54f; display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg('ARSENAL', 11)} ${isYautja ? ('BASE : ' + (weapon.baseWeaponId || 'wristblades').toUpperCase()) : ('CALIBRE : ' + (weapon.caliber || 'Standard'))}</span>
-            <span class="faction-badge ${isYautja ? 'faction-yautja' : 'faction-human'}">${weapon.universe || (isYautja ? 'PREDATOR' : 'TACTIQUE')}</span>
+            <span class="scale-tag" style="background:#263238; color:#ffd54f; display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg('ARSENAL', 11)} ${isYautja ? ('CHÂSSIS : ' + baseLabel) : ('CALIBRE : ' + (weapon.caliber || '10mm Caseless'))}</span>
+            <span class="faction-badge ${isYautja ? 'faction-yautja' : 'faction-human'}">${weapon.universe || (isYautja ? 'PREDATOR' : 'ALIEN')}</span>
           </div>
-          <p style="font-size:12px; color:#cfd8dc; margin:0; line-height:1.4;">${weapon.description || ('Variante exclusive liée au preset d\'armure ' + (weapon.armorPresetId || 'Yautja') + '.')}</p>
+          <p style="font-size:12px; color:#cfd8dc; margin:0; line-height:1.4;">${weaponDesc}</p>
           ${weapon.wieldedBy ? `<div style="font-size:11px; color:#90caf9; margin-top:4px;"><strong>Manié par :</strong> ${weapon.wieldedBy}</div>` : ''}
           ${weapon.yautjaCounterplay ? `<div style="font-size:11px; color:#ffab91; margin-top:2px;"><strong>Contre-mesure Yautja :</strong> ${weapon.yautjaCounterplay}</div>` : ''}
-          ${weapon.modifiers ? `<div style="font-size:11px; color:#a7ffeb; margin-top:2px;"><strong>Modificateurs :</strong> ${Object.entries(weapon.modifiers).map(([k, v]) => k + ': ' + v).join(' · ')}</div>` : ''}
+          ${weapon.modifiers ? `<div style="font-size:11px; color:#a7ffeb; margin-top:2px;"><strong>Attributs de Chasse :</strong> ${formatYautjaWeaponModifiers(weapon.modifiers)}</div>` : ''}
           <div class="taxonomy-actions" style="margin-top:10px;">
             <button type="button" class="btn-simulate-weapon" data-weapon-id="${weapon.id}" style="width:100%; background:linear-gradient(135deg, #1b263b 0%, #2a3f5a 100%); color:#ffe082; font-weight:600; padding:6px; border:1px solid #ffd54f; border-radius:4px; cursor:pointer;">
               🎯 S'ENTRAÎNER FACE À CE PROFIL BALISTIQUE
@@ -3031,6 +3045,17 @@ export class Game {
           </div>
         </article>
       `;
+    };
+
+    const resolvePreyOrganizationEmblemKey = (prey) => {
+      const cue = `${prey.id || ''} ${prey.name || ''} ${prey.originMedia || ''}`.toLowerCase();
+      if (prey.faction !== PREY_FACTIONS.HUMAN_SYNTHETIC) return prey.faction;
+      if (cue.includes('owlf')) return 'OWLF';
+      if (cue.includes('stargazer')) return 'Stargazer';
+      if (cue.includes('seegson') || cue.includes('working joe') || cue.includes('apollo') || cue.includes('sébastopol') || cue.includes('sevastopol')) return 'Seegson';
+      if (cue.includes('borgia')) return 'Borgia Industries';
+      if (cue.includes('uscm') || cue.includes('smartgun') || cue.includes('cheyenne') || cue.includes('m577') || cue.includes('hicks') || cue.includes('vasquez') || cue.includes('drake') || cue.includes('frost') || cue.includes('dietrich') || cue.includes('crowe') || cue.includes('wierzbowski') || cue.includes('ferro') || cue.includes('zula') || cue.includes('sentry') || cue.includes('ua 571')) return 'USCM';
+      return prey.faction;
     };
 
     const renderPreyCard = (prey) => {
@@ -3045,7 +3070,7 @@ export class Game {
           <div class="card-miniature-box prey-miniature">${getPreyMiniatureSvg(prey)}</div>
           <div class="taxonomy-card-header">
             <div style="display:flex; align-items:center; gap:8px;">
-              <div class="taxonomy-faction-icon" style="flex-shrink:0; display:flex; align-items:center; gap:4px;">${getCategoryIconSvg('BESTIARY', 18)}${getFactionLogo(prey.universe || prey.category || prey.faction, 20)}${renderFactionEmblem(prey.faction, 26)}</div>
+              <div class="taxonomy-faction-icon" style="flex-shrink:0; display:flex; align-items:center; gap:4px;">${getCategoryIconSvg('BESTIARY', 18)}${getFactionLogo(getPreyUniverse(prey), 20)}${renderFactionEmblem(resolvePreyOrganizationEmblemKey(prey), 26)}</div>
               <div>
                 <h5 class="taxonomy-card-title">${prey.name}</h5>
                 <span class="taxonomy-card-source">${prey.originMedia}</span>
@@ -3083,7 +3108,7 @@ export class Game {
             <div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <span class="lore-drawer-icons" style="display:inline-flex; align-items:center; gap:4px;">${getCategoryIconSvg('CODEX', 20)}${getFactionLogo(getLoreEntryUniverse(entry), 24)}</span>
-                <h5 class="taxonomy-card-title">📜 ${entry.title}</h5>
+                <h5 class="taxonomy-card-title">${entry.title}</h5>
               </div>
               <span class="taxonomy-card-source">${entry.category.toUpperCase()} · ${tier.label}</span>
             </div>
@@ -3104,7 +3129,7 @@ export class Game {
       <details class="universe-drawer" data-universe="${universeKey}" ${defaultOpen ? 'open' : ''}>
         <summary class="universe-drawer-summary">
           <div class="universe-drawer-header-left">
-            <span style="font-size:18px;">${FRANCHISE_UNIVERSES[universeKey]?.emblem || '🌌'}</span>
+            <span class="universe-drawer-emblem" style="display:inline-flex; align-items:center; flex-shrink:0;">${getFactionLogo(universeKey, 24)}</span>
             <span class="universe-drawer-title" style="color:${FRANCHISE_UNIVERSES[universeKey]?.color || '#fff'};">${title}</span>
             <span class="universe-drawer-badge">${badge}</span>
           </div>
@@ -3196,20 +3221,20 @@ export class Game {
           const compositeHtml = `
             <div style="grid-column: 1 / -1; margin-bottom:8px;">
               <p style="font-size:12px; color:#b0bec5; margin:0 0 12px 0;">${uInfo.description}</p>
-              <div class="sub-drawer-heading">🗺️ Cartes & Territoires Média (${uMaps.length})</div>
+              <div class="sub-drawer-heading" style="display:flex; align-items:center; gap:6px;">${getCategoryIconSvg('BIOME', 16)} Cartes & Territoires Média (${uMaps.length})</div>
             </div>
             ${uMaps.map(renderMapCard).join('')}
             <div style="grid-column: 1 / -1; margin-top:16px; margin-bottom:8px;">
-              <div class="sub-drawer-heading">⚔️ Escouades de Héros & Antagonistes (${uSquads.length})</div>
+              <div class="sub-drawer-heading" style="display:flex; align-items:center; gap:6px;">${getCategoryIconSvg('MILITARY', 16)} Escouades de Héros & Antagonistes (${uSquads.length})</div>
             </div>
             ${uSquads.map(renderSquadCard).join('')}
             <div style="grid-column: 1 / -1; margin-top:16px; margin-bottom:8px;">
-              <div class="sub-drawer-heading">🔫 Arsenal Emblématique (${uNpcWeps.length})</div>
+              <div class="sub-drawer-heading" style="display:flex; align-items:center; gap:6px;">${getCategoryIconSvg('ARSENAL', 16)} Arsenal Emblématique (${uNpcWeps.length})</div>
             </div>
             ${uNpcWeps.map(renderWeaponCard).join('')}
             ${uLore.length > 0 ? `
             <div style="grid-column: 1 / -1; margin-top:16px; margin-bottom:8px;">
-              <div class="sub-drawer-heading">📜 Dossiers Lore & Codex (${uLore.length})</div>
+              <div class="sub-drawer-heading" style="display:flex; align-items:center; gap:6px;">${getCategoryIconSvg('CODEX', 16)} Dossiers Lore & Codex (${uLore.length})</div>
             </div>
             ${uLore.map(renderLoreDrawerCard).join('')}
             ` : ''}
@@ -3287,10 +3312,31 @@ export class Game {
         });
       });
 
-      // Weapon simulate buttons
+      // Weapon simulate buttons — résolution 1:1 de l'escouade ou du secteur canonique porteur de l'arme
       taxonomyGrid.querySelectorAll('.btn-simulate-weapon').forEach((btn) => {
         btn.addEventListener('click', () => {
           audioSynth.playYautjaClick();
+          const weaponId = btn.getAttribute('data-weapon-id');
+          const matchingSquad = SQUAD_ENCOUNTERS.find(
+            (s) => (s.weaponLoadout || []).includes(weaponId) || (s.members || []).some((m) => m.weaponId === weaponId)
+          );
+          if (matchingSquad) {
+            const simulation = resolveSimulationSelection({ kind: 'squad', id: matchingSquad.id });
+            if (simulation) {
+              this.prepareHunt(simulation.huntType, simulation.planetType, simulation.directiveId || matchingSquad.id, { kind: 'squad', id: matchingSquad.id });
+              return;
+            }
+          }
+          const yautjaVariant = ARMOR_PRESET_WEAPON_VARIANTS.find((v) => v.id === weaponId);
+          if (yautjaVariant) {
+            const pid = String(yautjaVariant.armorPresetId || '').toLowerCase();
+            if (pid.includes('wolf')) return this.prepareHunt('wolf_cleaner', 'gunnison_outbreak', 'standard_hunt', null);
+            if (pid.includes('feral')) return this.prepareHunt('feral_predator', 'jungle', 'standard_hunt', null);
+            if (pid.includes('city')) return this.prepareHunt('city_hunter', 'los_angeles_1997', 'standard_hunt', null);
+            if (pid.includes('berserker') || pid.includes('falconer') || pid.includes('tracker')) return this.prepareHunt('super_predator', 'genna_deathworld', 'standard_hunt', null);
+            if (pid.includes('scar') || pid.includes('celtic') || pid.includes('chopper')) return this.prepareHunt('grid_alien', 'bouvetoya_pyramid', 'standard_hunt', null);
+            if (pid.includes('fugitive')) return this.prepareHunt('upgrade_predator', 'stargazer_blacksite', 'standard_hunt', null);
+          }
           this.prepareHunt('jungle_hunter_1987', 'jungle', 'standard_hunt', null);
         });
       });

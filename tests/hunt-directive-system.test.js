@@ -218,6 +218,12 @@ test('les douze directives et leurs collections imbriquées sont immuables', () 
     'squad_alien_bloodlines_epsilon_security',
     'squad_avp_hunters_planet_livermore_hunters',
     'squad_avp_thicker_than_blood_cruiser_guard',
+    'squad_pred_hell_come_a_walkin_scouts',
+    'squad_pred_day_of_the_hunter_theta_crew',
+    'squad_alien_apocalypse_keitel_expedition',
+    'squad_alien_icarus_steel_team_synthetics',
+    'squad_avp_jaguar_1994_golgotha_marines',
+    'squad_avp_armageddon_rage_vanguard',
   ]);
   assert.ok(Object.isFrozen(HUNT_DIRECTIVES));
 

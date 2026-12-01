@@ -1709,3 +1709,44 @@ test('AudioSynthesizer procedural Vague 24 SFX methods execute safely in headles
   assert.ok(cutter.durationSeconds > 0);
   assert.equal(cutter.played, false);
 });
+
+
+test('Vague 25 canonical NPC weapons resolve to rich 1:1 ballistic profiles', () => {
+  const vague25Weapons = [
+    { id: 'wpn_hell_come_a_walkin_sharps_carbine', archetype: 'tennessee_1863_sharps_52_carbine', damage: 66, rangeM: 120, soundRadiusM: 94, projectileColor: 0xd97706 },
+    { id: 'wpn_day_of_the_hunter_theta_plasma_rifle', archetype: 'theta_berwick_repurposed_plasma_rifle', damage: 78, rangeM: 115, soundRadiusM: 72, projectileColor: 0x38bdf8 },
+    { id: 'wpn_apocalypse_keitel_seismic_pulse_carbine', archetype: 'keitel_seismic_pulse_carbine', damage: 32, rangeM: 95, soundRadiusM: 80, projectileColor: 0xfbbf24 },
+    { id: 'wpn_icarus_steel_team_heavy_pulse_lmg', archetype: 'steel_team_m56s_synthetic_lmg', damage: 28, rangeM: 125, soundRadiusM: 106, projectileColor: 0x60a5fa },
+    { id: 'wpn_jaguar_1994_golgotha_pulse_shotgun', archetype: 'golgotha_1994_pulse_and_shotgun', damage: 42, rangeM: 85, soundRadiusM: 88, projectileColor: 0x22c55e },
+    { id: 'wpn_armageddon_rage_war_rail_rifle', archetype: 'rage_war_mach6_rail_rifle', damage: 94, rangeM: 175, soundRadiusM: 112, projectileColor: 0x818cf8 },
+  ];
+  for (const expected of vague25Weapons) {
+    const profile = getNpcWeaponProfile(expected.id);
+    assert.ok(profile, `Le profil balistique pour ${expected.id} doit exister`);
+    assert.equal(profile.archetype, expected.archetype);
+    assert.equal(profile.damage, expected.damage);
+    assert.equal(profile.rangeM, expected.rangeM);
+    assert.equal(profile.soundRadiusM, expected.soundRadiusM);
+    assert.equal(profile.projectileColor, expected.projectileColor);
+  }
+});
+
+test('AudioSynthesizer procedural Vague 25 SFX methods execute safely in headless Node environment', () => {
+  const sharps = audioSynth.playSharpsPercussionCarbineCrack();
+  assert.ok(sharps && sharps.event === 'sharps_percussion_carbine_crack');
+  assert.ok(sharps.percussionCapHz > sharps.powderCrackHz);
+  assert.ok(sharps.durationSeconds > 0);
+  assert.equal(sharps.played, false);
+
+  const steel = audioSynth.playSteelTeamHeavyPulseVolley();
+  assert.ok(steel && steel.event === 'steel_team_heavy_pulse_volley');
+  assert.ok(steel.cryoVentHz > steel.pulseRateHz);
+  assert.ok(steel.durationSeconds > 0);
+  assert.equal(steel.played, false);
+
+  const rail = audioSynth.playRageWarRailgunDischarge();
+  assert.ok(rail && rail.event === 'rage_war_railgun_discharge');
+  assert.ok(rail.hypersonicCrackHz > rail.chargeHumHz);
+  assert.ok(rail.durationSeconds > 0);
+  assert.equal(rail.played, false);
+});

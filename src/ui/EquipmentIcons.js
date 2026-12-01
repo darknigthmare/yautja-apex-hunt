@@ -20,11 +20,17 @@ const EQUIPMENT_PATHS = Object.freeze({
   shuriken: '<path d="m16 2 3 9 10-4-5 10 6 9-11-3-3 8-3-9-10 4 5-10-6-9 11 3z"/><circle cx="16" cy="16" r="3"/>',
   apex_decoy: '<circle cx="16" cy="8" r="4"/><path d="M10 27v-9c0-6 12-6 12 0v9M5 8c-3 5-3 11 0 16M27 8c3 5 3 11 0 16M7 29h18"/>',
   victory_roar: '<path d="m9 9 7-5 7 5-2 15-5 4-5-4zM12 13h2m4 0h2M13 21h6M5 10c-3 4-3 8 0 12M27 10c3 4 3 8 0 12"/>',
+  biomask_vision: '<path d="M8 9 16 4l8 5-2 15-6 5-6-5z"/><path d="m10 14 5 2m2 0 5-2M13 21h6"/><circle cx="23" cy="8" r="1.2"/><circle cx="26" cy="9" r="1.2"/><circle cx="24" cy="11.5" r="1.2"/>',
+  optical_cloak: '<polygon points="16,3 27,9 27,23 16,29 5,23 5,9" stroke-dasharray="3 2"/><path d="M12 24v-7c0-4 8-4 8 0v7"/><circle cx="16" cy="10" r="3"/><path d="M8 16h3m10 0h3"/>',
+  voice_mimic: '<path d="M6 16h3l2-6 3 12 3-14 3 10 2-4h4"/><path d="M4 11c-2 3-2 7 0 10M28 11c2 3 2 7 0 10"/><circle cx="16" cy="26" r="2"/>',
 });
 
 export function getEquipmentIconSvg(id, size = 24) {
   const pixels = Number.isFinite(size) ? Math.max(12, Math.min(128, size)) : 24;
-  const path = EQUIPMENT_PATHS[id] ?? '<path d="M6 6h20v20H6zM11 11h10v10H11z"/>';
+  const normalizedId = typeof id === 'string' && !EQUIPMENT_PATHS[id] && id.startsWith('variant_')
+    ? id.slice('variant_'.length)
+    : id;
+  const path = EQUIPMENT_PATHS[normalizedId] ?? '<path d="M8 9 16 4l8 5-2 15-6 5-6-5z"/><circle cx="16" cy="15" r="3"/>';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="${pixels}" height="${pixels}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 }
 

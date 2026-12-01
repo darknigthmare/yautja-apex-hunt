@@ -86,6 +86,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 1. Escouade Commando Major Dutch — Val Verde 1987
   {
     id: 'squad_dutch_val_verde_1987',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle Tropicale de Val Verde",
+    primaryMapId: 'map_pine_ridge_desert_1991',
+    weaponLoadout: ["npc_wep_m16a1_m203_dutch","npc_wep_minigun_ol_painless","npc_wep_m60e3_lmg","npc_wep_ithaca_shotgun"],
     name: 'Escouade Complète Commando Major Dutch — Opération Val Verde 1987',
     shortName: 'Escouade Dutch 1987 (7 Commandos)',
     category: 'MILITARY_COMMANDO',
@@ -100,7 +104,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_major_dutch_schaefer_1987',
     members: [
       {
-        id: 'dutch',
+        id: 'dutch', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Major Alan « Dutch » Schaefer',
         role: 'Commandant d\'Escouade',
         weapon: 'Carabine AR-15 / Lance-Grenades M203 & Couteau Bowie',
@@ -110,7 +114,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         canMudCamouflage: true
       },
       {
-        id: 'dillon',
+        id: 'dillon', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'George Dillon (Agent Liaison CIA)',
         role: 'Officier CIA / Tir d\'Appui',
         weapon: 'Doubles Pistolets Mitrailleurs HK MP5',
@@ -119,7 +123,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Montre Militaire de Dillon'
       },
       {
-        id: 'blain',
+        id: 'blain', weaponId: 'npc_wep_minigun_ol_painless',
         name: 'Blain Cooper (Artilleur Lourd)',
         role: 'Puissance de Feu Lourde',
         weapon: 'Minigun Rotatif M134 « Ol\' Painless » 6-Canons',
@@ -128,7 +132,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Chapeau Stetson & Baril de Minigun Ol\' Painless'
       },
       {
-        id: 'mac',
+        id: 'mac', weaponId: 'npc_wep_m60e3_lmg',
         name: 'Sergent Mac Eliot',
         role: 'Mitrailleur de Section',
         weapon: 'Mitrailleuse Légère M60 & Rasoir Jetable',
@@ -137,7 +141,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Plaque d\'Identité & Rasoir Ensanglanté de Mac'
       },
       {
-        id: 'billy',
+        id: 'billy', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Billy Sole (Pisteur Amérindien)',
         role: 'Éclaireur & Sentinelle Intuitive',
         weapon: 'Machette de Combat Lourde & Fusil à Pompe Masterkey',
@@ -146,7 +150,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Machette de Combat Rituelle de Billy Sole'
       },
       {
-        id: 'poncho',
+        id: 'poncho', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Poncho Ramirez',
         role: 'Spécialiste Démolition',
         weapon: 'Lance-Grenades Milkor MGL 40mm & Grenades Fumigènes',
@@ -155,7 +159,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Harnais de Grenades 40mm de Poncho'
       },
       {
-        id: 'hawkins',
+        id: 'hawkins', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Rick Hawkins',
         role: 'Opérateur Radio & Flanc',
         weapon: 'Carabine MP5A3 & Émetteur Radio PRC-77',
@@ -169,6 +173,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 2. Section Tactique Alpha USCM — Hadley's Hope LV-426 (Aliens 1986)
   {
     id: 'squad_uscm_hadleys_hope_1986',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Complexe Atmosphérique de LV-426",
+    primaryMapId: 'map_lv1201_forward_pods_2001',
+    weaponLoadout: ["npc_wep_m41a_pulse_rifle","npc_wep_ithaca_shotgun","npc_wep_m56_smartgun","npc_wep_m240_incinerator","npc_wep_vp70_biohazard"],
     name: 'Section Tactique Alpha USCM — Hadley\'s Hope LV-426',
     shortName: 'Section USCM Alpha (8 Marines)',
     category: 'COLONIAL_MARINES',
@@ -183,7 +191,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_william_hudson_private',
     members: [
       {
-        id: 'apone',
+        id: 'apone', weaponId: 'npc_wep_m41a_pulse_rifle',
         name: 'Sergent-Artilleur Al Apone',
         role: 'Commandant Tactique de Terrain',
         weapon: 'Carabine M41A & Émetteur de Section',
@@ -192,7 +200,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Casquette de Campagne & Émetteur d\'Apone'
       },
       {
-        id: 'hicks',
+        id: 'hicks', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Caporal Dwayne Hicks',
         role: 'Sous-Officier / Tir d\'Élite',
         weapon: 'Fusil à Impulsion M41A & Fusil Ithaca 37 Calibre 12',
@@ -201,7 +209,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Fusil à Pompe Ithaca Model 37 de Hicks'
       },
       {
-        id: 'vasquez',
+        id: 'vasquez', weaponId: 'npc_wep_m56_smartgun',
         name: 'Soldat Jenette Vasquez',
         role: 'Artilleuse Smartgun Lourde',
         weapon: 'M56 Smartgun Asservi & Pistolet Smith & Wesson',
@@ -210,7 +218,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Harnais Gyroscopique M56 de Vasquez'
       },
       {
-        id: 'drake',
+        id: 'drake', weaponId: 'npc_wep_m56_smartgun',
         name: 'Soldat Mark Drake',
         role: 'Binôme de Feu Smartgun',
         weapon: 'M56 Smartgun Asservi & Câbles d\'Alimentation',
@@ -219,7 +227,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Module d\'Alimentation de Smartgun Drake'
       },
       {
-        id: 'hudson',
+        id: 'hudson', weaponId: 'npc_wep_m41a_pulse_rifle',
         name: 'Première Classe William Hudson',
         role: 'Opérateur Radar & Détecteur',
         weapon: 'Fusil M41A & Détecteur de Mouvements M314',
@@ -228,7 +236,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Détecteur de Mouvements M314 de Hudson'
       },
       {
-        id: 'frost',
+        id: 'frost', weaponId: 'npc_wep_m240_incinerator',
         name: 'Soldat Robert Frost',
         role: 'Soutien Pyrotechnique',
         weapon: 'Lance-Flammes Industriel M240',
@@ -237,7 +245,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Buse Incendiaire de Lance-Flammes M240'
       },
       {
-        id: 'dietrich',
+        id: 'dietrich', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Caporal Cynthia Dietrich',
         role: 'Infirmière de Combat',
         weapon: 'Pistolet Automatique VP70 & Défibrillateur',
@@ -246,7 +254,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Trousse Médicale Tactique USCM'
       },
       {
-        id: 'wierzbowski',
+        id: 'wierzbowski', weaponId: 'npc_wep_m41a_pulse_rifle',
         name: 'Soldat Trevor Wierzbowski',
         role: 'Fusilier d\'Appui',
         weapon: 'Fusil M41A & Grenades Perforantes 30mm',
@@ -260,6 +268,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 3. Équipage de Survie du Cargo USCSS Nostromo (Alien 1979)
   {
     id: 'squad_nostromo_crew_1979',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Couloirs Métalliques & Conduits de Vapeur",
+    primaryMapId: 'map_nostromo_derelict_1979',
+    weaponLoadout: ["npc_wep_m240_incinerator","npc_wep_cattle_prod_stun"],
     name: 'Équipage de Survie du Cargo Minier USCSS Nostromo',
     shortName: 'Équipage Nostromo (6 Officiers & Jonesy)',
     category: 'SPACESHIP_CREW',
@@ -274,7 +286,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_ripley_narcissus_survivor',
     members: [
       {
-        id: 'ripley',
+        id: 'ripley', weaponId: 'npc_wep_m240_incinerator',
         name: 'Ellen Ripley (Lieutenant de Bord)',
         role: 'Coordinatrice de Survie',
         weapon: 'Lance-Flammes Improvisé & Harpon Narcissus',
@@ -283,7 +295,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Harpon Pneumatique de la Navette Narcissus'
       },
       {
-        id: 'dallas',
+        id: 'dallas', weaponId: 'npc_wep_cattle_prod_stun',
         name: 'Capitaine Arthur Dallas',
         role: 'Commandant de Bord',
         weapon: 'Scaphandre Rouge EVA & Torche Halogène Haute Puissance',
@@ -292,7 +304,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Scaphandre Rouge EVA de Dallas'
       },
       {
-        id: 'parker',
+        id: 'parker', weaponId: 'npc_wep_m240_incinerator',
         name: 'Dennis Parker',
         role: 'Chef Mécanicien',
         weapon: 'Clé à Choc Hydraulique & Lance-Flammes Artisanal',
@@ -301,7 +313,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Clé à Choc Hydraulique de Parker'
       },
       {
-        id: 'brett',
+        id: 'brett', weaponId: 'npc_wep_cattle_prod_stun',
         name: 'Samuel Brett',
         role: 'Technicien de Maintenance',
         weapon: 'Aiguillon Électrique pour Bétail & Casquette',
@@ -310,7 +322,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Aiguillon Électrique Artisanal de Brett'
       },
       {
-        id: 'lambert',
+        id: 'lambert', weaponId: 'npc_wep_cattle_prod_stun',
         name: 'Joan Lambert',
         role: 'Navigatrice de Bord',
         weapon: 'Scaphandre Bleu EVA & Détecteur Sonique',
@@ -319,7 +331,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Détecteur Acoustique de Dérive de Lambert'
       },
       {
-        id: 'ash',
+        id: 'ash', weaponId: 'npc_wep_cattle_prod_stun',
         name: 'Ash (Hyperdyne 120-A/2)',
         role: 'Officier Scientifique Synthétique Dissimulé',
         weapon: 'Force Cybernétique Surhumaine & Ordre Spécial 937',
@@ -329,7 +341,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         isSynthetic: true
       },
       {
-        id: 'jonesy',
+        id: 'jonesy', weaponId: 'npc_wep_cattle_prod_stun',
         name: 'Jonesy le Chat de Bord',
         role: 'Compagnon de Survie Félin',
         weapon: 'Agilité Féline & Feulements d\'Alerte',
@@ -344,6 +356,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 4. Équipage Mercenaire du Betty & Ripley 8 (Alien Resurrection 1997)
   {
     id: 'squad_betty_mercenaries_1997',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Orbitale USM Auriga",
+    primaryMapId: 'map_usm_auriga_aquatics_2381',
+    weaponLoadout: ["npc_wep_betty_concussion_gun"],
     name: 'Équipage Contrebandier du Cargo Le Betty & Ripley 8',
     shortName: 'Mercenaires du Betty (6 Combattants)',
     category: 'MERCENARY_SYNDICATE',
@@ -358,7 +374,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_ripley_8_resurrection_hybrid',
     members: [
       {
-        id: 'ripley8',
+        id: 'ripley8', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Ripley 8 (Clone Hybride Xéno-Humain)',
         role: 'Prédatrice Hybride Suprême',
         weapon: 'Griffes Acérées, Sang Acide & Fusil Draco',
@@ -367,7 +383,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Échantillon d\'ADN Recombinant Sang Acide Ripley 8'
       },
       {
-        id: 'johner',
+        id: 'johner', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Johner (Mercenaire Lourd)',
         role: 'Brute de Choc',
         weapon: 'Fusil de Chasse Calibre 10 à Pompe & Grenades',
@@ -376,7 +392,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Fusil Lourd Modifié de Johner'
       },
       {
-        id: 'christie',
+        id: 'christie', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Christie (Pistolero Tactique)',
         role: 'Tireur d\'Élite Acrobatique',
         weapon: 'Doubles Pistolets Draco Asservis sur Harnais de Poignets',
@@ -385,7 +401,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Harnais Articulé de Doubles Pistolets Draco'
       },
       {
-        id: 'call',
+        id: 'call', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Annalee Call (Synthétique Auton)',
         role: 'Spécialiste Sabotage',
         weapon: 'Pistolet Calibre 9mm & Piratage Neurale Auriga',
@@ -395,7 +411,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         isSynthetic: true
       },
       {
-        id: 'elgyn',
+        id: 'elgyn', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Frank Elgyn',
         role: 'Capitaine Contrebandier',
         weapon: 'Revolver Lourd & Fusil Automatique',
@@ -404,7 +420,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Boussole Interstellaire du Capitaine Elgyn'
       },
       {
-        id: 'vriess',
+        id: 'vriess', weaponId: 'npc_wep_betty_concussion_gun',
         name: 'Dom Vriess',
         role: 'Mécanicien Cybernétisé',
         weapon: 'Fauteuil Roulant Motorisé Blindé avec Canon Dissimulé',
@@ -418,6 +434,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 5. Patrouille d'Androïdes Seegson Working Joes (Alien: Isolation 2014)
   {
     id: 'squad_seegson_working_joes_pack',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Spatiale Sébastopol — Noyau Réacteur",
+    primaryMapId: 'map_sevastopol_2014',
+    weaponLoadout: ["npc_wep_seegson_stun_baton"],
     name: 'Patrouille de Sécurité Industrielle Seegson Working Joes',
     shortName: 'Meute Working Joes (5 Synthétiques)',
     category: 'SYNTHETIC_PACK',
@@ -432,7 +452,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_seegson_working_joe_electrified',
     members: [
       {
-        id: 'joe_hazmat_1',
+        id: 'joe_hazmat_1', weaponId: 'npc_wep_seegson_stun_baton',
         name: 'Working Joe Hazmat Alpha (Haute Tension)',
         role: 'Unité de Choc Électrifiée',
         weapon: 'Gants Isolants 10 000 Volts & Clé de Sas',
@@ -441,7 +461,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Condensateur Haute Tension 10kV Working Joe'
       },
       {
-        id: 'joe_hazmat_2',
+        id: 'joe_hazmat_2', weaponId: 'npc_wep_seegson_stun_baton',
         name: 'Working Joe Hazmat Beta',
         role: 'Unité Électrifiée d\'Encerclement',
         weapon: 'Décharge Statique & Matraque Industrielle',
@@ -450,7 +470,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Masque Industriel Hazmat Seegson'
       },
       {
-        id: 'joe_standard_1',
+        id: 'joe_standard_1', weaponId: 'npc_wep_seegson_stun_baton',
         name: 'Working Joe Ouvrier 01',
         role: 'Étrangleur Bionique',
         weapon: 'Poigne Métallique Hydraulique & Tuyau d\'Acier',
@@ -459,7 +479,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Puce de Commande Neurale Seegson'
       },
       {
-        id: 'joe_standard_2',
+        id: 'joe_standard_2', weaponId: 'npc_wep_seegson_stun_baton',
         name: 'Working Joe Ouvrier 02',
         role: 'Étrangleur Bionique',
         weapon: 'Poigne Métallique & Chalumeau de Maintenance',
@@ -468,7 +488,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Module Oculaire Luminescent Working Joe'
       },
       {
-        id: 'joe_standard_3',
+        id: 'joe_standard_3', weaponId: 'npc_wep_seegson_stun_baton',
         name: 'Working Joe Ouvrier 03',
         role: 'Sentinelle Réseau Apollo',
         weapon: 'Émetteur d\'Alarme Réseau Apollo & Barre de Fer',
@@ -482,6 +502,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 6. Bande de Guerre Comanche des Grandes Plaines (Prey 2022)
   {
     id: 'squad_comanche_war_party_1719',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Forêts Boréales & Rivières des Grandes Plaines",
+    primaryMapId: 'map_great_plains_1719',
+    weaponLoadout: ["npc_wep_comanche_bow_naru"],
     name: 'Bande de Guerre Comanche des Grandes Plaines 1719',
     shortName: 'Guerriers Comanches (5 Pisteurs & Naru)',
     category: 'TRIBAL_WAR_PARTY',
@@ -496,7 +520,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'canon251_chasseur_comanche_cachee',
     members: [
       {
-        id: 'taabe',
+        id: 'taabe', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Taabe (Chef de Guerre & Grand Chasseur)',
         role: 'Champion Tribal de Choc',
         weapon: 'Lance de Guerre en Fer, Tomahawk d\'Os & Arc Réflexe',
@@ -505,7 +529,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Lance Cérémoniale de Chef de Guerre Comanche'
       },
       {
-        id: 'naru',
+        id: 'naru', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Naru (Pisteuse & Herboriste)',
         role: 'Stratège de l\'Ombre & Camouflage Végétal',
         weapon: 'Tomahawk Lié par Corde, Arc & Fleur Orange d\'Abaissement Thermique',
@@ -515,7 +539,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         canColdCamouflage: true
       },
       {
-        id: 'huupi',
+        id: 'huupi', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Huupi (Pisteur Vétéran)',
         role: 'Maître des Traces',
         weapon: 'Arc de Chasse en Frêne & Flèches de Silex',
@@ -524,7 +548,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Carquois Tressé de Flèches en Silex'
       },
       {
-        id: 'wasape',
+        id: 'wasape', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Wasape (Guerrier Féroce)',
         role: 'Combattant Rapproché',
         weapon: 'Masse de Guerre Osseuse & Couteau en Obsidienne',
@@ -533,7 +557,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Masse de Guerre en Mâchoire d\'Ours'
       },
       {
-        id: 'sari',
+        id: 'sari', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Sari (Chienne de Chasse Loyal)',
         role: 'Pisteuse Canine & Harcèlement',
         weapon: 'Crocs Acérés & Flair Infatigable',
@@ -548,6 +572,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 7. Équipe d'Expédition Pyramide Bouvetøya (AVP 2004)
   {
     id: 'squad_bouvetoya_expedition_2004',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Station Baleinière de Bouvetøya & Pyramide Souterraine",
+    primaryMapId: 'map_bouvetoya_pyramid_2004',
+    weaponLoadout: ["npc_wep_avp_ice_axe_spear","npc_wep_spas12_shotgun"],
     name: 'Équipe d\'Expédition Pyramide Sous-Glaciaire Bouvetøya',
     shortName: 'Expédition Bouvetøya (5 Membres)',
     category: 'MERCENARY_SYNDICATE',
@@ -562,7 +590,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_alexa_lex_woods_guide',
     members: [
       {
-        id: 'lex',
+        id: 'lex', weaponId: 'npc_wep_avp_ice_axe_spear',
         name: 'Alexa « Lex » Woods',
         role: 'Guide Environnementale Polaire',
         weapon: 'Piolets d\'Escalade en Titane & Pistolet 9mm',
@@ -571,7 +599,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Marque Cérémoniale Scar sur Joue de Lex'
       },
       {
-        id: 'stafford',
+        id: 'stafford', weaponId: 'npc_wep_avp_ice_axe_spear',
         name: 'Max Stafford (Chef de la Sécurité)',
         role: 'Commandant Tactique de Protection',
         weapon: 'Fusil d\'Assaut HK G36C & Pistolet Tactique',
@@ -580,7 +608,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Fusil d\'Assaut HK G36C de Stafford'
       },
       {
-        id: 'weyland',
+        id: 'weyland', weaponId: 'npc_wep_avp_ice_axe_spear',
         name: 'Charles Bishop Weyland',
         role: 'Fondateur Weyland Corporation',
         weapon: 'Canne d\'Appui & Stylet Dissimulé en Or',
@@ -589,7 +617,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Stylet d\'Or Millésimé Weyland Corporation'
       },
       {
-        id: 'derosa',
+        id: 'derosa', weaponId: 'npc_wep_avp_ice_axe_spear',
         name: 'Dr. Sebastian de Rosa',
         role: 'Archéologue & Linguiste',
         weapon: 'Piolet Géologique & Veste Matelassée Moutarde',
@@ -598,7 +626,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Carnet de Décryptage Cunéiforme de De Rosa'
       },
       {
-        id: 'guard',
+        id: 'guard', weaponId: 'npc_wep_spas12_shotgun',
         name: 'Mercenaire Weyland de Forage',
         role: 'Appui Balistique de Sécurité',
         weapon: 'Fusil à Pompe Franchi SPAS-12 & Fusées Éclairantes',
@@ -612,6 +640,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 8. Commando Black Ops Weyland-Yutani de Confinement (Dark Descent / Defiance)
   {
     id: 'squad_weyland_blackops_containment',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Laboratoire Secret de Quarantaine Orbitale",
+    primaryMapId: 'map_extinction_shrine_2003',
+    weaponLoadout: ["npc_wep_uscm_m78_plasma","npc_wep_borgia_emp_rifle"],
     name: 'Commando Black Ops de Bio-Confinement Weyland-Yutani',
     shortName: 'Commando Black Ops WY (5 Opérateurs)',
     category: 'MERCENARY_SYNDICATE',
@@ -626,7 +658,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_zula_hendricks_defiance_marine',
     members: [
       {
-        id: 'commander',
+        id: 'commander', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Commandant d\'Intervention Black Ops',
         role: 'Chef Tactique Haute Sécurité',
         weapon: 'Fusil Lourd Weyland W-90 & Visière Thermique Multi-Spectres',
@@ -635,7 +667,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Visière Multi-Spectres Black Ops Weyland'
       },
       {
-        id: 'heavy_synth',
+        id: 'heavy_synth', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Synthétique de Combat Wey-Yu Modèle Lourd',
         role: 'Bouclier Humanoïde Bionique',
         weapon: 'Canon Automatique 20mm & Châssis Titane Renforcé',
@@ -645,7 +677,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         isSynthetic: true
       },
       {
-        id: 'technician',
+        id: 'technician', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Opérateur IEM & Cyber-Guerre',
         role: 'Neutralisateur de Masques et Technologies',
         weapon: 'Lanceur de Grenades IEM & Fusil à Impulsion',
@@ -654,7 +686,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Déclencheur d\'Impulsion Électromagnétique Portatif'
       },
       {
-        id: 'infiltrator_1',
+        id: 'infiltrator_1', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Opérateur d\'Assaut Alpha',
         role: 'Tir Rapproché & Neutralisation',
         weapon: 'Carabine Tactique Silencieuse & Mines Détonantes',
@@ -663,7 +695,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Silencieux Titane d\'Arme Black Ops'
       },
       {
-        id: 'infiltrator_2',
+        id: 'infiltrator_2', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Opérateur d\'Assaut Beta',
         role: 'Tir Rapproché & Gaz Incapacitant',
         weapon: 'Carabine Tactique & Grenades Neuro-Toxiques',
@@ -677,6 +709,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 9. Brigade Tactique LAPD du Lieutenant Harrigan — Los Angeles 1997 (Héros Predator 2)
   {
     id: 'squad_p2_lapd_harrigan_1997',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Los Angeles 1997 — Chasse de Chaleur",
+    primaryMapId: 'map_dark_river_urban_1991',
+    weaponLoadout: ["npc_wep_desert_eagle_50ae"],
     name: 'Brigade Tactique Criminelle LAPD — Lieutenant Mike Harrigan',
     shortName: 'Brigade LAPD Harrigan (4 Détectives)',
     category: 'LAW_ENFORCEMENT',
@@ -691,7 +727,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_mike_harrigan_lapd',
     members: [
       {
-        id: 'harrigan',
+        id: 'harrigan', weaponId: 'npc_wep_desert_eagle_50ae',
         name: 'Lieutenant Mike Harrigan',
         role: 'Commandant d\'Intervention de Choc',
         weapon: 'Pistolet Desert Eagle .50 AE & Fusil Benelli M1 Super 90',
@@ -700,7 +736,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Pistolet à Silex Raphael Adolini 1715 de Harrigan'
       },
       {
-        id: 'danny',
+        id: 'danny', weaponId: 'npc_wep_desert_eagle_50ae',
         name: 'Détective Danny Archuleta',
         role: 'Appui Balistique & Relevé d\'Indices',
         weapon: 'Pistolet Smith & Wesson 4506 .45 ACP & Dague Tactique',
@@ -709,7 +745,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Pointe de Lance Yautja Récupérée par Danny'
       },
       {
-        id: 'leona',
+        id: 'leona', weaponId: 'npc_wep_desert_eagle_50ae',
         name: 'Détective Leona Cantrell',
         role: 'Tir de Couverture & Flanc Rapproché',
         weapon: 'Pistolet Beretta 92FS & Gilet Pare-Balles Renforcé',
@@ -718,7 +754,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Insigne de Détective LAPD de Leona Cantrell'
       },
       {
-        id: 'lambert',
+        id: 'lambert', weaponId: 'npc_wep_desert_eagle_50ae',
         name: 'Détective Jerry Lambert (« The Lone Ranger »)',
         role: 'Tir d\'Interception Rapide',
         weapon: 'Revolver Colt Python .357 Magnum & Pistolet Mitrailleur MP5',
@@ -732,6 +768,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 10. Syndicat Vaudou Jamaïcain & Gang Colombien — Los Angeles 1997 (Méchants Predator 2)
   {
     id: 'squad_p2_cartel_king_willie_posse',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Los Angeles 1997 — Chasse de Chaleur",
+    primaryMapId: 'map_whitechapel_fog_alleys',
+    weaponLoadout: ["npc_wep_spas12_shotgun","npc_wep_ithaca_shotgun"],
     name: 'Syndicat Vaudou Jamaïcain & Cartel Colombien — King Willie',
     shortName: 'Cartel Vaudou & Gangs (5 Gangsters)',
     category: 'CRIME_CARTEL',
@@ -746,7 +786,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_king_willie_voodoo_priest',
     members: [
       {
-        id: 'king_willie',
+        id: 'king_willie', weaponId: 'npc_wep_spas12_shotgun',
         name: 'King Willie (Patriarche Occulte Vaudou)',
         role: 'Chef Spirituel & Maître d\'Armes',
         weapon: 'Canne-Épée Cérémoniale en Os & Amulette de Vision',
@@ -755,7 +795,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Canne Rituelle en Os Sculpté de King Willie'
       },
       {
-        id: 'ramon_scorpio',
+        id: 'ramon_scorpio', weaponId: 'npc_wep_spas12_shotgun',
         name: 'Ramon Vega (« El Scorpio »)',
         role: 'Artilleur Lourd Colombien',
         weapon: 'Doubles Pistolets Mitrailleurs MAC-10 & Pointeur Laser',
@@ -764,7 +804,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Pendentif Scorpione en Or Massif'
       },
       {
-        id: 'voodoo_enforcer',
+        id: 'voodoo_enforcer', weaponId: 'npc_wep_spas12_shotgun',
         name: 'Exécuteur Jamaïcain Vaudou Lourd',
         role: 'Tir de Saturation Automatique',
         weapon: 'Fusil d\'Assaut Bullpup Steyr AUG & Machette Ciselée',
@@ -773,7 +813,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Machette Rituelle Ciselée Vaudou'
       },
       {
-        id: 'cartel_sniper',
+        id: 'cartel_sniper', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Tireur d\'Élite du Cartel de Drogue',
         role: 'Tir Rapproché Meurtrier',
         weapon: 'Fusil à Pompe à Canon Scié & Pistolet Nickelé',
@@ -782,7 +822,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Montre en Or Plaquée du Cartel'
       },
       {
-        id: 'demolition_thug',
+        id: 'demolition_thug', weaponId: 'npc_wep_spas12_shotgun',
         name: 'Pyrotechnicien Urbain du Gang',
         role: 'Explosifs & Fumigènes',
         weapon: 'Cocktails Molotov & Bâtons de Dynamite Industrielle',
@@ -796,6 +836,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 11. Groupe des Proies Évadées de la Réserve — Planète Chasseresse 2010 (Héros Predators)
   {
     id: 'squad_predators_royce_survivors_2010',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle de Réserve — Planète Chasseresse",
+    primaryMapId: 'map_game_preserve_2010',
+    weaponLoadout: ["npc_wep_ithaca_shotgun","npc_wep_blaser_r93_sniper","npc_wep_minigun_ol_painless","npc_wep_blood_feud_muramasa_katana","npc_wep_m16a1_m203_dutch","npc_wep_borgia_emp_rifle"],
     name: 'Collectif des Proies Évadées de la Réserve — Planète-Chasseresse',
     shortName: 'Évadés de la Réserve (7 Tueurs)',
     category: 'CIVILIAN_SURVIVORS',
@@ -810,7 +854,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_royce_mercenaire_2010',
     members: [
       {
-        id: 'royce',
+        id: 'royce', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Royce (Mercenaire d\'Élite)',
         role: 'Commandant Tactique & Chasseur Pragmatique',
         weapon: 'Fusil Automatique AA-12 Calibre 12 & Machette de Survie',
@@ -819,7 +863,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Fusil Automatique AA-12 & Machette de Royce'
       },
       {
-        id: 'isabelle',
+        id: 'isabelle', weaponId: 'npc_wep_blaser_r93_sniper',
         name: 'Isabelle (Sniper d\'Élite Tsahal)',
         role: 'Tir de Précision Longue Portée',
         weapon: 'Fusil de Précision Blaser R93 LRS2 à Pointeur Laser',
@@ -828,7 +872,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Lunette Thermique Blaser R93 d\'Isabelle'
       },
       {
-        id: 'nikolai',
+        id: 'nikolai', weaponId: 'npc_wep_minigun_ol_painless',
         name: 'Nikolai Fedorov (Spetsnaz Alpha Russe)',
         role: 'Puissance de Feu Lourde',
         weapon: 'Minigun Rotatif Portatif M134 & Double Claymore',
@@ -837,7 +881,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Insigne Alpha Spetsnaz & Détonateur de Nikolai'
       },
       {
-        id: 'hanzo',
+        id: 'hanzo', weaponId: 'npc_wep_blood_feud_muramasa_katana',
         name: 'Hanzo (Enforcer Yakuza Inagawa-kai)',
         role: 'Maître Duelliste de Mêlée',
         weapon: 'Katana Ancestral Ciselé & Pistolet Beretta 92FS',
@@ -846,7 +890,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Garde Tsuba d\'Or de Katana de Hanzo'
       },
       {
-        id: 'mombasa',
+        id: 'mombasa', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Mombasa (Guerrier RUF Sierra Leone)',
         role: 'Pisteur & Chasseur Furtif',
         weapon: 'Fusil d\'Assaut AK-47 & Machette Africaine',
@@ -855,7 +899,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Amulette Protectrice en Dent de Léopard'
       },
       {
-        id: 'stans',
+        id: 'stans', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Walter Stans (Condamné à Mort)',
         role: 'Attaque Surprise Furieuse',
         weapon: 'Couteau de Cuisine Artisanal & Dague de Cou',
@@ -864,7 +908,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Dague de Survie de Détenu de Stans'
       },
       {
-        id: 'edwin',
+        id: 'edwin', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Dr. Edwin (Médecin Empoisonneur)',
         role: 'Neurotoxines & Pièges Toxiques',
         weapon: 'Bistouri Chirurgical & Toxines Neuro-Incapacitantes',
@@ -878,6 +922,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 12. Trinité des Super Predators & Meute Hell-Hounds — Clan Berserker (Méchants Predators)
   {
     id: 'squad_predators_super_clan_berserkers',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle de Réserve — Planète Chasseresse",
+    primaryMapId: 'map_yautja_prime_proving_grounds',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Trinité des Super Predators & Meute Hell-Hounds — Clan Berserker',
     shortName: 'Clan Super Predators (5 Chasseurs)',
     category: 'SUPER_PREDATORS',
@@ -892,7 +940,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'prey_super_predator_berserker',
     members: [
       {
-        id: 'berserker_mr_black',
+        id: 'berserker_mr_black', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Berserker Predator (« Mr. Black »)',
         role: 'Seigneur de Clan Super Predator',
         weapon: 'Plasmacaster Gatling Lourd & Lame de Poignet Simple Géante',
@@ -901,7 +949,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Bio-Masque en Mâchoire d\'Os de Xénomorphe de Mr. Black'
       },
       {
-        id: 'falconer',
+        id: 'falconer', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Falconer Predator (Maître de la Reconnaissance)',
         role: 'Éclaireur Aérien & Mêlée Honorable',
         weapon: 'Drone Faucon de Reconnaissance & Doubles Wrist-Blades',
@@ -910,7 +958,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Drone Faucon Cybernétique de Reconnaissance'
       },
       {
-        id: 'tracker_flusher',
+        id: 'tracker_flusher', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Tracker Predator (« Flusher »)',
         role: 'Maître des Chiens de Battue',
         weapon: 'Canons Plasma Portatifs Doubles & Corne de Traque',
@@ -919,7 +967,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Défenses Osseuses de Masque de Tracker'
       },
       {
-        id: 'hell_hound_alpha',
+        id: 'hell_hound_alpha', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Hell-Hound Alpha de Meute',
         role: 'Traqueur Blindé Véloce',
         weapon: 'Mâchoires Broyeuses & Épines Osseuses Dorsales',
@@ -928,7 +976,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Corne Osseuse Épineuse de Hell-Hound Alpha'
       },
       {
-        id: 'hell_hound_beta',
+        id: 'hell_hound_beta', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Hell-Hound Rabatteur',
         role: 'Choc & Désarçonnement',
         weapon: 'Griffes Lacérantes & Morsure Corrosive',
@@ -942,6 +990,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 13. Escouade des Rebuts « The Loonies » — 2018 (Héros The Predator)
   {
     id: 'squad_the_predator_loonies_2018',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Complexe de Confinement Stargazer",
+    primaryMapId: 'map_stargazer_blacksite_2018',
+    weaponLoadout: ["npc_wep_blaser_r93_sniper","npc_wep_spas12_shotgun","npc_wep_upp_ak4047_pulse_assault","npc_wep_avpr_m4a1_national_guard","npc_wep_weyland_railgun_sniper"],
     name: 'Escouade d\'Intervention des Rebuts « The Loonies » — 2018',
     shortName: 'Escouade The Loonies (6 Vétérans)',
     category: 'MILITARY_COMMANDO',
@@ -956,7 +1008,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_quinn_mckenna_ranger_2018',
     members: [
       {
-        id: 'quinn',
+        id: 'quinn', weaponId: 'npc_wep_blaser_r93_sniper',
         name: 'Capitaine Quinn McKenna',
         role: 'Sniper Ranger & Chef d\'Assaut',
         weapon: 'Carabine Tactique M4A1 & Fragment de Masque Yautja',
@@ -965,7 +1017,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Visière Balistique Modulaire de McKenna'
       },
       {
-        id: 'nebraska',
+        id: 'nebraska', weaponId: 'npc_wep_spas12_shotgun',
         name: 'Nebraska Williams (Ex-Marine)',
         role: 'Second d\'Assaut & Sacrifié Volontaire',
         weapon: 'Fusil à Pompe Franchi SPAS-12 & Grenades Plasmiques',
@@ -974,7 +1026,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Briquet Militaire Gravé de Nebraska Williams'
       },
       {
-        id: 'coyle',
+        id: 'coyle', weaponId: 'npc_wep_upp_ak4047_pulse_assault',
         name: 'Coyle (Vétéran Artilleur)',
         role: 'Mitrailleur de Suppression',
         weapon: 'Mitrailleuse d\'Assaut M249 SAW & Tirs Répétés',
@@ -983,7 +1035,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Bande de Cartouches 5.56mm de Coyle'
       },
       {
-        id: 'baxley',
+        id: 'baxley', weaponId: 'npc_wep_avpr_m4a1_national_guard',
         name: 'Baxley (Tireur Tactique)',
         role: 'Flanc & Tir Croisé Continu',
         weapon: 'Carabine d\'Assaut M4A1 & Viseur Holographique',
@@ -992,7 +1044,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Insigne Militaire d\'Opérations de Baxley'
       },
       {
-        id: 'nettles',
+        id: 'nettles', weaponId: 'npc_wep_weyland_railgun_sniper',
         name: 'Nettles (Pilote d\'Hélicoptère)',
         role: 'Soutien Balistique & Mobilité',
         weapon: 'Pistolet Mitrailleur MP5A3 & Fumigènes d\'Extraction',
@@ -1001,7 +1053,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Casque de Pilote d\'Hélicoptère de Nettles'
       },
       {
-        id: 'casey_bracket',
+        id: 'casey_bracket', weaponId: 'npc_wep_weyland_railgun_sniper',
         name: 'Dr. Casey Bracket (Biologiste Évolutionniste)',
         role: 'Soutien Scientifique & Neutralisation Chimique',
         weapon: 'Fusil à Fléchettes Tranquillisantes & Pistolet Glock 19',
@@ -1015,6 +1067,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 14. Division Spéciale Stargazer & Molosses Modifiés (Méchants The Predator)
   {
     id: 'squad_the_predator_stargazer_strike',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Complexe de Confinement Stargazer",
+    primaryMapId: 'map_stargazer_blacksite_2018',
+    weaponLoadout: ["npc_wep_cia_trent_heavy_revolver","npc_wep_weyland_railgun_sniper","npc_wep_owlf_cryo_blaster"],
     name: 'Division Spéciale Stargazer & Molosses Modifiés — Projet Récupération',
     shortName: 'Division Stargazer (5 Spécialistes)',
     category: 'MERCENARY_SYNDICATE',
@@ -1029,7 +1085,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'prey_yautja_assassin_stargazer',
     members: [
       {
-        id: 'will_traeger',
+        id: 'will_traeger', weaponId: 'npc_wep_cia_trent_heavy_revolver',
         name: 'Will Traeger (Directeur Exécutif Stargazer)',
         role: 'Commandant Suprême du Projet',
         weapon: 'Canon à Énergie Plasmique d\'Épaule Reconditionné',
@@ -1038,7 +1094,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Plasmacaster Humain Modifié de Traeger'
       },
       {
-        id: 'sean_keyes',
+        id: 'sean_keyes', weaponId: 'npc_wep_cia_trent_heavy_revolver',
         name: 'Sean Keyes (Chef de Laboratoire OWLF)',
         role: 'Technologie d\'Analyse en Direct',
         weapon: 'Pistolet Mitrailleur P90 & Scanner Multi-Spectres',
@@ -1047,7 +1103,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Scanner Thermo-Spectral de Laboratoire Stargazer'
       },
       {
-        id: 'stargazer_sniper',
+        id: 'stargazer_sniper', weaponId: 'npc_wep_weyland_railgun_sniper',
         name: 'Sniper Anti-Matériel Stargazer',
         role: 'Tir Lourd de Neutralisation Blindée',
         weapon: 'Fusil Anti-Matériel Barrett M82A1 Calibre .50 BMG',
@@ -1056,7 +1112,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Lunette Balistique Anti-Matériel .50 BMG'
       },
       {
-        id: 'net_specialist',
+        id: 'net_specialist', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Opérateur de Filet Électrifié Stargazer',
         role: 'Entrave & Confinement Cryo-Électrique',
         weapon: 'Lanceur de Filets Alliage Tungstène Électrocutant',
@@ -1065,7 +1121,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Déclencheur de Filet Supraconducteur Stargazer'
       },
       {
-        id: 'hybrid_hound',
+        id: 'hybrid_hound', weaponId: 'npc_wep_cia_trent_heavy_revolver',
         name: 'Molosse Predator Modifié Génétiquement',
         role: 'Traqueur de Choc Hybride',
         weapon: 'Dents d\'Alliage & Écailles Réfractaires de Chitine',
@@ -1079,6 +1135,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 15. Collectif des Survivants Civils de Gunnison — 2007 (Héros AVP: Requiem)
   {
     id: 'squad_avpr_gunnison_citizens_2007',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Gunnison — Nuit de l'Épidémie",
+    primaryMapId: 'map_gunnison_outbreak_2007',
+    weaponLoadout: ["npc_wep_avpr_remington_hunting","npc_wep_avp_anchor_shotgun","npc_wep_m16a1_m203_dutch"],
     name: 'Collectif des Survivants Civils de Gunnison — Nuit de l\'Épidémie',
     shortName: 'Survivants de Gunnison (5 Résistants)',
     category: 'CIVILIAN_SURVIVORS',
@@ -1093,7 +1153,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_kelly_obrien_survivor_2007',
     members: [
       {
-        id: 'kelly_obrien',
+        id: 'kelly_obrien', weaponId: 'npc_wep_avpr_remington_hunting',
         name: 'Kelly O\'Brien (Pilote US Army)',
         role: 'Leader Militaire Tactique',
         weapon: 'Carabine M4 avec Vision Nocturne & Grenades Fumigènes',
@@ -1102,7 +1162,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Vision Nocturne Militaire & Dog Tags de Kelly O\'Brien'
       },
       {
-        id: 'dallas_howard',
+        id: 'dallas_howard', weaponId: 'npc_wep_avp_anchor_shotgun',
         name: 'Dallas Howard (Survivant Vétéran)',
         role: 'Assaut Rapproché de Ruelles',
         weapon: 'Fusil de Chasse Remington 870 Calibre 12 & Pistolet 9mm',
@@ -1111,7 +1171,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Ceinturon de Cartouches de Chasse de Dallas'
       },
       {
-        id: 'sheriff_morales',
+        id: 'sheriff_morales', weaponId: 'npc_wep_avpr_remington_hunting',
         name: 'Shérif Eddie Morales',
         role: 'Contrôle Urbain & Cordon de Crise',
         weapon: 'Revolver Smith & Wesson .357 Magnum & Radio de Crise',
@@ -1120,7 +1180,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Étoile de Shérif du Comté de Gunnison'
       },
       {
-        id: 'ricky_howard',
+        id: 'ricky_howard', weaponId: 'npc_wep_avpr_remington_hunting',
         name: 'Ricky Howard',
         role: 'Flanc & Tir Rapide',
         weapon: 'Pistolet Automatique Glock 17 & Torche Tactique',
@@ -1129,7 +1189,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Clés du Magasin d\'Armes de Sport de Gunnison'
       },
       {
-        id: 'colorado_national_guard',
+        id: 'colorado_national_guard', weaponId: 'npc_wep_m16a1_m203_dutch',
         name: 'Fusilier de la Garde Nationale du Colorado',
         role: 'Appui Militaire Régulier',
         weapon: 'Fusil d\'Assaut M16A2 & Gilet Pare-Éclats PASGT',
@@ -1143,6 +1203,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 16. Essaim Hybride du Predalien Chet & Drones d'Infiltration (Méchants AVP: Requiem)
   {
     id: 'squad_avpr_predalien_infestation_swarm',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Gunnison — Nuit de l'Épidémie",
+    primaryMapId: 'map_lv1201_ancient_pod_sanctuary',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","weapon_kseries_acid_tail_spurt"],
     name: 'Essaim Hybride du Predalien Chet & Drones d\'Infiltration',
     shortName: 'Essaim du Predalien (5 Créatures)',
     category: 'XENO_INFESTATION',
@@ -1157,7 +1221,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'prey_predalien_abomination',
     members: [
       {
-        id: 'chet_predalien',
+        id: 'chet_predalien', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Le Predalien « Chet » (Matriarche Hybride)',
         role: 'Reine Procréatrice Abominable',
         weapon: 'Queue Épineuse Perforante & Mandibules Yautja Intérieures',
@@ -1166,7 +1230,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Crête Hybride & Mandibules Osseuses de Predalien'
       },
       {
-        id: 'hospital_warrior',
+        id: 'hospital_warrior', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Guerrier Xénomorphe de la Ruche Hospitalière',
         role: 'Assaut Lourd Corrosif',
         weapon: 'Griffes Tranchantes & Sang Moléculaire Hyper-Acide',
@@ -1175,7 +1239,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Dôme Rayé d\'Acide de Guerrier Hospitalier'
       },
       {
-        id: 'sewer_drone',
+        id: 'sewer_drone', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Drone d\'Infiltration des Égouts Pluviaux',
         role: 'Embuscade Submergée Furtive',
         weapon: 'Queue Caudale Aiguë & Mâchoire Pharyngienne',
@@ -1184,7 +1248,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Mâchoire Pharyngienne de Drone des Égouts'
       },
       {
-        id: 'acid_runner',
+        id: 'acid_runner', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Coureur Corrosif de Surface',
         role: 'Vélocité & Flanc Continu',
         weapon: 'Course Quadrupède Rapide & Crachat d\'Acide',
@@ -1193,7 +1257,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Glande d\'Acide Hyper-Concentré de Coureur'
       },
       {
-        id: 'maternity_hugger',
+        id: 'maternity_hugger', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Facehugger Royal de Maternité',
         role: 'Implantation Parasitaire d\'Urgence',
         weapon: 'Doigts Palmés d\'Étreinte & Dard d\'Oviposition',
@@ -1207,6 +1271,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 17. Éclaireuses Jumelles & Pisteurs des Terres Dévastées — Badlands (Héros Badlands)
   {
     id: 'squad_badlands_twin_outcasts',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Monde Mortel de Genna — Terres Dévastées",
+    primaryMapId: 'map_badlands_genna_2025',
+    weaponLoadout: ["npc_wep_owlf_cryo_blaster","npc_wep_borgia_emp_rifle","npc_wep_uscm_m78_plasma"],
     name: 'Éclaireuses Jumelles & Pisteurs des Terres Dévastées — Badlands',
     shortName: 'Éclaireuses des Badlands (4 Pisteurs)',
     category: 'WASTELAND_OUTCASTS',
@@ -1221,7 +1289,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_thia_badlands_scout_2025',
     members: [
       {
-        id: 'thia',
+        id: 'thia', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Thia (Sœur Aînée Pisteuse)',
         role: 'Tireuse à l\'Arc Composite & Camouflage',
         weapon: 'Arc Haute Tension & Flèches Cryo-Thermiques',
@@ -1230,7 +1298,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Arc Composite Haute Tension des Badlands'
       },
       {
-        id: 'tessa',
+        id: 'tessa', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Tessa (Sœur Cadette Technicienne)',
         role: 'Sabotage Cybernétique & Drones',
         weapon: 'Fusil IEM à Impulsion & Mines de Proximité',
@@ -1239,7 +1307,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Décodeur Bionique Portatif des Terres Mortes'
       },
       {
-        id: 'nomad_synth',
+        id: 'nomad_synth', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Nomad (Synthétique Déclassé de Chantier)',
         role: 'Bouclier Humanoïde Bionique Reconditionné',
         weapon: 'Marteau Pneumatique Lourd & Châssis Renforcé',
@@ -1249,7 +1317,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         isSynthetic: true
       },
       {
-        id: 'cyber_mastiff',
+        id: 'cyber_mastiff', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Mastiff Bionique de Piste',
         role: 'Sentinelle Canine Cybernétique',
         weapon: 'Mâchoires en Titane & Détecteur de Mouvements',
@@ -1263,6 +1331,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 18. Brigade de Récupération Bionique Weyland — Badlands (Méchants Badlands)
   {
     id: 'squad_badlands_weyland_scavenger_brigade',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Monde Mortel de Genna — Terres Dévastées",
+    primaryMapId: 'map_badlands_genna_2025',
+    weaponLoadout: ["npc_wep_uscm_m78_plasma","npc_wep_m240_incinerator"],
     name: 'Brigade de Récupération Bionique Weyland — Territoires Interdits',
     shortName: 'Brigade Bionique Weyland (5 Enforcers)',
     category: 'MERCENARY_SYNDICATE',
@@ -1277,7 +1349,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_weyland_badlands_overseer',
     members: [
       {
-        id: 'weyland_overseer',
+        id: 'weyland_overseer', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Superviseur Bionique de Convoi',
         role: 'Commandant d\'Assaut Exosquelette',
         weapon: 'Fusil Cinétique Lourd W-120 & Blindage Renforcé',
@@ -1286,7 +1358,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Noyau Énergétique d\'Exosquelette Weyland'
       },
       {
-        id: 'rotor_drone',
+        id: 'rotor_drone', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Drone Quadri-Rotor de Mitraillage Lourd',
         role: 'Appui Aérien Continu',
         weapon: 'Mitrailleuse Rotative Aérienne 7.62mm & Blindage Alliage',
@@ -1295,7 +1367,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Rotor Blindé en Titane de Drone de Conquête'
       },
       {
-        id: 'purge_synthetic',
+        id: 'purge_synthetic', weaponId: 'npc_wep_m240_incinerator',
         name: 'Synthétique d\'Incinération Industrielle',
         role: 'Purification Thermique de Zone',
         weapon: 'Lance-Flammes à Haute Pression & Réservoir Dorsal',
@@ -1305,7 +1377,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         isSynthetic: true
       },
       {
-        id: 'gauss_sniper',
+        id: 'gauss_sniper', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Tireur Gauss Anti-Véhicule',
         role: 'Tir Électromagnétique Perforant',
         weapon: 'Fusil Railgun Gauss Portatif à Charge Magnétique',
@@ -1314,7 +1386,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Accélérateur Magnétique de Fusil Railgun'
       },
       {
-        id: 'tox_cleaner',
+        id: 'tox_cleaner', weaponId: 'npc_wep_uscm_m78_plasma',
         name: 'Nettoyeur Toxique Chimique',
         role: 'Saturation de Gaz Incapacitant',
         weapon: 'Lanceur de Grenades Neuro-Corrosives & Combinaison NBC',
@@ -1328,6 +1400,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 19. Cercle des Champions Historiques Invoqués — Killers of Killers (Héros Killers of Killers / Prey)
   {
     id: 'squad_killers_of_killers_trio',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Arène de Clan — Yautja Prime",
+    primaryMapId: 'map_ww2_solomon_airfield_1942',
+    weaponLoadout: ["npc_wep_blood_feud_muramasa_katana","npc_wep_ww2_thompson_m1a1_corsair","npc_wep_comanche_bow_naru"],
     name: 'Cercle des Champions Historiques Invoqués — Tueurs de Tueurs',
     shortName: 'Champions Historiques (4 Guerriers)',
     category: 'TRIBAL_WAR_PARTY',
@@ -1342,7 +1418,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'canon249_duelliste_feodal_samourai',
     members: [
       {
-        id: 'samurai_master',
+        id: 'samurai_master', weaponId: 'npc_wep_blood_feud_muramasa_katana',
         name: 'Duelliste Samouraï Féodal',
         role: 'Maître Katana du Duel Singulier',
         weapon: 'Katana Forgé Hattori & Armure Laquée Noire',
@@ -1351,7 +1427,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Garde Tsuba d\'Or de Katana Féodal'
       },
       {
-        id: 'viking_berserker',
+        id: 'viking_berserker', weaponId: 'npc_wep_ww2_thompson_m1a1_corsair',
         name: 'Pillard Viking Berserker',
         role: 'Choc Brutal & Démembrement',
         weapon: 'Hache d\'Armes Daneaxe à Deux Mains & Bouclier Rond',
@@ -1360,7 +1436,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Fer de Hache Daneaxe Incrusté d\'Argent'
       },
       {
-        id: 'war_pilot',
+        id: 'war_pilot', weaponId: 'npc_wep_ww2_thompson_m1a1_corsair',
         name: 'Pilote As de Guerre 1944',
         role: 'Tir Réflexe Rapproché & Machette de Jungle',
         weapon: 'Pistolet Colt M1911 .45 ACP & Couteau Ka-Bar',
@@ -1369,7 +1445,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Blouson d\'Aviateur en Cuir & Couteau Ka-Bar'
       },
       {
-        id: 'comanche_champion',
+        id: 'comanche_champion', weaponId: 'npc_wep_comanche_bow_naru',
         name: 'Guerrière d\'Élite Comanche',
         role: 'Pisteuse Équilibriste & Furtivité',
         weapon: 'Tomahawk Cérémonial & Arc Réflexe à Flèches d\'Os',
@@ -1383,6 +1459,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 20. Syndicat Cyber-Génétique Borgia Industries — Concrete Jungle (Méchants Concrete Jungle)
   {
     id: 'squad_concrete_jungle_borgia_syndicate',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Los Angeles 1997 — Canicule & District Borgia",
+    primaryMapId: 'map_new_way_city_1930_prohibition',
+    weaponLoadout: ["npc_wep_borgia_emp_rifle","npc_wep_borgia_plasma_katana"],
     name: 'Syndicat Cyber-Génétique Borgia Industries — New Way City',
     shortName: 'Syndicat Borgia (5 Cyber-Troupiers)',
     category: 'CRIME_CARTEL',
@@ -1397,7 +1477,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_bruno_borgia_godfather',
     members: [
       {
-        id: 'bruno_borgia',
+        id: 'bruno_borgia', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Don Bruno Borgia (Le Parrain Bionique)',
         role: 'Seigneur du Syndicat Cybernétique',
         weapon: 'Pistolet Lourd Haute Vélocité & Costume Blindé en Kevlar',
@@ -1406,7 +1486,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Anneau Sigillaire Borgia & Mallette de Données Yautja'
       },
       {
-        id: 'cyber_samurai',
+        id: 'cyber_samurai', weaponId: 'npc_wep_borgia_plasma_katana',
         name: 'Mercenaire Cybernétique Katana-Rig',
         role: 'Mêlée Augmentée à Servomoteurs',
         weapon: 'Katana Thermique Motorisé & Wrist-Blades Yautja Piratées',
@@ -1415,7 +1495,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Bras Bionique Servomoteur Katana-Rig'
       },
       {
-        id: 'monster_squad_brute',
+        id: 'monster_squad_brute', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Brute Génétique Monster Squad',
         role: 'Choc Humanoïde Altéré à l\'ADN Yautja',
         weapon: 'Massue Industrielle & Force Décuplée',
@@ -1424,7 +1504,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Implant Génétique Crânien Borgia Industries'
       },
       {
-        id: 'infiltrator_cyborg',
+        id: 'infiltrator_cyborg', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Cyborg Infiltrateur de Combat Modèle X',
         role: 'Tir Furtif & Visière Thermo-Optique',
         weapon: 'Carabine Silencieuse & Détecteur Infrarouge',
@@ -1433,7 +1513,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Capteur Oculaire Thermo-Optique Borgia'
       },
       {
-        id: 'iem_saboteur',
+        id: 'iem_saboteur', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Saboteur de Brouillage Anti-Camouflage',
         role: 'Désactivation de Technologie Yautja',
         weapon: 'Générateur d\'Impulsion Électromagnétique Portatif',
@@ -1447,6 +1527,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 21. Trio Rituel des Jeunes Sangs Yautja — Bouvetøya 2004 (Antagonistes AVP 2004)
   {
     id: 'squad_avp_young_bloods_trio',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Bouvetøya — Pyramide du Blooding",
+    primaryMapId: 'map_extinction_shrine_2003',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Trio Rituel des Jeunes Sangs Yautja — Pyramide Bouvetøya 2004',
     shortName: 'Trio Jeunes Sangs AVP (3 Chasseurs)',
     category: 'SUPER_PREDATORS',
@@ -1461,7 +1545,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_scar_young_blood_1719',
     members: [
       {
-        id: 'scar_predator',
+        id: 'scar_predator', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Scar Predator (Jeune Sang Initié Honorable)',
         role: 'Chasseur Cérémonial de Pointe',
         weapon: 'Combi-Stick Rétractable, Shuriken Tri-Lame & Plasmacaster',
@@ -1470,7 +1554,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Bio-Masque Ciselé de la Marque du Sang'
       },
       {
-        id: 'celtic_predator',
+        id: 'celtic_predator', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Celtic Predator (Leader d\'Initiation Belliqueux)',
         role: 'Assaut Lourd & Lutte Corporelle',
         weapon: 'Masque Orné d\'Acier, Wrist-Blades Doubles Géantes & Filet',
@@ -1479,7 +1563,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Bio-Masque Orné en Acier Brut de Celtic'
       },
       {
-        id: 'chopper_predator',
+        id: 'chopper_predator', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: 'Chopper Predator (Chasseur Agil aux Scimitars)',
         role: 'Flanc Meurtrier Rapide',
         weapon: 'Doubles Lames Scimitars d\'Avant-Bras & Fouet Rachidien',
@@ -1492,6 +1576,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 22. Expédition des Trappeurs Français & Bûcherons — Grandes Plaines 1719 (Prey 2022)
   {
     id: 'squad_prey_french_voyageurs_1719',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Grandes Plaines — Forêt & Campement des Trappeurs",
+    primaryMapId: 'map_great_plains_1719',
+    weaponLoadout: ["npc_wep_adolini_flintlock_1715"],
     name: "Expédition des Trappeurs Français & Bûcherons — Grandes Plaines 1719",
     shortName: 'Trappeurs Français 1719 (4 Voyageurs)',
     category: 'HUMAN_COMMANDO',
@@ -1506,7 +1594,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_big_beard_voyageur_1719',
     members: [
       {
-        id: 'big_beard',
+        id: 'big_beard', weaponId: 'npc_wep_adolini_flintlock_1715',
         name: "Capitaine 'Grosse Barbe' (Meneur du Camp)",
         role: 'Commandant de Tir & Chasse Lourde',
         weapon: "Pistolet à Silex Double Canon & Couperet d'Équarrissage",
@@ -1515,7 +1603,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Mousquet Français Gravé & Toison de Castor'
       },
       {
-        id: 'raphael_adolini',
+        id: 'raphael_adolini', weaponId: 'npc_wep_adolini_flintlock_1715',
         name: 'Raphael Adolini (Navigateur & Traducteur Italien)',
         role: 'Navigateur Télémétrique & Pisteur',
         weapon: 'Pistolet à Silex Miquelet Adolini 1715 & Dague de Marin',
@@ -1524,7 +1612,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Pistolet à Silex Gravé Raphael Adolini 1715'
       },
       {
-        id: 'trapper_arbalest',
+        id: 'trapper_arbalest', weaponId: 'npc_wep_adolini_flintlock_1715',
         name: 'Trappeur Arbalétrier des Forêts',
         role: "Tireur d'Affût à Pointe Barbelée",
         weapon: 'Arbalète de Chasse à Carreaux Barbelés',
@@ -1533,7 +1621,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Carquois en Cuir Brut & Cordon de Tendon'
       },
       {
-        id: 'bear_trap_layer',
+        id: 'bear_trap_layer', weaponId: 'npc_wep_adolini_flintlock_1715',
         name: "Poseur de Pièges d'Acier",
         role: 'Contrôle de Zone & Piégeage Lourd',
         weapon: "Pièges à Mâchoires d'Ours Dentelées & Hachette",
@@ -1547,6 +1635,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 23. Détenus Pénitentiaires de Fiorina 161 (Alien³ 1992)
   {
     id: 'squad_alien3_fiorina_inmates_1992',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Fiorina 'Fury' 161 — Fonderie & Dédale de Conduits",
+    primaryMapId: 'map_fiorina_fury_161_1992',
+    weaponLoadout: ["npc_wep_dogcatcher_stun_prod"],
     name: "Collectif des Prisonniers de Fiorina 'Fury' 161 (Survivants Réformés)",
     shortName: 'Détenus de Fiorina 161 (4 Résistants)',
     category: 'HUMAN_COMMANDO',
@@ -1561,7 +1653,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_dillon_fiorina_161',
     members: [
       {
-        id: 'dillon_preacher',
+        id: 'dillon_preacher', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: 'Dillon (Prédicateur & Meneur des Détenus)',
         role: 'Meneur Charismatique & Mêlée Lourde',
         weapon: 'Barre à Mine en Fonte & Torche Haute Pression',
@@ -1570,7 +1662,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Croix Métallique Soudée de Fiorina 161'
       },
       {
-        id: 'clemens_doctor',
+        id: 'clemens_doctor', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: 'Dr. Jonathan Clemens (Médecin de Bord Déchu)',
         role: 'Soutien Médical & Diagnostic Vital',
         weapon: 'Seringues de Chlorhydrate & Scalpel Chirurgical',
@@ -1579,7 +1671,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Trousse Médicale Hermétique de Fiorina'
       },
       {
-        id: 'morse_inmate',
+        id: 'morse_inmate', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: 'Robert Morse (Dernier Témoin Pénitentiaire)',
         role: 'Opérateur de Conduits & Manœuvres de Sas',
         weapon: 'Clé à Molette Lourde & Extincteur à Poudre',
@@ -1588,7 +1680,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Livre Pénitentiaire des Témoins de Fury'
       },
       {
-        id: 'golic_cultist',
+        id: 'golic_cultist', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: 'Walter Golic (Fasciné par le Dragon)',
         role: 'Éclaireur Halluciné & Briseur de Verrous',
         weapon: 'Couteau de Cuisine Pénitentiaire & Tisonnier',
@@ -1602,6 +1694,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 24. Commando Weyland Dog Catchers — Fiorina 161 (Alien³ 1992)
   {
     id: 'squad_alien3_weyland_dog_catchers',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Fiorina 161 — Hangar de la Navette de Récupération",
+    primaryMapId: 'map_fiorina_fury_161_1992',
+    weaponLoadout: ["npc_wep_owlf_cryo_blaster","npc_wep_dogcatcher_stun_prod"],
     name: "Commando d'Intervention Weyland-Yutani 'Dog Catchers' — Fiorina 161",
     shortName: 'Dog Catchers Weyland (4 Opérateurs)',
     category: 'WEYLAND_YUTANI',
@@ -1616,7 +1712,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_aaron_85_fiorina',
     members: [
       {
-        id: 'michael_bishop_leader',
+        id: 'michael_bishop_leader', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Michael Bishop (Représentant Weyland-Yutani)',
         role: 'Commandant Médical Corporatiste',
         weapon: 'Pistolet d\'Insémination Cryo & Mallette Stase',
@@ -1625,7 +1721,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Badge Haute Autorité Bio-Armes Weyland-Yutani'
       },
       {
-        id: 'dog_catcher_commando',
+        id: 'dog_catcher_commando', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: 'Fusilier Biohazard Weyland',
         role: 'Tireur d\'Assaut en Combinaison Blindée',
         weapon: 'Carabine Tactique VP-70 & Filet Haute Résistance',
@@ -1634,7 +1730,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Casque Biohazard pressurisé Weyland-Yutani'
       },
       {
-        id: 'cryo_handler',
+        id: 'cryo_handler', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Technicien de Cage Cryo-Stase',
         role: 'Neutralisation Cryogénique',
         weapon: 'Canister de Gaz Cryogénique Haute Densité',
@@ -1643,7 +1739,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Module Thermique de Confinement d\'Embryon'
       },
       {
-        id: 'aaron_superintendent',
+        id: 'aaron_superintendent', weaponId: 'npc_wep_dogcatcher_stun_prod',
         name: "Surintendant Adjoint Aaron '85'",
         role: 'Contrôle de Sécurité Pénitentiaire',
         weapon: 'Clé à Molette en Acier Forgé & Taser Lourd',
@@ -1657,6 +1753,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 25. Équipage Scientifique USCSS Prometheus — LV-223 (Prometheus 2012)
   {
     id: 'squad_prometheus_expedition_2093',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "LV-223 — Pyramide des Ingénieurs & Chambre des Urnes",
+    primaryMapId: 'map_prometheus_lv223_2012',
+    weaponLoadout: ["npc_wep_vp70_biohazard","npc_wep_ithaca_shotgun"],
     name: "Équipage d'Exploration Scientifique USCSS Prometheus — LV-223",
     shortName: 'Expédition Prometheus 2093 (4 Explorateurs)',
     category: 'HUMAN_COMMANDO',
@@ -1671,7 +1771,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_elizabeth_shaw_archaeologist',
     members: [
       {
-        id: 'elizabeth_shaw',
+        id: 'elizabeth_shaw', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Dr. Elizabeth Shaw (Archéologue Sacrificielle)',
         role: 'Pisteuse d\'Artefacts & Survivante',
         weapon: 'Hachette de Géologie & Pistolet Pliant Weyland',
@@ -1680,7 +1780,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Croix Chrétienne Suspendue du Dr. Shaw'
       },
       {
-        id: 'charlie_holloway',
+        id: 'charlie_holloway', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Dr. Charlie Holloway (Archéologue Contaminé)',
         role: "Éclaireur d'Avant-Garde & Détecteur",
         weapon: "Fusil à Pompe Tactique d'Exploration & Fusées",
@@ -1689,7 +1789,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Casque Pressurisé Fissuré de Scaphandre'
       },
       {
-        id: 'janek_captain',
+        id: 'janek_captain', weaponId: 'npc_wep_vp70_biohazard',
         name: "Capitaine Janek (Commandant de l'USCSS Prometheus)",
         role: 'Soutien Tactique & Sacrifice de Collision',
         weapon: 'Pistolet Mitrailleur Lourd Weyland & Détonateur',
@@ -1698,7 +1798,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Accordéon Ancestral du Capitaine Janek"
       },
       {
-        id: 'mercenary_vickers_guard',
+        id: 'mercenary_vickers_guard', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Garde de Sécurité Privée Vickers',
         role: 'Tireur de Protection Rapprochée',
         weapon: 'Carabine Modulaire Weyland-Yutani & Taser Lourd',
@@ -1712,6 +1812,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 26. Caste des Ingénieurs Biologiques Sacrificiels — Temple LV-223 (Prometheus 2012)
   {
     id: 'squad_prometheus_engineer_awakening',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "LV-223 — Chambre du Pilote & Salle de Navigation",
+    primaryMapId: 'map_tartarus_life_and_death_2219',
+    weaponLoadout: ["npc_wep_vp70_biohazard"],
     name: "Caste des Ingénieurs Biologiques Sacrificiels — Temple LV-223",
     shortName: 'Ingénieurs de LV-223 (3 Géants)',
     category: 'SUPER_PREDATORS',
@@ -1726,7 +1830,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'prey_engineer_juggernaut_pilot',
     members: [
       {
-        id: 'last_engineer_pilot',
+        id: 'last_engineer_pilot', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Dernier Ingénieur Éveillé (Pilote du Juggernaut)',
         role: 'Colosse de Bio-Armure & Combat Brut',
         weapon: 'Bio-Armure Exosquelette & Poings Cinétiques',
@@ -1735,7 +1839,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Casque Trompe Éléphantine d'Ingénieur Spatiale"
       },
       {
-        id: 'sacrificial_architect',
+        id: 'sacrificial_architect', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Architecte de la Genèse Sacrificielle',
         role: 'Canalisateur de Pathogène Noir A0-3959X',
         weapon: 'Urne Noire Brûlante de Mutagène & Flûte Tellurique',
@@ -1744,7 +1848,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Coupe de Cérémonie Sacrificielle Noire'
       },
       {
-        id: 'trilobite_guardian',
+        id: 'trilobite_guardian', weaponId: 'npc_wep_vp70_biohazard',
         name: 'Garde du Corps Ingénieur Augmenté',
         role: 'Sentinelle Lourde de Stase',
         weapon: 'Glaive Biologique d\'Alliage Inconnu & Visière',
@@ -1758,6 +1862,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 27. Équipe de Reconnaissance USCSS Covenant — Planète 4 (Alien: Covenant 2017)
   {
     id: 'squad_covenant_colonists_2104',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Planète 4 — Vallée des Morts & Forêt de Blé Hybride",
+    primaryMapId: 'map_planet4_necropolis_2017',
+    weaponLoadout: ["npc_wep_blaser_r93_sniper","npc_wep_thales_f90_covenant","npc_wep_ithaca_shotgun"],
     name: "Équipe de Reconnaissance USCSS Covenant — Planète 4 (Origae-6)",
     shortName: 'Éclaireurs Covenant 2104 (4 Colons)',
     category: 'HUMAN_COMMANDO',
@@ -1772,7 +1880,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_daniels_branson_terraforming_lead',
     members: [
       {
-        id: 'daniels_branson',
+        id: 'daniels_branson', weaponId: 'npc_wep_blaser_r93_sniper',
         name: 'Daniels Branson (Spécialiste Terraformation)',
         role: 'Tireuse de Précision & Survivante',
         weapon: "Carabine d'Assaut Thales F90 & Clé d'Escalade",
@@ -1781,7 +1889,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Clou d'Ancrage de Maison de Forêt Origae-6"
       },
       {
-        id: 'walter_synthetic',
+        id: 'walter_synthetic', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'Walter One (Synthétique de Protection Avancée)',
         role: 'Soutien Biomécanique & Réflexes Augmentés',
         weapon: 'Fusil Tactique Bullpup & Couteau Céramique',
@@ -1790,7 +1898,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Puce d'Identité Synaptique Walter Weyland"
       },
       {
-        id: 'lopope_sergeant',
+        id: 'lopope_sergeant', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'Sergent Lope (Chef de la Sécurité Militaire)',
         role: 'Tireur d\'Assaut Lourd & Protection Rapprochée',
         weapon: "Fusil d'Assaut Lourd & Pistolet Automatique",
@@ -1799,7 +1907,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Insigne de Sécurité Militaire USCSS Covenant'
       },
       {
-        id: 'tennessee_pilot',
+        id: 'tennessee_pilot', weaponId: 'npc_wep_ithaca_shotgun',
         name: 'Tennessee Faris (Pilote de la Navette de Secours)',
         role: 'Support Incendiaire & Balistique',
         weapon: 'Fusil de Chasse Calibre 12 & Pistolet de Détresse',
@@ -1813,6 +1921,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 28. Meute de Néomorphes & David 8 — Nécropole (Alien: Covenant 2017)
   {
     id: 'squad_covenant_neomorph_david_pack',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Nécropole de David 8 — Cité en Ruines & Laboratoire",
+    primaryMapId: 'map_planet4_necropolis_2017',
+    weaponLoadout: ["npc_wep_thales_f90_covenant"],
     name: "Meute de Néomorphes & David 8 — Nécropole de la Cité des Ingénieurs",
     shortName: 'Meute Néomorphes de David (4 Entités)',
     category: 'XENOMORPH_HORDE',
@@ -1827,7 +1939,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'prey_synthetic_david_8',
     members: [
       {
-        id: 'david_8_master',
+        id: 'david_8_master', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'David 8 (Maître Généticien Démiurge)',
         role: "Meneur Télépathique & Créateur d'Horreurs",
         weapon: "Bistouri en Verre d'Ingénieur & Flûte d'Harmonisation",
@@ -1836,7 +1948,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Carnet de Croquis Anatomiques de David 8'
       },
       {
-        id: 'neomorph_alpha_adult',
+        id: 'neomorph_alpha_adult', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'Néomorphe Alpha Adulte (Albinos Carnassier)',
         role: 'Assaut Félin Rapide & Morsure Cervicale',
         weapon: 'Mâchoires Fendues Pharyngiennes & Griffes Pâles',
@@ -1845,7 +1957,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Crâne Albinos Translucide de Néomorphe'
       },
       {
-        id: 'neomorph_juvenile_stalker',
+        id: 'neomorph_juvenile_stalker', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'Néomorphe Juvénile Émergent (Bloodburster)',
         role: 'Attaque Surprise Furtive',
         weapon: 'Crête Dorsale Tranchante & Vitesse Foudroyante',
@@ -1854,7 +1966,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Pointe Caudale Tranchante de Bloodburster'
       },
       {
-        id: 'pathogen_spore_carrier',
+        id: 'pathogen_spore_carrier', weaponId: 'npc_wep_thales_f90_covenant',
         name: 'Pustule Mutante Porteuse de Spores Noires',
         role: 'Dispersion Toxique & Contamination Aérienne',
         weapon: 'Nuage de Micro-Spores Mutagènes Inhalables',
@@ -1868,6 +1980,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 29. Équipage de Récupération du Corbelan IV — Station Renaissance (Alien: Romulus 2024)
   {
     id: 'squad_romulus_corbelan_scavengers_2142',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Renaissance — Sas Romulus & Modules Cryogéniques",
+    primaryMapId: 'map_renaissance_station_2024',
+    weaponLoadout: ["npc_wep_f44aa_pulse_rifle"],
     name: 'Équipage de Récupération du Corbelan IV — Station Renaissance (2142)',
     shortName: 'Mineurs du Corbelan (4 Récupérateurs)',
     category: 'HUMAN_COMMANDO',
@@ -1882,7 +1998,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_rain_carradine_romulus_rebel',
     members: [
       {
-        id: 'rain_carradine',
+        id: 'rain_carradine', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Rain Carradine (Survivante au Fusil F44AA)',
         role: 'Tireuse Asservie de Pointe & Évasion',
         weapon: 'Fusil à Impulsion F44AA à Ciblage Automatique',
@@ -1891,7 +2007,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Pendentif Fossilisé de Jackson's Star"
       },
       {
-        id: 'andy_nd5_synthetic',
+        id: 'andy_nd5_synthetic', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Andy (Synthétique Weyland ND-5 Directive Réassignée)',
         role: 'Bouclier Corporel & Force Brute Cybernétique',
         weapon: 'Mains Cybernétiques Hydrauliques & Clé d\'Urgence',
@@ -1900,7 +2016,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Module de Directive Corporatiste Weyland ND-5'
       },
       {
-        id: 'bjorn_cattle_prod',
+        id: 'bjorn_cattle_prod', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Bjorn (Mineur Rebelle Agressif)',
         role: 'Mêlée Électrique & Étourdissement',
         weapon: 'Pique de Mineur Électrochoc Industrielle Modifiée',
@@ -1909,7 +2025,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Batterie d'Électrochoc Haute Tension Jackson"
       },
       {
-        id: 'tyler_scavenger',
+        id: 'tyler_scavenger', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Tyler (Navigateur et Chef de Bord)',
         role: 'Éclaireur & Opérateur de Sas Thermiques',
         weapon: 'Pistolet Lance-Fusées Industriel & Torche Laser',
@@ -1923,6 +2039,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 30. Horreurs du Laboratoire Romulus & The Offspring (Alien: Romulus 2024)
   {
     id: 'squad_romulus_renaissance_offspring_hive',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Renaissance — Laboratoire Z-01 & Baie de Chargement",
+    primaryMapId: 'map_renaissance_station_2024',
+    weaponLoadout: ["npc_wep_f44aa_pulse_rifle"],
     name: 'Horreurs du Laboratoire Romulus & The Offspring — Station Renaissance',
     shortName: 'Ruche Romulus & Rejeton (4 Monstres)',
     category: 'XENOMORPH_HORDE',
@@ -1937,7 +2057,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_rook_romulus_android',
     members: [
       {
-        id: 'the_offspring',
+        id: 'the_offspring', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'The Offspring (Hybride Humain-Ingénieur-Xénomorphe)',
         role: 'Apex Géant Carnassier & Allonge Cauchemardesque',
         weapon: 'Dents Humanoïdes Cliquetantes, Griffes Démesurées & Queue',
@@ -1946,7 +2066,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Crâne Humanoïde Allongé du Rejeton Z-01'
       },
       {
-        id: 'rook_science_officer',
+        id: 'rook_science_officer', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Officier Scientifique Rook (Synthétique ND-5)',
         role: 'Contrôleur de Système & Ordre Spécial 937',
         weapon: 'Pistolet Électrique de Laboratoire & Commandes Sas',
@@ -1955,7 +2075,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Éprouvette Cryogénique Scellée de Composé Z-01'
       },
       {
-        id: 'cryo_facehugger_alpha',
+        id: 'cryo_facehugger_alpha', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Facehugger Décongelé des Réserves Romulus',
         role: 'Implantation Furtive & Saut Véloce',
         weapon: 'Tentacules d\'Étranglement & Ovipositeur Caustique',
@@ -1964,7 +2084,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Doigts Chitineux Réfrigérés de Facehugger'
       },
       {
-        id: 'xeno_chrysalis_drone',
+        id: 'xeno_chrysalis_drone', weaponId: 'npc_wep_f44aa_pulse_rifle',
         name: 'Drone Xénomorphe Régénéré du Sas Romulus',
         role: 'Traqueur de Plafond & Attaque Acide',
         weapon: 'Double Mâchoire Téléscopique & Sang Corrosif Pur',
@@ -1978,6 +2098,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 31. Fireteam d'Élite OWLF 'Voodoo' & Dutch 2025 (Predator: Hunting Grounds 2020)
   {
     id: 'squad_phg_fireteam_voodoo_2025',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle Tropicale — Camps de Guerilla & Installations OWLF",
+    primaryMapId: 'map_val_verde_1987',
+    weaponLoadout: ["npc_wep_owlf_cryo_blaster","npc_wep_blaser_r93_sniper"],
     name: "Fireteam d'Élite OWLF 'Voodoo' & Dutch — Opérations Tropicales 2025",
     shortName: 'Fireteam OWLF Dutch 2025 (4 Spécialistes)',
     category: 'HUMAN_COMMANDO',
@@ -1992,7 +2116,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_dutch_2025_owlf',
     members: [
       {
-        id: 'dutch_schaefer_2025',
+        id: 'dutch_schaefer_2025', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: "Major Alan 'Dutch' Schaefer (Consultant Augmenté OWLF)",
         role: 'Commandant de Chasse & Vétéran Anti-Predator',
         weapon: 'Fusil d\'Assaut Prototype QR-CF & Poing Amélioré',
@@ -2001,7 +2125,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Enregistreur d'Opérations Tactiques Dutch OWLF"
       },
       {
-        id: 'assault_specialist',
+        id: 'assault_specialist', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Spécialiste Assaut Lourd Fireteam',
         role: 'Saturation Balistique & Dispersion',
         weapon: 'Fusil d\'Assaut Hammerhead & Lance-Grenades 40mm',
@@ -2010,7 +2134,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Plaque Tactique de Poitrine OWLF Fireteam'
       },
       {
-        id: 'recon_sniper',
+        id: 'recon_sniper', weaponId: 'npc_wep_blaser_r93_sniper',
         name: "Tireur d'Élite de Reconnaissance Thermique",
         role: 'Tir Perforant Haute Portée & Détection Cloak',
         weapon: 'Fusil de Précision SAW 50 Calibre & Viseur Thermique',
@@ -2019,7 +2143,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Capteur Thermique Infrarouge Haute Définition'
       },
       {
-        id: 'support_engineer',
+        id: 'support_engineer', weaponId: 'npc_wep_owlf_cryo_blaster',
         name: 'Ingénieur Support de Confinement',
         role: 'Déploiement de Balises IEM & Trousse Médicale',
         weapon: 'Pistolet Mitrailleur PDW & Mines de Détection IEM',
@@ -2033,6 +2157,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 32. Cercle des Légendes Yautja Ancestrales (Predator: Hunting Grounds 2020)
   {
     id: 'squad_phg_yautja_legends_circle',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Yautja Prime — Sanctuaire des Légendes & Colonnes d'Armes",
+    primaryMapId: 'map_yautja_prime_proving_grounds',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_blaser_r93_sniper","npc_wep_borgia_plasma_katana"],
     name: "Cercle des Légendes Yautja Ancestrales — Sanctuaire d'Honneur",
     shortName: 'Légendes Yautja (3 Maîtres de Chasse)',
     category: 'SUPER_PREDATORS',
@@ -2047,7 +2175,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
       {
-        id: 'alpha_predator_kaail',
+        id: 'alpha_predator_kaail', weaponId: 'npc_wep_big_mama_trophy_combistick_spear',
         name: "Kaail — L'Alpha Predator (Père de la Rébellion Hish)",
         role: 'Colosse d\'Insurrection & Force Primordiale',
         weapon: 'Faux Osseuse Chitineuse & Armure Exosquelette Amangi',
@@ -2056,7 +2184,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: "Masque d'Exosquelette d'Alpha Predator Kaail"
       },
       {
-        id: 'cleopatra_huntress',
+        id: 'cleopatra_huntress', weaponId: 'npc_wep_blaser_r93_sniper',
         name: 'Cleopatra Predator (Chasseresse Souveraine d\'Égypte)',
         role: 'Vitesse Solaire & Précision Tranchante',
         weapon: 'Disque Intelligent Solaire & Khépesh d\'Or Yautja',
@@ -2065,7 +2193,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Diadème Pharaonique Solaire d\'Or Massif'
       },
       {
-        id: 'samurai_predator_master',
+        id: 'samurai_predator_master', weaponId: 'npc_wep_borgia_plasma_katana',
         name: 'Samurai Predator (Maître du Bushido Yautja)',
         role: 'Duel au Katana & Lame Rapide',
         weapon: 'Katana Yautja Trempé dans l\'Acide & Armure Laquée',
@@ -2079,6 +2207,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 33. Escouade de Fer de l'UAS Endeavor (Aliens: Fireteam Elite 2021)
   {
     id: 'squad_afe_endeavor_marines_2202',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Katanga & Ruines LV-895 — Baies d'Accrochage",
+    primaryMapId: 'map_katanga_refinery_2202',
+    weaponLoadout: ["npc_wep_krampus_m42a3","npc_wep_m56_smartgun","npc_wep_ua_571c_sentry","npc_wep_upp_ak4047_pulse_assault"],
     name: "Escouade de Fer de l'UAS Endeavor — Conflit Katanga LV-895 (2202)",
     shortName: 'Marines Endeavor 2202 (4 Vétérans)',
     category: 'USCM_COLONIAL_MARINES',
@@ -2093,7 +2225,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_herrera_endeavor_commander',
     members: [
       {
-        id: 'herrera_commander',
+        id: 'herrera_commander', weaponId: 'npc_wep_krampus_m42a3',
         name: 'Sergent-Major Olivia Herrera (Commandante de Feu)',
         role: 'Coordination Tactique & Tir Lourd',
         weapon: 'Carabine d\'Assaut Krampus M42A3 & Viseur d\'Endeavor',
@@ -2102,7 +2234,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Casque Tactique de Commandement UAS Endeavor'
       },
       {
-        id: 'gunner_heavy_specialist',
+        id: 'gunner_heavy_specialist', weaponId: 'npc_wep_m56_smartgun',
         name: 'Artilleur Lourd Spécialiste Overclock',
         role: 'Saturation Lourde & Élimination de Blindage',
         weapon: 'Mitrailleuse Lourde Smartgun Type 99 & Mini-Roquettes',
@@ -2111,7 +2243,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Boîtier de Munitions Électronique Smartgun'
       },
       {
-        id: 'technician_turret_master',
+        id: 'technician_turret_master', weaponId: 'npc_wep_ua_571c_sentry',
         name: 'Technicien Ingénieur de Déploiement',
         role: 'Fortification & Tourelles Automatiques',
         weapon: 'Tourelle Sentinelle Portable UA 571-F & Fusil à Pompe',
@@ -2120,7 +2252,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Unité Centrale de Tourelle Sentinelle Portative'
       },
       {
-        id: 'doc_combat_medic',
+        id: 'doc_combat_medic', weaponId: 'npc_wep_upp_ak4047_pulse_assault',
         name: 'Infirmier de Combat de Terrain',
         role: 'Station Médicale Portative & Suppression',
         weapon: 'Fusil Mitrailleur Kramer & Station de Soin Déployable',
@@ -2134,6 +2266,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   // 34. Essaim Muté du Pathogène de Katanga & Reine Monica (Aliens: Fireteam Elite 2021)
   {
     id: 'squad_afe_katanga_pathogen_swarm',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Katanga — Cœur de Ruche & Raffinerie Mutée",
+    primaryMapId: 'map_pala_station_sublevel_4',
+    weaponLoadout: ["npc_wep_borgia_emp_rifle","weapon_kseries_acid_tail_spurt"],
     name: 'Essaim Muté du Pathogène de Katanga & Reine Monica — LV-895',
     shortName: 'Essaim Rouge Monica (4 Monstres)',
     category: 'XENOMORPH_HORDE',
@@ -2148,7 +2284,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     soloVariantId: 'alien_base_monica_leon_895',
     members: [
       {
-        id: 'monica_praetorian_queen',
+        id: 'monica_praetorian_queen', weaponId: 'npc_wep_borgia_emp_rifle',
         name: 'Monica (Praetorian Muté Rouge Écarlate)',
         role: 'Brute Blindée Corrosive & Hurlement de Ralliement',
         weapon: 'Crête Rouge Blindée, Jet d\'Acide Pyrogène & Pilonnage',
@@ -2157,7 +2293,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Crête Écarlate Cristallisée de Monica LV-895'
       },
       {
-        id: 'pathogen_spitter',
+        id: 'pathogen_spitter', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Cracheur Acide Muté (Spitter LV-895)',
         role: 'Tir d\'Artillerie Acide à Longue Portée',
         weapon: 'Glandes d\'Acide Surchauffé & Salve Corrosive',
@@ -2166,7 +2302,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Glande Salivaire Acide sous Pression de Spitter'
       },
       {
-        id: 'pathogen_burster',
+        id: 'pathogen_burster', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Éclateur Suicidaire à Spores d\'Acide (Burster)',
         role: 'Charge Kamikaze & Détonation d\'Acide en Zone',
         weapon: 'Poches d\'Acide Pulmonaires Prêtes à la Rupture',
@@ -2175,7 +2311,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         trophy: 'Poche Pulmonaire de Gaz Acide Instable'
       },
       {
-        id: 'pathogen_stalker',
+        id: 'pathogen_stalker', weaponId: 'weapon_kseries_acid_tail_spurt',
         name: 'Rôdeur d\'Ombre Mutagène (Stalker)',
         role: 'Camouflage Bio-Ombre & Frappe Furtive',
         weapon: 'Carapace Réfléchissante Sombre & Griffes Osseuses',
@@ -2187,6 +2323,10 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_cold_war_spetsnaz_1991',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Toundra Glaciale Soviétique",
+    primaryMapId: 'map_siberia_cold_war_1991',
+    weaponLoadout: ["npc_wep_dshk_heavy_mg","npc_wep_m16a1_m203_dutch","npc_wep_blaser_r93_sniper"],
     name: 'Spetsnaz de Sibérie & Commandos de Kola (1991)',
     shortName: 'Spetsnaz de Sibérie (4 Commandos)',
     category: 'MILITARY_COMMANDO',
@@ -2200,14 +2340,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3200,
     soloVariantId: 'alien_base_major_dutch_schaefer_1987',
     members: [
-      { id: 'ligachev', name: 'Lieutenant Ligachev', role: 'Commandement Spetsnaz', weapon: 'Fusil d\'Assaut Kalachnikov AK-74 & Fusées', hp: 380, armor: 40, trophy: 'Insigne d\'Officier des Troupes Spéciales Soviétiques' },
-      { id: 'kirenkov', name: 'Sergent Kirenkov', role: 'Appui Lourd', weapon: 'Mitrailleuse Lourde PKM 7.62×54mmR', hp: 420, armor: 45, trophy: 'Bande de Cartouches Calcinée & Épaulette de Sergent' },
-      { id: 'morozov', name: 'Tireur d\'Élite Morozov', role: 'Sniper Camouflé', weapon: 'Fusil de Précision Dragunov SVD & Lunette PSO-1', hp: 310, armor: 25, trophy: 'Viseur Optique Soviétique PSO-1 à Réticule Lumineux' },
-      { id: 'chenko', name: 'Sapeur Chenko', role: 'Démolition Antichar', weapon: 'Lance-Roquettes RPG-7 & Mines Antichar', hp: 350, armor: 35, trophy: 'Dégoupilleur de Roquette Antichar RPG Soviétique' }
+      { id: 'ligachev', weaponId: 'npc_wep_dshk_heavy_mg', name: 'Lieutenant Ligachev', role: 'Commandement Spetsnaz', weapon: 'Fusil d\'Assaut Kalachnikov AK-74 & Fusées', hp: 380, armor: 40, trophy: 'Insigne d\'Officier des Troupes Spéciales Soviétiques' },
+      { id: 'kirenkov', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Sergent Kirenkov', role: 'Appui Lourd', weapon: 'Mitrailleuse Lourde PKM 7.62×54mmR', hp: 420, armor: 45, trophy: 'Bande de Cartouches Calcinée & Épaulette de Sergent' },
+      { id: 'morozov', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Tireur d\'Élite Morozov', role: 'Sniper Camouflé', weapon: 'Fusil de Précision Dragunov SVD & Lunette PSO-1', hp: 310, armor: 25, trophy: 'Viseur Optique Soviétique PSO-1 à Réticule Lumineux' },
+      { id: 'chenko', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Sapeur Chenko', role: 'Démolition Antichar', weapon: 'Lance-Roquettes RPG-7 & Mines Antichar', hp: 350, armor: 35, trophy: 'Dégoupilleur de Roquette Antichar RPG Soviétique' }
     ]
   },
   {
     id: 'squad_enforcers_council_arbiters',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle de Traque Punitive",
+    primaryMapId: 'map_tokyo_gideon_suwa_tower_1998',
+    weaponLoadout: ["wpn_elder_council_ceremonial_halberd","npc_wep_cattle_prod_stun"],
     name: 'Arbitres Enforcers & Juges Claniques Yautja',
     shortName: 'Arbitres Enforcers (4 Juges)',
     category: 'SUPER_PREDATORS',
@@ -2221,14 +2365,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4800,
     soloVariantId: 'alien_base_cleopatra_predator',
     members: [
-      { id: 'enforcer_prime', name: 'Enforcer Prime', role: 'Grand Arbitre du Conseil', weapon: 'Double Plasmacaster Épaule & Glaive en Argent Mat', hp: 680, armor: 70, trophy: 'Biomasque Gravé du Sceau d\'Arbitre Suprême' },
-      { id: 'enforcer_tracker', name: 'Enforcer Traqueur', role: 'Traque Sensorielle', weapon: 'Smart Disc Gravé & Filet Métallique Rétractable', hp: 540, armor: 55, trophy: 'Gantelet Lance-Filet d\'Argent à Serrage Moléculaire' },
-      { id: 'enforcer_heavy', name: 'Arbitre des Sables', role: 'Appui Artillerie Plasma', weapon: 'Canon à Plasma Lourd Asservi & Fouet Électrifié', hp: 580, armor: 60, trophy: 'Injecteur d\'Agent Dissolvant Moléculaire d\'Enforcer' },
-      { id: 'enforcer_duelist', name: 'Inquisiteur d\'Honneur', role: 'Duelliste d\'Exécution', weapon: 'Double Combi-Stick Télescopique & Lames 60cm', hp: 520, armor: 50, trophy: 'Lame d\'Exécution Cérémoniale Gravée de Glyphes de Verdict' }
+      { id: 'enforcer_prime', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Enforcer Prime', role: 'Grand Arbitre du Conseil', weapon: 'Double Plasmacaster Épaule & Glaive en Argent Mat', hp: 680, armor: 70, trophy: 'Biomasque Gravé du Sceau d\'Arbitre Suprême' },
+      { id: 'enforcer_tracker', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Enforcer Traqueur', role: 'Traque Sensorielle', weapon: 'Smart Disc Gravé & Filet Métallique Rétractable', hp: 540, armor: 55, trophy: 'Gantelet Lance-Filet d\'Argent à Serrage Moléculaire' },
+      { id: 'enforcer_heavy', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Arbitre des Sables', role: 'Appui Artillerie Plasma', weapon: 'Canon à Plasma Lourd Asservi & Fouet Électrifié', hp: 580, armor: 60, trophy: 'Injecteur d\'Agent Dissolvant Moléculaire d\'Enforcer' },
+      { id: 'enforcer_duelist', weaponId: 'npc_wep_cattle_prod_stun', name: 'Inquisiteur d\'Honneur', role: 'Duelliste d\'Exécution', weapon: 'Double Combi-Stick Télescopique & Lames 60cm', hp: 520, armor: 50, trophy: 'Lame d\'Exécution Cérémoniale Gravée de Glyphes de Verdict' }
     ]
   },
   {
     id: 'squad_dark_descent_cerberus_marines',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Port Hills sous Blocus Cerberus",
+    primaryMapId: 'map_usm_auriga_1997',
+    weaponLoadout: ["npc_wep_m41a_pulse_rifle","npc_wep_ithaca_shotgun","npc_wep_m56_smartgun","npc_wep_blaser_r93_sniper"],
     name: 'Escouade Tactique USCM & Protocole Cerberus (2203)',
     shortName: 'USCM Cerberus Lethe (4 Marines)',
     category: 'COLONIAL_MARINES',
@@ -2242,14 +2390,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3600,
     soloVariantId: 'alien_base_herrera_endeavor_commander',
     members: [
-      { id: 'hayes', name: 'Sergent Maeko Hayes', role: 'Officier Coordinateur', weapon: 'Armat M41A Pulse Rifle & Tablette Tactique Cerberus', hp: 360, armor: 35, trophy: 'Module de Liaison Satellitaire Tactique de Lethe' },
-      { id: 'harper', name: 'Caporal Jonas Harper', role: 'Démolition & Brèche', weapon: 'Fusil à Pompe Lourd d\'Assaut & Chalumeau Thermique', hp: 410, armor: 45, trophy: 'Chalumeau Industriel & Écusson de Bras de l\'Otago' },
-      { id: 'jensen', name: 'Artilleur Lourd Jensen', role: 'Tir de Suppression Mobile', weapon: 'M56B Smartgun Amélioré & Harnais Gyroscopique', hp: 440, armor: 50, trophy: 'Harnais Stabilisateur d\'Artilleur USCM Décoré' },
-      { id: 'smith', name: 'Recon Smith', role: 'Reconnaissance & Scanner', weapon: 'Fusil de Sniper Silencieux & Scanner M314', hp: 320, armor: 25, trophy: 'Scanner de Mouvement Portatif USCM M314 Mil-Spec' }
+      { id: 'hayes', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Sergent Maeko Hayes', role: 'Officier Coordinateur', weapon: 'Armat M41A Pulse Rifle & Tablette Tactique Cerberus', hp: 360, armor: 35, trophy: 'Module de Liaison Satellitaire Tactique de Lethe' },
+      { id: 'harper', weaponId: 'npc_wep_ithaca_shotgun', name: 'Caporal Jonas Harper', role: 'Démolition & Brèche', weapon: 'Fusil à Pompe Lourd d\'Assaut & Chalumeau Thermique', hp: 410, armor: 45, trophy: 'Chalumeau Industriel & Écusson de Bras de l\'Otago' },
+      { id: 'jensen', weaponId: 'npc_wep_m56_smartgun', name: 'Artilleur Lourd Jensen', role: 'Tir de Suppression Mobile', weapon: 'M56B Smartgun Amélioré & Harnais Gyroscopique', hp: 440, armor: 50, trophy: 'Harnais Stabilisateur d\'Artilleur USCM Décoré' },
+      { id: 'smith', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Recon Smith', role: 'Reconnaissance & Scanner', weapon: 'Fusil de Sniper Silencieux & Scanner M314', hp: 320, armor: 25, trophy: 'Scanner de Mouvement Portatif USCM M314 Mil-Spec' }
     ]
   },
   {
     id: 'squad_charon_kleist_rogue_swarm',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station de Recherche Charon",
+    primaryMapId: 'map_charon_research_facility_1993',
+    weaponLoadout: ["weapon_kseries_acid_tail_spurt","npc_wep_m41a_pulse_rifle"],
     name: 'Complexe Rogue & Gardes Génétiques du Dr Kleist',
     shortName: 'Généticiens Charon (4 Combattants)',
     category: 'SYNTHETIC_PACK',
@@ -2263,14 +2415,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4200,
     soloVariantId: 'alien_base_monica_leon_895',
     members: [
-      { id: 'kleist', name: 'Dr Ernst Kleist', role: 'Démiurge Généticien Fou', weapon: 'Injecteur Chimique Z-Series & Pistolet Stun', hp: 340, armor: 20, trophy: 'Seringue d\'Extraction Génétique Chromée de Kleist' },
-      { id: 'king_specimen', name: 'Spécimen King Alien', role: 'Titan Hybride Colossal', weapon: 'Crête d\'Airain Renforcée, Morsure 5000J', hp: 850, armor: 80, trophy: 'Fragment de Crâne Strié Blindé du King Alien' },
-      { id: 'synthetic_alpha', name: 'Synthétique Alpha Charon', role: 'Garde du Corps Cybernétique', weapon: 'Canon à Impulsion de Laboratoire & Mâchoire d\'Acier', hp: 510, armor: 55, trophy: 'Puce Synaptique Cybernétique du Garde Alpha' },
-      { id: 'charon_guard', name: 'Chef de Sécurité Charon', role: 'Assaut & Contention', weapon: 'Fusil Automatique Weyland Type-12 & Armure', hp: 390, armor: 40, trophy: 'Badge d\'Accès de Niveau 5 du Laboratoire Rogue' }
+      { id: 'kleist', weaponId: 'weapon_kseries_acid_tail_spurt', name: 'Dr Ernst Kleist', role: 'Démiurge Généticien Fou', weapon: 'Injecteur Chimique Z-Series & Pistolet Stun', hp: 340, armor: 20, trophy: 'Seringue d\'Extraction Génétique Chromée de Kleist' },
+      { id: 'king_specimen', weaponId: 'weapon_kseries_acid_tail_spurt', name: 'Spécimen King Alien', role: 'Titan Hybride Colossal', weapon: 'Crête d\'Airain Renforcée, Morsure 5000J', hp: 850, armor: 80, trophy: 'Fragment de Crâne Strié Blindé du King Alien' },
+      { id: 'synthetic_alpha', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Synthétique Alpha Charon', role: 'Garde du Corps Cybernétique', weapon: 'Canon à Impulsion de Laboratoire & Mâchoire d\'Acier', hp: 510, armor: 55, trophy: 'Puce Synaptique Cybernétique du Garde Alpha' },
+      { id: 'charon_guard', weaponId: 'weapon_kseries_acid_tail_spurt', name: 'Chef de Sécurité Charon', role: 'Assaut & Contention', weapon: 'Fusil Automatique Weyland Type-12 & Armure', hp: 390, armor: 40, trophy: 'Badge d\'Accès de Niveau 5 du Laboratoire Rogue' }
     ]
   },
   {
     id: 'squad_ryushi_chian_am_ranchers',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Plaines Arides de Prosperity Wells",
+    primaryMapId: 'map_ryushi_sand_trap_subsurface_vaults',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_ryushi_frontier_rifle"],
     name: 'Ranchers de Prosperity Wells & Colons de Ryushi (1990)',
     shortName: 'Ranchers de Ryushi (4 Colons)',
     category: 'CIVILIAN_SURVIVORS',
@@ -2284,14 +2440,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3800,
     soloVariantId: 'alien_base_dutch_2025_owlf',
     members: [
-      { id: 'machiko', name: 'Machiko Noguchi', role: 'Administratrice & Chasseresse', weapon: 'Arc Composite à Flèches Acides & Lames Yautja', hp: 450, armor: 40, trophy: 'Marque Frontale de Sang d\'Initié du Clan Dachande' },
-      { id: 'henderson', name: 'Vétéran Henderson', role: 'Rancher en Chef', weapon: 'Carabine Lourde à Levier de Sous-Garde .458 Magnum', hp: 390, armor: 35, trophy: 'Chapeau de Feutre Renforcé de Colon de Ryushi' },
-      { id: 'hernandez', name: 'Hernandez le Pistolero', role: 'Tir Réflexe Rapproché', weapon: 'Doubles Revolvers Lourds de Colonie et Piro-Grenades', hp: 360, armor: 30, trophy: 'Ceinturon de Cuir Poussiéreux de Prosperity Wells' },
-      { id: 'revna', name: 'Dr Revna', role: 'Médecine Coloniale', weapon: 'Fusil de Chasse Calico & Trousse Chirurgicale', hp: 330, armor: 25, trophy: 'Pince d\'Extraction de Facehugger de Ryushi' }
+      { id: 'machiko', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Machiko Noguchi', role: 'Administratrice & Chasseresse', weapon: 'Arc Composite à Flèches Acides & Lames Yautja', hp: 450, armor: 40, trophy: 'Marque Frontale de Sang d\'Initié du Clan Dachande' },
+      { id: 'henderson', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Vétéran Henderson', role: 'Rancher en Chef', weapon: 'Carabine Lourde à Levier de Sous-Garde .458 Magnum', hp: 390, armor: 35, trophy: 'Chapeau de Feutre Renforcé de Colon de Ryushi' },
+      { id: 'hernandez', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Hernandez le Pistolero', role: 'Tir Réflexe Rapproché', weapon: 'Doubles Revolvers Lourds de Colonie et Piro-Grenades', hp: 360, armor: 30, trophy: 'Ceinturon de Cuir Poussiéreux de Prosperity Wells' },
+      { id: 'revna', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Dr Revna', role: 'Médecine Coloniale', weapon: 'Fusil de Chasse Calico & Trousse Chirurgicale', hp: 330, armor: 25, trophy: 'Pince d\'Extraction de Facehugger de Ryushi' }
     ]
   },
   {
     id: 'squad_yautja_prime_proving_circle',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Colisée d'Airain de Yautja Prime",
+    primaryMapId: 'map_yautja_prime_proving_arena',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_cattle_prod_stun","npc_wep_borgia_emp_rifle"],
     name: 'Cercle d\'Épreuve des Vétérans de Yautja Prime',
     shortName: 'Champions d\'Airain (4 Guerriers)',
     category: 'SUPER_PREDATORS',
@@ -2305,14 +2465,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5200,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'prime_champion', name: 'Champion de l\'Arène', role: 'Duelliste Suprême du Colisée', weapon: 'Double Glaive Dentelé & Armure Cérémoniale d\'Or', hp: 720, armor: 75, trophy: 'Crête d\'Or Massif du Champion de l\'Arène' },
-      { id: 'prime_tracker', name: 'Maître de Traque', role: 'Tir Réfractif & Réticule', weapon: 'Arc Yautja Télescopique & Pointes Incendiaires', hp: 560, armor: 55, trophy: 'Corde d\'Arc Tressée en Tendon de Reine' },
-      { id: 'prime_whipmaster', name: 'Vétéran Sang-Marqué', role: 'Assaut Mêlée Fouet Plasma', weapon: 'Fouet Énergétique Segmenté & Lames 80cm', hp: 610, armor: 65, trophy: 'Section de Fouet d\'Épines Anti-Acide' },
-      { id: 'prime_initiator', name: 'Initiateur du Temple', role: 'Gardien du Premier Sang', weapon: 'Combi-Stick Royal d\'Airain & Masque Ancestral', hp: 580, armor: 60, trophy: 'Stèle d\'Initié Miniaturisée des Lois de Chasse' }
+      { id: 'prime_champion', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Champion de l\'Arène', role: 'Duelliste Suprême du Colisée', weapon: 'Double Glaive Dentelé & Armure Cérémoniale d\'Or', hp: 720, armor: 75, trophy: 'Crête d\'Or Massif du Champion de l\'Arène' },
+      { id: 'prime_tracker', weaponId: 'npc_wep_cattle_prod_stun', name: 'Maître de Traque', role: 'Tir Réfractif & Réticule', weapon: 'Arc Yautja Télescopique & Pointes Incendiaires', hp: 560, armor: 55, trophy: 'Corde d\'Arc Tressée en Tendon de Reine' },
+      { id: 'prime_whipmaster', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Vétéran Sang-Marqué', role: 'Assaut Mêlée Fouet Plasma', weapon: 'Fouet Énergétique Segmenté & Lames 80cm', hp: 610, armor: 65, trophy: 'Section de Fouet d\'Épines Anti-Acide' },
+      { id: 'prime_initiator', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Initiateur du Temple', role: 'Gardien du Premier Sang', weapon: 'Combi-Stick Royal d\'Airain & Masque Ancestral', hp: 580, armor: 60, trophy: 'Stèle d\'Initié Miniaturisée des Lois de Chasse' }
     ]
   },
   {
     id: 'squad_predator_hunters_veterans_2017',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Atoll Tropical de Mer de Chine",
+    primaryMapId: 'map_south_china_sea_atoll_2017',
+    weaponLoadout: ["npc_wep_cia_trent_heavy_revolver","npc_wep_m240_incinerator","npc_wep_ithaca_shotgun"],
     name: 'Collectif des Chasseurs de Prédateurs — Opération Atoll (2017)',
     shortName: 'Predator Hunters (4 Vétérans)',
     category: 'MILITARY_COMMANDO',
@@ -2326,14 +2490,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3900,
     soloVariantId: 'alien_base_dutch_2025_owlf',
     members: [
-      { id: 'enoch_nakai', name: 'Enoch Nakai', role: 'Traqueur Navajo & Tireur d\'Élite', weapon: 'Carabine Custom .338 Lapua & Couteau de Chasse', hp: 410, armor: 35, trophy: 'Amulette de Turquoise & Douille Gravée de Nakai' },
-      { id: 'jaya_soames', name: 'Jaya Soames', role: 'Commandante Tactique', weapon: 'Fusil d\'Assaut L85A2 & Grenades Thermiques', hp: 380, armor: 35, trophy: 'Journal de Traque Chiffré de Jaya Soames' },
-      { id: 'mandy_graves', name: 'Mandy Graves', role: 'Spécialiste Armes Lourdes', weapon: 'Mitrailleuse M240B & Capteur Infrarouge', hp: 400, armor: 40, trophy: 'Plaque Militaire Survivante d\'Afghanistan' },
-      { id: 'raphael_herrera', name: 'Raphael Herrera', role: 'Vétéran des Cartels & éclaireur', weapon: 'Fusil à Pompe Tactique Benelli M4 & Machette', hp: 370, armor: 30, trophy: 'Machette Damasquinée de Raphael Herrera' }
+      { id: 'enoch_nakai', weaponId: 'npc_wep_cia_trent_heavy_revolver', name: 'Enoch Nakai', role: 'Traqueur Navajo & Tireur d\'Élite', weapon: 'Carabine Custom .338 Lapua & Couteau de Chasse', hp: 410, armor: 35, trophy: 'Amulette de Turquoise & Douille Gravée de Nakai' },
+      { id: 'jaya_soames', weaponId: 'npc_wep_cia_trent_heavy_revolver', name: 'Jaya Soames', role: 'Commandante Tactique', weapon: 'Fusil d\'Assaut L85A2 & Grenades Thermiques', hp: 380, armor: 35, trophy: 'Journal de Traque Chiffré de Jaya Soames' },
+      { id: 'mandy_graves', weaponId: 'npc_wep_m240_incinerator', name: 'Mandy Graves', role: 'Spécialiste Armes Lourdes', weapon: 'Mitrailleuse M240B & Capteur Infrarouge', hp: 400, armor: 40, trophy: 'Plaque Militaire Survivante d\'Afghanistan' },
+      { id: 'raphael_herrera', weaponId: 'npc_wep_ithaca_shotgun', name: 'Raphael Herrera', role: 'Vétéran des Cartels & éclaireur', weapon: 'Fusil à Pompe Tactique Benelli M4 & Machette', hp: 370, armor: 30, trophy: 'Machette Damasquinée de Raphael Herrera' }
     ]
   },
   {
     id: 'squad_bad_blood_renegade_pack',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Jungle Urbaine & Marais de Pine Barrens",
+    primaryMapId: 'map_pred_yellowstone_geysers_1999',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Meute des Renégats Bad Bloods & Écorcheurs Exilés',
     shortName: 'Meute Bad Bloods (4 Renégats)',
     category: 'SUPER_PREDATORS',
@@ -2347,14 +2515,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5100,
     soloVariantId: 'prey_bad_blood_warlord',
     members: [
-      { id: 'bad_blood_alpha', name: 'Seigneur Écorcheur Bad Blood', role: 'Berserker Hérétique', weapon: 'Machette Yautja Crantée & Crânes de Frères', hp: 700, armor: 65, trophy: 'Biomasque Profané Peint de Sang Yautja' },
-      { id: 'bad_blood_flayer', name: 'Traqueur Sans-Loi', role: 'Assassin Furtif', weapon: 'Doubles Lames Écorcheuses & Filet Barbelé', hp: 550, armor: 50, trophy: 'Collier de Mandibules Arrachées à des Pairs' },
-      { id: 'bad_blood_pyro', name: 'Incinérateur Renégat', role: 'Artilleur Plasma Instable', weapon: 'Plasmacaster Surchargé à Tir Continu', hp: 580, armor: 55, trophy: 'Condensateur Plasma Fissuré de Bad Blood' },
-      { id: 'bad_blood_butcher', name: 'Boucher des Marais', role: 'Exécuteur Lourd', weapon: 'Hachette d\'Abattage Moléculaire & Harpon', hp: 620, armor: 60, trophy: 'Trophée Crânien Volé d\'Ancien Arbitre' }
+      { id: 'bad_blood_alpha', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Seigneur Écorcheur Bad Blood', role: 'Berserker Hérétique', weapon: 'Machette Yautja Crantée & Crânes de Frères', hp: 700, armor: 65, trophy: 'Biomasque Profané Peint de Sang Yautja' },
+      { id: 'bad_blood_flayer', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Traqueur Sans-Loi', role: 'Assassin Furtif', weapon: 'Doubles Lames Écorcheuses & Filet Barbelé', hp: 550, armor: 50, trophy: 'Collier de Mandibules Arrachées à des Pairs' },
+      { id: 'bad_blood_pyro', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Incinérateur Renégat', role: 'Artilleur Plasma Instable', weapon: 'Plasmacaster Surchargé à Tir Continu', hp: 580, armor: 55, trophy: 'Condensateur Plasma Fissuré de Bad Blood' },
+      { id: 'bad_blood_butcher', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Boucher des Marais', role: 'Exécuteur Lourd', weapon: 'Hachette d\'Abattage Moléculaire & Harpon', hp: 620, armor: 60, trophy: 'Trophée Crânien Volé d\'Ancien Arbitre' }
     ]
   },
   {
     id: 'squad_colonial_marines_uss_sephora_2013',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Tranchée du Derelict LV-426",
+    primaryMapId: 'map_origin_derelict_trench_2013',
+    weaponLoadout: ["npc_wep_ithaca_shotgun","npc_wep_uscm_m90_minigun","npc_wep_m41a_pulse_rifle","npc_wep_vp70_biohazard"],
     name: 'Escouade de Choc USS Sephora — Caporal Christopher Winter (2179)',
     shortName: 'USS Sephora USCM (4 Marines)',
     category: 'COLONIAL_MARINES',
@@ -2368,14 +2540,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3700,
     soloVariantId: 'alien_base_william_hudson_private',
     members: [
-      { id: 'winter', name: 'Caporal Christopher Winter', role: 'Chef d\'Escouade Sephora', weapon: 'M41A Pulse Rifle Mk2 & Fusil à Pompe Hicks', hp: 390, armor: 40, trophy: 'Plaque d\'Identification USCM de l\'USS Sephora' },
-      { id: 'oneal', name: 'Soldat Peter O\'Neal', role: 'Appui Mitrailleuse Lourde', weapon: 'M56 Smartgun & Minigun Rotatif M90', hp: 440, armor: 50, trophy: 'Casque Tactique Optique du Soldat O\'Neal' },
-      { id: 'bella', name: 'Soldat Bella Clarison', role: 'Éclaireuse & Assaut Rapproché', weapon: 'Sous-Mitrailleuse Tactique & Lance-Grenades', hp: 340, armor: 30, trophy: 'Écusson Brodé de l\'Escouade de Choc Sephora' },
-      { id: 'cruz', name: 'Capitaine Jeremy Cruz', role: 'Commandant Vétéran', weapon: 'Fusil de Combat Lourd & Pistolet Service VP70', hp: 410, armor: 45, trophy: 'Insigne de Commandement du Capitaine Cruz' }
+      { id: 'winter', weaponId: 'npc_wep_ithaca_shotgun', name: 'Caporal Christopher Winter', role: 'Chef d\'Escouade Sephora', weapon: 'M41A Pulse Rifle Mk2 & Fusil à Pompe Hicks', hp: 390, armor: 40, trophy: 'Plaque d\'Identification USCM de l\'USS Sephora' },
+      { id: 'oneal', weaponId: 'npc_wep_uscm_m90_minigun', name: 'Soldat Peter O\'Neal', role: 'Appui Mitrailleuse Lourde', weapon: 'M56 Smartgun & Minigun Rotatif M90', hp: 440, armor: 50, trophy: 'Casque Tactique Optique du Soldat O\'Neal' },
+      { id: 'bella', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Soldat Bella Clarison', role: 'Éclaireuse & Assaut Rapproché', weapon: 'Sous-Mitrailleuse Tactique & Lance-Grenades', hp: 340, armor: 30, trophy: 'Écusson Brodé de l\'Escouade de Choc Sephora' },
+      { id: 'cruz', weaponId: 'npc_wep_vp70_biohazard', name: 'Capitaine Jeremy Cruz', role: 'Commandant Vétéran', weapon: 'Fusil de Combat Lourd & Pistolet Service VP70', hp: 410, armor: 45, trophy: 'Insigne de Commandement du Capitaine Cruz' }
     ]
   },
   {
     id: 'squad_labyrinth_innominata_research_1993',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Orbitale Innominata",
+    primaryMapId: 'map_innominata_labyrinth_1993',
+    weaponLoadout: ["npc_wep_owlf_cryo_blaster","npc_wep_vp70_biohazard","npc_wep_m240_incinerator"],
     name: 'Expédition Scientifique Innominata — Colonel Dr Paul Church (1993)',
     shortName: 'Complexe Innominata (4 Chercheurs)',
     category: 'SYNTHETIC_PACK',
@@ -2389,14 +2565,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3500,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'dr_church', name: 'Colonel Dr Paul Church', role: 'Directeur Xéno-Comportementaliste', weapon: 'Fusil à Impulsion Cryo-Acide & Aiguillon', hp: 360, armor: 30, trophy: 'Carnets Cliniques de Survie en Ruche du Dr Church' },
-      { id: 'col_crespi', name: 'Colonel Anthony Crespi', role: 'Inspecteur Militaire', weapon: 'Carabine d\'Assaut USCM & Pistolet Automatique', hp: 380, armor: 35, trophy: 'Badge d\'Inspection Militaire de la Station Innominata' },
-      { id: 'innominata_synth', name: 'Androïde de Confinement Lab-4', role: 'Sécurité Bio-Hazard', weapon: 'Fusil Électromagnétique & Bouclier Anti-Acide', hp: 490, armor: 55, trophy: 'Visière Intacte de Scaphandre de Laboratoire' },
-      { id: 'hazard_tech', name: 'Technicien de Purge', role: 'Opérateur Chimique', weapon: 'Lance-Flammes Lourd M240 & Bombes Neurotoxiques', hp: 350, armor: 35, trophy: 'Valve Pressurisée de Purge du Labyrinthe' }
+      { id: 'dr_church', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Colonel Dr Paul Church', role: 'Directeur Xéno-Comportementaliste', weapon: 'Fusil à Impulsion Cryo-Acide & Aiguillon', hp: 360, armor: 30, trophy: 'Carnets Cliniques de Survie en Ruche du Dr Church' },
+      { id: 'col_crespi', weaponId: 'npc_wep_vp70_biohazard', name: 'Colonel Anthony Crespi', role: 'Inspecteur Militaire', weapon: 'Carabine d\'Assaut USCM & Pistolet Automatique', hp: 380, armor: 35, trophy: 'Badge d\'Inspection Militaire de la Station Innominata' },
+      { id: 'innominata_synth', weaponId: 'npc_wep_vp70_biohazard', name: 'Androïde de Confinement Lab-4', role: 'Sécurité Bio-Hazard', weapon: 'Fusil Électromagnétique & Bouclier Anti-Acide', hp: 490, armor: 55, trophy: 'Visière Intacte de Scaphandre de Laboratoire' },
+      { id: 'hazard_tech', weaponId: 'npc_wep_m240_incinerator', name: 'Technicien de Purge', role: 'Opérateur Chimique', weapon: 'Lance-Flammes Lourd M240 & Bombes Neurotoxiques', hp: 350, armor: 35, trophy: 'Valve Pressurisée de Purge du Labyrinthe' }
     ]
   },
   {
     id: 'squad_avp2010_bg386_elite_claw',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Jungle & Pyramide Antique de BG-386",
+    primaryMapId: 'map_bg386_freyas_prospect_2010',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_cattle_prod_stun"],
     name: 'Meute d\'Élite du Clan Dark & Garde de la Pyramide (BG-386 2010)',
     shortName: 'Clan d\'Élite BG-386 (4 Yautja)',
     category: 'SUPER_PREDATORS',
@@ -2410,14 +2590,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5000,
     soloVariantId: 'prey_predalien_abomination',
     members: [
-      { id: 'dark_elite', name: 'Dark (Guerrier d\'Élite)', role: 'Exécuteur Suprême de BG-386', weapon: 'Masque Ancestral, Combi-Stick & Canon Antique', hp: 710, armor: 70, trophy: 'Fragment du Sceau Pyramidal du Seigneur Ancestral' },
-      { id: 'wolf_bg386', name: 'Vétéran Wolf (BG-386)', role: 'Instructeur de Combat', weapon: 'Lames de Poignet Doubles & Mines Énergétiques', hp: 590, armor: 60, trophy: 'Gantelet Holographique de Coordonnées Stellaires' },
-      { id: 'claw_hunter', name: 'Claw (Chasseur de la Jungle)', role: 'Sentinelle des Marais', weapon: 'Smart Disc Chakram & Plasmacaster d\'Épaule', hp: 540, armor: 50, trophy: 'Tresse d\'Or du Clan de Freya\'s Prospect' },
-      { id: 'stalker_bg386', name: 'Stalker (Initié de l\'Arène)', role: 'Duelliste de Fosse', weapon: 'Lance Télescopique & Filet de Confinement', hp: 520, armor: 50, trophy: 'Griffe de la Matriarche Specimen 6 de BG-386' }
+      { id: 'dark_elite', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Dark (Guerrier d\'Élite)', role: 'Exécuteur Suprême de BG-386', weapon: 'Masque Ancestral, Combi-Stick & Canon Antique', hp: 710, armor: 70, trophy: 'Fragment du Sceau Pyramidal du Seigneur Ancestral' },
+      { id: 'wolf_bg386', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Vétéran Wolf (BG-386)', role: 'Instructeur de Combat', weapon: 'Lames de Poignet Doubles & Mines Énergétiques', hp: 590, armor: 60, trophy: 'Gantelet Holographique de Coordonnées Stellaires' },
+      { id: 'claw_hunter', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Claw (Chasseur de la Jungle)', role: 'Sentinelle des Marais', weapon: 'Smart Disc Chakram & Plasmacaster d\'Épaule', hp: 540, armor: 50, trophy: 'Tresse d\'Or du Clan de Freya\'s Prospect' },
+      { id: 'stalker_bg386', weaponId: 'npc_wep_cattle_prod_stun', name: 'Stalker (Initié de l\'Arène)', role: 'Duelliste de Fosse', weapon: 'Lance Télescopique & Filet de Confinement', hp: 520, armor: 50, trophy: 'Griffe de la Matriarche Specimen 6 de BG-386' }
     ]
   },
   {
     id: 'squad_fire_and_stone_perses_crew_2014',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Montagnes Mutées de LV-223",
+    primaryMapId: 'map_lv223_fire_and_stone_2014',
+    weaponLoadout: ["npc_wep_ahab_engineer_rifle","npc_wep_m41a_pulse_rifle","npc_wep_thales_f90_covenant"],
     name: 'Survivants du Geryon & Chasseur Ahab — Croisade de LV-223 (2219)',
     shortName: 'Croisade d\'Ahab LV-223 (4 Survivants)',
     category: 'MILITARY_COMMANDO',
@@ -2431,14 +2615,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4900,
     soloVariantId: 'prey_ahab_elder_persée',
     members: [
-      { id: 'ahab_veteran', name: 'Ahab (Ancien Borgne)', role: 'Chasseur d\'Ingénieurs Mala\'kak', weapon: 'Fusil à Particules d\'Ingénieur & Harpon Lourd', hp: 690, armor: 70, trophy: 'Œil Bionique Balafré & Trophée Mala\'kak d\'Ahab' },
-      { id: 'galgo_helder', name: 'Galgo Helder', role: 'Mercenaire & Contrebandier', weapon: 'Fusil à Impulsion Modifié & Pistolet Volé', hp: 380, armor: 35, trophy: 'Bracelet de Survie Volé au Complexe Weyland' },
-      { id: 'derrick_foster', name: 'Capitaine Angela Foster', role: 'Chef d\'Expédition du Geryon', weapon: 'Carabine de Sécurité & Torche Thermique', hp: 350, armor: 30, trophy: 'Enregistreur de Vol Noir du Vaisseau Geryon' },
-      { id: 'elden_mutated', name: 'Elden (Synthétique Muté A0-3959X)', role: 'Hybride Biomécanique Enragé', weapon: 'Griffes Organo-Métalliques & Force Surhumaine', hp: 580, armor: 55, trophy: 'Noyau Cortical Cristallisé par le Mutagène Noir' }
+      { id: 'ahab_veteran', weaponId: 'npc_wep_ahab_engineer_rifle', name: 'Ahab (Ancien Borgne)', role: 'Chasseur d\'Ingénieurs Mala\'kak', weapon: 'Fusil à Particules d\'Ingénieur & Harpon Lourd', hp: 690, armor: 70, trophy: 'Œil Bionique Balafré & Trophée Mala\'kak d\'Ahab' },
+      { id: 'galgo_helder', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Galgo Helder', role: 'Mercenaire & Contrebandier', weapon: 'Fusil à Impulsion Modifié & Pistolet Volé', hp: 380, armor: 35, trophy: 'Bracelet de Survie Volé au Complexe Weyland' },
+      { id: 'derrick_foster', weaponId: 'npc_wep_thales_f90_covenant', name: 'Capitaine Angela Foster', role: 'Chef d\'Expédition du Geryon', weapon: 'Carabine de Sécurité & Torche Thermique', hp: 350, armor: 30, trophy: 'Enregistreur de Vol Noir du Vaisseau Geryon' },
+      { id: 'elden_mutated', weaponId: 'npc_wep_thales_f90_covenant', name: 'Elden (Synthétique Muté A0-3959X)', role: 'Hybride Biomécanique Enragé', weapon: 'Griffes Organo-Métalliques & Force Surhumaine', hp: 580, armor: 55, trophy: 'Noyau Cortical Cristallisé par le Mutagène Noir' }
     ]
   },
   {
     id: 'squad_lost_tribe_1997_greyback_elders',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Nef Souterraine de Los Angeles 1997",
+    primaryMapId: 'map_los_angeles_1997',
+    weaponLoadout: ["npc_wep_adolini_flintlock_1715","wpn_elder_council_ceremonial_halberd"],
     name: 'Panthéon de la Tribu Perdue (1997) — L\'Ancien Greyback & ses Champions',
     shortName: 'Lost Tribe 1997 (4 Maîtres)',
     category: 'SUPER_PREDATORS',
@@ -2452,14 +2640,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5300,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'greyback_elder', name: 'Greyback (Golden Angel Elder)', role: 'Ancien Patriarche de la Lost Tribe', weapon: 'Épée Cérémoniale & Pistolet Adolini 1715', hp: 740, armor: 75, trophy: 'Médaillon Ancestral de Commandement de Greyback' },
-      { id: 'shaman_mystic', name: 'Shaman Predator', role: 'Mystique & Visionnaire du Clan', weapon: 'Bâton Rituel Gravé & Faucille d\'Os', hp: 580, armor: 50, trophy: 'Collier de Crânes & Plumes Rituelles du Chaman' },
-      { id: 'boar_enforcer', name: 'Boar Predator', role: 'Traqueur de Choc Lourd', weapon: 'Doubles Lames Brise-Os & Canon Épaule', hp: 640, armor: 65, trophy: 'Défenses de Sanglier Stellaire du Masque de Boar' },
-      { id: 'snake_phantom', name: 'Snake Predator', role: 'Maître des Disques Furtifs', weapon: 'Double Smart Disc Silencieux & Filet', hp: 560, armor: 55, trophy: 'Lentille Reptilienne Thermique de Snake' }
+      { id: 'greyback_elder', weaponId: 'npc_wep_adolini_flintlock_1715', name: 'Greyback (Golden Angel Elder)', role: 'Ancien Patriarche de la Lost Tribe', weapon: 'Épée Cérémoniale & Pistolet Adolini 1715', hp: 740, armor: 75, trophy: 'Médaillon Ancestral de Commandement de Greyback' },
+      { id: 'shaman_mystic', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Shaman Predator', role: 'Mystique & Visionnaire du Clan', weapon: 'Bâton Rituel Gravé & Faucille d\'Os', hp: 580, armor: 50, trophy: 'Collier de Crânes & Plumes Rituelles du Chaman' },
+      { id: 'boar_enforcer', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Boar Predator', role: 'Traqueur de Choc Lourd', weapon: 'Doubles Lames Brise-Os & Canon Épaule', hp: 640, armor: 65, trophy: 'Défenses de Sanglier Stellaire du Masque de Boar' },
+      { id: 'snake_phantom', weaponId: 'wpn_elder_council_ceremonial_halberd', name: 'Snake Predator', role: 'Maître des Disques Furtifs', weapon: 'Double Smart Disc Silencieux & Filet', hp: 560, armor: 55, trophy: 'Lentille Reptilienne Thermique de Snake' }
     ]
   },
   {
     id: 'squad_pine_barrens_cia_hunters_1993',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Marais de Pine Barrens (New Jersey)",
+    primaryMapId: 'map_new_jersey_pine_barrens_1993',
+    weaponLoadout: ["npc_wep_m16a1_m203_dutch","npc_wep_blaser_r93_sniper","npc_wep_m60e3_lmg","npc_wep_cia_trent_heavy_revolver"],
     name: 'Détachement Spécial CIA de Pine Barrens — Agent John Trent (1993)',
     shortName: 'CIA Pine Barrens (4 Agents)',
     category: 'MILITARY_COMMANDO',
@@ -2473,14 +2665,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3400,
     soloVariantId: 'alien_base_george_dillon_cia',
     members: [
-      { id: 'john_trent', name: 'Agent Spécial John Trent', role: 'Survivant & Chef d\'Opération CIA', weapon: 'Carabine M16A2 & Revolver .454 Casull', hp: 400, armor: 35, trophy: 'Plaque Fédérale Tachée de Sang de John Trent' },
-      { id: 'cia_marksman', name: 'Tireur CIA Callahan', role: 'Sniper de Brouillard', weapon: 'Fusil M24 SWS à Lunette Infrarouge', hp: 330, armor: 25, trophy: 'Lunette Thermique de Nuit AN/PVS-4' },
-      { id: 'cia_heavy', name: 'Sergent Miller (Béret Vert)', role: 'Soutien Démolition', weapon: 'Mitrailleuse M60E3 & Mines Claymore', hp: 390, armor: 40, trophy: 'Béret Vert Déchiré des Marais du New Jersey' },
-      { id: 'pine_tracker', name: 'Pisteur Local Roscoe', role: 'Guide des Marécages', weapon: 'Fusil de Chasse Calibre 10 & Pièges à Loup', hp: 320, armor: 20, trophy: 'Lanterne Tempête Brisée de Pine Barrens' }
+      { id: 'john_trent', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Agent Spécial John Trent', role: 'Survivant & Chef d\'Opération CIA', weapon: 'Carabine M16A2 & Revolver .454 Casull', hp: 400, armor: 35, trophy: 'Plaque Fédérale Tachée de Sang de John Trent' },
+      { id: 'cia_marksman', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Tireur CIA Callahan', role: 'Sniper de Brouillard', weapon: 'Fusil M24 SWS à Lunette Infrarouge', hp: 330, armor: 25, trophy: 'Lunette Thermique de Nuit AN/PVS-4' },
+      { id: 'cia_heavy', weaponId: 'npc_wep_m60e3_lmg', name: 'Sergent Miller (Béret Vert)', role: 'Soutien Démolition', weapon: 'Mitrailleuse M60E3 & Mines Claymore', hp: 390, armor: 40, trophy: 'Béret Vert Déchiré des Marais du New Jersey' },
+      { id: 'pine_tracker', weaponId: 'npc_wep_cia_trent_heavy_revolver', name: 'Pisteur Local Roscoe', role: 'Guide des Marécages', weapon: 'Fusil de Chasse Calibre 10 & Pièges à Loup', hp: 320, armor: 20, trophy: 'Lanterne Tempête Brisée de Pine Barrens' }
     ]
   },
   {
     id: 'squad_alien_earth_prodigy_tactical_2120',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Complexe Insulaire Prodigy (Terre)",
+    primaryMapId: 'map_earth_prodigy_new_siam_2120',
+    weaponLoadout: ["npc_wep_m41a_pulse_rifle","npc_wep_prodigy_hybrid_arc_rifle","npc_wep_borgia_emp_rifle","npc_wep_owlf_cryo_blaster"],
     name: 'Force d\'Intervention Prodigy Corp & Hybride Wendy — Terre (2120)',
     shortName: 'Prodigy Corp Terre (4 Unités)',
     category: 'SYNTHETIC_PACK',
@@ -2494,14 +2690,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4100,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'wendy_hybrid', name: 'Wendy (Prototypage Méta-Humain)', role: 'Hybride Conscience Humaine / Corps Synthétique', weapon: 'Lame Tactique Haute Fréquence & Impulsion', hp: 480, armor: 45, trophy: 'Médaillon Neural de Transfert de Conscience Prodigy' },
-      { id: 'kirsh_mentor', name: 'Kirsh (Synthétique Mentor)', role: 'Superviseur Scientifique & Tactique', weapon: 'Fusil à Arc Bio-Électrique 120 kV', hp: 520, armor: 55, trophy: 'Processeur Optique Argenté de Kirsh' },
-      { id: 'prodigy_captain', name: 'Capitaine de Sécurité Hermit', role: 'Commandant d\'Intervention Terrestre', weapon: 'Carabine Bullpup Prodigy & Grenades IEM', hp: 380, armor: 40, trophy: 'Écusson Doré de la Garde de Boy Kavalier' },
-      { id: 'prodigy_specialist', name: 'Spécialiste Bio-Confinement', role: 'Unité de Capture Xéno', weapon: 'Filet Électromagnétique & Lance-Cryo', hp: 360, armor: 35, trophy: 'Cylindre d\'Échantillon du Crash Terrien 2120' }
+      { id: 'wendy_hybrid', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Wendy (Prototypage Méta-Humain)', role: 'Hybride Conscience Humaine / Corps Synthétique', weapon: 'Lame Tactique Haute Fréquence & Impulsion', hp: 480, armor: 45, trophy: 'Médaillon Neural de Transfert de Conscience Prodigy' },
+      { id: 'kirsh_mentor', weaponId: 'npc_wep_prodigy_hybrid_arc_rifle', name: 'Kirsh (Synthétique Mentor)', role: 'Superviseur Scientifique & Tactique', weapon: 'Fusil à Arc Bio-Électrique 120 kV', hp: 520, armor: 55, trophy: 'Processeur Optique Argenté de Kirsh' },
+      { id: 'prodigy_captain', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Capitaine de Sécurité Hermit', role: 'Commandant d\'Intervention Terrestre', weapon: 'Carabine Bullpup Prodigy & Grenades IEM', hp: 380, armor: 40, trophy: 'Écusson Doré de la Garde de Boy Kavalier' },
+      { id: 'prodigy_specialist', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Spécialiste Bio-Confinement', role: 'Unité de Capture Xéno', weapon: 'Filet Électromagnétique & Lance-Cryo', hp: 360, armor: 35, trophy: 'Cylindre d\'Échantillon du Crash Terrien 2120' }
     ]
   },
   {
     id: 'squad_usm_auriga_perez_science_2381',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Vaisseau Médical USM Auriga",
+    primaryMapId: 'map_usm_auriga_aquatics_2381',
+    weaponLoadout: ["npc_wep_usm_auriga_lacrima99","npc_wep_owlf_cryo_blaster"],
     name: 'Garnison Militaire USM Auriga — Général Perez & Dr Wren (2381)',
     shortName: 'Garnison USM Auriga (4 Officiers)',
     category: 'COLONIAL_MARINES',
@@ -2515,14 +2715,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3600,
     soloVariantId: 'alien_base_william_hudson_private',
     members: [
-      { id: 'gen_perez', name: 'Général Martin Perez', role: 'Commandant Suprême de l\'USM Auriga', weapon: 'Pistolet Lourd d\'Officier USM & Grenades', hp: 390, armor: 40, trophy: 'Épaulettes Étoilées tâchées d\'Acide du Général Perez' },
-      { id: 'dr_wren', name: 'Dr Mason Wren', role: 'Directeur du Programme de Clonage', weapon: 'Pistolet Compact Dissimulé & Fusil Lacrima', hp: 340, armor: 25, trophy: 'Carte d\'Accès Codée des Cages de Clones 1-8' },
-      { id: 'distephano', name: 'Soldat Vincent DiStephano', role: 'Fantassin Lourd USM', weapon: 'Fusil d\'Assaut USM Lacrima 99 & Pompe', hp: 410, armor: 45, trophy: 'Casque Blindé Standard de l\'United Systems Military' },
-      { id: 'dr_gediman', name: 'Dr Jonathan Gediman', role: 'Xéno-Biologiste Fanatique', weapon: 'Diffuseur d\'Azote Liquide Punitive', hp: 310, armor: 20, trophy: 'Buse de Punition Cryogénique des Cellules de l\'Auriga' }
+      { id: 'gen_perez', weaponId: 'npc_wep_usm_auriga_lacrima99', name: 'Général Martin Perez', role: 'Commandant Suprême de l\'USM Auriga', weapon: 'Pistolet Lourd d\'Officier USM & Grenades', hp: 390, armor: 40, trophy: 'Épaulettes Étoilées tâchées d\'Acide du Général Perez' },
+      { id: 'dr_wren', weaponId: 'npc_wep_usm_auriga_lacrima99', name: 'Dr Mason Wren', role: 'Directeur du Programme de Clonage', weapon: 'Pistolet Compact Dissimulé & Fusil Lacrima', hp: 340, armor: 25, trophy: 'Carte d\'Accès Codée des Cages de Clones 1-8' },
+      { id: 'distephano', weaponId: 'npc_wep_usm_auriga_lacrima99', name: 'Soldat Vincent DiStephano', role: 'Fantassin Lourd USM', weapon: 'Fusil d\'Assaut USM Lacrima 99 & Pompe', hp: 410, armor: 45, trophy: 'Casque Blindé Standard de l\'United Systems Military' },
+      { id: 'dr_gediman', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Dr Jonathan Gediman', role: 'Xéno-Biologiste Fanatique', weapon: 'Diffuseur d\'Azote Liquide Punitive', hp: 310, armor: 20, trophy: 'Buse de Punition Cryogénique des Cellules de l\'Auriga' }
     ]
   },
   {
     id: 'squad_capcom_avp_sanjose_alliance_1994',
+    universe: 'AVP',
+    recommendedBiomeLabel: "San Jose Infesté (Californie)",
+    primaryMapId: 'map_sanjose_infested_city_1994',
+    weaponLoadout: ["npc_wep_dutch_cyborg_arm_cannon","npc_wep_kurosawa_katana_pistol","npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Alliance de San Jose — Major Dutch Cyborg & Lt. Linn Kurosawa (1994)',
     shortName: 'Alliance San Jose 1994 (4 Héros)',
     category: 'MILITARY_COMMANDO',
@@ -2536,14 +2740,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5400,
     soloVariantId: 'alien_base_major_dutch_schaefer_cyborg',
     members: [
-      { id: 'dutch_cyborg_94', name: 'Major Dutch Schaefer (Cyborg)', role: 'Colosse Bionique USCM', weapon: 'Canon-Bras Cybernétique Plasma-Vulcan', hp: 650, armor: 70, trophy: 'Servomoteur Hydraulique du Bras Bionique de Dutch' },
-      { id: 'linn_kurosawa', name: 'Lieutenante Linn Kurosawa', role: 'Maître Sabreuse Cyborg du 13e Corps', weapon: 'Katana Haute Fréquence & Pistolet Rapide', hp: 520, armor: 50, trophy: 'Garde de Katana (Tsuba) Gravée de Linn Kurosawa' },
-      { id: 'capcom_warrior', name: 'Predator Warrior (San Jose)', role: 'Vétéran Lancier Yautja', weapon: 'Naginata Combi-Stick & Canon d\'Épaule', hp: 680, armor: 65, trophy: 'Pointe de Naginata Cérémoniale de San Jose' },
-      { id: 'capcom_hunter', name: 'Predator Hunter (San Jose)', role: 'Chasseur Agile au Disque', weapon: 'Smart Disc Tranchant & Lames de Poignet', hp: 620, armor: 60, trophy: 'Biomasque Bronze Classique de l\'Alliance de 1994' }
+      { id: 'dutch_cyborg_94', weaponId: 'npc_wep_dutch_cyborg_arm_cannon', name: 'Major Dutch Schaefer (Cyborg)', role: 'Colosse Bionique USCM', weapon: 'Canon-Bras Cybernétique Plasma-Vulcan', hp: 650, armor: 70, trophy: 'Servomoteur Hydraulique du Bras Bionique de Dutch' },
+      { id: 'linn_kurosawa', weaponId: 'npc_wep_kurosawa_katana_pistol', name: 'Lieutenante Linn Kurosawa', role: 'Maître Sabreuse Cyborg du 13e Corps', weapon: 'Katana Haute Fréquence & Pistolet Rapide', hp: 520, armor: 50, trophy: 'Garde de Katana (Tsuba) Gravée de Linn Kurosawa' },
+      { id: 'capcom_warrior', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Predator Warrior (San Jose)', role: 'Vétéran Lancier Yautja', weapon: 'Naginata Combi-Stick & Canon d\'Épaule', hp: 680, armor: 65, trophy: 'Pointe de Naginata Cérémoniale de San Jose' },
+      { id: 'capcom_hunter', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Predator Hunter (San Jose)', role: 'Chasseur Agile au Disque', weapon: 'Smart Disc Tranchant & Lames de Poignet', hp: 620, armor: 60, trophy: 'Biomasque Bronze Classique de l\'Alliance de 1994' }
     ]
   },
   {
     id: 'squad_lv742_kainde_amedha_shrine_2003',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Sanctuaire Volcanique de LV-742",
+    primaryMapId: 'map_xenomorph_prime_g435_hive',
+    weaponLoadout: ["npc_wep_lv742_extinction_hydra_launcher","npc_wep_ryushi_frontier_rifle"],
     name: 'Garde Sacrée du Sanctuaire de LV-742 — Blazer, Hydra & Ancien (2003)',
     shortName: 'Sanctuaire LV-742 (4 Castes)',
     category: 'SUPER_PREDATORS',
@@ -2557,14 +2765,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5200,
     soloVariantId: 'prey_predalien_abomination',
     members: [
-      { id: 'shrine_ancient', name: 'Ancien Gardien du Sanctuaire', role: 'Commandant Spirituel & Martial', weapon: 'Sceptre Lancier Millénaire & Disque Solaire', hp: 720, armor: 75, trophy: 'Relique Sacrée du Sanctuaire de LV-742' },
-      { id: 'blazer_predator', name: 'Blazer Predator (Caste Thermique)', role: 'Incinérateur Lourd en Exo-Armure', weapon: 'Doubles Canons Thermiques à Faisceau de Lave', hp: 660, armor: 70, trophy: 'Buse Thermique en Platine d\'Armure Blazer' },
-      { id: 'hydra_predator', name: 'Hydra Predator (Caste Artillerie)', role: 'Bombardier Multi-Ogives', weapon: 'Lance-Missiles Dorsal Guidé Hydra & Glaive', hp: 640, armor: 65, trophy: 'Module de Verrouillage Multi-Cibles Hydra' },
-      { id: 'stalker_lv742', name: 'Stalker Predator (LV-742)', role: 'Tireur d\'Élite Longue Portée', weapon: 'Fusil-Harpon Balistique Lourd & Camouflage', hp: 530, armor: 50, trophy: 'Carquois de Fléchettes en Tungstène de LV-742' }
+      { id: 'shrine_ancient', weaponId: 'npc_wep_lv742_extinction_hydra_launcher', name: 'Ancien Gardien du Sanctuaire', role: 'Commandant Spirituel & Martial', weapon: 'Sceptre Lancier Millénaire & Disque Solaire', hp: 720, armor: 75, trophy: 'Relique Sacrée du Sanctuaire de LV-742' },
+      { id: 'blazer_predator', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Blazer Predator (Caste Thermique)', role: 'Incinérateur Lourd en Exo-Armure', weapon: 'Doubles Canons Thermiques à Faisceau de Lave', hp: 660, armor: 70, trophy: 'Buse Thermique en Platine d\'Armure Blazer' },
+      { id: 'hydra_predator', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Hydra Predator (Caste Artillerie)', role: 'Bombardier Multi-Ogives', weapon: 'Lance-Missiles Dorsal Guidé Hydra & Glaive', hp: 640, armor: 65, trophy: 'Module de Verrouillage Multi-Cibles Hydra' },
+      { id: 'stalker_lv742', weaponId: 'npc_wep_ryushi_frontier_rifle', name: 'Stalker Predator (LV-742)', role: 'Tireur d\'Élite Longue Portée', weapon: 'Fusil-Harpon Balistique Lourd & Camouflage', hp: 530, armor: 50, trophy: 'Carquois de Fléchettes en Tungstène de LV-742' }
     ]
   },
   {
     id: 'squad_ny_detective_john_schaefer_1989',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Manhattan Sous Canicule (1989)",
+    primaryMapId: 'map_new_york_heatwave_1989_schaefer',
+    weaponLoadout: ["npc_wep_schaefer_ny_magnum_shotgun","npc_wep_m16a1_m203_dutch","npc_wep_dshk_heavy_mg"],
     name: 'Brigade Criminelle NYPD & Détective John Schaefer — Canicule (1989)',
     shortName: 'Détective Schaefer NYPD (4 Agents)',
     category: 'LAW_ENFORCEMENT',
@@ -2578,14 +2790,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4200,
     soloVariantId: 'alien_base_major_dutch_schaefer_1987',
     members: [
-      { id: 'john_schaefer_89', name: 'Détective John Schaefer', role: 'Inspecteur Vétéran NYPD & Frère de Dutch', weapon: 'Calibre 12 Scié Ithaca 37 & Colt Python .357', hp: 510, armor: 45, trophy: 'Insigne de Détective NYPD Ébréché de John Schaefer' },
-      { id: 'det_rasche', name: 'Inspecteur Rasche', role: 'Partenaire Fidèle de la Criminelle', weapon: 'Fusil d\'Assaut M16A2 & Revolver de Service', hp: 420, armor: 40, trophy: 'Holster d\'Épaule Cuir de l\'Inspecteur Rasche' },
-      { id: 'capt_phillips_nypd', name: 'Capitaine Phillips (SWAT NYPD)', role: 'Commandant d\'Intervention Tactique', weapon: 'Pistolet-Mitrailleur H&K MP5 & Bouclier', hp: 440, armor: 50, trophy: 'Casque Balistique Fendu du SWAT de Manhattan' },
-      { id: 'gen_arsenjev_ally', name: 'Colonel Nikolai Arsenjev', role: 'Officier de Liaison Spetsnaz GRU', weapon: 'Fusil d\'Assaut AK-74M & Lance-Grenades GP-25', hp: 460, armor: 50, trophy: 'Étoile Soviétique de la Campagne de Ligotka' }
+      { id: 'john_schaefer_89', weaponId: 'npc_wep_schaefer_ny_magnum_shotgun', name: 'Détective John Schaefer', role: 'Inspecteur Vétéran NYPD & Frère de Dutch', weapon: 'Calibre 12 Scié Ithaca 37 & Colt Python .357', hp: 510, armor: 45, trophy: 'Insigne de Détective NYPD Ébréché de John Schaefer' },
+      { id: 'det_rasche', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Inspecteur Rasche', role: 'Partenaire Fidèle de la Criminelle', weapon: 'Fusil d\'Assaut M16A2 & Revolver de Service', hp: 420, armor: 40, trophy: 'Holster d\'Épaule Cuir de l\'Inspecteur Rasche' },
+      { id: 'capt_phillips_nypd', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Capitaine Phillips (SWAT NYPD)', role: 'Commandant d\'Intervention Tactique', weapon: 'Pistolet-Mitrailleur H&K MP5 & Bouclier', hp: 440, armor: 50, trophy: 'Casque Balistique Fendu du SWAT de Manhattan' },
+      { id: 'gen_arsenjev_ally', weaponId: 'npc_wep_dshk_heavy_mg', name: 'Colonel Nikolai Arsenjev', role: 'Officier de Liaison Spetsnaz GRU', weapon: 'Fusil d\'Assaut AK-74M & Lance-Grenades GP-25', hp: 460, armor: 50, trophy: 'Étoile Soviétique de la Campagne de Ligotka' }
     ]
   },
   {
     id: 'squad_killer_clan_bad_blood_pack',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Jungle Insulaire &Avant-Poste du Clan Killer",
+    primaryMapId: 'map_amazon_dark_river_basin',
+    weaponLoadout: ["npc_wep_borgia_emp_rifle","npc_wep_killer_clan_xeno_shock_leash"],
     name: 'Meute Hérétique du Clan « Killer » & Xénomorphes Asservis',
     shortName: 'Clan Killer Bad Bloods (4 Renégats)',
     category: 'SUPER_PREDATORS',
@@ -2599,14 +2815,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5300,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'killer_chieftain', name: 'Chef de Guerre du Clan Killer', role: 'Seigneur Bad Blood en Armure d\'Os', weapon: 'Glaive Dentelé Empoisonné & Canon Plasma Lourd', hp: 690, armor: 70, trophy: 'Biomasque à Cornes Rouges du Clan Killer' },
-      { id: 'killer_beastmaster', name: 'Dompteur Xéno Bad Blood', role: 'Maître-Chien Neuro-Cybernétique', weapon: 'Collier d\'Asservissement Xéno & Fouet Électrique', hp: 580, armor: 55, trophy: 'Émetteur Neuro-Inhibiteur Dorsal du Dompteur' },
-      { id: 'killer_flayer', name: 'Écorcheur Renégat Killer', role: 'Assassin Frénétique de Corps à Corps', weapon: 'Doubles Lames Crantées & Filet Tranchant', hp: 560, armor: 50, trophy: 'Trophée Humain Profané du Clan Killer' },
-      { id: 'leashed_xeno_drone', name: 'Xénomorphe d\'Attaque Enchaîné', role: 'Bête de Guerre Lobotomisée', weapon: 'Griffes Chitinisées, Queue Faux & Sang Acide', hp: 520, armor: 45, trophy: 'Crâne Xénomorphe Cerclé d\'Acier Neuro-Conducteur' }
+      { id: 'killer_chieftain', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Chef de Guerre du Clan Killer', role: 'Seigneur Bad Blood en Armure d\'Os', weapon: 'Glaive Dentelé Empoisonné & Canon Plasma Lourd', hp: 690, armor: 70, trophy: 'Biomasque à Cornes Rouges du Clan Killer' },
+      { id: 'killer_beastmaster', weaponId: 'npc_wep_killer_clan_xeno_shock_leash', name: 'Dompteur Xéno Bad Blood', role: 'Maître-Chien Neuro-Cybernétique', weapon: 'Collier d\'Asservissement Xéno & Fouet Électrique', hp: 580, armor: 55, trophy: 'Émetteur Neuro-Inhibiteur Dorsal du Dompteur' },
+      { id: 'killer_flayer', weaponId: 'npc_wep_killer_clan_xeno_shock_leash', name: 'Écorcheur Renégat Killer', role: 'Assassin Frénétique de Corps à Corps', weapon: 'Doubles Lames Crantées & Filet Tranchant', hp: 560, armor: 50, trophy: 'Trophée Humain Profané du Clan Killer' },
+      { id: 'leashed_xeno_drone', weaponId: 'npc_wep_killer_clan_xeno_shock_leash', name: 'Xénomorphe d\'Attaque Enchaîné', role: 'Bête de Guerre Lobotomisée', weapon: 'Griffes Chitinisées, Queue Faux & Sang Acide', hp: 520, armor: 45, trophy: 'Crâne Xénomorphe Cerclé d\'Acier Neuro-Conducteur' }
     ]
   },
   {
     id: 'squad_out_of_shadows_marion_miners_2159',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Mines de Trimonite de LV-178",
+    primaryMapId: 'map_lv178_marion_trimonite_mine_2159',
+    weaponLoadout: ["npc_wep_ahab_engineer_rifle","npc_wep_ithaca_shotgun","npc_wep_corbelan_rivet_gun"],
     name: 'Survivants du DSMO Marion — Chris "Hoop" Hooper & LV-178 (2159)',
     shortName: 'Mineurs DSMO Marion (4 Survivants)',
     category: 'CIVILIAN_SURVIVORS',
@@ -2620,14 +2840,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3400,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'chris_hooper', name: 'Chris "Hoop" Hooper', role: 'Chef Ingénieur Minier du Marion', weapon: 'Découpeur Thermique à Arc de Trimonite', hp: 410, armor: 40, trophy: 'Fragment Pur de Trimonite Brut de LV-178' },
-      { id: 'kasyanov_eng', name: 'Ingénieure Kasyanov', role: 'Spécialiste Forages & Explosifs', weapon: 'Lance-Charges Sismiques & Pistolet Industriel', hp: 360, armor: 35, trophy: 'Détonateur Sismique des Puits de LV-178' },
-      { id: 'capt_jordan_marion', name: 'Capitaine Lucy Jordan', role: 'Commandante de la Navette d\'Extraction', weapon: 'Fusil à Pompe de Sécurité Orbitale', hp: 350, armor: 30, trophy: 'Journal de Bord Crypté du DSMO Marion' },
-      { id: 'baxter_miner', name: 'Chef de Sécurité Baxter', role: 'Garde Minier en Exosquelette Léger', weapon: 'Rivet Gun Haute Pression & Torche Plasma', hp: 390, armor: 45, trophy: 'Casque de Mineur Fendu des Galeries Profondes' }
+      { id: 'chris_hooper', weaponId: 'npc_wep_ahab_engineer_rifle', name: 'Chris "Hoop" Hooper', role: 'Chef Ingénieur Minier du Marion', weapon: 'Découpeur Thermique à Arc de Trimonite', hp: 410, armor: 40, trophy: 'Fragment Pur de Trimonite Brut de LV-178' },
+      { id: 'kasyanov_eng', weaponId: 'npc_wep_ahab_engineer_rifle', name: 'Ingénieure Kasyanov', role: 'Spécialiste Forages & Explosifs', weapon: 'Lance-Charges Sismiques & Pistolet Industriel', hp: 360, armor: 35, trophy: 'Détonateur Sismique des Puits de LV-178' },
+      { id: 'capt_jordan_marion', weaponId: 'npc_wep_ithaca_shotgun', name: 'Capitaine Lucy Jordan', role: 'Commandante de la Navette d\'Extraction', weapon: 'Fusil à Pompe de Sécurité Orbitale', hp: 350, armor: 30, trophy: 'Journal de Bord Crypté du DSMO Marion' },
+      { id: 'baxter_miner', weaponId: 'npc_wep_corbelan_rivet_gun', name: 'Chef de Sécurité Baxter', role: 'Garde Minier en Exosquelette Léger', weapon: 'Rivet Gun Haute Pression & Torche Plasma', hp: 390, armor: 45, trophy: 'Casque de Mineur Fendu des Galeries Profondes' }
     ]
   },
   {
     id: 'squad_upp_space_commandos_2184',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Spatiale Frontière de l'UPP",
+    primaryMapId: 'map_upp_space_station_frontiere_2184',
+    weaponLoadout: ["npc_wep_upp_ak4047_pulse_assault","npc_wep_m240_incinerator","npc_wep_blaser_r93_sniper"],
     name: 'Escouade d\'Assaut Spatiale de l\'UPP — Commissaire Volkov (2184)',
     shortName: 'Commandos Spatiaux UPP (4 Soldats)',
     category: 'COLONIAL_MARINES',
@@ -2641,14 +2865,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4100,
     soloVariantId: 'alien_base_william_hudson_private',
     members: [
-      { id: 'commissar_volkov', name: 'Commissaire Politique Volkov', role: 'Commandant Tactique de la Sécurité d\'État UPP', weapon: 'Fusil d\'Assaut AK-4047 & Pistolet Makarov Spatial', hp: 430, armor: 50, trophy: 'Étoile Vermeille de Commissaire Spatial de l\'UPP' },
-      { id: 'upp_heavy_gunner', name: 'Artilleur Lourd Kovalenko', role: 'Spécialiste Mitrailleuse Orbitale', weapon: 'Mitrailleuse Lourde UPP PKP-Spatial 12.7mm', hp: 480, armor: 60, trophy: 'Bande de Munitions Tungstène de l\'UPP' },
-      { id: 'upp_void_sapper', name: 'Sapeur Spetsnaz Zaitsev', role: 'Expert Brèche & Décontamination Thermique', weapon: 'Lance-Flammes Lourd UPP & Mines Magnétiques', hp: 420, armor: 50, trophy: 'Masque Respiratoire Pressurisé des Commandos UPP' },
-      { id: 'upp_combat_synth', name: 'Synthétique d\'État Série-Soyouz', role: 'Androïde Militaire Blindé de l\'UPP', weapon: 'Fusil de Précision SVD-Spatial & Matraque Choc', hp: 490, armor: 55, trophy: 'Noyau Logique Cybergénétique Série-Soyouz' }
+      { id: 'commissar_volkov', weaponId: 'npc_wep_upp_ak4047_pulse_assault', name: 'Commissaire Politique Volkov', role: 'Commandant Tactique de la Sécurité d\'État UPP', weapon: 'Fusil d\'Assaut AK-4047 & Pistolet Makarov Spatial', hp: 430, armor: 50, trophy: 'Étoile Vermeille de Commissaire Spatial de l\'UPP' },
+      { id: 'upp_heavy_gunner', weaponId: 'npc_wep_upp_ak4047_pulse_assault', name: 'Artilleur Lourd Kovalenko', role: 'Spécialiste Mitrailleuse Orbitale', weapon: 'Mitrailleuse Lourde UPP PKP-Spatial 12.7mm', hp: 480, armor: 60, trophy: 'Bande de Munitions Tungstène de l\'UPP' },
+      { id: 'upp_void_sapper', weaponId: 'npc_wep_m240_incinerator', name: 'Sapeur Spetsnaz Zaitsev', role: 'Expert Brèche & Décontamination Thermique', weapon: 'Lance-Flammes Lourd UPP & Mines Magnétiques', hp: 420, armor: 50, trophy: 'Masque Respiratoire Pressurisé des Commandos UPP' },
+      { id: 'upp_combat_synth', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Synthétique d\'État Série-Soyouz', role: 'Androïde Militaire Blindé de l\'UPP', weapon: 'Fusil de Précision SVD-Spatial & Matraque Choc', hp: 490, armor: 55, trophy: 'Noyau Logique Cybergénétique Série-Soyouz' }
     ]
   },
   {
     id: 'squad_life_and_death_hasdrubal_marines_2219',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Jungle de Tartarus & Cratère LV-223",
+    primaryMapId: 'map_tartarus_life_and_death_2219',
+    weaponLoadout: ["npc_wep_hasdrubal_m41a_mk2_paget","npc_wep_m56_smartgun","npc_wep_ithaca_shotgun"],
     name: 'Peloton USCM de l\'USS Hasdrubal & Capitaine Julie Paget (2219)',
     shortName: 'Peloton USS Hasdrubal (4 Vétérans)',
     category: 'COLONIAL_MARINES',
@@ -2662,14 +2890,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4600,
     soloVariantId: 'alien_base_william_hudson_private',
     members: [
-      { id: 'capt_julie_paget', name: 'Capitaine Julie Paget', role: 'Commandante de Compagnie USS Hasdrubal', weapon: 'Carabine M41A Mk2 & Lance-Grenades Incendiaire', hp: 470, armor: 55, trophy: 'Plaques d\'Identité USCM de la Capitaine Paget' },
-      { id: 'sgt_roth_hasdrubal', name: 'Sergent d\'Artillerie Roth', role: 'Sous-Officier Vétéran USCM', weapon: 'Mitrailleuse Gyro-Stabilisée M56 Smartgun', hp: 500, armor: 60, trophy: 'Bras Articulé de Smartgun de la Campagne de Tartarus' },
-      { id: 'corp_mishima', name: 'Caporal K. Mishima', role: 'Éclaireur & Opérateur Détecteur de Mouvement', weapon: 'Fusil à Pompe M37A2 & Grenades Frag M40', hp: 410, armor: 45, trophy: 'Détecteur de Mouvement Fissuré sur LV-223' },
-      { id: 'pvt_howard_medic', name: 'Soldat Infirmière Howard', role: 'Médecin de Combat de Première Ligne', weapon: 'Carabine M41A & Injecteur Stimulant de Survie', hp: 390, armor: 45, trophy: 'Trousse Chirurgicale Militaire de l\'USS Hasdrubal' }
+      { id: 'capt_julie_paget', weaponId: 'npc_wep_hasdrubal_m41a_mk2_paget', name: 'Capitaine Julie Paget', role: 'Commandante de Compagnie USS Hasdrubal', weapon: 'Carabine M41A Mk2 & Lance-Grenades Incendiaire', hp: 470, armor: 55, trophy: 'Plaques d\'Identité USCM de la Capitaine Paget' },
+      { id: 'sgt_roth_hasdrubal', weaponId: 'npc_wep_m56_smartgun', name: 'Sergent d\'Artillerie Roth', role: 'Sous-Officier Vétéran USCM', weapon: 'Mitrailleuse Gyro-Stabilisée M56 Smartgun', hp: 500, armor: 60, trophy: 'Bras Articulé de Smartgun de la Campagne de Tartarus' },
+      { id: 'corp_mishima', weaponId: 'npc_wep_ithaca_shotgun', name: 'Caporal K. Mishima', role: 'Éclaireur & Opérateur Détecteur de Mouvement', weapon: 'Fusil à Pompe M37A2 & Grenades Frag M40', hp: 410, armor: 45, trophy: 'Détecteur de Mouvement Fissuré sur LV-223' },
+      { id: 'pvt_howard_medic', weaponId: 'npc_wep_hasdrubal_m41a_mk2_paget', name: 'Soldat Infirmière Howard', role: 'Médecin de Combat de Première Ligne', weapon: 'Carabine M41A & Injecteur Stimulant de Survie', hp: 390, armor: 45, trophy: 'Trousse Chirurgicale Militaire de l\'USS Hasdrubal' }
     ]
   },
   {
     id: 'squad_avp_eternal_suwa_syndicate_1998',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Tour Cybernétique Suwa (Tokyo 1998)",
+    primaryMapId: 'map_tokyo_gideon_suwa_tower_1998',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_suwa_reverse_engineered_laser","npc_wep_owlf_cryo_blaster"],
     name: 'Empire Cyber-Immortel de Gideon Suwa & Rebecca Yuh — Tokyo (1998)',
     shortName: 'Syndicat Suwa Tokyo (4 Cibles)',
     category: 'MERCENARY_PIRATES',
@@ -2683,14 +2915,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4800,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'gideon_suwa_1998', name: 'Gideon Suwa (L\'Immortel de 700 Ans)', role: 'Patriarche Pillard de Technologie Yautja', weapon: 'Exosquelette Royal & Canon Laser Yautja Rétro-Conçu', hp: 590, armor: 65, trophy: 'Flacon de Sérum Cardiaque Yautja de Gideon Suwa' },
-      { id: 'rebecca_yuh', name: 'Rebecca Yuh', role: 'Journaliste d\'Investigation & Survivante', weapon: 'Pistolet Automatique 9mm & Caméra Thermique', hp: 340, armor: 25, trophy: 'Disque Optique des Archives Secrètes de l\'Épave' },
-      { id: 'suwa_exo_commander', name: 'Commandant Kenshin (Garde Suwa)', role: 'Chef de la Sécurité en Exo-Armure', weapon: 'Canon à Faisceau Photonique Lourd & Lame Vibrante', hp: 510, armor: 60, trophy: 'Casque Cyber-Samouraï de la Corporation Suwa' },
-      { id: 'suwa_bio_handler', name: 'Technicien des Cuves Xéno', role: 'Opérateur de Stase du Vaisseau Englouti', weapon: 'Fusil Électromagnétique IEM & Lance-Cryo', hp: 410, armor: 45, trophy: 'Clé d\'Activation de la Soute du XIVe Siècle' }
+      { id: 'gideon_suwa_1998', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Gideon Suwa (L\'Immortel de 700 Ans)', role: 'Patriarche Pillard de Technologie Yautja', weapon: 'Exosquelette Royal & Canon Laser Yautja Rétro-Conçu', hp: 590, armor: 65, trophy: 'Flacon de Sérum Cardiaque Yautja de Gideon Suwa' },
+      { id: 'rebecca_yuh', weaponId: 'npc_wep_suwa_reverse_engineered_laser', name: 'Rebecca Yuh', role: 'Journaliste d\'Investigation & Survivante', weapon: 'Pistolet Automatique 9mm & Caméra Thermique', hp: 340, armor: 25, trophy: 'Disque Optique des Archives Secrètes de l\'Épave' },
+      { id: 'suwa_exo_commander', weaponId: 'npc_wep_suwa_reverse_engineered_laser', name: 'Commandant Kenshin (Garde Suwa)', role: 'Chef de la Sécurité en Exo-Armure', weapon: 'Canon à Faisceau Photonique Lourd & Lame Vibrante', hp: 510, armor: 60, trophy: 'Casque Cyber-Samouraï de la Corporation Suwa' },
+      { id: 'suwa_bio_handler', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Technicien des Cuves Xéno', role: 'Opérateur de Stase du Vaisseau Englouti', weapon: 'Fusil Électromagnétique IEM & Lance-Cryo', hp: 410, armor: 45, trophy: 'Clé d\'Activation de la Soute du XIVe Siècle' }
     ]
   },
   {
     id: 'squad_london_1896_edward_soames',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Londres Victorien & Smog (1896)",
+    primaryMapId: 'map_london_whitechapel_fog_1896',
+    weaponLoadout: ["npc_wep_nemesis_webley_service_revolver","npc_wep_seegson_stun_baton"],
     name: 'Brigade de Scotland Yard & Capitaine Edward Soames — Whitechapel (1896)',
     shortName: 'Scotland Yard 1896 (4 Hommes)',
     category: 'LAW_ENFORCEMENT',
@@ -2704,14 +2940,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 3900,
     soloVariantId: 'prey_jungle_hunter_1987',
     members: [
-      { id: 'capt_edward_soames', name: 'Capitaine Edward Soames', role: 'Officier d\'Infanterie Vétéran & Limier', weapon: 'Revolver Webley .455 & Sabre d\'Infanterie', hp: 480, armor: 40, trophy: 'Montre à Gousset en Argent du Capitaine Soames' },
-      { id: 'insp_reid_scotland', name: 'Inspecteur Joseph Reid', role: 'Enquêteur Principal de Whitechapel', weapon: 'Fusil Martini-Henry & Menottes en Acier', hp: 410, armor: 35, trophy: 'Carnet d\'Autopsies Fissuré de Whitechapel 1896' },
-      { id: 'dr_watson_coroner', name: 'Dr Watson (Médecin Légiste)', role: 'Chirurgien Militaire de Terrain', weapon: 'Scalpel d\'Autopsie & Pistolet Derringer', hp: 350, armor: 25, trophy: 'Trousse Chirurgicale en Cuir Victorienne' },
-      { id: 'constable_bobby', name: 'Agent de Police Bobby', role: 'Patrouilleur Nocturne de la Tamise', weapon: 'Matraque en Bois d\'Ébène & Sifflet d\'Alerte', hp: 380, armor: 30, trophy: 'Casque Custodian Bombé de la Police Métropolitaine' }
+      { id: 'capt_edward_soames', weaponId: 'npc_wep_nemesis_webley_service_revolver', name: 'Capitaine Edward Soames', role: 'Officier d\'Infanterie Vétéran & Limier', weapon: 'Revolver Webley .455 & Sabre d\'Infanterie', hp: 480, armor: 40, trophy: 'Montre à Gousset en Argent du Capitaine Soames' },
+      { id: 'insp_reid_scotland', weaponId: 'npc_wep_nemesis_webley_service_revolver', name: 'Inspecteur Joseph Reid', role: 'Enquêteur Principal de Whitechapel', weapon: 'Fusil Martini-Henry & Menottes en Acier', hp: 410, armor: 35, trophy: 'Carnet d\'Autopsies Fissuré de Whitechapel 1896' },
+      { id: 'dr_watson_coroner', weaponId: 'npc_wep_nemesis_webley_service_revolver', name: 'Dr Watson (Médecin Légiste)', role: 'Chirurgien Militaire de Terrain', weapon: 'Scalpel d\'Autopsie & Pistolet Derringer', hp: 350, armor: 25, trophy: 'Trousse Chirurgicale en Cuir Victorienne' },
+      { id: 'constable_bobby', weaponId: 'npc_wep_seegson_stun_baton', name: 'Agent de Police Bobby', role: 'Patrouilleur Nocturne de la Tamise', weapon: 'Matraque en Bois d\'Ébène & Sifflet d\'Alerte', hp: 380, armor: 30, trophy: 'Casque Custodian Bombé de la Police Métropolitaine' }
     ]
   },
   {
     id: 'squad_south_china_sea_pirates_1998',
+    universe: 'PREDATOR',
+    recommendedBiomeLabel: "Atoll des Spratleys & Mangroves (1998)",
+    primaryMapId: 'map_south_china_sea_spratly_islands',
+    weaponLoadout: ["npc_wep_south_china_sea_dragunov_sniper","npc_wep_ithaca_shotgun"],
     name: 'Mercenaires des Spratleys & Pirates de Mer de Chine — Bear (1998)',
     shortName: 'Mercenaires Spratleys (4 Soldats)',
     category: 'MERCENARY_PIRATES',
@@ -2725,14 +2965,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4300,
     soloVariantId: 'alien_base_royce_mercenaire_2010',
     members: [
-      { id: 'bear_mercenary', name: 'Bear (Chef Mercenaire)', role: 'Colosse d\'Infanterie Lourde', weapon: 'Mitrailleuse RPK & Machette de Jungle', hp: 550, armor: 50, trophy: 'Ceinturon de Cartouches Ébréché du Colosse Bear' },
-      { id: 'capt_tran_pirate', name: 'Capitaine Tran', role: 'Tireur d\'Élite des Marais', weapon: 'Fusil Sniper Dragunov SVD & Lunette PSO-1', hp: 410, armor: 35, trophy: 'Boussole Nautique en Laiton de la Mer de Chine' },
-      { id: 'nguyen_demolitions', name: 'Artilleur Nguyen', role: 'Expert Sabotage & Roquettes', weapon: 'Lance-Roquettes RPG-7 & Pistolet Tokarev', hp: 430, armor: 40, trophy: 'Roquette Inerte RPG-7 Gravée au Couteau' },
-      { id: 'mangrove_pirate_scout', name: 'Pisteur de Mangrove', role: 'Éclaireur des Palétuviers', weapon: 'Fusil Saiga Calibre 12 & Harpon de Chasse', hp: 370, armor: 30, trophy: 'Dents de Crocodile de Mer en Collier de Pêcheur' }
+      { id: 'bear_mercenary', weaponId: 'npc_wep_south_china_sea_dragunov_sniper', name: 'Bear (Chef Mercenaire)', role: 'Colosse d\'Infanterie Lourde', weapon: 'Mitrailleuse RPK & Machette de Jungle', hp: 550, armor: 50, trophy: 'Ceinturon de Cartouches Ébréché du Colosse Bear' },
+      { id: 'capt_tran_pirate', weaponId: 'npc_wep_south_china_sea_dragunov_sniper', name: 'Capitaine Tran', role: 'Tireur d\'Élite des Marais', weapon: 'Fusil Sniper Dragunov SVD & Lunette PSO-1', hp: 410, armor: 35, trophy: 'Boussole Nautique en Laiton de la Mer de Chine' },
+      { id: 'nguyen_demolitions', weaponId: 'npc_wep_south_china_sea_dragunov_sniper', name: 'Artilleur Nguyen', role: 'Expert Sabotage & Roquettes', weapon: 'Lance-Roquettes RPG-7 & Pistolet Tokarev', hp: 430, armor: 40, trophy: 'Roquette Inerte RPG-7 Gravée au Couteau' },
+      { id: 'mangrove_pirate_scout', weaponId: 'npc_wep_ithaca_shotgun', name: 'Pisteur de Mangrove', role: 'Éclaireur des Palétuviers', weapon: 'Fusil Saiga Calibre 12 & Harpon de Chasse', hp: 370, armor: 30, trophy: 'Dents de Crocodile de Mer en Collier de Pêcheur' }
     ]
   },
   {
     id: 'squad_genocide_grant_xeno_zip_2190',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Front de Ruche Rouge & Noire",
+    primaryMapId: 'map_xenomorph_prime_genocide_red_black',
+    weaponLoadout: ["npc_wep_genocide_m42b_rifle_xeno_zip","npc_wep_owlf_cryo_blaster","npc_wep_ithaca_shotgun","npc_wep_borgia_emp_rifle"],
     name: 'Corps Expéditionnaire du Cargo Grant & Chimistes Xeno-Zip (2190)',
     shortName: 'Expédition Grant (4 Spécialistes)',
     category: 'MILITARY_COMMANDO',
@@ -2746,14 +2990,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4600,
     soloVariantId: 'prey_colonial_marine_heavy',
     members: [
-      { id: 'daniel_grant', name: 'Daniel Grant (Commandant)', role: 'Chef d\'Expédition & Explorateur', weapon: 'Carabine Commando M42B & Auto-Injecteur Xeno-Zip', hp: 490, armor: 50, trophy: 'Fiole Scellée de Gelée Royale Rouge Pure' },
-      { id: 'dr_jillian_ohara', name: 'Dr Jillian O\'Hara', role: 'Biochimiste Spécialiste Xeno-Zip', weapon: 'Injecteur Cryogénique & Pistolet Smart', hp: 360, armor: 30, trophy: 'Seringue Motorisée de Prélèvement d\'Ovocyte Royal' },
-      { id: 'xeno_zip_berserker', name: 'Fantassin Dopé Xeno-Zip', role: 'Soldat d\'Assaut en Furie Métabolique', weapon: 'Double Fusil à Pompe Lourd & Doses Surchargées', hp: 540, armor: 55, trophy: 'Harnais d\'Injection Trachéale Surchargé de Xeno-Zip' },
-      { id: 'grant_extractor_pilot', name: 'Pilote d\'Évacuation Hendrix', role: 'Soutien Balistique & Balises', weapon: 'Pistolet Mitrailleur VP70 & Grenades IEM', hp: 390, armor: 40, trophy: 'Casque de Vol Pressurisé du Transporteur Grant' }
+      { id: 'daniel_grant', weaponId: 'npc_wep_genocide_m42b_rifle_xeno_zip', name: 'Daniel Grant (Commandant)', role: 'Chef d\'Expédition & Explorateur', weapon: 'Carabine Commando M42B & Auto-Injecteur Xeno-Zip', hp: 490, armor: 50, trophy: 'Fiole Scellée de Gelée Royale Rouge Pure' },
+      { id: 'dr_jillian_ohara', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Dr Jillian O\'Hara', role: 'Biochimiste Spécialiste Xeno-Zip', weapon: 'Injecteur Cryogénique & Pistolet Smart', hp: 360, armor: 30, trophy: 'Seringue Motorisée de Prélèvement d\'Ovocyte Royal' },
+      { id: 'xeno_zip_berserker', weaponId: 'npc_wep_ithaca_shotgun', name: 'Fantassin Dopé Xeno-Zip', role: 'Soldat d\'Assaut en Furie Métabolique', weapon: 'Double Fusil à Pompe Lourd & Doses Surchargées', hp: 540, armor: 55, trophy: 'Harnais d\'Injection Trachéale Surchargé de Xeno-Zip' },
+      { id: 'grant_extractor_pilot', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Pilote d\'Évacuation Hendrix', role: 'Soutien Balistique & Balises', weapon: 'Pistolet Mitrailleur VP70 & Grenades IEM', hp: 390, armor: 40, trophy: 'Casque de Vol Pressurisé du Transporteur Grant' }
     ]
   },
   {
     id: 'squad_cold_forge_rb323_science_2179',
+    universe: 'ALIEN',
+    recommendedBiomeLabel: "Station Orbitale RB-323",
+    primaryMapId: 'map_cold_forge_rb323_station',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_owlf_cryo_blaster"],
     name: 'Division de Recherche Clandestine Cold Forge — Station RB-323 (2179)',
     shortName: 'Cold Forge RB-323 (4 Chercheurs)',
     category: 'SYNTHETIC_PACK',
@@ -2767,14 +3015,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4400,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'dorian_sudler_auditor', name: 'Dorian Sudler (Vérificateur)', role: 'Agent Exécuteur Weyland-Yutani', weapon: 'Pistolet à Aiguilles Neurotoxiques & Taser 80 kV', hp: 460, armor: 45, trophy: 'Insigne d\'Accréditation Secrète Weyland-Yutani Special Bio' },
-      { id: 'blue_marsalis_marcus', name: 'Dr Blue Marsalis (Avatar Marcus)', role: 'Neurobiologiste en Téléprésence Synthétique', weapon: 'Châssis Synthétique Marcus & Scanner Neural', hp: 530, armor: 55, trophy: 'Interface Neuro-Synaptique de Téléprésence de Marsalis' },
-      { id: 'cold_forge_officer', name: 'Capitaine de Sécurité RB-323', role: 'Garde de Confinement Haute Sécurité', weapon: 'Fusil d\'Assaut Modulaire Weyland & Bouclier Choc', hp: 440, armor: 50, trophy: 'Matricule Gravé de la Station Clandestine Cold Forge' },
-      { id: 'snatcher_technician', name: 'Technicien de Manipulation Snatcher', role: 'Manipulateur de Cuves d\'Incubation', weapon: 'Gantelet Haute Tension & Pince Cryo', hp: 380, armor: 35, trophy: 'Pince de Manipulation Cryo à Facehuggers Snatcher' }
+      { id: 'dorian_sudler_auditor', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Dorian Sudler (Vérificateur)', role: 'Agent Exécuteur Weyland-Yutani', weapon: 'Pistolet à Aiguilles Neurotoxiques & Taser 80 kV', hp: 460, armor: 45, trophy: 'Insigne d\'Accréditation Secrète Weyland-Yutani Special Bio' },
+      { id: 'blue_marsalis_marcus', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Dr Blue Marsalis (Avatar Marcus)', role: 'Neurobiologiste en Téléprésence Synthétique', weapon: 'Châssis Synthétique Marcus & Scanner Neural', hp: 530, armor: 55, trophy: 'Interface Neuro-Synaptique de Téléprésence de Marsalis' },
+      { id: 'cold_forge_officer', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Capitaine de Sécurité RB-323', role: 'Garde de Confinement Haute Sécurité', weapon: 'Fusil d\'Assaut Modulaire Weyland & Bouclier Choc', hp: 440, armor: 50, trophy: 'Matricule Gravé de la Station Clandestine Cold Forge' },
+      { id: 'snatcher_technician', weaponId: 'npc_wep_owlf_cryo_blaster', name: 'Technicien de Manipulation Snatcher', role: 'Manipulateur de Cuves d\'Incubation', weapon: 'Gantelet Haute Tension & Pince Cryo', hp: 380, armor: 35, trophy: 'Pince de Manipulation Cryo à Facehuggers Snatcher' }
     ]
   },
   {
     id: 'squad_bunda_war_machiko_clan_2194',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Colonie Minière de Bunda",
+    primaryMapId: 'map_bunda_deep_mining_colony_2194',
+    weaponLoadout: ["npc_wep_machiko_bunda_wristblades_bow","npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Chasseurs d\'Honneur Yautja de Bunda & Machiko Noguchi (2194)',
     shortName: 'Clan Noguchi Bunda (4 Guerriers)',
     category: 'SUPER_PREDATORS',
@@ -2788,14 +3040,18 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5600,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'machiko_bunda_warrior', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Humaine Sang-Marqué & Initiée', weapon: 'Lames de Poignet Cérémoniales & Arc Composite', hp: 580, armor: 55, trophy: 'Marque de Clan Graffée sur le Front de Machiko' },
-      { id: 'top_knot_leader', name: 'Top Knot (Chef de Meute)', role: 'Seigneur de Chasse Yautja Vénérable', weapon: 'Glaive Royal Anti-Acide & Plasmacaster', hp: 760, armor: 75, trophy: 'Crâne de Reine Xénomorphe Ciselé du Chef Top Knot' },
-      { id: 'shorty_aggressive', name: 'Shorty (Guerrier Agressif)', role: 'Chasseur Sang-Froid Sans Pitié', weapon: 'Doubles Lames Écorcheuses & Lance-Filet Lourd', hp: 630, armor: 60, trophy: 'Masque d\'Airain Fendu par un Coup de Griffe' },
-      { id: 'dabpoi_stalker', name: 'Dab\'poi (Pisteur Vétéran)', role: 'Maître Éclaireur de Meute', weapon: 'Combi-Stick Perforant & Mines à Plasma', hp: 600, armor: 55, trophy: 'Balise de Guidage Tactique du Clan de Bunda' }
+      { id: 'machiko_bunda_warrior', weaponId: 'npc_wep_machiko_bunda_wristblades_bow', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Humaine Sang-Marqué & Initiée', weapon: 'Lames de Poignet Cérémoniales & Arc Composite', hp: 580, armor: 55, trophy: 'Marque de Clan Graffée sur le Front de Machiko' },
+      { id: 'top_knot_leader', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Top Knot (Chef de Meute)', role: 'Seigneur de Chasse Yautja Vénérable', weapon: 'Glaive Royal Anti-Acide & Plasmacaster', hp: 760, armor: 75, trophy: 'Crâne de Reine Xénomorphe Ciselé du Chef Top Knot' },
+      { id: 'shorty_aggressive', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Shorty (Guerrier Agressif)', role: 'Chasseur Sang-Froid Sans Pitié', weapon: 'Doubles Lames Écorcheuses & Lance-Filet Lourd', hp: 630, armor: 60, trophy: 'Masque d\'Airain Fendu par un Coup de Griffe' },
+      { id: 'dabpoi_stalker', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Dab\'poi (Pisteur Vétéran)', role: 'Maître Éclaireur de Meute', weapon: 'Combi-Stick Perforant & Mines à Plasma', hp: 600, armor: 55, trophy: 'Balise de Guidage Tactique du Clan de Bunda' }
     ]
   },
   {
     id: 'squad_primal_hunt_ancient_lv1201_2002',
+    universe: 'AVP',
+    recommendedBiomeLabel: "Ruines Souterraines de LV-1201",
+    primaryMapId: 'map_lv1201_ancient_pod_sanctuary',
+    weaponLoadout: ["npc_wep_lv1201_iron_bear_heavy_cannon","npc_wep_borgia_emp_rifle"],
     name: 'Gardiens du Sanctuaire de l\'Artefact — Ancient & Iron Bears (LV-1201)',
     shortName: 'Gardiens LV-1201 (4 Champions)',
     category: 'MILITARY_COMMANDO',
@@ -2809,14 +3065,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5400,
     soloVariantId: 'prey_hish_qu_ten_ancient',
     members: [
-      { id: 'ancient_lv1201_hunter', name: 'Ancient Predator (Éveillé de Stase)', role: 'Maître Chasseur Millénaire de LV-1201', weapon: 'Lance Antique de Stase & Canon Plasmique d\'Épaule', hp: 750, armor: 75, trophy: 'Cristal d\'Activation du Pod de Stase de LV-1201' },
-      { id: 'dunya_iron_bear', name: 'Caporal Dunya (Mercenaire)', role: 'Tireuse Lourde des Iron Bears', weapon: 'Canon Lourd Portatif 20mm HEAP & Grenades', hp: 500, armor: 55, trophy: 'Écusson Brodé des Mercenaires Iron Bears de LV-1201' },
-      { id: 'iron_bear_commando', name: 'Commando Lourd Iron Bear', role: 'Fantassin de Rupture de Blindage', weapon: 'Fusil d\'Assaut à Roquettes 15mm & Cuirasse', hp: 470, armor: 55, trophy: 'Viseur Électronique Fêlé des Ruines de LV-1201' },
-      { id: 'pod_custodian_synth', name: 'Synthétique de Maintenance POD-9', role: 'Androïde de Sécurité du Complexe', weapon: 'Torche de Découpe Plasma & Pulsar IEM', hp: 490, armor: 50, trophy: 'Circuit Imprimé Logique du Régulateur de Stase' }
+      { id: 'ancient_lv1201_hunter', weaponId: 'npc_wep_lv1201_iron_bear_heavy_cannon', name: 'Ancient Predator (Éveillé de Stase)', role: 'Maître Chasseur Millénaire de LV-1201', weapon: 'Lance Antique de Stase & Canon Plasmique d\'Épaule', hp: 750, armor: 75, trophy: 'Cristal d\'Activation du Pod de Stase de LV-1201' },
+      { id: 'dunya_iron_bear', weaponId: 'npc_wep_lv1201_iron_bear_heavy_cannon', name: 'Caporal Dunya (Mercenaire)', role: 'Tireuse Lourde des Iron Bears', weapon: 'Canon Lourd Portatif 20mm HEAP & Grenades', hp: 500, armor: 55, trophy: 'Écusson Brodé des Mercenaires Iron Bears de LV-1201' },
+      { id: 'iron_bear_commando', weaponId: 'npc_wep_lv1201_iron_bear_heavy_cannon', name: 'Commando Lourd Iron Bear', role: 'Fantassin de Rupture de Blindage', weapon: 'Fusil d\'Assaut à Roquettes 15mm & Cuirasse', hp: 470, armor: 55, trophy: 'Viseur Électronique Fêlé des Ruines de LV-1201' },
+      { id: 'pod_custodian_synth', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Synthétique de Maintenance POD-9', role: 'Androïde de Sécurité du Complexe', weapon: 'Torche de Découpe Plasma & Pulsar IEM', hp: 490, armor: 50, trophy: 'Circuit Imprimé Logique du Régulateur de Stase' }
     ]
   },
   {
     id: 'squad_pirates_raphael_andolini_1718',
+    recommendedBiomeLabel: "Crique Tropicale & Plage des Flibustiers (1718)",
+    primaryMapId: 'map_guinea_coast_pirate_cove_1718',
+    weaponLoadout: ["npc_wep_andolini_1718_flintlock_cutlass","npc_wep_m16a1_m203_dutch"],
     name: 'Équipage Pirate du Capitaine Raphael Andolini (1718)',
     universe: 'PREDATOR',
     shortName: 'Pirates d\'Andolini 1718 (4 Boucaniers)',
@@ -2831,14 +3090,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4400,
     soloVariantId: 'alien_base_big_beard_voyageur_1719',
     members: [
-      { id: 'andolini_captain', name: 'Capitaine Raphael Andolini', role: 'Capitaine Corsaire d\'Honneur', weapon: 'Pistolet à Silex d\'Or 1718 & Sabre d\'Abordage', hp: 480, armor: 35, trophy: 'Boussole Navale en Argent Gravée du Capitaine Andolini' },
-      { id: 'perez_first_mate', name: 'Maître Perez', role: 'Second d\'Équipage Loyal', weapon: 'Sabre d\'Abordage Double & Tromblon de Calibre', hp: 420, armor: 30, trophy: 'Ceinturon de Cuir Tanné aux Armes de Guinée' },
-      { id: 'vane_cannoneer', name: 'Canonnier Vane', role: 'Artilleur de Pont Lourd', weapon: 'Grenades de Poudre Noire & Hachette de Bord', hp: 400, armor: 25, trophy: 'Mèche Lente et Boutefeu d\'Artillerie Navale' },
-      { id: 'quartermaster_smee', name: 'Boucannier Pistolier Smee', role: 'Pistolier Flibustier des Criques', weapon: 'Paires de Pistolets de Mer & Dague de Botte', hp: 380, armor: 20, trophy: 'Pièce de Huit Espagnole Percée en Amulette' }
+      { id: 'andolini_captain', weaponId: 'npc_wep_andolini_1718_flintlock_cutlass', name: 'Capitaine Raphael Andolini', role: 'Capitaine Corsaire d\'Honneur', weapon: 'Pistolet à Silex d\'Or 1718 & Sabre d\'Abordage', hp: 480, armor: 35, trophy: 'Boussole Navale en Argent Gravée du Capitaine Andolini' },
+      { id: 'perez_first_mate', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Maître Perez', role: 'Second d\'Équipage Loyal', weapon: 'Sabre d\'Abordage Double & Tromblon de Calibre', hp: 420, armor: 30, trophy: 'Ceinturon de Cuir Tanné aux Armes de Guinée' },
+      { id: 'vane_cannoneer', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Canonnier Vane', role: 'Artilleur de Pont Lourd', weapon: 'Grenades de Poudre Noire & Hachette de Bord', hp: 400, armor: 25, trophy: 'Mèche Lente et Boutefeu d\'Artillerie Navale' },
+      { id: 'quartermaster_smee', weaponId: 'npc_wep_m16a1_m203_dutch', name: 'Boucannier Pistolier Smee', role: 'Pistolier Flibustier des Criques', weapon: 'Paires de Pistolets de Mer & Dague de Botte', hp: 380, armor: 20, trophy: 'Pièce de Huit Espagnole Percée en Amulette' }
     ]
   },
   {
     id: 'squad_alaska_primal_rangers_1997',
+    recommendedBiomeLabel: "Toundra Boréale & Forêts Glacées d'Alaska (1997)",
+    primaryMapId: 'map_alaska_wilderness_primal_1997',
+    weaponLoadout: ["npc_wep_alaska_4570_marlin_bear_rifle","npc_wep_blaser_r93_sniper","npc_wep_ithaca_shotgun"],
     name: 'Garde Forestière & Rangers de l\'Alaska Wilderness (1997)',
     universe: 'PREDATOR',
     shortName: 'Rangers de l\'Arctique (4 Traqueurs)',
@@ -2853,14 +3115,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4600,
     soloVariantId: 'alien_base_royce_mercenaire_2010',
     members: [
-      { id: 'maccallister_ranger_chief', name: 'Ranger en Chef MacCallister', role: 'Commandant des Gardes Boréaux', weapon: 'Carabine Marlin .45-70 Guide Gun & Couteau de Survie', hp: 500, armor: 40, trophy: 'Insigne Émaillé des Rangers de l\'Alaska Wilderness' },
-      { id: 'nanook_inuit_tracker', name: 'Pisteur Arctique Nanook', role: 'Éclaireur des Banquises et Toundras', weapon: 'Fusil de Précision à Lunette & Harpon Boréal', hp: 420, armor: 30, trophy: 'Collier en Dents d\'Ours Polaire et Tendons' },
-      { id: 'vance_wildlife_vet', name: 'Docteur Vance (Vétérinaire)', role: 'Soutien Médical & Fléchettes Sédatives', weapon: 'Fusil Tranquillisant Haute Pression & Calibre 12', hp: 390, armor: 25, trophy: 'Seringue d\'Extraction de Toxines d\'Alaska' },
-      { id: 'kodiak_grizzly_alpha', name: 'Grizzly Mâle Alpha des Aléoutiennes', role: 'Colosse Territorial Félin', weapon: 'Griffes Éventreuses de 15cm & Mâchoire Broyeuse', hp: 620, armor: 45, trophy: 'Crâne Massif du Grand Grizzly de l\'Alaska' }
+      { id: 'maccallister_ranger_chief', weaponId: 'npc_wep_alaska_4570_marlin_bear_rifle', name: 'Ranger en Chef MacCallister', role: 'Commandant des Gardes Boréaux', weapon: 'Carabine Marlin .45-70 Guide Gun & Couteau de Survie', hp: 500, armor: 40, trophy: 'Insigne Émaillé des Rangers de l\'Alaska Wilderness' },
+      { id: 'nanook_inuit_tracker', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Pisteur Arctique Nanook', role: 'Éclaireur des Banquises et Toundras', weapon: 'Fusil de Précision à Lunette & Harpon Boréal', hp: 420, armor: 30, trophy: 'Collier en Dents d\'Ours Polaire et Tendons' },
+      { id: 'vance_wildlife_vet', weaponId: 'npc_wep_ithaca_shotgun', name: 'Docteur Vance (Vétérinaire)', role: 'Soutien Médical & Fléchettes Sédatives', weapon: 'Fusil Tranquillisant Haute Pression & Calibre 12', hp: 390, armor: 25, trophy: 'Seringue d\'Extraction de Toxines d\'Alaska' },
+      { id: 'kodiak_grizzly_alpha', weaponId: 'npc_wep_alaska_4570_marlin_bear_rifle', name: 'Grizzly Mâle Alpha des Aléoutiennes', role: 'Colosse Territorial Félin', weapon: 'Griffes Éventreuses de 15cm & Mâchoire Broyeuse', hp: 620, armor: 45, trophy: 'Crâne Massif du Grand Grizzly de l\'Alaska' }
     ]
   },
   {
     id: 'squad_defiance_zula_hendricks_fireteam',
+    recommendedBiomeLabel: "Cuirassé USCSS Europa & Sas Orbitaux (2137)",
+    primaryMapId: 'map_europa_research_vessel_2137',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_vp70_biohazard","npc_wep_m56_smartgun"],
     name: 'Escouade Clandestine USCM & Synthétique Davis 01 (2137)',
     universe: 'ALIEN',
     shortName: 'Équipe Defiance Europa (4 Rebelles)',
@@ -2875,14 +3140,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4900,
     soloVariantId: 'alien_base_zula_hendricks_defiance_marine',
     members: [
-      { id: 'zula_hendricks_marine', name: 'Fusilière Zula Hendricks', role: 'Marine Coloniale en Exosquelette Spinal', weapon: 'Armat M41A Pulse Rifle Modifié & Dague USCM', hp: 480, armor: 45, trophy: 'Plaque d\'Identification Martiale de Zula Hendricks' },
-      { id: 'davis01_synthetic_specops', name: 'Davis 01 (Synthétique Autonome)', role: 'Tacticien de Rupture Weyland Reconditionné', weapon: 'Carabine Lourde M42A & Outil de Piratage Neural', hp: 540, armor: 55, trophy: 'Puce Synaptique d\'Émancipation de Davis 01' },
-      { id: 'dr_hollis_field_surgeon', name: 'Dr. Hollis (Médecin de Bord)', role: 'Chirurgienne de Confinement Biologique', weapon: 'Pistolet Sédatif VP-70 & Scanner Bio-Toxique', hp: 390, armor: 30, trophy: 'Injecteur d\'Anti-Acide d\'Urgence de l\'USCSS Europa' },
-      { id: 'defiance_uscm_trooper', name: 'Commando Insurgé USCM', role: 'Fusilier d\'Appui Lourd', weapon: 'Mitrailleuse Légère M56 & Visière Thermique', hp: 460, armor: 50, trophy: 'Casque Fêlé de Marine Rebelle de l\'Europa' }
+      { id: 'zula_hendricks_marine', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Fusilière Zula Hendricks', role: 'Marine Coloniale en Exosquelette Spinal', weapon: 'Armat M41A Pulse Rifle Modifié & Dague USCM', hp: 480, armor: 45, trophy: 'Plaque d\'Identification Martiale de Zula Hendricks' },
+      { id: 'davis01_synthetic_specops', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Davis 01 (Synthétique Autonome)', role: 'Tacticien de Rupture Weyland Reconditionné', weapon: 'Carabine Lourde M42A & Outil de Piratage Neural', hp: 540, armor: 55, trophy: 'Puce Synaptique d\'Émancipation de Davis 01' },
+      { id: 'dr_hollis_field_surgeon', weaponId: 'npc_wep_vp70_biohazard', name: 'Dr. Hollis (Médecin de Bord)', role: 'Chirurgienne de Confinement Biologique', weapon: 'Pistolet Sédatif VP-70 & Scanner Bio-Toxique', hp: 390, armor: 30, trophy: 'Injecteur d\'Anti-Acide d\'Urgence de l\'USCSS Europa' },
+      { id: 'defiance_uscm_trooper', weaponId: 'npc_wep_m56_smartgun', name: 'Commando Insurgé USCM', role: 'Fusilier d\'Appui Lourd', weapon: 'Mitrailleuse Légère M56 & Visière Thermique', hp: 460, armor: 50, trophy: 'Casque Fêlé de Marine Rebelle de l\'Europa' }
     ]
   },
   {
     id: 'squad_nightmare_asylum_spears_command',
+    recommendedBiomeLabel: "Base Secrète du Général Spears (Nightmare Asylum)",
+    primaryMapId: 'map_spears_nightmare_asylum_outpost',
+    weaponLoadout: ["npc_wep_spears_asylum_heavy_particle_rifle","npc_wep_blaser_r93_sniper","npc_wep_cattle_prod_stun"],
     name: 'État-Major Militaire Insurgé du Général Spears (2192)',
     universe: 'ALIEN',
     shortName: 'Commandement Nightmare Spears (4 Officiers)',
@@ -2897,14 +3165,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5100,
     soloVariantId: 'prey_colonial_marine_heavy',
     members: [
-      { id: 'general_thomas_spears', name: 'Général Thomas Spears', role: 'Stratège Militaire Fanatique', weapon: 'Fusil à Particules Prototype & Pistolet d\'Officier', hp: 520, armor: 50, trophy: 'Épaulette Étoilée Ensanglantée du Général Spears' },
-      { id: 'col_alistair_strike_lead', name: 'Colonel Alistair', role: 'Commandant des Opérations Tactiques', weapon: 'Carabine Automatique de Précision & Grenades IEM', hp: 470, armor: 50, trophy: 'Moniteur Portatif de Fréquence Neurale Xéno' },
-      { id: 'synth_bueller_reconditioned', name: 'Synthétique Bueller (Reconditionné)', role: 'Garde du Corps Bionique Cybernétique', weapon: 'Mitrailleur de Soutien Lourd 10mm & Blindage Coque', hp: 560, armor: 60, trophy: 'Unité Centrale Bionique du Modèle Bueller' },
-      { id: 'asylum_handler_trooper', name: 'Dresseur Militaire de Spécimens', role: 'Spécialiste Confinement Électrique', weapon: 'Aiguillon Neural 120 kV & Pistolet Mitrailleur', hp: 430, armor: 40, trophy: 'Collier Électrique de Dressage Xénomorphe Fêlé' }
+      { id: 'general_thomas_spears', weaponId: 'npc_wep_spears_asylum_heavy_particle_rifle', name: 'Général Thomas Spears', role: 'Stratège Militaire Fanatique', weapon: 'Fusil à Particules Prototype & Pistolet d\'Officier', hp: 520, armor: 50, trophy: 'Épaulette Étoilée Ensanglantée du Général Spears' },
+      { id: 'col_alistair_strike_lead', weaponId: 'npc_wep_blaser_r93_sniper', name: 'Colonel Alistair', role: 'Commandant des Opérations Tactiques', weapon: 'Carabine Automatique de Précision & Grenades IEM', hp: 470, armor: 50, trophy: 'Moniteur Portatif de Fréquence Neurale Xéno' },
+      { id: 'synth_bueller_reconditioned', weaponId: 'npc_wep_spears_asylum_heavy_particle_rifle', name: 'Synthétique Bueller (Reconditionné)', role: 'Garde du Corps Bionique Cybernétique', weapon: 'Mitrailleur de Soutien Lourd 10mm & Blindage Coque', hp: 560, armor: 60, trophy: 'Unité Centrale Bionique du Modèle Bueller' },
+      { id: 'asylum_handler_trooper', weaponId: 'npc_wep_cattle_prod_stun', name: 'Dresseur Militaire de Spécimens', role: 'Spécialiste Confinement Électrique', weapon: 'Aiguillon Neural 120 kV & Pistolet Mitrailleur', hp: 430, armor: 40, trophy: 'Collier Électrique de Dressage Xénomorphe Fêlé' }
     ]
   },
   {
     id: 'squad_deadliest_caryn_big_mama_clan',
+    recommendedBiomeLabel: "Cité Céleste Skyliner de Lucien Delacroix (2195)",
+    primaryMapId: 'map_skyliner_orbital_megacity_montana',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Alliance Skyliner — Caryn Delacroix & Chasseresse Big Mama (2195)',
     universe: 'AVP',
     shortName: 'Clan Skyliner & Big Mama (4 Combattants)',
@@ -2919,14 +3190,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5600,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'big_mama_huntress_yautja', name: 'Big Mama (Matriarche Chasseresse)', role: 'Maître Guerrière Yautja d\'Honneur', weapon: 'Combistick Électro-Plaqué & Canon Plasma d\'Épaule', hp: 780, armor: 80, trophy: 'Biomasque Cérémonial Doré de la Matriarche Big Mama' },
-      { id: 'caryn_delacroix_rebel', name: 'Caryn Delacroix', role: 'Aristocrate Rebelle Transhumaniste', weapon: 'Fusil à Impulsion Skyliner & Dague Cérémoniale Yautja', hp: 460, armor: 40, trophy: 'Bague de Sceau de la Famille Delacroix de Skyliner' },
-      { id: 'toy_synthetic_ai_drone', name: 'Toy (Synthétique Télépathique)', role: 'Avatar Holographique de Soutien', weapon: 'Projecteur d\'Ondes Électromagnétiques & Faisceau Laser', hp: 440, armor: 45, trophy: 'Matrice Cristalline de l\'Intelligence Artificielle Toy' },
-      { id: 'white_hybrid_vanguard', name: 'Guerrier Hybride Blanc Renégat', role: 'Mutant Génétique Rallié à l\'Honneur', weapon: 'Griffes Acérées & Fusil d\'Assaut Corporatiste 10mm', hp: 580, armor: 55, trophy: 'Segment de Carapace Blanche de l\'Hybride Albinos' }
+      { id: 'big_mama_huntress_yautja', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Big Mama (Matriarche Chasseresse)', role: 'Maître Guerrière Yautja d\'Honneur', weapon: 'Combistick Électro-Plaqué & Canon Plasma d\'Épaule', hp: 780, armor: 80, trophy: 'Biomasque Cérémonial Doré de la Matriarche Big Mama' },
+      { id: 'caryn_delacroix_rebel', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Caryn Delacroix', role: 'Aristocrate Rebelle Transhumaniste', weapon: 'Fusil à Impulsion Skyliner & Dague Cérémoniale Yautja', hp: 460, armor: 40, trophy: 'Bague de Sceau de la Famille Delacroix de Skyliner' },
+      { id: 'toy_synthetic_ai_drone', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Toy (Synthétique Télépathique)', role: 'Avatar Holographique de Soutien', weapon: 'Projecteur d\'Ondes Électromagnétiques & Faisceau Laser', hp: 440, armor: 45, trophy: 'Matrice Cristalline de l\'Intelligence Artificielle Toy' },
+      { id: 'white_hybrid_vanguard', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Guerrier Hybride Blanc Renégat', role: 'Mutant Génétique Rallié à l\'Honneur', weapon: 'Griffes Acérées & Fusil d\'Assaut Corporatiste 10mm', hp: 580, armor: 55, trophy: 'Segment de Carapace Blanche de l\'Hybride Albinos' }
     ]
   },
   {
     id: 'squad_three_world_war_machiko_uscm',
+    recommendedBiomeLabel: "Champs de Bataille Tripartites de Caparis VII (2198)",
+    primaryMapId: 'map_caparis_vii_three_world_war',
+    weaponLoadout: ["npc_wep_big_mama_trophy_combistick_spear","npc_wep_three_world_war_plasma_pulse_combo","npc_wep_m56_smartgun"],
     name: 'Front de Guerre Caparis VII — Coalition Noguchi & Marines (2198)',
     universe: 'AVP',
     shortName: 'Coalition Caparis VII (4 Légendes)',
@@ -2941,15 +3215,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5800,
     soloVariantId: 'alien_base_major_dutch_schaefer_1987',
     members: [
-      { id: 'machiko_noguchi_commander', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Commandante Suprême de la Coalition', weapon: 'Combo Fusil Pulse M41A2 & Micro-Plasmacaster Yautja', hp: 550, armor: 60, trophy: 'Médaillon de Commandement de l\'Alliance de Caparis VII' },
-      { id: 'sgt_sereda_uscm_veteran', name: 'Sergent Sereda', role: 'Vétéran Tactique des Marines Coloniaux', weapon: 'Fusil à Impulsion M41A avec Lance-Grenades 30mm', hp: 480, armor: 50, trophy: 'Plaque d\'Honneur Martiale USCM Gravée au Sang' },
-      { id: 'allied_clan_blade_master', name: 'Maître des Lames Yautja Allié', role: 'Champion Élite du Clan d\'Honneur', weapon: 'Combistick Double Tranchant & Disque Intelligent', hp: 740, armor: 75, trophy: 'Dague Cérémoniale d\'Amitié Inter-Espèces de Caparis VII' },
-      { id: 'heavy_smartgunner_cooper', name: 'Canonnier Lourd Cooper', role: 'Tireur d\'Appui USCM', weapon: 'Mitrailleuse Lourde M56 Smartgun avec Harnais Autotrack', hp: 510, armor: 55, trophy: 'Tambour de Munitions 10×24mm Usé des Tranchées' }
+      { id: 'machiko_noguchi_commander', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Machiko Noguchi (Da\'dtou-di)', role: 'Commandante Suprême de la Coalition', weapon: 'Combo Fusil Pulse M41A2 & Micro-Plasmacaster Yautja', hp: 550, armor: 60, trophy: 'Médaillon de Commandement de l\'Alliance de Caparis VII' },
+      { id: 'sgt_sereda_uscm_veteran', weaponId: 'npc_wep_three_world_war_plasma_pulse_combo', name: 'Sergent Sereda', role: 'Vétéran Tactique des Marines Coloniaux', weapon: 'Fusil à Impulsion M41A avec Lance-Grenades 30mm', hp: 480, armor: 50, trophy: 'Plaque d\'Honneur Martiale USCM Gravée au Sang' },
+      { id: 'allied_clan_blade_master', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Maître des Lames Yautja Allié', role: 'Champion Élite du Clan d\'Honneur', weapon: 'Combistick Double Tranchant & Disque Intelligent', hp: 740, armor: 75, trophy: 'Dague Cérémoniale d\'Amitié Inter-Espèces de Caparis VII' },
+      { id: 'heavy_smartgunner_cooper', weaponId: 'npc_wep_m56_smartgun', name: 'Canonnier Lourd Cooper', role: 'Tireur d\'Appui USCM', weapon: 'Mitrailleuse Lourde M56 Smartgun avec Harnais Autotrack', hp: 510, armor: 55, trophy: 'Tambour de Munitions 10×24mm Usé des Tranchées' }
     ]
   }
 ,
   {
     id: 'squad_xenogenesis_spearhead_mercenaries_1999',
+    primaryMapId: 'map_xenogenesis_spearhead_facility_1999',
+    weaponLoadout: ["npc_wep_xenogenesis_subzero_cryo_rifle","weapon_kseries_acid_tail_spurt","npc_wep_ithaca_shotgun"],
     name: 'Commandos Cybernétiques de Spearhead Industries (1999)',
     universe: 'PREDATOR',
     shortName: 'Cyber-Commandos Spearhead (4 Soldats)',
@@ -2964,14 +3240,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 4800,
     soloVariantId: 'alien_base_royce_mercenaire_2010',
     members: [
-      { id: 'mason_spearhead_lead', name: 'Capitaine Mason (Cyber-Commando)', role: 'Commandant d\'Assaut Cryo', weapon: 'Fusil Cryogénique Sub-Zero & Pistolet Laser', hp: 520, armor: 55, trophy: 'Insigne Cybernétique Doré de Spearhead Industries' },
-      { id: 'vasquez_cyber_specialist', name: 'Spécialiste Vasquez (Bionique)', role: 'Opératrice de Verrouillage Thermique', weapon: 'Carabine Laser Haute Fréquence & Visière Sub-Zero', hp: 440, armor: 45, trophy: 'Module Oculaire Cyber-Sensoriel de Vasquez' },
-      { id: 'jackson_heavy_gunner', name: 'Canonnier Lourd Jackson', role: 'Fantassin d\'Appui Lourd Cryo', weapon: 'Canon Cryo Rotatif Lourd & Cuirasse Renforcée', hp: 550, armor: 60, trophy: 'Valve de Décharge Cryogénique en Acier Trempé' },
-      { id: 'alvarez_demolitions', name: 'Artilleur Alvarez', role: 'Expert Pièges & Charges Thermiques', weapon: 'Lance-Grenades Magnétiques & Shotgun de Combat', hp: 430, armor: 40, trophy: 'Détonateur Électronique d\'Amorçage de Spearhead' }
+      { id: 'mason_spearhead_lead', weaponId: 'npc_wep_xenogenesis_subzero_cryo_rifle', name: 'Capitaine Mason (Cyber-Commando)', role: 'Commandant d\'Assaut Cryo', weapon: 'Fusil Cryogénique Sub-Zero & Pistolet Laser', hp: 520, armor: 55, trophy: 'Insigne Cybernétique Doré de Spearhead Industries' },
+      { id: 'vasquez_cyber_specialist', weaponId: 'weapon_kseries_acid_tail_spurt', name: 'Spécialiste Vasquez (Bionique)', role: 'Opératrice de Verrouillage Thermique', weapon: 'Carabine Laser Haute Fréquence & Visière Sub-Zero', hp: 440, armor: 45, trophy: 'Module Oculaire Cyber-Sensoriel de Vasquez' },
+      { id: 'jackson_heavy_gunner', weaponId: 'npc_wep_xenogenesis_subzero_cryo_rifle', name: 'Canonnier Lourd Jackson', role: 'Fantassin d\'Appui Lourd Cryo', weapon: 'Canon Cryo Rotatif Lourd & Cuirasse Renforcée', hp: 550, armor: 60, trophy: 'Valve de Décharge Cryogénique en Acier Trempé' },
+      { id: 'alvarez_demolitions', weaponId: 'npc_wep_ithaca_shotgun', name: 'Artilleur Alvarez', role: 'Expert Pièges & Charges Thermiques', weapon: 'Lance-Grenades Magnétiques & Shotgun de Combat', hp: 430, armor: 40, trophy: 'Détonateur Électronique d\'Amorçage de Spearhead' }
     ]
   },
   {
     id: 'squad_blood_feud_samurai_clan_1993',
+    primaryMapId: 'map_mount_fuji_blood_feud_temple_1993',
+    weaponLoadout: ["npc_wep_blood_feud_muramasa_katana","npc_wep_borgia_emp_rifle"],
     name: 'Lignée Martiale du Maître Aveugle Juta — Mont Fuji (1993)',
     universe: 'PREDATOR',
     shortName: 'Guerriers du Mont Fuji (4 Maîtres)',
@@ -2986,14 +3264,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5000,
     soloVariantId: 'canon249_duelliste_feodal_samourai',
     members: [
-      { id: 'juta_blind_master', name: 'Maître Juta (Sabreur Aveugle)', role: 'Grand Maître d\'Armes Sacré', weapon: 'Katana Ancestral Muramasa Forgé & Sens Auditif Ultime', hp: 500, armor: 35, trophy: 'Bandeau de Soie Blanche Ensanglanté du Maître Juta' },
-      { id: 'kenji_shinobi_shadow', name: 'Kenji (Ombre Shinobi)', role: 'Assassin Invisible des Forêts de Bambous', weapon: 'Lames Jumelles Tanto & Shurikens Empoisonnés', hp: 410, armor: 30, trophy: 'Masque Démoniaque Oni en Bois d\'Ébène Gravé' },
-      { id: 'tatsu_ronin_archer', name: 'Tatsu (Archer Ronin)', role: 'Tireur d\'Élite Traditionnel', weapon: 'Grand Arc Yumi & Flèches d\'Airain Perforantes', hp: 430, armor: 35, trophy: 'Corde de Soie et Gant de Tir d\'Archerie Noble' },
-      { id: 'sohei_monk_guardian', name: 'Moine Guerrier Sohei', role: 'Gardien Sacré du Temple', weapon: 'Naginata d\'Honneur & Clochettes Soniques de Répulsion', hp: 470, armor: 40, trophy: 'Rosaire Bouddhiste en Bois de Cèdre Millénaire' }
+      { id: 'juta_blind_master', weaponId: 'npc_wep_blood_feud_muramasa_katana', name: 'Maître Juta (Sabreur Aveugle)', role: 'Grand Maître d\'Armes Sacré', weapon: 'Katana Ancestral Muramasa Forgé & Sens Auditif Ultime', hp: 500, armor: 35, trophy: 'Bandeau de Soie Blanche Ensanglanté du Maître Juta' },
+      { id: 'kenji_shinobi_shadow', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Kenji (Ombre Shinobi)', role: 'Assassin Invisible des Forêts de Bambous', weapon: 'Lames Jumelles Tanto & Shurikens Empoisonnés', hp: 410, armor: 30, trophy: 'Masque Démoniaque Oni en Bois d\'Ébène Gravé' },
+      { id: 'tatsu_ronin_archer', weaponId: 'npc_wep_blood_feud_muramasa_katana', name: 'Tatsu (Archer Ronin)', role: 'Tireur d\'Élite Traditionnel', weapon: 'Grand Arc Yumi & Flèches d\'Airain Perforantes', hp: 430, armor: 35, trophy: 'Corde de Soie et Gant de Tir d\'Archerie Noble' },
+      { id: 'sohei_monk_guardian', weaponId: 'npc_wep_borgia_emp_rifle', name: 'Moine Guerrier Sohei', role: 'Gardien Sacré du Temple', weapon: 'Naginata d\'Honneur & Clochettes Soniques de Répulsion', hp: 470, armor: 40, trophy: 'Rosaire Bouddhiste en Bois de Cèdre Millénaire' }
     ]
   },
   {
     id: 'squad_berserker_max_exosuit_team_1995',
+    primaryMapId: 'map_nemesis_transport_berserker_derelict',
+    weaponLoadout: ["npc_wep_berserker_max_plasma_cannon_gauntlet","npc_wep_m41a_pulse_rifle","npc_wep_m240_incinerator","npc_wep_vp70_biohazard"],
     name: 'Escouade de Choc Berserker — Exosquelette MAX (2195)',
     universe: 'ALIEN',
     shortName: 'Commando Berserker MAX (4 Titans)',
@@ -3008,14 +3288,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5400,
     soloVariantId: 'prey_colonial_marine_heavy',
     members: [
-      { id: 'ellis_max_exosuit_pilot', name: 'Sergent Ellis (Exosquelette MAX)', role: 'Colosse Bionique Mécanisé', weapon: 'Canon Plasma Lourd MAX & Poings Hydrauliques Broyeurs', hp: 760, armor: 85, trophy: 'Blindage Facial de l\'Exosquelette de Combat MAX' },
-      { id: 'lori_berserker_commander', name: 'Commandante Lori', role: 'Tacticienne de Percée Kamikaze', weapon: 'Carabine d\'Assaut Modifiée M41A & Grenades au Phosphore', hp: 490, armor: 50, trophy: 'Insigne Militaire d\'Unité Spéciale Berserker' },
-      { id: 'machida_demolitions_gunner', name: 'Canonnier Machida', role: 'Soutien Lourd & Incendiaire', weapon: 'Lance-Flammes Industriel Haute Pression & Armat M41A', hp: 480, armor: 50, trophy: 'Buse de Décharge Calcinée du Lance-Flammes' },
-      { id: 'stim_medic_kline', name: 'Dr. Kline (Médecin Neuro-Stim)', role: 'Administrateur de Cocktail de Furie', weapon: 'Injecteur Pneumatique de Stimulants & Pistolet VP-70', hp: 420, armor: 35, trophy: 'Fiole Scellée de Cocktail Neuro-Stimulant Berserker' }
+      { id: 'ellis_max_exosuit_pilot', weaponId: 'npc_wep_berserker_max_plasma_cannon_gauntlet', name: 'Sergent Ellis (Exosquelette MAX)', role: 'Colosse Bionique Mécanisé', weapon: 'Canon Plasma Lourd MAX & Poings Hydrauliques Broyeurs', hp: 760, armor: 85, trophy: 'Blindage Facial de l\'Exosquelette de Combat MAX' },
+      { id: 'lori_berserker_commander', weaponId: 'npc_wep_m41a_pulse_rifle', name: 'Commandante Lori', role: 'Tacticienne de Percée Kamikaze', weapon: 'Carabine d\'Assaut Modifiée M41A & Grenades au Phosphore', hp: 490, armor: 50, trophy: 'Insigne Militaire d\'Unité Spéciale Berserker' },
+      { id: 'machida_demolitions_gunner', weaponId: 'npc_wep_m240_incinerator', name: 'Canonnier Machida', role: 'Soutien Lourd & Incendiaire', weapon: 'Lance-Flammes Industriel Haute Pression & Armat M41A', hp: 480, armor: 50, trophy: 'Buse de Décharge Calcinée du Lance-Flammes' },
+      { id: 'stim_medic_kline', weaponId: 'npc_wep_vp70_biohazard', name: 'Dr. Kline (Médecin Neuro-Stim)', role: 'Administrateur de Cocktail de Furie', weapon: 'Injecteur Pneumatique de Stimulants & Pistolet VP-70', hp: 420, armor: 35, trophy: 'Fiole Scellée de Cocktail Neuro-Stimulant Berserker' }
     ]
   },
   {
     id: 'squad_stronghold_ernst_jeri_syndicate',
+    primaryMapId: 'map_stronghold_ernst_biosphere_lab',
+    weaponLoadout: ["npc_wep_jeri_synthetic_combat_shotgun","npc_wep_big_mama_trophy_combistick_spear"],
     name: 'Syndicat Clandestin du Dr. Ernst & Drone Synthétique Jeri (2194)',
     universe: 'ALIEN',
     shortName: 'Forteresse Ernst & Jeri (4 Combattants)',
@@ -3030,14 +3312,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5200,
     soloVariantId: 'prey_weyland_combat_android',
     members: [
-      { id: 'jeri_synthetic_xeno', name: 'Jeri (Xénomorphe Synthétique)', role: 'Infiltrateur Bionique Cynique', weapon: 'Fusil à Pompe Calibre 12 Automatique & Électro-Taser', hp: 580, armor: 60, trophy: 'Cigare Fumé en Titane et Unité Vocale de Jeri' },
-      { id: 'dr_lucien_ernst', name: 'Dr. Lucien Ernst (Généticien)', role: 'Maître d\'Œuvre des Synthétiques', weapon: 'Injecteur d\'Acide Neutralisant & Pistolet de Sécurité', hp: 430, armor: 35, trophy: 'Journal de Recherche Génétique du Dr. Ernst' },
-      { id: 'steele_bionic_commander', name: 'Commandant Bionique Steele', role: 'Chef de la Garde Corporatiste', weapon: 'Fusil d\'Assaut Bullpup 10mm & Lame Vibrante', hp: 500, armor: 50, trophy: 'Prothèse de Bras Cybernétique de Combat de Steele' },
-      { id: 'security_synth_alpha', name: 'Synthétique de Sécurité Alpha', role: 'Garde Rapprochée Programmée', weapon: 'Mitraillette Légère à Impulsion & Bouclier Anti-Émeute', hp: 470, armor: 50, trophy: 'Module Logique de Contrôle de Sécurité de Grant Corp' }
+      { id: 'jeri_synthetic_xeno', weaponId: 'npc_wep_jeri_synthetic_combat_shotgun', name: 'Jeri (Xénomorphe Synthétique)', role: 'Infiltrateur Bionique Cynique', weapon: 'Fusil à Pompe Calibre 12 Automatique & Électro-Taser', hp: 580, armor: 60, trophy: 'Cigare Fumé en Titane et Unité Vocale de Jeri' },
+      { id: 'dr_lucien_ernst', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Dr. Lucien Ernst (Généticien)', role: 'Maître d\'Œuvre des Synthétiques', weapon: 'Injecteur d\'Acide Neutralisant & Pistolet de Sécurité', hp: 430, armor: 35, trophy: 'Journal de Recherche Génétique du Dr. Ernst' },
+      { id: 'steele_bionic_commander', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Commandant Bionique Steele', role: 'Chef de la Garde Corporatiste', weapon: 'Fusil d\'Assaut Bullpup 10mm & Lame Vibrante', hp: 500, armor: 50, trophy: 'Prothèse de Bras Cybernétique de Combat de Steele' },
+      { id: 'security_synth_alpha', weaponId: 'npc_wep_big_mama_trophy_combistick_spear', name: 'Synthétique de Sécurité Alpha', role: 'Garde Rapprochée Programmée', weapon: 'Mitraillette Légère à Impulsion & Bouclier Anti-Émeute', hp: 470, armor: 50, trophy: 'Module Logique de Contrôle de Sécurité de Grant Corp' }
     ]
   },
   {
     id: 'squad_ryushi_vault_archaeologists_mercs',
+    primaryMapId: 'map_ryushi_sand_trap_subsurface_vaults',
+    weaponLoadout: ["npc_wep_ryushi_vault_subsurface_seismic_laser"],
     name: 'Consortium d\'Exploration des Cryptes de Ryushi (2192)',
     universe: 'AVP',
     shortName: 'Archéologues & Mercs Ryushi (4 Explorateurs)',
@@ -3052,14 +3336,16 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 5100,
     soloVariantId: 'alien_base_big_beard_voyageur_1719',
     members: [
-      { id: 'dr_donald_perkins', name: 'Dr. Donald Perkins (Xéno-Archéologue)', role: 'Chef de l\'Expédition Scientifique', weapon: 'Laser Sismique de Forage & Scanner de Ruines', hp: 420, armor: 35, trophy: 'Stèle Holographique Traduite des Cryptes de Ryushi' },
-      { id: 'capt_oneill_mercenary', name: 'Capitaine O\'Neill (Mercenaire)', role: 'Commandant de la Sécurité Clandestine', weapon: 'Carabine Lourde M42B & Couteau de Combat en Céramique', hp: 490, armor: 45, trophy: 'Plaque d\'Identification Militaire Burinée d\'O\'Neill' },
-      { id: 'kowalski_seismic_driller', name: 'Foreur Sismique Kowalski', role: 'Spécialiste Rupture de Parois', weapon: 'Marteau Pneumatique Sismique & Charges Explosives', hp: 460, armor: 40, trophy: 'Mèche de Foreuse au Diamant Synthétique de Ryushi' },
-      { id: 'weyland_android_sentry', name: 'Androïde de Soutien Géologique', role: 'Analyseur de Réseau Souterrain', weapon: 'Torche à Plasma Minier & Électro-Barrière Portative', hp: 480, armor: 50, trophy: 'Circuit d\'Analyse Topographique Androïde Wey-Yu' }
+      { id: 'dr_donald_perkins', weaponId: 'npc_wep_ryushi_vault_subsurface_seismic_laser', name: 'Dr. Donald Perkins (Xéno-Archéologue)', role: 'Chef de l\'Expédition Scientifique', weapon: 'Laser Sismique de Forage & Scanner de Ruines', hp: 420, armor: 35, trophy: 'Stèle Holographique Traduite des Cryptes de Ryushi' },
+      { id: 'capt_oneill_mercenary', weaponId: 'npc_wep_ryushi_vault_subsurface_seismic_laser', name: 'Capitaine O\'Neill (Mercenaire)', role: 'Commandant de la Sécurité Clandestine', weapon: 'Carabine Lourde M42B & Couteau de Combat en Céramique', hp: 490, armor: 45, trophy: 'Plaque d\'Identification Militaire Burinée d\'O\'Neill' },
+      { id: 'kowalski_seismic_driller', weaponId: 'npc_wep_ryushi_vault_subsurface_seismic_laser', name: 'Foreur Sismique Kowalski', role: 'Spécialiste Rupture de Parois', weapon: 'Marteau Pneumatique Sismique & Charges Explosives', hp: 460, armor: 40, trophy: 'Mèche de Foreuse au Diamant Synthétique de Ryushi' },
+      { id: 'weyland_android_sentry', weaponId: 'npc_wep_ryushi_vault_subsurface_seismic_laser', name: 'Androïde de Soutien Géologique', role: 'Analyseur de Réseau Souterrain', weapon: 'Torche à Plasma Minier & Électro-Barrière Portative', hp: 480, armor: 50, trophy: 'Circuit d\'Analyse Topographique Androïde Wey-Yu' }
     ]
   },
   {
     id: 'squad_extinction_council_veterans_lv742',
+    primaryMapId: 'map_lv742_extinction_volcanic_crater',
+    weaponLoadout: ["npc_wep_lv742_extinction_hydra_launcher"],
     name: 'Vétérans du Conseil Suprême Yautja de LV-742 (2203)',
     universe: 'AVP',
     shortName: 'Armée du Conseil LV-742 (4 Vétérans)',
@@ -3074,15 +3360,17 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
     totalHonorReward: 6000,
     soloVariantId: 'alien_base_alpha_predator_kaail',
     members: [
-      { id: 'council_ancient_war_master', name: 'Maître de Guerre Ancien (Conseil Yautja)', role: 'Seigneur Militaire Suprême', weapon: 'Lanceur Hydra-Caster Multi-Plasmique & Grand Combistick', hp: 800, armor: 85, trophy: 'Sceau d\'Ordonnance Punitive du Conseil des Anciens' },
-      { id: 'disc_master_champion', name: 'Disc Master Champion', role: 'Maître du Disque Sonique Téléguidé', weapon: 'Double Lance-Disques Magnétique & Lames de Poignet', hp: 650, armor: 70, trophy: 'Disque Sonique Cérémonial de Maître Champion de LV-742' },
-      { id: 'hydra_scout_vanguard', name: 'Éclaireur d\'Assaut Hydra', role: 'Artilleur de Saturation Rapide', weapon: 'Micro-Hydra Caster Portatif & Fusil à Filet Renforcé', hp: 580, armor: 60, trophy: 'Capteur Thermique Multi-Cible de l\'Hydra Scout' },
-      { id: 'council_harpooner_elite', name: 'Harponneur d\'Élite du Clan', role: 'Tireur d\'Arrêt Anti-Ravagers', weapon: 'Harponneur Lourd Perforant à Pointe Barbelée', hp: 620, armor: 65, trophy: 'Pointe de Harpon Gravée au Sang de Reine Ravager' }
+      { id: 'council_ancient_war_master', weaponId: 'npc_wep_lv742_extinction_hydra_launcher', name: 'Maître de Guerre Ancien (Conseil Yautja)', role: 'Seigneur Militaire Suprême', weapon: 'Lanceur Hydra-Caster Multi-Plasmique & Grand Combistick', hp: 800, armor: 85, trophy: 'Sceau d\'Ordonnance Punitive du Conseil des Anciens' },
+      { id: 'disc_master_champion', weaponId: 'npc_wep_lv742_extinction_hydra_launcher', name: 'Disc Master Champion', role: 'Maître du Disque Sonique Téléguidé', weapon: 'Double Lance-Disques Magnétique & Lames de Poignet', hp: 650, armor: 70, trophy: 'Disque Sonique Cérémonial de Maître Champion de LV-742' },
+      { id: 'hydra_scout_vanguard', weaponId: 'npc_wep_lv742_extinction_hydra_launcher', name: 'Éclaireur d\'Assaut Hydra', role: 'Artilleur de Saturation Rapide', weapon: 'Micro-Hydra Caster Portatif & Fusil à Filet Renforcé', hp: 580, armor: 60, trophy: 'Capteur Thermique Multi-Cible de l\'Hydra Scout' },
+      { id: 'council_harpooner_elite', weaponId: 'npc_wep_lv742_extinction_hydra_launcher', name: 'Harponneur d\'Élite du Clan', role: 'Tireur d\'Arrêt Anti-Ravagers', weapon: 'Harponneur Lourd Perforant à Pointe Barbelée', hp: 620, armor: 65, trophy: 'Pointe de Harpon Gravée au Sang de Reine Ravager' }
     ]
   }
 ,
   {
     id: 'squad_dark_river_amazon_patrol',
+    primaryMapId: 'map_amazon_dark_river_basin',
+    weaponLoadout: ["weapon_dark_river_machete_flint","npc_wep_minigun_ol_painless"],
     name: 'Patrouille Fluviale de l\'Amazone — Pisteurs & Guérilleros (1996)',
     universe: 'PREDATOR',
     shortName: 'Amazon Patrol (4 Pisteurs)',
@@ -3105,6 +3393,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_whitechapel_constabulary_guard',
+    primaryMapId: 'map_whitechapel_fog_alleys',
+    weaponLoadout: ["weapon_nemesis_webley_revolver"],
     name: 'Garde Constabulaire de Whitechapel — Détachement de Scotland Yard (1896)',
     universe: 'PREDATOR',
     shortName: 'Whitechapel Guard (4 Policiers)',
@@ -3127,6 +3417,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_pala_station_security_detail',
+    primaryMapId: 'map_pala_station_sublevel_4',
+    weaponLoadout: ["weapon_pala_tranq_dart_rifle"],
     name: 'Escouade de Sécurité et de Quarantaine de la Station Pala (2021)',
     universe: 'ALIEN',
     shortName: 'Pala Detail (4 Gardes Quarantaine)',
@@ -3149,6 +3441,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_hadleys_hope_colonial_militia',
+    primaryMapId: 'map_hadleys_hope_perimeter',
+    weaponLoadout: ["npc_wep_m41a_pulse_rifle","npc_wep_m56_smartgun"],
     name: 'Milice Coloniale et Survivants de Hadley\'s Hope (2014)',
     universe: 'ALIEN',
     shortName: 'Hadley Militia (4 Colons & Marines)',
@@ -3171,6 +3465,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_ataegina_spear_phalanx',
+    primaryMapId: 'map_ataegina_citadel_ruins',
+    weaponLoadout: ["weapon_phalanx_obsidian_spear"],
     name: 'Phalange des Guerriers d\'Obsidienne d\'Ataegina (2020)',
     universe: 'ALIEN',
     shortName: 'Lemnos Phalanx (4 Lanciers Féodaux)',
@@ -3193,6 +3489,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_iron_bear_uscm_battalion',
+    primaryMapId: 'map_lv742_iron_bear_redoubt',
+    weaponLoadout: ["weapon_extinction_iron_bear_gauss","npc_wep_m41a_pulse_rifle"],
     name: 'Bataillon de Choc des Iron Bears — Mercenaires USCM (LV-742)',
     universe: 'AVP',
     shortName: 'Iron Bears (4 Vétérans Lourds)',
@@ -3215,6 +3513,8 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_kseries_cloned_xeno_pack',
+    primaryMapId: 'map_ataegina_citadel_ruins',
+    weaponLoadout: ["weapon_kseries_acid_tail_spurt"],
     name: 'Meute Clonée des Xénomorphes K-Series du Dr. Kadinsky (2203)',
     universe: 'AVP',
     shortName: 'K-Series Pack (4 Xénos Mutants)',
@@ -3237,6 +3537,7 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
   },
   {
     id: 'squad_machiko_ryushi_retinue',
+    primaryMapId: 'map_ryushi_frontier_1990',
     name: 'Suite Martiale de Machiko Noguchi sur Ryushi & Bunda (1995)',
     universe: 'AVP',
     shortName: 'Machiko Retinue (4 Chasseurs d\'Honneur)',
@@ -7412,6 +7713,337 @@ export const SQUAD_ENCOUNTERS = Object.freeze([
         "hp": 820,
         "armor": 70,
         "trophy": "Clé Magnétique des Navettes de Sauvetage VIP"
+      }
+    ]
+  }
+,
+  {
+    "id": "squad_pred_hell_come_a_walkin_scouts",
+    "name": "Éclaireurs Alliés du Tennessee — Hell Come a Walkin' (1863)",
+    "universe": "PREDATOR",
+    "shortName": "Éclaireurs Tennessee (3 Soldats)",
+    "category": "HISTORIC_WARRIORS",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Predator: Hell Come a Walkin' (1998)",
+    "biomeId": "jungle",
+    "recommendedBiomeLabel": "Forêt du Tennessee — Guerre de Sécession (1863)",
+    "primaryMapId": "map_pred_tennessee_civil_war_woods_1863",
+    "weaponLoadout": [
+      "wpn_hell_come_a_walkin_sharps_carbine"
+    ],
+    "description": "Vétérans nordistes et sudistes contraints à une trêve sanglante dans les bois du Tennessee, armés de carabines Sharps .52 et de sabres.",
+    "tactics": "Feu de salve discipliné derrière des abattis de rondins et contre-charge au sabre dans la fumée de poudre noire.",
+    "totalHonorReward": 8200,
+    "soloVariantId": "prey_feral_predator_1719",
+    "members": [
+      {
+        "id": "sgt_cullen_tennessee",
+        "name": "Sergent Cullen",
+        "role": "Éclaireur Confédéré Vétéran",
+        "weapon": "Carabine Sharps 1859 .52 & Sabre de Cavalerie",
+        "weaponId": "wpn_hell_come_a_walkin_sharps_carbine",
+        "vitalityRatio": 1.5,
+        "hp": 870,
+        "armor": 65,
+        "trophy": "Étoile de Cavalerie en Laiton Noircie par la Poudre"
+      },
+      {
+        "id": "cpl_hawkins_union",
+        "name": "Caporal Hawkins",
+        "role": "Tireur d’Élite de l’Union",
+        "weapon": "Carabine Sharps .52 à Hausse Longue",
+        "weaponId": "wpn_hell_come_a_walkin_sharps_carbine",
+        "vitalityRatio": 1.45,
+        "hp": 830,
+        "armor": 60,
+        "trophy": "Balle Minié .52 Écrasée sur une Plaque de Bio-Armure"
+      },
+      {
+        "id": "scout_boone_woods",
+        "name": "Pisteur Boone",
+        "role": "Guide des Crêtes du Tennessee",
+        "weapon": "Carabine Sharps & Couteau Bowie Forgé",
+        "weaponId": "wpn_hell_come_a_walkin_sharps_carbine",
+        "vitalityRatio": 1.4,
+        "hp": 800,
+        "armor": 55,
+        "trophy": "Corne à Poudre Gravée des Fronts du Tennessee 1863"
+      }
+    ]
+  },
+  {
+    "id": "squad_pred_day_of_the_hunter_theta_crew",
+    "name": "Traqueurs du Sandpiper — Theta Berwick (Day of the Hunter 2022)",
+    "universe": "PREDATOR",
+    "shortName": "Équipage Sandpiper (3 Chasseurs)",
+    "category": "SPECIAL_FORCES",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Predator: Day of the Hunter (2022)",
+    "biomeId": "bouvetoya_pyramid",
+    "recommendedBiomeLabel": "Avant-Poste Glaciaire — Day of the Hunter (2022)",
+    "primaryMapId": "map_pred_theta_frost_outpost_2022",
+    "weaponLoadout": [
+      "wpn_day_of_the_hunter_theta_plasma_rifle"
+    ],
+    "description": "Theta Berwick et son unité de contre-chasse équipés d’armures isolantes anti-thermiques et de fusils plasma Yautja reconfigurés.",
+    "tactics": "Pose de balises-leurres thermiques dans le blizzard, tirs plasma ciblés sur le masque et embuscades coordonnées.",
+    "totalHonorReward": 8700,
+    "soloVariantId": "prey_young_blood_initiate",
+    "members": [
+      {
+        "id": "theta_berwick_hunter",
+        "name": "Theta Berwick",
+        "role": "Chasseresse de Predators du Sandpiper",
+        "weapon": "Fusil Plasma Yautja Reconfiguré & Hache de Combat",
+        "weaponId": "wpn_day_of_the_hunter_theta_plasma_rifle",
+        "vitalityRatio": 1.6,
+        "hp": 960,
+        "armor": 85,
+        "trophy": "Bio-Masque Trophée Réparé au Titane de Theta Berwick"
+      },
+      {
+        "id": "paolo_sandpiper",
+        "name": "Paolo",
+        "role": "Ingénieur Balises & Armurerie",
+        "weapon": "Fusil Plasma Reconfiguré & Mines Thermiques",
+        "weaponId": "wpn_day_of_the_hunter_theta_plasma_rifle",
+        "vitalityRatio": 1.45,
+        "hp": 850,
+        "armor": 75,
+        "trophy": "Émetteur de Leurre Thermique Calibré Anti-Yautja"
+      },
+      {
+        "id": "sgt_nakamura_frost",
+        "name": "Sergent Nakamura",
+        "role": "Guetteur Polaire & Support",
+        "weapon": "Fusil Plasma Adapté & Scanner Cryo",
+        "weaponId": "wpn_day_of_the_hunter_theta_plasma_rifle",
+        "vitalityRatio": 1.45,
+        "hp": 860,
+        "armor": 75,
+        "trophy": "Visière Polarisée Anti-Blizzard du Sandpiper"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_apocalypse_keitel_expedition",
+    "name": "Expédition Archéologique Keitel — The Destroying Angels (1999)",
+    "universe": "ALIEN",
+    "shortName": "Expédition Keitel (3 Explorateurs)",
+    "category": "SCIENTIFIC_EXPEDITION",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Aliens: Apocalypse — The Destroying Angels (1999)",
+    "biomeId": "yautja_prime",
+    "recommendedBiomeLabel": "Citadelle des Space Jockeys (Apocalypse 1999)",
+    "primaryMapId": "map_alien_destroying_angels_jockey_world_1999",
+    "weaponLoadout": [
+      "wpn_apocalypse_keitel_seismic_pulse_carbine"
+    ],
+    "description": "Équipe scientifique et escorte armée du Dr Lucien Keitel piégées dans la citadelle biomécanique du Space Jockey.",
+    "tactics": "Balayage sismique constant des arches osseuses et tir concentré de carabines d’expédition 10mm.",
+    "totalHonorReward": 8300,
+    "soloVariantId": "prey_weyland_combat_android",
+    "members": [
+      {
+        "id": "dr_lucien_keitel",
+        "name": "Dr Lucien Keitel",
+        "role": "Xéno-Archéologue & Commandant",
+        "weapon": "Carabine Sismique à Impulsions & Scanner Biomécanique",
+        "weaponId": "wpn_apocalypse_keitel_seismic_pulse_carbine",
+        "vitalityRatio": 1.5,
+        "hp": 880,
+        "armor": 75,
+        "trophy": "Tablette d’Analyse Fossile du Space Jockey"
+      },
+      {
+        "id": "escort_varga_apoc",
+        "name": "Capitaine Varga",
+        "role": "Chef d’Escorte de Terrain",
+        "weapon": "Carabine Sismique à Impulsions Lourde",
+        "weaponId": "wpn_apocalypse_keitel_seismic_pulse_carbine",
+        "vitalityRatio": 1.5,
+        "hp": 900,
+        "armor": 80,
+        "trophy": "Casque Scaphandre Anti-Soufre Lacéré"
+      },
+      {
+        "id": "tech_elena_apoc",
+        "name": "Spécialiste Elena",
+        "role": "Opératrice Sismique & Cartographie",
+        "weapon": "Carabine à Impulsions & Balise de Forages",
+        "weaponId": "wpn_apocalypse_keitel_seismic_pulse_carbine",
+        "vitalityRatio": 1.4,
+        "hp": 810,
+        "armor": 65,
+        "trophy": "Échantillon Scellé de Résine Mala’kak"
+      }
+    ]
+  },
+  {
+    "id": "squad_alien_icarus_steel_team_synthetics",
+    "name": "Escouade Synthétique Steel Team — Tobler-9 (Alien: Icarus 2022)",
+    "universe": "ALIEN",
+    "shortName": "Steel Team (3 Synthétiques)",
+    "category": "CORPORATE_SECURITY",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Alien: Icarus (2022)",
+    "biomeId": "hive_lv426",
+    "recommendedBiomeLabel": "Caveau Génétique de Tobler-9 (Icarus 2022)",
+    "primaryMapId": "map_alien_tobler9_icarus_vault_2022",
+    "weaponLoadout": [
+      "wpn_icarus_steel_team_heavy_pulse_lmg"
+    ],
+    "description": "Escouade d’élite entièrement composée de synthétiques militaires blindés, déployée dans les ruines de Tobler-9 avec des mitrailleuses M56-S.",
+    "tactics": "Avance impassible sans recul, tirs croisés calculés au millimètre et saturation à 1100 cpm.",
+    "totalHonorReward": 8500,
+    "soloVariantId": "prey_weyland_combat_android",
+    "members": [
+      {
+        "id": "steel_freyja_lead",
+        "name": "Freyja (Steel-1)",
+        "role": "Commandante Synthétique d’Assaut",
+        "weapon": "Mitrailleuse Lourde M56-S & Blindage Titane",
+        "weaponId": "wpn_icarus_steel_team_heavy_pulse_lmg",
+        "vitalityRatio": 1.6,
+        "hp": 970,
+        "armor": 90,
+        "trophy": "Processeur Tactique Militaire Intact de Steel-1"
+      },
+      {
+        "id": "steel_gideon_heavy",
+        "name": "Gideon (Steel-2)",
+        "role": "Synthétique Appui Lourd",
+        "weapon": "Mitrailleuse Lourde Synthétique M56-S",
+        "weaponId": "wpn_icarus_steel_team_heavy_pulse_lmg",
+        "vitalityRatio": 1.55,
+        "hp": 930,
+        "armor": 85,
+        "trophy": "Servo-Moteur de Bras Stabilisateur M56-S"
+      },
+      {
+        "id": "steel_alec_recon",
+        "name": "Alec (Steel-3)",
+        "role": "Synthétique Sécurisation Caveau",
+        "weapon": "Mitrailleuse M56-S & Découpeur Cryo",
+        "weaponId": "wpn_icarus_steel_team_heavy_pulse_lmg",
+        "vitalityRatio": 1.5,
+        "hp": 890,
+        "armor": 80,
+        "trophy": "Capsule Cryo-Génétique Scellée de Tobler-9"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_jaguar_1994_golgotha_marines",
+    "name": "Garnison USCM de la Base Golgotha — AVP Atari Jaguar (1994)",
+    "universe": "AVP",
+    "shortName": "USCM Golgotha (3 Marines)",
+    "category": "USCM_TACTICAL_SQUAD",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Alien vs. Predator (Atari Jaguar 1994)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Base d’Entraînement USCM Golgotha (1994)",
+    "primaryMapId": "map_avp_jaguar_1994_golgotha_training_base",
+    "weaponLoadout": [
+      "wpn_jaguar_1994_golgotha_pulse_shotgun"
+    ],
+    "description": "Le soldat Lance Lewis et les derniers Marines Coloniaux retranchés dans les cinq sous-niveaux de la base Golgotha.",
+    "tactics": "Défense des sas d’ascenseurs au détecteur de mouvement M314 et rafales combinées impulsion-pompe.",
+    "totalHonorReward": 8400,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "pvt_lance_lewis",
+        "name": "Soldat Lance Lewis",
+        "role": "Survivant Légendaire de Golgotha",
+        "weapon": "Fusil à Impulsion & Pompe Tactique Golgotha",
+        "weaponId": "wpn_jaguar_1994_golgotha_pulse_shotgun",
+        "vitalityRatio": 1.55,
+        "hp": 930,
+        "armor": 80,
+        "trophy": "Carte Magnétique Niveau 10 & Détecteur M314 de Lance Lewis"
+      },
+      {
+        "id": "sgt_kemp_golgotha",
+        "name": "Sergent Kemp",
+        "role": "Chef de Sécurité Sub-Deck 3",
+        "weapon": "Fusil à Impulsion & Pompe Tactique",
+        "weaponId": "wpn_jaguar_1994_golgotha_pulse_shotgun",
+        "vitalityRatio": 1.45,
+        "hp": 860,
+        "armor": 75,
+        "trophy": "Casque M10 USCM Gravé Base Golgotha"
+      },
+      {
+        "id": "cpl_novak_golgotha",
+        "name": "Caporal Novak",
+        "role": "Spécialiste Réacteur Sub-Deck 4",
+        "weapon": "Fusil à Impulsion & Charge de Purge",
+        "weaponId": "wpn_jaguar_1994_golgotha_pulse_shotgun",
+        "vitalityRatio": 1.45,
+        "hp": 840,
+        "armor": 70,
+        "trophy": "Clé d’Activation d’Autodestruction de Golgotha"
+      }
+    ]
+  },
+  {
+    "id": "squad_avp_armageddon_rage_vanguard",
+    "name": "Avant-Garde d’Abordage — AVP: Armageddon (Rage War 2017)",
+    "universe": "AVP",
+    "shortName": "Avant-Garde Armageddon (3 Élite)",
+    "category": "SPECIAL_FORCES",
+    "scale": "MOYEN",
+    "totalMembers": 3,
+    "originMedia": "Alien vs. Predator: Armageddon (2017)",
+    "biomeId": "stargazer_blacksite",
+    "recommendedBiomeLabel": "Cuirassé Dreadnought — Armageddon (2017)",
+    "primaryMapId": "map_avp_armageddon_rage_dreadnought_2017",
+    "weaponLoadout": [
+      "wpn_armageddon_rage_war_rail_rifle"
+    ],
+    "description": "Commandos vétérans de l’alliance finale de la Guerre de la Rage, armés de fusils railgun hypersoniques Mach 6.",
+    "tactics": "Tirs railgun perforants longue distance à travers le hangar et manœuvres d’encerclement coordonnées.",
+    "totalHonorReward": 8800,
+    "soloVariantId": "prey_colonial_marine_heavy",
+    "members": [
+      {
+        "id": "cmdr_sara_armageddon",
+        "name": "Commandante Sara",
+        "role": "Chef d’Abordage de la Rage War",
+        "weapon": "Fusil Railgun Anti-Armada Mach 6",
+        "weaponId": "wpn_armageddon_rage_war_rail_rifle",
+        "vitalityRatio": 1.6,
+        "hp": 960,
+        "armor": 85,
+        "trophy": "Condensateur Supraconducteur de Railgun Armageddon"
+      },
+      {
+        "id": "vet_darius_rage",
+        "name": "Vétéran Darius",
+        "role": "Tireur Anti-Blindage",
+        "weapon": "Fusil Railgun Anti-Armada",
+        "weaponId": "wpn_armageddon_rage_war_rail_rifle",
+        "vitalityRatio": 1.5,
+        "hp": 890,
+        "armor": 80,
+        "trophy": "Fléchette en Tungstène-Uranium de la Guerre de la Rage"
+      },
+      {
+        "id": "synth_liliya_rage",
+        "name": "Synthétique Liliya",
+        "role": "Analyste Tactique d’Assaut",
+        "weapon": "Fusil Railgun Stabilisé & Scanner",
+        "weaponId": "wpn_armageddon_rage_war_rail_rifle",
+        "vitalityRatio": 1.5,
+        "hp": 900,
+        "armor": 80,
+        "trophy": "Cœur de Données Tactiques du Dreadnought de la Rage"
       }
     ]
   }
