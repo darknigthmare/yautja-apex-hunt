@@ -2016,11 +2016,47 @@ export class YautjaPlayer {
   }
 
   getWeaponRuntimeProfile(weaponId) {
-    const variant = getArmorPresetWeaponTechVariant(this.customization?.armorPresetId, weaponId);
-    return { damageMultiplier: 1, cooldownMultiplier: 1, energyCostMultiplier: 1, projectileSpeedMultiplier: 1,
-      rangeMultiplier: 1, burstCount: 1, snareDurationMultiplier: 1, healingEfficiencyMultiplier: 1,
-      sutureSpeedMultiplier: 1, acidPurgeBonus: 0, immunityDurationSeconds: 0,
-      ...variant?.modifiers, variantId: variant?.id ?? null };
+    const variant = getArmorPresetWeaponTechVariant(
+      this.customization?.armorPresetId,
+      weaponId,
+      this.customization?.hunterClassId ?? null,
+    );
+    const attackSpeedDivisor = Math.max(1, Number(this.craftedAttackSpeedMultiplier) || 1);
+    const baseCooldownMult = variant?.modifiers?.cooldownMultiplier ?? 1;
+    return {
+      damageMultiplier: 1,
+      cooldownMultiplier: baseCooldownMult / attackSpeedDivisor,
+      energyCostMultiplier: 1,
+      projectileSpeedMultiplier: 1,
+      rangeMultiplier: 1,
+      armorPenetrationMultiplier: 1,
+      splashRadiusM: 0,
+      bleedDamage: 0,
+      burstCount: 1,
+      snareDurationMultiplier: 1,
+      healingEfficiencyMultiplier: 1,
+      sutureSpeedMultiplier: 1,
+      acidPurgeBonus: 0,
+      immunityDurationSeconds: 0,
+      ...variant?.modifiers,
+      cooldownMultiplier: baseCooldownMult / attackSpeedDivisor,
+      variantId: variant?.id ?? null,
+      variantName: variant?.name ?? null,
+      behavior: variant?.behavior ?? null,
+    };
+  }
+
+  getActiveWeaponVariantSummary() {
+    const summary = {};
+    for (const weaponId of [
+      'wristblades', 'plasmacaster_single', 'combi_stick', 'smart_disc', 'netgun',
+      'medicomp', 'plasma_mines', 'whip_thorns', 'yautja_bow', 'speargun',
+      'feral_bolt_launcher', 'wolf_dual_plasma', 'eye_of_ra', 'father_sword', 'wrist_rocket',
+    ]) {
+      const profile = this.getWeaponRuntimeProfile(weaponId);
+      if (profile.variantId) summary[weaponId] = { id: profile.variantId, name: profile.variantName, behavior: profile.behavior };
+    }
+    return summary;
   }
   applyCustomization(next = {}) {
     const preserveCloak = this.isCloaked;

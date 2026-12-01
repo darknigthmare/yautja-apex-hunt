@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -88,6 +88,17 @@ export function createShipTrophyGeometry(bossType) {
     if (bossType === 'gridAlien') {
       for (const x of [-0.22, 0, 0.22]) tube('grid-scar-reference', [[x, 0.61, 0.3], [x, 0.77, -0.4], [x, 0.6, -1.2]], 0.022, 0.18, 4, 3);
       for (const z of [-0.1, -0.55, -0.95]) tube('grid-scar-reference', [[-0.38, 0.61, z], [0, 0.77, z], [0.38, 0.61, z]], 0.022, 0.18, 4, 3);
+    }
+  } else if (bossType === 'engineerJuggernaut') {
+    // Heaume Space Jockey à trompe ossifiée & conduits biomécaniques Mala'kak
+    sphere('jockey-cranial-dome', [0, 0.34, -0.1], [0.68, 0.78, 0.86]);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.32, 0.42, 0.62], [0.16, 0.14, 0.14], 0.05, 8);
+      tube('jockey-cheek-rib', [[side * 0.56, 0.25, 0.15], [side * 0.62, -0.1, 0.28], [side * 0.36, -0.46, 0.45]], 0.085, 0.9, 5);
+    }
+    tube('jockey-ossified-trunk', [[0, 0.14, 0.68], [0, -0.25, 0.96], [0, -0.68, 0.78], [0, -0.92, 0.48]], 0.18, 0.88, 7);
+    for (let ring = 0; ring < 4; ring++) {
+      tube('jockey-trunk-ring', [[-0.22, -0.05 - ring * 0.2, 0.82], [0, -0.02 - ring * 0.2, 0.98], [0.22, -0.05 - ring * 0.2, 0.82]], 0.045, 0.9, 4);
     }
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),

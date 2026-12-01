@@ -1389,9 +1389,19 @@ export const getWeaponTechVariantsForWeapon = (weaponId) => {
   const variants = WEAPON_TECH_VARIANTS.filter(({ baseWeaponId }) => baseWeaponId === weaponId);
   return variants.length > 0 ? Object.freeze(variants) : EMPTY_WEAPON_VARIANTS;
 };
-export const getArmorPresetWeaponTechVariant = (armorPresetId, weaponId = 'wristblades') => (
+export const getArmorPresetWeaponTechVariant = (armorPresetId, weaponId = 'wristblades', hunterClassId = null) => (
   ARMOR_PRESET_WEAPON_VARIANTS.find((variant) => variant.armorPresetId === armorPresetId && variant.baseWeaponId === weaponId)
+  ?? (hunterClassId && hunterClassId !== armorPresetId
+    ? ARMOR_PRESET_WEAPON_VARIANTS.find((variant) => variant.armorPresetId === hunterClassId && variant.baseWeaponId === weaponId)
+    : null)
   ?? null
+);
+export const getArmorWeaponVariantsForLoadout = (armorPresetId, hunterClassId = null) => Object.freeze(
+  PLAYABLE_WEAPONS.map((weapon) => ({
+    weaponId: weapon.id,
+    slot: weapon.slot,
+    variant: getArmorPresetWeaponTechVariant(armorPresetId, weapon.id, hunterClassId),
+  })).filter((entry) => entry.variant !== null),
 );
 
 

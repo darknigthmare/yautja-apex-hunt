@@ -5213,9 +5213,30 @@ export const HUNT_LOCATIONS = freezeEntries([
     assetPolicy: 'Texture OpenAI, architecture, props et mise en scène procéduraux originaux ; aucun asset officiel du film.',
     sources: ['avpRequiem2007', 'wolfArsenalDesigns']
   },
+  {
+    id: 'sevastopol_station', entryType: 'location', category: 'lieu', title: 'Station Sébastopol — Pont Orbital Seegson',
+    summary: 'Complexe orbital industriel en quarantaine mêlant baies cryogéniques, noyau Apollo, coursives pressurisées, hangars P-5000 et conduits infectés.',
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: 'Inspirée des stations orbitales et cargos de la franchise Alien (Sébastopol, Nostromo, Sulaco, Renaissance), reconstruite de manière procédurale pour la chasse 3D.',
+    sources: ['alienIsolation2014', 'aliens1986']
+  },
+  {
+    id: 'lv223_juggernaut', entryType: 'location', category: 'lieu', title: 'LV-223 — Temple Juggernaut des Ingénieurs',
+    summary: 'Monolithes biomécaniques noirs, crypte des ampoules de Pathogène Noir, carte stellaire holographique et épave du vaisseau Juggernaut sous tempête de silice.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré des installations Mala’kak de Prometheus (2012) et Alien: Covenant (2017) ; topologie ouverte, architecture et combats adaptés en 3D.',
+    sources: ['prometheus2012', 'alienCovenant2017']
+  },
+  {
+    id: 'great_plains_1719', entryType: 'location', category: 'lieu', title: 'Grandes Plaines 1719 — Territoire Comanche',
+    summary: 'Steppes dorées des Rocheuses, campement Comanche, cimetière de bisons, avant-poste de trappeurs voyageurs et rivière brumeuse.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré des Grandes Plaines de Prey (2022) ; carte ouverte procédurale dédiée à la traque du Feral Predator et de la faune de 1719.',
+    sources: ['prey2022']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5319,6 +5340,13 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'CANON_LORE', isOriginal: true,
     canonNote: "Le Rogue Alien / King Xenomorph provient du récit Dark Horse Aliens: Rogue (1993).",
     sources: ['aliensRogue1993'], locationIds: ['hive_lv426']
+  },
+  {
+    id: 'engineer_juggernaut', entryType: 'hunt', category: 'cible', title: "Ingénieur Mala'kak — Dernier Architecte de LV-223",
+    summary: "Colosse biomécanique de 3,2 m en bio-combinaison Space Jockey armé d'un canon énergétique et d'ampoules de Pathogène Noir.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Dernier Ingénieur de Prometheus (2012) et du combat d'Ahab dans Fire and Stone (2014) ; boss 3D jouable original.",
+    sources: ['prometheus2012', 'dh_fire_life_death'], locationIds: ['lv223_juggernaut']
   },
 ]);
 

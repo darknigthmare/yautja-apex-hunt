@@ -30,7 +30,7 @@ test('the complete ground-level hazard footprint works on slopes in every biome 
         }
       }
     }
-    assert.equal(positions, 720, 'sample the complete authored set, including the sloping Bouvetøya snare');
+    assert.equal(positions, 936, 'sample the complete authored set, including the sloping Bouvetøya snare');
   } finally { environment.dispose(); }
 });
 

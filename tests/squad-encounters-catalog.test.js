@@ -316,6 +316,6 @@ test('le runtime de simulation résout correctement les contextes d’escouade',
   assert.equal(resolvePlayableBiomeId('colony'), 'hive_lv426');
   assert.equal(resolvePlayableBiomeId('antarctic'), 'bouvetoya_pyramid');
   assert.equal(resolvePlayableBiomeId('desert'), 'ryushi_desert');
-  assert.equal(resolvePlayableBiomeId('space_hulk'), 'stargazer_blacksite');
+  assert.equal(resolvePlayableBiomeId('space_hulk'), 'sevastopol_station');
   assert.equal(resolvePlayableBiomeId('temple'), 'yautja_prime');
 });

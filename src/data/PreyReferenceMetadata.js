@@ -22,6 +22,7 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_vydrach_prime: 'vydrach_prime',
   prey_rhynth_titan: 'rhynth_titan',
   prey_xeno_rogue_titan_king: 'xeno_king',
+  prey_engineer_juggernaut_pilot: 'engineer_juggernaut',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {
@@ -107,6 +108,8 @@ export function getPreySimulationModelReference(target, { kind = 'prey', faction
     huntType = 'rhynth_titan'; planetType = 'ryushi_desert';
   } else if (/vydrach/.test(id)) {
     huntType = 'vydrach_prime'; planetType = 'genna_deathworld';
+  } else if (factions.ENGINEER && target.faction === factions.ENGINEER) {
+    huntType = 'engineer_juggernaut'; planetType = 'lv223_juggernaut';
   } else if (factions.YAUTJA && target.faction === factions.YAUTJA) {
     huntType = 'bad_blood'; planetType = 'yautja_prime';
   } else if ((factions.HUMAN_SYNTHETIC && target.faction === factions.HUMAN_SYNTHETIC) || /batman|dredd|robocop|terminator/.test(id)) {

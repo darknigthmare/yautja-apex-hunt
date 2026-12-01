@@ -309,6 +309,93 @@ const PLAN_DATA = {
       { id: 'gunnison-hazard-hospital-steam', type: 'subway_steam', position: [300, 0, -360], radius: 9, damageType: 'fire', damage: 7, interval: 2.5, status: 'snare', message: 'VAPEUR DE SECOURS — VISIONS ET MOBILITÉ RÉDUITES' },
     ],
   },
+  sevastopol_station: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      ENVIRONMENT_PROP_TEXTURES.frontierPanels,
+      ENVIRONMENT_PROP_TEXTURES.stargazerComposite,
+      ENVIRONMENT_PROP_TEXTURES.hiveMembrane,
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'sev-cryo-stasis-bay', type: 'sevastopol_cryo_bay', position: [-140, 0, 120], rotation: 0.25, scale: 1.1, texture: ENVIRONMENT_PROP_TEXTURES.stargazerComposite, colliderRadius: 15, perchHeight: 15 },
+      { id: 'sev-apollo-mainframe', type: 'apollo_server_core', position: [155, 0, -135], rotation: -0.32, scale: 1.14, texture: ENVIRONMENT_PROP_TEXTURES.frontierPanels, colliderRadius: 15, perchHeight: 20 },
+      { id: 'sev-south-bulkhead', type: 'hive_bulkhead', position: [0, 0, 185], rotation: Math.PI, scale: 1.15, texture: ENVIRONMENT_PROP_TEXTURES.stargazerComposite, colliderRadius: 15 },
+      { id: 'sev-north-bridge-gate', type: 'stargazer_checkpoint', position: [0, 0, -210], rotation: 0, scale: 1.12, texture: ENVIRONMENT_PROP_TEXTURES.frontierPanels, colliderRadius: 14, perchHeight: 12 },
+      { id: 'sev-cargo-wreck', type: 'wreckage', position: [145, 0, 110], rotation: -0.45, scale: 1.05, texture: ENVIRONMENT_PROP_TEXTURES.frontierPanels, colliderRadius: 12 },
+      { id: 'sev-reactor-ribs', type: 'rib_corridor', position: [-145, 0, -125], rotation: 0.3, scale: 1, texture: ENVIRONMENT_PROP_TEXTURES.hiveMembrane, instances: 6, colliderRadius: 12 },
+      { id: 'sev-quarantine-barriers', type: 'stargazer_barrier_line', position: [75, 0, 45], rotation: -0.2, scale: 1, texture: ENVIRONMENT_PROP_TEXTURES.stargazerComposite, instances: 6, colliderRadius: 14 },
+      { id: 'sev-deck-beacons', type: 'beacon_line', position: [-65, 0, -45], rotation: 0.15, scale: 1, texture: '/assets/textures/yautja-alloy.webp', instances: 5 },
+    ],
+    pointsOfInterest: [
+      { id: 'sev-poi-apollo-terminal', type: 'field_record', label: 'Terminal MU-TH-UR / Apollo', position: [148, 0, -118], interactionRadius: 14, interactionType: 'decode_record', honor: 95, message: 'Archive Apollo : Directive Spéciale 939 active — sécurité Working Joe en protocole létal.' },
+      { id: 'sev-poi-cryo-manifest', type: 'seismic_array', label: 'Balise de stase du Torrens', position: [-132, 0, 134], interactionRadius: 13, interactionType: 'tune_beacon', honor: 85, message: 'Télémétrie : multiples signatures biologiques détectées dans les conduits du réacteur.' },
+      { id: 'sev-poi-reactor-hive', type: 'hive_sample', label: 'Sécrétion de résine orbitale', position: [-138, 0, -108], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Analyse : ruche établie autour des échangeurs thermiques du pont inférieur.' },
+    ],
+    hazardZones: [
+      { id: 'sev-hazard-coolant', type: 'subway_steam', position: [-95, 0, 82], radius: 9, damageType: 'fire', damage: 8, interval: 2.5, status: 'snare', message: 'CONDUIT CRYOGÉNIQUE ROMPU — VISIBILITÉ ET MOBILITÉ RÉDUITES' },
+      { id: 'sev-hazard-apollo-arc', type: 'containment_arc', position: [110, 0, -90], radius: 9, damageType: 'energy', damage: 9, interval: 2.4, status: 'energy_jam', message: 'ARC HAUTE TENSION APOLLO — CAMOUFLAGE PERTURBÉ' },
+    ],
+  },
+  lv223_juggernaut: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/yautja-stone.webp',
+      ENVIRONMENT_PROP_TEXTURES.bouvetPyramidStone,
+      ENVIRONMENT_PROP_TEXTURES.hiveMembrane,
+      ENVIRONMENT_PROP_TEXTURES.ceremonialBronze,
+    ],
+    props: [
+      { id: 'lv223-north-juggernaut', type: 'juggernaut_monolith', position: [0, 0, -195], rotation: 0, scale: 1.2, texture: ENVIRONMENT_PROP_TEXTURES.bouvetPyramidStone, colliderRadius: 18, perchHeight: 24 },
+      { id: 'lv223-central-ampoules', type: 'ampoule_vault', position: [0, 0, -24], rotation: 0.12, scale: 1.1, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'lv223-west-monolith', type: 'juggernaut_monolith', position: [-155, 0, 48], rotation: 0.55, scale: 0.96, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 20 },
+      { id: 'lv223-east-weyland-wreck', type: 'expedition_wreck', position: [148, 0, 118], rotation: -0.42, scale: 1.1, texture: ENVIRONMENT_PROP_TEXTURES.frontierPanels, colliderRadius: 13 },
+      { id: 'lv223-south-gate', type: 'ritual_gate', position: [0, 0, 175], rotation: Math.PI, scale: 1.14, texture: ENVIRONMENT_PROP_TEXTURES.bouvetPyramidStone, colliderRadius: 12, perchHeight: 16 },
+      { id: 'lv223-spore-field', type: 'spore_grove', position: [142, 0, -88], rotation: -0.25, scale: 1, texture: ENVIRONMENT_PROP_TEXTURES.hiveMembrane, instances: 6, colliderRadius: 12 },
+      { id: 'lv223-stone-ring', type: 'stone_line', position: [-125, 0, -110], rotation: 0.65, scale: 1.05, texture: '/assets/textures/yautja-stone.webp', instances: 7 },
+      { id: 'lv223-star-beacons', type: 'beacon_line', position: [68, 0, 56], rotation: -0.35, scale: 1, texture: ENVIRONMENT_PROP_TEXTURES.ceremonialBronze, instances: 5 },
+    ],
+    pointsOfInterest: [
+      { id: 'lv223-poi-orrery', type: 'honor_archive', label: 'Carte stellaire des Ingénieurs', position: [-140, 0, 62], interactionRadius: 14, interactionType: 'scan_archive', honor: 110, message: 'Archive Mala’kak : trajectoires interstellaires vers la Terre et Planète 4 décryptées.' },
+      { id: 'lv223-poi-ampoule-scan', type: 'hive_sample', label: 'Urne de Pathogène Noir A0-3959X.91', position: [14, 0, -10], interactionRadius: 13, interactionType: 'scan_archive', honor: 100, message: 'Analyse bio-mutagène : agent accélérateur générant Néomorphes et souches XX121.' },
+      { id: 'lv223-poi-prometheus-log', type: 'field_record', label: 'Boîte noire du rover Prometheus', position: [136, 0, 128], interactionRadius: 13, interactionType: 'decode_record', honor: 90, message: 'Enregistrement Dr. Shaw : le dernier Ingénieur a réactivé le Juggernaut.' },
+    ],
+    hazardZones: [
+      { id: 'lv223-hazard-black-goo', type: 'acid_pool', position: [38, 0, -52], radius: 9, damageType: 'acid', damage: 10, interval: 2.3, status: 'corrosion', message: 'NAPPE DE PATHOGÈNE NOIR — CORROSION BIOMOLÉCULAIRE' },
+      { id: 'lv223-hazard-silica-arc', type: 'containment_arc', position: [-92, 0, 108], radius: 9, damageType: 'energy', damage: 8, interval: 2.6, status: 'energy_jam', message: 'DÉCHARGE DE SILICE — SYSTÈMES OPTIQUES BROUILLÉS' },
+    ],
+  },
+  great_plains_1719: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/trophy-bone.webp',
+      '/assets/textures/yautja-stone.webp',
+      ENVIRONMENT_PROP_TEXTURES.frontierPanels,
+    ],
+    props: [
+      { id: 'gp-comanche-village', type: 'comanche_camp', position: [-148, 0, 112], rotation: 0.35, scale: 1.12, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'gp-bison-graveyard', type: 'bison_bonefield', position: [0, 0, -18], rotation: 0.1, scale: 1.15, texture: '/assets/textures/trophy-bone.webp', colliderRadius: 14, perchHeight: 12 },
+      { id: 'gp-voyageur-outpost', type: 'field_camp', position: [152, 0, 32], rotation: -0.45, scale: 1.08, texture: ENVIRONMENT_PROP_TEXTURES.frontierPanels, colliderRadius: 15 },
+      { id: 'gp-feral-trophy-tree', type: 'trophy_tree', position: [6, 0, -175], rotation: 0.15, scale: 1.14, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 9, perchHeight: 23 },
+      { id: 'gp-west-rock-cover', type: 'cover_cluster', position: [-95, 0, -78], rotation: 0.55, scale: 1.02, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'gp-east-ash-bones', type: 'bone_line', position: [112, 0, -118], rotation: -0.5, scale: 1.05, texture: '/assets/textures/trophy-bone.webp', instances: 8 },
+      { id: 'gp-river-boulders', type: 'stone_line', position: [74, 0, 134], rotation: 0.9, scale: 1, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'gp-ridge-totems', type: 'totem_ring', position: [-122, 0, -152], rotation: 0, scale: 0.96, texture: '/assets/textures/trophy-bone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'gp-poi-comanche-tracks', type: 'hunt_trace', label: 'Piste de chasse Comanche 1719', position: [-132, 0, 126], interactionRadius: 13, interactionType: 'scan_archive', honor: 85, message: 'Analyse : flèches en silex et traces d’une créature camouflée traquant la meute.' },
+      { id: 'gp-poi-trapper-journal', type: 'field_record', label: 'Carnet des trappeurs voyageurs', position: [142, 0, 48], interactionRadius: 13, interactionType: 'decode_record', honor: 80, message: 'Archive 1719 : les trappeurs ont tendu un piège au chasseur primitif près des bisons.' },
+      { id: 'gp-poi-feral-skulls', type: 'trophy_archive', label: 'Autel d’ossements du Feral', position: [10, 0, -162], interactionRadius: 14, interactionType: 'scan_trophies', honor: 95, message: 'Trophées recensés : loup, ours grizzly et trophées de la Grande Plaine.' },
+    ],
+    hazardZones: [
+      { id: 'gp-hazard-ash-embers', type: 'heat_vent', position: [122, 0, -98], radius: 8, damageType: 'fire', damage: 8, interval: 2.5, status: 'energy_jam', message: 'FORÊT DE CENDRES EN FLAMMES — SIGNATURE THERMIQUE SATURÉE' },
+      { id: 'gp-hazard-river-mud', type: 'snare_vines', position: [66, 0, 115], radius: 8, damageType: 'generic', damage: 5, interval: 2.8, status: 'snare', message: 'TOURBIÈRE DE RIVIÈRE — MOBILITÉ ENTRAVÉE' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

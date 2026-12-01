@@ -11,6 +11,10 @@ const BIOME_ACCENTS = Object.freeze({
   stargazer_blacksite: 0x58cfff,
   los_angeles_1997: 0xff9a52,
   bouvetoya_pyramid: 0x6fe6ff,
+  gunnison_outbreak: 0x7bc2cf,
+  sevastopol_station: 0x00e5ff,
+  lv223_juggernaut: 0x9c6bff,
+  great_plains_1719: 0xf4a261,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1000,11 +1004,80 @@ export class BiomePropBuilder {
     return tagVisual(group, spec.type, `instanced-${spec.type}`);
   }
 
+  createV26Landmark(spec, materials) {
+    const group = new THREE.Group();
+    const surface = this.material(spec.texture);
+    if (spec.type === 'sevastopol_cryo_bay') {
+      // Plateforme pressurisée + 6 caissons d'hypersommeil Seegson + portique
+      addMesh(group, this.geometry('sev-cryo-deck', () => createBeveledSceneryBox(22, 1.4, 16, 0.25)), surface, { position: [0, 0.7, 0], name: `${spec.id}-deck` });
+      for (const side of [-1, 1]) {
+        for (let pod = -1; pod <= 1; pod += 1) {
+          addMesh(group, this.geometry('sev-cryo-pod', () => createBeveledSceneryBox(3.2, 2.2, 5.4, 0.2)), materials.dark, { position: [pod * 5.8, 2.4, side * 4.2], name: `${spec.id}-pod-${side}-${pod}` });
+          addMesh(group, this.geometry('sev-cryo-glass', () => new THREE.CylinderGeometry(1.15, 1.15, 4.4, 10)), materials.signal, { position: [pod * 5.8, 3.6, side * 4.2], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-glass-${side}-${pod}` });
+        }
+        addMesh(group, this.geometry('sev-gantry-col', () => new THREE.BoxGeometry(1.4, 13.5, 1.4)), materials.dark, { position: [side * 9.5, 7.2, 0], name: `${spec.id}-col-${side}` });
+      }
+      addMesh(group, this.geometry('sev-gantry-bridge', () => new THREE.BoxGeometry(21, 1.2, 3.6)), surface, { position: [0, 14.2, 0], name: `${spec.id}-catwalk` });
+      return tagVisual(group, 'sevastopol_cryo_bay', 'pressurized-six-pod-cryo-gantry');
+    }
+    if (spec.type === 'apollo_server_core') {
+      // Tour centrale IA Apollo / MU-TH-UR 6000 à baies lumineuses
+      addMesh(group, this.geometry('apollo-plinth', () => new THREE.CylinderGeometry(9.2, 10.5, 2.2, 8)), materials.dark, { position: [0, 1.1, 0], name: `${spec.id}-plinth` });
+      addMesh(group, this.geometry('apollo-spire', () => new THREE.CylinderGeometry(4.2, 5.4, 17, 8)), surface, { position: [0, 10.2, 0], name: `${spec.id}-spire` });
+      for (let i = 0; i < 6; i += 1) {
+        const angle = (i / 6) * Math.PI * 2;
+        addMesh(group, this.geometry('apollo-rack', () => new THREE.BoxGeometry(2.2, 12.5, 1.6)), materials.dark, { position: [Math.cos(angle) * 6.4, 8.2, Math.sin(angle) * 6.4], rotation: [0, -angle, 0], name: `${spec.id}-rack-${i}` });
+        addMesh(group, this.geometry('apollo-led', () => new THREE.BoxGeometry(0.45, 9.2, 0.3)), materials.signal, { position: [Math.cos(angle) * 7.3, 8.5, Math.sin(angle) * 7.3], rotation: [0, -angle, 0], castShadow: false, name: `${spec.id}-led-${i}` });
+      }
+      addMesh(group, this.geometry('apollo-crown', () => new THREE.TorusGeometry(5.6, 0.55, 6, 16)), materials.signal, { position: [0, 18.8, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-crown` });
+      return tagVisual(group, 'apollo_server_core', 'octagonal-apollo-mainframe-spire');
+    }
+    if (spec.type === 'juggernaut_monolith') {
+      // Côtes biomécaniques courbes du Juggernaut + Monolithe tête Mala'kak
+      addMesh(group, this.geometry('jugg-base', () => new THREE.CylinderGeometry(11.5, 13.5, 2.6, 10)), surface, { position: [0, 1.3, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('jugg-head', () => new THREE.CylinderGeometry(3.8, 4.6, 13.5, 9)), surface, { position: [0, 9.2, 0], name: `${spec.id}-monolith-head` });
+      for (let rib = -2; rib <= 2; rib += 1) {
+        addMesh(group, this.geometry('jugg-rib', () => new THREE.TorusGeometry(10.5, 0.95, 7, 16, Math.PI * 0.72)), materials.dark, { position: [rib * 3.8, 7.2, -1.5], rotation: [0.15, Math.PI / 2, -0.35], name: `${spec.id}-rib-${rib + 3}` });
+      }
+      addMesh(group, this.geometry('jugg-orrery', () => new THREE.TorusGeometry(5.2, 0.38, 6, 18)), materials.signal, { position: [0, 19.2, 0], rotation: [Math.PI / 3, 0.4, 0], castShadow: false, name: `${spec.id}-orrery` });
+      return tagVisual(group, 'juggernaut_monolith', 'curved-juggernaut-ribs-monolith');
+    }
+    if (spec.type === 'ampoule_vault') {
+      // Sanctuaire circulaire des urnes de Pathogène Noir A0-3959X.91
+      addMesh(group, this.geometry('amp-dais', () => new THREE.CylinderGeometry(10.5, 11.8, 1.8, 12)), surface, { position: [0, 0.9, 0], name: `${spec.id}-dais` });
+      for (let idx = 0; idx < 8; idx += 1) {
+        const angle = (idx / 8) * Math.PI * 2;
+        addMesh(group, this.geometry('amp-urn', () => new THREE.CylinderGeometry(0.95, 1.15, 4.2, 8)), materials.dark, { position: [Math.cos(angle) * 6.8, 3.8, Math.sin(angle) * 6.8], name: `${spec.id}-urn-${idx}` });
+      }
+      addMesh(group, this.geometry('amp-altar', () => new THREE.BoxGeometry(5.2, 5.4, 5.2)), materials.dark, { position: [0, 4.4, 0], name: `${spec.id}-altar` });
+      addMesh(group, this.geometry('amp-holo', () => new THREE.OctahedronGeometry(2.1, 0)), materials.signal, { position: [0, 9.6, 0], castShadow: false, name: `${spec.id}-holo` });
+      return tagVisual(group, 'ampoule_vault', 'eight-urn-pathogen-sanctuary');
+    }
+    if (spec.type === 'comanche_camp') {
+      // Campement Comanche 1719 : 3 tipis de chasse + foyer central + séchoir
+      const tipiPositions = [[-6.5, 0, -4.5], [6.8, 0, -3.8], [0.4, 0, 7.2]];
+      tipiPositions.forEach(([x, y, z], idx) => {
+        addMesh(group, this.geometry('comanche-tipi', () => new THREE.ConeGeometry(4.4, 11.5, 7)), surface, { position: [x, y + 5.75, z], name: `${spec.id}-tipi-${idx}` });
+        addMesh(group, this.geometry('comanche-poles', () => new THREE.CylinderGeometry(0.22, 0.45, 13.6, 6)), materials.bone, { position: [x, y + 6.8, z], name: `${spec.id}-poles-${idx}` });
+      });
+      addMesh(group, this.geometry('comanche-hearth', () => new THREE.TorusGeometry(2.2, 0.45, 6, 12)), materials.dark, { position: [0, 0.45, 0], rotation: [Math.PI / 2, 0, 0], name: `${spec.id}-hearth` });
+      addMesh(group, this.geometry('comanche-fire', () => new THREE.ConeGeometry(1.3, 3.2, 6)), materials.signal, { position: [0, 1.8, 0], castShadow: false, name: `${spec.id}-fire` });
+      return tagVisual(group, 'comanche_camp', 'three-tipi-frontier-hearth-camp');
+    }
+    // bison_bonefield
+    addMesh(group, this.geometry('bison-crag', () => createWeatheredSceneryRock(7.2, 2)), this.material('/assets/textures/yautja-stone.webp'), { position: [0, 4.5, -4], scale: [1.45, 1.25, 1.15], name: `${spec.id}-crag` });
+    for (let rib = -3; rib <= 3; rib += 1) {
+      addMesh(group, this.geometry('bison-rib', () => new THREE.TorusGeometry(4.2, 0.36, 6, 12, Math.PI)), materials.bone, { position: [rib * 2.2, 1.2, 3.8], rotation: [0.22, Math.PI / 2, 0], name: `${spec.id}-rib-${rib + 4}` });
+    }
+    return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
+  }
+
   createProp(spec, materials) {
     const archTypes = ['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch'];
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',
@@ -1016,7 +1089,8 @@ export class BiomePropBuilder {
       'pyramid_weapon_pod',
     ];
     let group;
-    if (pyramidTypes.includes(spec.type)) group = this.createPyramidStructure(spec, materials);
+    if (v26LandmarkTypes.includes(spec.type)) group = this.createV26Landmark(spec, materials);
+    else if (pyramidTypes.includes(spec.type)) group = this.createPyramidStructure(spec, materials);
     else if (archTypes.includes(spec.type)) group = this.createArch(spec, materials);
     else if (facilityTypes.includes(spec.type)) group = this.createFacility(spec, materials);
     else if (shrineTypes.includes(spec.type)) group = this.createShrine(spec, materials);

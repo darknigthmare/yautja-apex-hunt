@@ -1380,6 +1380,7 @@ export class MothershipHub {
       vydrach: () => new THREE.ConeGeometry(1.6, 3.2, 7),
       rhynth: () => new THREE.BoxGeometry(2.2, 1.8, 2.8),
       xenoKing: () => new THREE.DodecahedronGeometry(1.85, 1),
+      engineerJuggernaut: () => new THREE.SphereGeometry(1.7, 12, 10),
     };
     const trophy = new THREE.Mesh(
       (geometryByType[definition.bossType] ?? (() => new THREE.IcosahedronGeometry(1.55, 1)))(),

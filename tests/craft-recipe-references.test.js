@@ -29,8 +29,8 @@ test('every recipe has an explicit obtainable-material contract or an archive re
       assert.deepEqual(reference.trophySourceIds, [], recipe.id);
     }
   }
-  assert.equal(physical, 16);
-  assert.equal(archive, 34);
+  assert.equal(physical, 27);
+  assert.equal(archive, 23);
   assert.ok(PHYSICAL_NPC_TROPHY_SOURCE_IDS.every(id => AVAILABLE_HUNT_NPC_ARCHETYPES[id]), 'harvested NPC sources must physically exist');
 });
 

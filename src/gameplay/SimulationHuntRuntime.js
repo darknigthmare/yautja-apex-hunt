@@ -8,8 +8,12 @@ import { getPreySimulationModelReference, getDocumentedPreySubjectModelId } from
 
 const PLAYABLE_BIOME_ALIASES = Object.freeze({
   colony: 'hive_lv426',
-  mothership: 'stargazer_blacksite',
-  space_hulk: 'stargazer_blacksite',
+  mothership: 'sevastopol_station',
+  space_hulk: 'sevastopol_station',
+  orbital: 'sevastopol_station',
+  juggernaut: 'lv223_juggernaut',
+  prometheus: 'lv223_juggernaut',
+  great_plains: 'great_plains_1719',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -34,6 +38,9 @@ export function resolveSimulationSelection(context) {
       : planetType === 'los_angeles_1997' ? 'city_hunter'
       : planetType === 'gunnison_outbreak' ? 'predalien'
       : planetType === 'genna_deathworld' ? 'kalisk'
+      : planetType === 'sevastopol_station' ? 'xeno_queen'
+      : planetType === 'lv223_juggernaut' ? 'engineer_juggernaut'
+      : planetType === 'great_plains_1719' ? 'feral_predator'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

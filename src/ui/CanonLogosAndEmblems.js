@@ -1190,6 +1190,20 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'engineer_juggernaut':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-engineer-juggernaut" role="img" aria-label="Heaume Space Jockey de l'Ingénieur Mala'kak — LV-223">
+          <circle cx="40" cy="40" r="36" fill="#0d081c" stroke="#9c6bff" stroke-width="2.2" />
+          <ellipse cx="40" cy="31" rx="16" ry="18" fill="#1c1535" stroke="#b388ff" stroke-width="2.2" />
+          <ellipse cx="33" cy="29" rx="4.2" ry="3" fill="#38bdf8" />
+          <ellipse cx="47" cy="29" rx="4.2" ry="3" fill="#38bdf8" />
+          <path d="M40 37 C40 48 34 58 24 62" fill="none" stroke="#cfd8dc" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M35 45 L42 46 M33 51 L40 52 M29 56 L35 58" stroke="#7c4dff" stroke-width="1.6" />
+          <circle cx="58" cy="56" r="6" fill="#2e1065" stroke="#a855f7" stroke-width="1.8" />
+          <circle cx="58" cy="56" r="2.5" fill="#e9d5ff" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -4886,6 +4900,30 @@ export function getMapMiniatureSvg(map) {
       accent: '#fde047',
       label: 'TEMPÊTE SILICE SAHARA'
     };
+  } else if (biomeId.includes('sevastopol') || mapHint.includes('sevastopol') || mapHint.includes('renaissance')) {
+    theme = {
+      primary: '#38bdf8',
+      secondary: '#0c4a6e',
+      dark: '#061522',
+      accent: '#f59e0b',
+      label: 'STATION SÉBASTOPOL'
+    };
+  } else if (biomeId.includes('lv223') || biomeId.includes('juggernaut') || mapHint.includes('lv223') || mapHint.includes('prometheus')) {
+    theme = {
+      primary: '#94a3b8',
+      secondary: '#1e293b',
+      dark: '#090e17',
+      accent: '#22d3ee',
+      label: 'LV-223 JUGGERNAUT'
+    };
+  } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
+    theme = {
+      primary: '#eab308',
+      secondary: '#4d7c0f',
+      dark: '#141a08',
+      accent: '#fef08a',
+      label: 'GRANDES PLAINES 1719'
+    };
   } else if (biomeId.includes('los_angeles') || biomeId.includes('urban') || biomeId.includes('gunnison')) {
     theme = {
       primary: '#ff3d00',
@@ -4965,6 +5003,29 @@ export function getMapMiniatureSvg(map) {
       <path d="M0,58 Q 30,36 60,52 T 120,40" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.8" />
       <path d="M0,66 Q 40,46 80,62 T 120,52" fill="none" stroke="${theme.accent}" stroke-width="1.1" opacity="0.6" />
       <path d="M10,30 L110,24" fill="none" stroke="${theme.accent}" stroke-width="0.8" stroke-dasharray="5,3" opacity="0.55" />
+    `;
+  } else if (biomeId.includes('sevastopol') || mapHint.includes('sevastopol') || mapHint.includes('renaissance')) {
+    topographyPath = `
+      <rect x="14" y="20" width="92" height="44" rx="4" fill="none" stroke="${theme.primary}" stroke-width="1.3" opacity="0.8" />
+      <line x1="14" y1="42" x2="106" y2="42" stroke="${theme.primary}" stroke-width="1" stroke-dasharray="4,2" opacity="0.65" />
+      <circle cx="60" cy="42" r="11" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <circle cx="60" cy="42" r="4" fill="${theme.accent}" opacity="0.85" />
+      <rect x="22" y="26" width="16" height="10" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.7" />
+      <rect x="82" y="48" width="16" height="10" fill="none" stroke="${theme.primary}" stroke-width="0.9" opacity="0.7" />
+    `;
+  } else if (biomeId.includes('lv223') || biomeId.includes('juggernaut') || mapHint.includes('lv223') || mapHint.includes('prometheus')) {
+    topographyPath = `
+      <path d="M26,56 A34,26 0 1,1 94,56" fill="none" stroke="${theme.primary}" stroke-width="2.2" opacity="0.85" />
+      <path d="M36,54 A24,18 0 1,1 84,54" fill="none" stroke="${theme.accent}" stroke-width="1.1" stroke-dasharray="3,2" opacity="0.75" />
+      <polygon points="60,28 70,48 50,48" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.85" />
+      <circle cx="60" cy="42" r="3" fill="${theme.accent}" opacity="0.9" />
+    `;
+  } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
+    topographyPath = `
+      <path d="M0,54 Q 28,38 56,50 T 120,36" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.8" />
+      <path d="M0,66 C 32,54 58,64 90,50 C 106,44 114,48 120,46" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.7" />
+      <polygon points="34,42 40,28 46,42" fill="none" stroke="${theme.accent}" stroke-width="1.1" opacity="0.85" />
+      <polygon points="78,38 84,24 90,38" fill="none" stroke="${theme.accent}" stroke-width="1.1" opacity="0.85" />
     `;
   } else if (biomeId.includes('jungle')) {
     topographyPath = `

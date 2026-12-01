@@ -210,6 +210,30 @@ function droneDetails(root, type, material) {
   addCharacterInstances(root, `near-detail:${type}:heat-exchanger-fins`, new RoundedBoxGeometry(1, 1, 1, 1, 0.1), dark, vents);
 }
 
+function colossusDetails(root, type, material) {
+  const isLoader = type === 'p5000_power_loader';
+  const plates = [];
+  for (const side of [-1, 1]) {
+    for (let row = 0; row < 3; row++) {
+      plates.push({
+        position: [side * (isLoader ? 0.62 : 0.56), 1.35 + row * 0.32, 0.14],
+        scale: [0.22, 0.16, 0.32],
+        rotation: [0, side * 0.18, side * -0.14],
+      });
+    }
+  }
+  addCharacterInstances(root, `near-detail:${type}:colossus-armor-plates`, new RoundedBoxGeometry(1, 1, 1, 2, 0.18), material, plates);
+  const darkMetal = detailMaterial(isLoader ? 0x26292c : 0x5c6874, isLoader ? 'metal' : 'biomech', { roughness: 0.36, metalness: 0.7 });
+  const pistons = [];
+  for (const side of [-1, 1]) {
+    pistons.push(
+      { position: [side * 0.44, 0.92, -0.22], scale: [0.065, 0.52, 0.065], rotation: [0.16, 0, side * 0.1] },
+      { position: [side * 0.58, 1.88, -0.18], scale: [0.06, 0.46, 0.06], rotation: [-0.2, 0, side * -0.12] },
+    );
+  }
+  addCharacterInstances(root, `near-detail:${type}:colossus-hydraulics`, new THREE.CylinderGeometry(1, 1, 1, 10), darkMetal, pistons);
+}
+
 export function refineNpcVisual(root, type, family) {
   refineCreatureAnatomy(root, type);
   let baseDraws = 0;
@@ -229,6 +253,7 @@ export function refineNpcVisual(root, type, family) {
   else if (family === 'quadruped' || type === 'genna_stalker') quadrupedDetails(root, type, primary);
   else if (family === 'facehugger') facehuggerDetails(root, type, primary);
   else if (family === 'drone') droneDetails(root, type, armor);
+  else if (family === 'colossus') colossusDetails(root, type, armor);
   else xenoDetails(root, type, primary);
   root.userData.nearSurfaceDetail = { family, refinedContours, type, baseDraws };
 }

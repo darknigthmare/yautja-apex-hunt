@@ -288,6 +288,69 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "ballistic",
     "behavior": "cover_burst"
+  },
+  {
+    "id": "engineer_jockey",
+    "name": "Ingénieur Mala'kak de LV-223",
+    "builder": "makeEngineerJockey",
+    "texture": "/assets/textures/yautja-stone.webp",
+    "family": "colossus",
+    "damageType": "energy",
+    "behavior": "projectile"
+  },
+  {
+    "id": "xeno_praetorian",
+    "name": "Prétorien de Ruche Royal",
+    "builder": "makeXenoPraetorian",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xeno_crusher",
+    "name": "Concasseur Xénomorphe (Crusher)",
+    "builder": "makeXenoCrusher",
+    "texture": "/assets/textures/goliath-armored-hide.webp",
+    "family": "xeno",
+    "damageType": "impact",
+    "behavior": "charge"
+  },
+  {
+    "id": "neomorph_stalker",
+    "name": "Néomorphe Pâle de Planète 4",
+    "builder": "makeNeomorphStalker",
+    "texture": "/assets/textures/trophy-bone.webp",
+    "family": "xeno",
+    "damageType": "laceration",
+    "behavior": "melee"
+  },
+  {
+    "id": "seegson_working_joe",
+    "name": "Androïde Working Joe — Seegson",
+    "builder": "makeSeegsonWorkingJoe",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "disruption",
+    "behavior": "melee"
+  },
+  {
+    "id": "p5000_power_loader",
+    "name": "Exosquelette Caterpillar P-5000",
+    "builder": "makeP5000PowerLoader",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "colossus",
+    "damageType": "impact",
+    "behavior": "charge"
+  },
+  {
+    "id": "comanche_hunter",
+    "name": "Éclaireur Comanche (1719)",
+    "builder": "makeComancheHunter",
+    "texture": "/assets/textures/hunting-hound-hide.webp",
+    "family": "humanoid",
+    "damageType": "laceration",
+    "behavior": "cover_burst"
   }
 ]);
 
@@ -427,6 +490,17 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "file": "src/entities/XenomorphKingBoss.js",
     "className": "XenomorphKingBoss",
     "textures": []
+  },
+  {
+    "id": "engineer_juggernaut",
+    "bossType": "engineerJuggernaut",
+    "file": "src/entities/EngineerBoss.js",
+    "className": "EngineerBoss",
+    "textures": [
+      "/assets/textures/yautja-stone.webp",
+      "/assets/textures/bouvetoya-pyramid-stone.webp",
+      "/assets/textures/yautja-energy-lattice.webp"
+    ]
   }
 ]);
 

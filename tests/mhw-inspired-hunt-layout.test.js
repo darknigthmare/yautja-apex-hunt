@@ -18,6 +18,9 @@ const EXPECTED_BIOMES = [
   'los_angeles_1997',
   'bouvetoya_pyramid',
   'gunnison_outbreak',
+  'sevastopol_station',
+  'lv223_juggernaut',
+  'great_plains_1719',
 ];
 
 function horizontalDistance(point) {

@@ -876,6 +876,14 @@ export class YautjaTrophyCraftsmanshipForgeSystem {
       plasmaCooldownMultiplier: 1,
       queenHonorBonusMultiplier: 1,
       giantGoldCrownChanceBonus: 0,
+      criticalWeakpointMultiplier: 1,
+      bleedPerHitBonus: 0,
+      armorBreakerMultiplier: 1,
+      attackSpeedMultiplier: 1,
+      targetingRangeBonusRatio: 0,
+      electricImmunityRatio: 0,
+      stunResistanceRatio: 0,
+      trophyHarvestSpeedMultiplier: 1,
       equippedList: equipped,
     };
 
@@ -895,10 +903,10 @@ export class YautjaTrophyCraftsmanshipForgeSystem {
       if (item.stats.anomalyDamageBonus) {
         perks.crossoverDamageBonusMultiplier += item.stats.anomalyDamageBonus / 100;
       }
-      if (item.stats.honorGainBonus || item.stats.honorAura) {
+      if (item.stats.honorGainBonus || item.stats.honorAura || item.stats.honorScoreBonus) {
         // The matriarch throne describes a queen-family reward, not a bonus on every prey.
         const universal = item.stats.queenDominationBonus ? 0 : (item.stats.honorGainBonus || 0);
-        perks.honorScoreBonusMultiplier += (universal + (item.stats.honorAura || 0)) / 100;
+        perks.honorScoreBonusMultiplier += (universal + (item.stats.honorAura || 0) + (item.stats.honorScoreBonus || 0)) / 100;
       }
       if (item.stats.healthBonus) {
         perks.bonusHealth += item.stats.healthBonus;
@@ -911,16 +919,24 @@ export class YautjaTrophyCraftsmanshipForgeSystem {
       perks.damageReductionRatio = Math.max(perks.damageReductionRatio, (item.stats.defense ?? 0) / 100);
       perks.fireResistanceRatio = Math.max(perks.fireResistanceRatio, item.stats.fireImmunity ?? (item.stats.fireResistance ?? 0) / 100);
       perks.energyResistanceRatio = Math.max(perks.energyResistanceRatio, (item.stats.energyResist ?? item.stats.plasmaResistance ?? 0) / 100);
-      perks.ballisticResistanceRatio = Math.max(perks.ballisticResistanceRatio, (item.stats.ballisticDamping ?? 0) / 100);
+      perks.ballisticResistanceRatio = Math.max(perks.ballisticResistanceRatio, (item.stats.ballisticDamping ?? item.stats.ballisticResist ?? 0) / 100);
       perks.sprintSpeedMultiplier += (item.stats.sprintSpeed ?? 0) / 100;
       perks.energyRegenMultiplier += (item.stats.energyRechargeRate ?? 0) / 100;
-      perks.staminaRegenMultiplier += (item.stats.staminaRegen ?? 0) / 100;
+      perks.staminaRegenMultiplier += ((item.stats.staminaRegen ?? 0) + (item.stats.staminaRecovery ?? 0)) / 100;
       perks.sprintCostReductionRatio += (item.stats.sprintCostReduction ?? 0) / 100;
       perks.plasmaCooldownMultiplier /= 1 + (item.stats.plasmaRecharge ?? 0) / 100;
       perks.queenHonorBonusMultiplier += (item.stats.queenDominationBonus ?? 0) / 100;
       perks.giantGoldCrownChanceBonus += (item.stats.goldCrownGiantChance ?? 0) / 100;
+      perks.criticalWeakpointMultiplier += (item.stats.criticalWeakpointBonus ?? 0) / 100;
+      perks.bleedPerHitBonus += item.stats.bleedPerHit ?? 0;
+      perks.armorBreakerMultiplier += ((item.stats.armorMelt ?? 0) + (item.stats.shieldBreaker ?? 0)) / 100;
+      perks.attackSpeedMultiplier += (item.stats.attackSpeedBonus ?? 0) / 100;
+      perks.targetingRangeBonusRatio += (item.stats.targetingRange ?? 0) / 100;
+      perks.electricImmunityRatio = Math.max(perks.electricImmunityRatio, item.stats.electricImmunity ?? 0);
+      perks.stunResistanceRatio = Math.max(perks.stunResistanceRatio, (item.stats.stunResistance ?? 0) / 100);
+      perks.trophyHarvestSpeedMultiplier += (item.stats.trophyHarvestSpeed ?? 0) / 100;
     }
-    for (const key of ['acidImmunityRatio', 'fireResistanceRatio', 'energyResistanceRatio', 'ballisticResistanceRatio', 'goldCrownChanceBonus', 'giantGoldCrownChanceBonus']) {
+    for (const key of ['acidImmunityRatio', 'fireResistanceRatio', 'energyResistanceRatio', 'ballisticResistanceRatio', 'electricImmunityRatio', 'stunResistanceRatio', 'goldCrownChanceBonus', 'giantGoldCrownChanceBonus']) {
       perks[key] = Math.min(1, Math.max(0, perks[key]));
     }
     perks.damageReductionRatio = Math.min(0.85, Math.max(0, perks.damageReductionRatio));

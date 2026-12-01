@@ -306,10 +306,43 @@ export class HUDManager {
       const name = document.createElement('span');
       name.className = 'wep-name';
       name.textContent = weapon.shortName;
-      slot.append(icon, number, name);
+      const variantTag = document.createElement('span');
+      variantTag.className = 'wep-variant';
+      variantTag.hidden = true;
+      slot.append(icon, number, name, variantTag);
       return slot;
     });
     this.weaponSelector.replaceChildren(...buttons);
+  }
+
+  syncWeaponVariantLabels(player) {
+    if (!this.weaponSlots) return 0;
+    let activeCount = 0;
+    this.weaponSlots.forEach((slot) => {
+      const weaponId = slot.dataset?.weaponId;
+      const weapon = PLAYABLE_WEAPONS.find((entry) => entry.id === weaponId);
+      if (!weapon) return;
+      const profile = player?.getWeaponRuntimeProfile?.(weaponId) ?? null;
+      const hasVariant = Boolean(profile?.variantId && profile?.variantName);
+      if (hasVariant) activeCount += 1;
+      const displayTitle = hasVariant
+        ? `${profile.variantName} (${weapon.name}) · touche ${weapon.keyLabel ?? weapon.slot}`
+        : `${weapon.name} · touche ${weapon.keyLabel ?? weapon.slot}`;
+      this.setAttribute(slot, 'title', displayTitle);
+      this.setAttribute(slot, 'aria-label', displayTitle);
+      this.setAttribute(slot, 'data-variant-id', hasVariant ? profile.variantId : '');
+      this.setAttribute(slot, 'data-variant-name', hasVariant ? profile.variantName : '');
+      this.setClassState(slot, 'has-weapon-variant', hasVariant);
+      const variantEl = slot.querySelector?.('.wep-variant');
+      if (variantEl) {
+        const shortVariant = hasVariant
+          ? profile.variantName.split(/[—(]/)[0].trim().slice(0, 26)
+          : '';
+        this.setText(variantEl, shortVariant);
+        variantEl.hidden = !hasVariant;
+      }
+    });
+    return activeCount;
   }
 
   renderGadgetIcons() {

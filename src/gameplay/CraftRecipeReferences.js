@@ -2,7 +2,17 @@ import { HUNT_DEFINITIONS } from '../data/GameConfig.js';
 
 // Only these physically rendered species have a matching material definition.
 // Runtime must harvest an actual defeated body before recording its source ID.
-export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze(['xeno_drone', 'xeno_warrior', 'xeno_runner']);
+export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
+  'xeno_drone',
+  'xeno_warrior',
+  'xeno_runner',
+  'engineer_jockey',
+  'xeno_praetorian',
+  'xeno_crusher',
+  'neomorph_stalker',
+  'seegson_working_joe',
+  'p5000_power_loader',
+]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
 /**
@@ -68,20 +78,20 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Dard caudal de xénomorphe physique; vérifier queue prélevée utilisable."
   },
   "craft_weapon_cleaner_spinal_whip": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_crusher"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [],
     "materialLabel": "Vertèbres Caudales de Xénomorphe Concasseur",
-    "availabilityReason": "Concasseur absent; Wolf porte un fouet mais ne fournit pas le rachis spécifique demandé."
+    "availabilityReason": "Vertèbres caudales prélevées sur Concasseur Xénomorphe physique."
   },
   "craft_weapon_praetorian_wrist_scythe": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_praetorian"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_xenomorph_ravager_blades"
     ],
     "materialLabel": "Faux Chitinique Antérieure de Ravageur (1.2m)",
-    "availabilityReason": "Aucun Prétorien/Ravageur physique."
+    "availabilityReason": "Faux chitinique prélevée sur Prétorien de Ruche physique."
   },
   "craft_weapon_queen_spine_harpoon": {
     "trophySourceIds": [],
@@ -127,13 +137,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Corne du Rhynth physique; attribution précise du masque à Dachande reste une adaptation."
   },
   "craft_mask_engineer_astrolabe": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["engineer_juggernaut","engineer_jockey"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_engineer_dreadnought_architect"
     ],
     "materialLabel": "Diadème Stellaire d'Architecte Suprême",
-    "availabilityReason": "Aucun Architecte/Ingénieur Suprême physique."
+    "availabilityReason": "Diadème et optique prélevés sur Ingénieur Mala'kak physique de LV-223."
   },
   "craft_armor_queen_carapace_cuirass": {
     "trophySourceIds": [],
@@ -206,18 +216,18 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Exige cinq gabarits de trophées physiques qualifiés; aucun unique contrat/proxy ne satisfait cet ensemble."
   },
   "craft_shield_xeno_crusher": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_crusher"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [],
     "materialLabel": "Bouclier Céphalique Balistique en Corne de Crusher",
-    "availabilityReason": "Aucun Crusher physique."
+    "availabilityReason": "Bouclier céphalique prélevé sur Concasseur Xénomorphe physique."
   },
   "craft_shield_praetorian_crest": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_praetorian"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [],
     "materialLabel": "Crête Étoilée Épaisse de Prétorien de Ruche",
-    "availabilityReason": "Aucun Prétorien physique."
+    "availabilityReason": "Crête étoilée prélevée sur Prétorien de Ruche physique."
   },
   "craft_shield_skynet_hk_alloy": {
     "trophySourceIds": [],
@@ -289,11 +299,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Big Chap 1979 absent; candidate xeno_drone seulement après recette générique assumée."
   },
   "craft_mask_crusher_bone_visor": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_crusher"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [],
     "materialLabel": "Plaque Frontale de Crusher de Sevastopol",
-    "availabilityReason": "Aucun Crusher physique; source Sevastopol non justifiée."
+    "availabilityReason": "Plaque frontale blindée prélevée sur Concasseur Xénomorphe physique."
   },
   "craft_mask_cyber_ed209_optics": {
     "trophySourceIds": [],
@@ -315,11 +325,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Cage thoracique du guerrier physique; assemblage original."
   },
   "craft_armor_praetorian_pauldrons": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["xeno_praetorian"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [],
     "materialLabel": "Plaques d'Épaules en Chitine Cornée de Prétorien",
-    "availabilityReason": "Aucun Prétorien physique."
+    "availabilityReason": "Plaques d'épaules en chitine prélevées sur Prétorien de Ruche physique."
   },
   "craft_armor_tail_vertebrae_belt": {
     "trophySourceIds": [
@@ -390,18 +400,18 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Spécimen hybride de la station Renaissance; prélèvement physique en cours de classification."
   },
   "craft_shield_working_joe_hazard": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["seegson_working_joe"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_seegson_working_joe_electrified"],
     "materialLabel": "Condensateur Haute Tension 10kV de Working Joe Industriel",
-    "availabilityReason": "Matériaux d'androïdes Seegson de Sébastopol archivés dans la banque de données."
+    "availabilityReason": "Condensateur haute tension 10kV récupéré sur Working Joe Seegson physique."
   },
   "craft_weapon_neomorph_fang_daggers": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["neomorph_stalker"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_neomorph_adult_hunter"],
     "materialLabel": "Crâne Échancré Translucide de Néomorphe Pâle",
-    "availabilityReason": "Spécimen blanc de la Cité des Architectes répertorié en simulation holocube."
+    "availabilityReason": "Crâne échancré et crocs prélevés sur Néomorphe Pâle physique."
   },
   "craft_weapon_dutch_cyborg_blade": {
     "trophySourceIds": [],
@@ -418,18 +428,18 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Technologie méta-synthétique Prodigy 2025 répertoriée dans les archives."
   },
   "craft_mask_working_joe_blank": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["seegson_working_joe"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_seegson_apollo_security_microchip"],
     "materialLabel": "Puce d'Instruction Meurtrière Apollo Décryptée",
-    "availabilityReason": "Composant logique Seegson Apollo conservé pour réplication optique."
+    "availabilityReason": "Puce d'instruction Apollo extraite d'un Working Joe Seegson physique."
   },
   "craft_armor_power_loader_chassis": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["p5000_power_loader"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_ripley_p5000_power_loader"],
     "materialLabel": "Pince Pneumatique Sulaco P-5000 Caterpillar",
-    "availabilityReason": "Exosquelette de manutention Sulaco conservé en spécification d'archive."
+    "availabilityReason": "Pince hydraulique démontée sur Exosquelette Caterpillar P-5000 physique."
   },
   "craft_armor_davis01_tactical_rig": {
     "trophySourceIds": [],

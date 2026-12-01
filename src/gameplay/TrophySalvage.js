@@ -35,8 +35,8 @@ export class TrophySalvage {
       .sort((a, b) => a.bounds.distanceToPoint(position) - b.bounds.distanceToPoint(position))[0] ?? null;
   }
 
-  collect(position, recordMaterial) {
-    const body = this.getNearby(position);
+  collect(position, recordMaterial, range = 7) {
+    const body = this.getNearby(position, range);
     if (!body || typeof recordMaterial !== 'function' || recordMaterial(body.sourceId) !== true) return null;
     this.bodies.splice(this.bodies.indexOf(body), 1);
     body.enemy.dispose?.();

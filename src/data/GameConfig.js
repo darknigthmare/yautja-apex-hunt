@@ -86,7 +86,7 @@ export const HUNT_DEFINITIONS = Object.freeze({
     objective: 'Épuiser son bouclier frontal, esquiver ses salves de traits puis briser sa garde à la lance.',
     reward: 2100,
     trophyColor: 0xc7ad78,
-    recommendedBiome: 'jungle',
+    recommendedBiome: 'great_plains_1719',
     hud: { part1: ['BOUCLIER FERAL:', 'shieldIntact', 'OPÉRATIONNEL', 'BRISÉ'], part2: ['ARMURE OSSEUSE:', 'boneArmorIntact', 'INTACTE', 'FRACTURÉE'] },
   },
   wolf_cleaner: {
@@ -215,6 +215,20 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'hive_lv426',
     hud: { part1: ['CRÊTE TRIDENT:', 'crownIntact', 'INTACTE', 'BRISÉE'], part2: ['DOUBLES LAMES CAUDALES:', 'tailIntact', 'INTACTES', 'TRANCHÉES'] },
   },
+  engineer_juggernaut: {
+    id: 'engineer_juggernaut',
+    name: "Ingénieur Mala'kak — Dernier Architecte de LV-223",
+    bossType: 'engineerJuggernaut',
+    colliderRadius: 5.8,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Duel de sommet contre un Ingénieur Space Jockey réveillé au cœur du Juggernaut de LV-223 (Prometheus / Fire & Stone)",
+    objective: "Briser son heaume Space Jockey à trompe ossifiée, détruire le noyau d'ampoules de Pathogène Noir et abattre le titan biomécanique.",
+    reward: 3600,
+    trophyColor: 0x6f7a8e,
+    recommendedBiome: 'lv223_juggernaut',
+    hud: { part1: ['HEAUME SPACE JOCKEY:', 'helmetIntact', 'INTACT', 'BRISÉ'], part2: ['NOYAU PATHOGÈNE:', 'ampouleCoreIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -278,6 +292,27 @@ export const BIOME_DEFINITIONS = Object.freeze({
     texture: '/assets/textures/gunnison-rain-urban.webp',
     structureTexture: '/assets/textures/gunnison-rain-urban.webp',
     assetPolicy: 'Texture OpenAI et ville procédurale originales inspirées des motifs d’AVP: Requiem ; aucun décor, modèle ou asset officiel.',
+  },
+  sevastopol_station: {
+    name: 'Station Sébastopol — Pont Orbital Seegson',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/ryushi-frontier-panels.webp',
+    structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
+  },
+  lv223_juggernaut: {
+    name: 'LV-223 — Temple Juggernaut des Ingénieurs',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/yautja-stone.webp',
+    structureTexture: '/assets/textures/bouvetoya-pyramid-stone.webp',
+  },
+  great_plains_1719: {
+    name: 'Grandes Plaines 1719 — Territoire Comanche',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/genna-deathworld-ground.webp',
+    structureTexture: '/assets/textures/jungle-bark.webp',
   },
 });
 

@@ -28,6 +28,18 @@ export const SUPPORTED_CRAFT_STATS = Object.freeze({
   cloakDuration: { label: 'Autonomie du camouflage', unit: 'percent' },
   goldCrownChance: { label: 'Chance relative des deux couronnes d’or', unit: 'percent' },
   goldCrownGiantChance: { label: 'Chance relative de couronne géante', unit: 'percent' },
+  criticalWeakpointBonus: { label: 'Dégâts sur points faibles', unit: 'percent' },
+  bleedPerHit: { label: 'Saignement par coup', unit: 'points' },
+  armorMelt: { label: 'Perforation de carapace', unit: 'percent' },
+  shieldBreaker: { label: 'Brise-bouclier & carapace', unit: 'percent' },
+  attackSpeedBonus: { label: 'Cadence d’attaque', unit: 'percent' },
+  ballisticResist: { label: 'Résistance balistique', unit: 'percent' },
+  staminaRecovery: { label: 'Récupération d’endurance', unit: 'percent' },
+  honorScoreBonus: { label: 'Bonus de score d’honneur', unit: 'percent' },
+  targetingRange: { label: 'Portée de verrouillage bio-masque', unit: 'percent' },
+  electricImmunity: { label: 'Résistance électrique / EMP', unit: 'ratio' },
+  stunResistance: { label: 'Résistance à l’entrave', unit: 'percent' },
+  trophyHarvestSpeed: { label: 'Portée et rapidité de prélèvement', unit: 'percent' },
 });
 
 const positive = (value, fallback = 0) => Number.isFinite(value) && value >= 0 ? value : fallback;
@@ -75,22 +87,33 @@ export function applyCraftedEquipmentToPlayer(player, perks = {}, { refill = fal
   const classNetCost = Math.max(0.5, 12 - hunter.energyRegen);
   player.cloakEnergyDrain = player.energyRegen + classNetCost / duration;
   player.craftedAcidResistanceRatio = ratio(perks.acidImmunityRatio);
+  player.craftedElectricResistanceRatio = ratio(perks.electricImmunityRatio);
+  player.craftedStunResistanceRatio = ratio(perks.stunResistanceRatio);
+  player.craftedAttackSpeedMultiplier = Math.max(1, positive(perks.attackSpeedMultiplier, 1));
+  player.craftedTargetingRangeBonus = Math.max(0, positive(perks.targetingRangeBonusRatio));
+  player.craftedHarvestSpeedMultiplier = Math.max(1, positive(perks.trophyHarvestSpeedMultiplier, 1));
   player.craftedEquipmentPerks = { ...perks };
   return { maxHealth: player.maxHealth, health: player.health,
     sprintSpeed: player.sprintSpeed, energyRegen: player.energyRegen,
     staminaRegen: player.staminaRegen, sprintStaminaCost: player.sprintStaminaCost,
-    cloakEnergyDrain: player.cloakEnergyDrain, cloakNetCost: classNetCost / duration };
+    cloakEnergyDrain: player.cloakEnergyDrain, cloakNetCost: classNetCost / duration,
+    attackSpeedMultiplier: player.craftedAttackSpeedMultiplier,
+    targetingRangeBonus: player.craftedTargetingRangeBonus,
+    harvestSpeedMultiplier: player.craftedHarvestSpeedMultiplier };
 }
 
 export function getCraftedOutgoingDamage(amount, perks = {}, context = {}) {
-  const { kind = 'melee', isCrossover = false, isGiant = false } = context ?? {};
+  const { kind = 'melee', isCrossover = false, isGiant = false, isWeakpoint = false, isArmored = false } = context ?? {};
   const base = positive(amount);
   if (!base) return 0;
   const flatBonus = kind === 'melee' ? positive(perks.meleeDamageBonus)
     : kind === 'ranged' ? positive(perks.rangedDamageBonus) : 0;
+  const bleedBonus = positive(perks.bleedPerHitBonus);
   const crossover = isCrossover ? Math.max(1, positive(perks.crossoverDamageBonusMultiplier, 1)) : 1;
   const giant = isGiant ? Math.max(1, positive(perks.giantDamageBonusMultiplier, 1)) : 1;
-  return (base + flatBonus) * crossover * giant;
+  const weakpoint = isWeakpoint ? Math.max(1, positive(perks.criticalWeakpointMultiplier, 1)) : 1;
+  const armorBreak = isArmored ? Math.max(1, positive(perks.armorBreakerMultiplier, 1)) : 1;
+  return (base + flatBonus + bleedBonus) * crossover * giant * weakpoint * armorBreak;
 }
 
 export function getCraftedIncomingDamage(amount, perks = {}, context = {}) {
@@ -100,6 +123,7 @@ export function getCraftedIncomingDamage(amount, perks = {}, context = {}) {
   else if (type === 'fire') resistance = ratio(perks.fireResistanceRatio);
   else if (type === 'energy' || type === 'plasma') resistance = ratio(perks.energyResistanceRatio);
   else if (type === 'ballistic') resistance = ratio(perks.ballisticResistanceRatio);
+  else if (type === 'electric' || type === 'disruption') resistance = ratio(perks.electricImmunityRatio);
   return positive(amount) * (1 - Math.min(0.85, positive(perks.damageReductionRatio))) * (1 - resistance);
 }
 

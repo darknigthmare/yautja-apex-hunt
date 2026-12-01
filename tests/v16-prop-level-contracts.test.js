@@ -18,11 +18,14 @@ const BIOME_IDS = Object.keys(BIOME_DEFINITIONS).sort();
 const EXPECTED_BIOMES = [
   'bouvetoya_pyramid',
   'genna_deathworld',
+  'great_plains_1719',
   'gunnison_outbreak',
   'hive_lv426',
   'jungle',
   'los_angeles_1997',
+  'lv223_juggernaut',
   'ryushi_desert',
+  'sevastopol_station',
   'stargazer_blacksite',
   'yautja_prime',
 ];

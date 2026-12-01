@@ -137,7 +137,7 @@ test('all twenty-five station orientation metadata and the ten live displays agr
   const hub = new MothershipHub(new THREE.Scene()), detail = attachShipInteriorDetail(hub);
   try {
     hub.group.updateMatrixWorld(true);
-    assert.equal(hub.getStations().length, 25);
+    assert.equal(hub.getStations().length, 26);
     for (const station of hub.getStations()) {
       const physical = physicalConsoleNormal(hub, station);
       const declared = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(station.consolePitch, station.consoleYaw, 0, 'YXZ'));

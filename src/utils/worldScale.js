@@ -65,6 +65,11 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   genna_grazer: profile(2),
   genna_sporeback: profile(2.1),
   clan_sentry_drone: profile(0.9, 'width'),
+  engineer_jockey: profile(3.1, 'height'),
+  xeno_praetorian: profile(3.35, 'height'),
+  xeno_crusher: profile(3.1, 'height'),
+  neomorph_stalker: profile(2.35, 'height'),
+  p5000_power_loader: profile(2.9, 'height'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

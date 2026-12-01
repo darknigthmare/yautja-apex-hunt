@@ -168,6 +168,9 @@ const DIRECTIVE_BIOME_LABELS = Object.freeze({
   los_angeles_1997: 'LOS ANGELES 1997',
   bouvetoya_pyramid: 'BOUVETØYA — PYRAMIDE DU BLOODING',
   gunnison_outbreak: 'GUNNISON — ZONE D’INFESTATION',
+  sevastopol_station: 'STATION SÉBASTOPOL — PONT ORBITAL',
+  lv223_juggernaut: 'LV-223 — TEMPLE JUGGERNAUT',
+  great_plains_1719: 'GRANDES PLAINES 1719 — PREY',
 });
 const HIVE_EGG_OFFSETS = Object.freeze([
   Object.freeze([-19, 0, -7]),
@@ -478,6 +481,7 @@ export class Game {
     this.hud?.setActiveLoadout?.(loadout);
     this.player?.applyHuntLoadout?.(loadout);
     this.syncCraftedEquipmentStats();
+    this.hud?.syncWeaponVariantLabels?.(this.player);
     if (!isWeaponEquipped(loadout, this.player.selectedWeapon)) {
       const firstEquipped = PLAYABLE_WEAPONS.find((weapon) => isWeaponEquipped(loadout, weapon.id));
       this.player.selectedWeapon = firstEquipped?.slot ?? 1;
@@ -3474,6 +3478,7 @@ export class Game {
         this.player.setSkin(skinId);
         this.syncCraftedEquipmentStats();
         this.hud.syncCustomization(this.player.customization);
+        this.hud.syncWeaponVariantLabels?.(this.player);
         this.hud.updateVitals?.(this.player);
         document.querySelectorAll('.skin-card').forEach(c => {
           c.classList.remove('selected');
@@ -3508,6 +3513,7 @@ export class Game {
         this.hud.syncCustomization(this.player.customization);
         if (field === 'hunterClassId') this.syncHuntLoadoutClass();
         this.syncCraftedEquipmentStats();
+        this.hud.syncWeaponVariantLabels?.(this.player);
         this.hud.updateVitals?.(this.player);
         this.saveProgress();
         audioSynth.playYautjaClick();
@@ -3958,6 +3964,7 @@ export class Game {
 
     if (
       resolvedPlanet === 'hive_lv426'
+      || resolvedPlanet === 'sevastopol_station'
       || resolvedPlanet === 'bouvetoya_pyramid'
       || resolvedPlanet === 'gunnison_outbreak'
       || this.currentHuntType === 'xeno_queen'
@@ -4508,8 +4515,12 @@ export class Game {
     this.attemptTrophyHarvest();
     if (!trophyWasHarvested && this.trophyHarvested) return true;
     if (this.gameState === 'HUNT' && !this.isPlayerCombatDisabled()) {
-      const salvage = this.trophySalvage?.collect(this.player.position,
-        sourceId => this.trophyCraftForge?.recordTrophy(sourceId)?.success === true);
+      const salvageRange = 7 * (this.player.craftedHarvestSpeedMultiplier || 1);
+      const salvage = this.trophySalvage?.collect(
+        this.player.position,
+        sourceId => this.trophyCraftForge?.recordTrophy(sourceId)?.success === true,
+        salvageRange,
+      );
       if (salvage) {
         this.saveProgress();
         this.hud.showLogMessage(`MATÉRIAU DU CLAN PRÉLEVÉ · ${salvage.label.toUpperCase()}`, 3000);
@@ -5164,7 +5175,7 @@ export class Game {
         this.hud.showActionPrompt('VERROUILLAGE TRI-LASER EN COURS — ESQUIVEZ !');
       } else if (this.activeBoss.isDead && this.getTrophyHarvestDistance() < 14.0 && !this.trophyHarvested) {
         this.hud.showActionPrompt('RÉCOLTER LE TROPHÉE YAUTJA [E]');
-      } else if (this.trophySalvage?.getNearby(this.player.position)) {
+      } else if (this.trophySalvage?.getNearby(this.player.position, 7 * (this.player.craftedHarvestSpeedMultiplier || 1))) {
         this.hud.showActionPrompt('PRÉLEVER LE MATÉRIAU SUR LE SPÉCIMEN [E]');
       } else if (nearbyCache) {
         this.hud.showActionPrompt(

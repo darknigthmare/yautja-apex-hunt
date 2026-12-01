@@ -45,6 +45,13 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   owlf_cryo_commando: '/assets/textures/los-angeles-heatwave-urban.webp',
   weyland_expedition_guard: '/assets/textures/stargazer-tactical-composite.webp',
   gunnison_national_guard: '/assets/textures/gunnison-rain-urban.webp',
+  engineer_jockey: '/assets/textures/yautja-stone.webp',
+  xeno_praetorian: '/assets/textures/xeno-carapace.webp',
+  xeno_crusher: '/assets/textures/goliath-armored-hide.webp',
+  neomorph_stalker: '/assets/textures/trophy-bone.webp',
+  seegson_working_joe: '/assets/textures/ryushi-frontier-panels.webp',
+  p5000_power_loader: '/assets/textures/ryushi-frontier-panels.webp',
+  comanche_hunter: '/assets/textures/hunting-hound-hide.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -373,6 +380,57 @@ export const V112_HUNT_NPC_ARCHETYPES = Object.freeze({
   }),
 });
 
+export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
+  engineer_jockey: Object.freeze({
+    type: 'engineer_jockey', name: "Ingénieur Mala'kak de LV-223",
+    health: 360, damage: 34, speed: 3.15, attackRange: 21,
+    colliderRadius: 0.92, attackInterval: 1.65, damageType: 'energy',
+    attackKind: 'projectile', projectileSpeed: 32,
+    knockback: 8, status: 'energy_jam', statusDuration: 3.5,
+  }),
+  xeno_praetorian: Object.freeze({
+    type: 'xeno_praetorian', name: 'Prétorien de Ruche Royal',
+    health: 390, damage: 36, speed: 4.35, attackRange: 3.6,
+    colliderRadius: 1.05, attackInterval: 1.2, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.35,
+    knockback: 9, status: 'corrosion', statusDuration: 5,
+  }),
+  xeno_crusher: Object.freeze({
+    type: 'xeno_crusher', name: 'Concasseur Xénomorphe (Crusher)',
+    health: 440, damage: 42, speed: 3.65, attackRange: 3.8,
+    colliderRadius: 1.15, attackInterval: 1.75, damageType: 'impact',
+    attackKind: 'charge', chargeRange: 16, chargeMultiplier: 2.9,
+    knockback: 14, status: 'corrosion', statusDuration: 4,
+  }),
+  neomorph_stalker: Object.freeze({
+    type: 'neomorph_stalker', name: 'Néomorphe Pâle de Planète 4',
+    health: 195, damage: 26, speed: 6.1, attackRange: 3.1,
+    colliderRadius: 0.72, attackInterval: 0.88, damageType: 'laceration',
+    attackKind: 'melee', status: 'venom', statusDuration: 4,
+  }),
+  seegson_working_joe: Object.freeze({
+    type: 'seegson_working_joe', name: 'Androïde Working Joe — Seegson',
+    health: 185, damage: 19, speed: 2.35, attackRange: 2.8,
+    colliderRadius: 0.56, attackInterval: 1.35, damageType: 'disruption',
+    attackKind: 'melee', energyDrain: 20, status: 'energy_jam', statusDuration: 3.5,
+  }),
+  p5000_power_loader: Object.freeze({
+    type: 'p5000_power_loader', name: 'Exosquelette Caterpillar P-5000',
+    health: 410, damage: 40, speed: 2.55, attackRange: 3.9,
+    colliderRadius: 1.18, attackInterval: 1.85, damageType: 'impact',
+    attackKind: 'charge', chargeRange: 11, chargeMultiplier: 2.1,
+    knockback: 15,
+  }),
+  comanche_hunter: Object.freeze({
+    type: 'comanche_hunter', name: 'Éclaireur Comanche (1719)',
+    health: 128, damage: 15, speed: 3.95, attackRange: 20,
+    colliderRadius: 0.52, attackInterval: 1.25, damageType: 'laceration',
+    attackKind: 'projectile', projectileSpeed: 38,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 14,
+    burstCount: 2, behaviorInterval: 2.3, coverHoldDuration: 1.8,
+  }),
+});
+
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
   ...HUNT_NPC_ARCHETYPES,
   ...EXPANDED_HUNT_NPC_ARCHETYPES,
@@ -386,6 +444,7 @@ export const AVAILABLE_HUNT_NPC_ARCHETYPES = Object.freeze({
   ...V110_HUNT_NPC_ARCHETYPES,
   ...V111_HUNT_NPC_ARCHETYPES,
   ...V112_HUNT_NPC_ARCHETYPES,
+  ...V26_HUNT_NPC_ARCHETYPES,
 });
 
 // Les noms courts émis par les événements sont résolus ici, en un seul point.
@@ -434,6 +493,14 @@ export const HUNT_NPC_TYPE_ALIASES = Object.freeze({
   weyland_guard: 'weyland_expedition_guard',
   national_guard: 'gunnison_national_guard',
   gunnison_guard: 'gunnison_national_guard',
+  engineer: 'engineer_jockey',
+  space_jockey: 'engineer_jockey',
+  praetorian: 'xeno_praetorian',
+  crusher: 'xeno_crusher',
+  neomorph: 'neomorph_stalker',
+  working_joe: 'seegson_working_joe',
+  power_loader: 'p5000_power_loader',
+  comanche: 'comanche_hunter',
 });
 
 export function resolveHuntNpcType(type) {
@@ -467,6 +534,8 @@ const HUMANOID_LOD_TYPES = new Set([
   'owlf_cryo_commando',
   'weyland_expedition_guard',
   'gunnison_national_guard',
+  'seegson_working_joe',
+  'comanche_hunter',
 ]);
 const QUADRUPED_LOD_TYPES = new Set([
   'hunting_hound',
@@ -477,7 +546,16 @@ const QUADRUPED_LOD_TYPES = new Set([
   'modified_predator_hound',
   'xeno_runner',
 ]);
-const XENO_LOD_TYPES = new Set(['xeno_drone', 'genna_stalker', 'xeno_warrior', 'river_ghost']);
+const XENO_LOD_TYPES = new Set([
+  'xeno_drone',
+  'genna_stalker',
+  'xeno_warrior',
+  'river_ghost',
+  'xeno_praetorian',
+  'xeno_crusher',
+  'neomorph_stalker',
+]);
+const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader']);
 
 const NPC_LOD_FAMILIES = Object.freeze({
   humanoid: Object.freeze({ primary: 0x39433c, secondary: 0x171c1c, accent: 0x69766a }),
@@ -485,12 +563,14 @@ const NPC_LOD_FAMILIES = Object.freeze({
   xeno: Object.freeze({ primary: 0x101817, secondary: 0x202b28, accent: 0x657069 }),
   facehugger: Object.freeze({ primary: 0x322d25, secondary: 0x171613, accent: 0x655e4f }),
   drone: Object.freeze({ primary: 0x28383d, secondary: 0x11191c, accent: 0x72ddc4 }),
+  colossus: Object.freeze({ primary: 0x5c646d, secondary: 0x222930, accent: 0xd9a838 }),
 });
 
 function resolveNpcLodFamily(type) {
   if (HUMANOID_LOD_TYPES.has(type)) return 'humanoid';
   if (QUADRUPED_LOD_TYPES.has(type)) return 'quadruped';
   if (XENO_LOD_TYPES.has(type)) return 'xeno';
+  if (COLOSSUS_LOD_TYPES.has(type)) return 'colossus';
   if (type === 'xeno_facehugger') return 'facehugger';
   if (type === 'clan_sentry_drone') return 'drone';
   return 'xeno';
@@ -613,6 +693,15 @@ function makeLowPolyNpcSilhouette(type, detailedGroup, profile) {
     if (meshBudget >= 3) {
       addLodPart('sensor', new THREE.IcosahedronGeometry(height * 0.11, 0), accent,
         [center.x, center.y + (height * 0.08), center.z + (depth * 0.3)]);
+    }
+  } else if (profile.family === 'colossus') {
+    addLodPart('chassis', new THREE.CapsuleGeometry(width * 0.34, height * 0.56, 2, 5), primary,
+      [center.x, center.y - (height * 0.02), center.z]);
+    addLodPart('shoulders', new THREE.BoxGeometry(Math.min(width, height * 0.68), height * 0.22, depth * 0.45), secondary,
+      [center.x, center.y + (height * 0.24), center.z]);
+    if (meshBudget >= 3) {
+      addLodPart('crest', new THREE.IcosahedronGeometry(height * 0.12, 0), accent,
+        [center.x, center.y + (height * 0.4), center.z + (depth * 0.05)]);
     }
   } else {
     addLodPart('torso', new THREE.CapsuleGeometry(width * 0.28, height * 0.5, 2, 5), primary,
@@ -1575,6 +1664,211 @@ function makeModifiedPredatorHound(texture) {
   return group;
 }
 
+
+function makeEngineerJockey(texture) {
+  const group = new THREE.Group();
+  const bioSuit = makeMaterial(0x4b5563, texture, { roughness: 0.46, metalness: 0.44 });
+  const boneHelm = makeMaterial(0x8a95a5, texture, { roughness: 0.4, metalness: 0.32 });
+  const darkRib = makeMaterial(0x1f2733, texture, { roughness: 0.35, metalness: 0.62 });
+  const arcaneGlow = makeMaterial(0x7c4dff, null, {
+    roughness: 0.16, metalness: 0.3, emissive: 0x512da8, emissiveIntensity: 1.65,
+  });
+
+  // Torse massif biomécanique & épaulières Space Jockey
+  addPart(group, new THREE.SphereGeometry(0.68, 14, 10), bioSuit, [0, 1.72, 0], [1.05, 1.38, 0.84]);
+  addPart(group, new THREE.BoxGeometry(1.18, 0.42, 0.62), darkRib, [0, 2.22, -0.02]);
+  // Heaume Space Jockey à trompe ossifiée
+  addPart(group, new THREE.SphereGeometry(0.38, 12, 10), boneHelm, [0, 2.74, 0.05], [0.95, 1.15, 1.18]);
+  addPart(group, new THREE.CylinderGeometry(0.11, 0.19, 0.72, 9), boneHelm, [0, 2.38, 0.36], null, [0.58, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.08, 8, 6), arcaneGlow, [-0.14, 2.76, 0.38]);
+  addPart(group, new THREE.SphereGeometry(0.08, 8, 6), arcaneGlow, [0.14, 2.76, 0.38]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.18, 0.22, 1.32, 9), bioSuit, [side * 0.34, 0.66, 0], null, [0, 0, side * 0.06]);
+    addPart(group, new THREE.CylinderGeometry(0.14, 0.17, 1.24, 9), bioSuit, [side * 0.72, 1.72, 0.12], null, [0.22, 0, side * 0.24]);
+    addPart(group, new THREE.SphereGeometry(0.32, 10, 8), darkRib, [side * 0.72, 2.28, 0], [1.15, 0.82, 1.1]);
+  }
+  // Côtes biomécaniques & canon à énergie Mala'kak
+  for (let rib = 0; rib < 3; rib += 1) {
+    addPart(group, new THREE.TorusGeometry(0.52 - rib * 0.04, 0.045, 6, 14, Math.PI), darkRib, [0, 1.56 + rib * 0.22, 0.26], null, [0, 0, 0]);
+  }
+  addPart(group, new THREE.CylinderGeometry(0.1, 0.14, 1.48, 10), darkRib, [0.76, 1.62, 0.68], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.14, 10, 8), arcaneGlow, [0.76, 1.62, 1.42]);
+  group.userData.silhouette = 'engineer_jockey';
+  group.userData.combatRead = 'juggernaut_energy_colossus';
+  return group;
+}
+
+function makeXenoPraetorian(texture) {
+  const group = new THREE.Group();
+  const carapace = makeMaterial(0x090f11, texture, { roughness: 0.24, metalness: 0.56 });
+  const crestMat = makeMaterial(0x1b2b29, texture, { roughness: 0.36, metalness: 0.45 });
+  const teeth = makeMaterial(0xdad4be, null, { roughness: 0.32, metalness: 0.78 });
+
+  // Torse lourd blindé + crête royale de Prétorien
+  addPart(group, new THREE.SphereGeometry(0.72, 15, 10), carapace, [0, 1.48, 0], [0.96, 1.42, 0.86]);
+  addPart(group, new THREE.SphereGeometry(0.62, 14, 9), crestMat, [0, 2.28, 0.34], [1.05, 0.66, 1.72]);
+  addPart(group, new THREE.BoxGeometry(1.12, 0.24, 1.18), crestMat, [0, 2.62, -0.18], null, [-0.28, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.22, 0.72, 8), teeth, [0, 1.98, 1.08], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.14, 0.19, 1.48, 8), carapace, [side * 0.46, 0.74, 0], null, [0, 0, side * 0.2]);
+    addPart(group, new THREE.CylinderGeometry(0.1, 0.15, 1.5, 8), carapace, [side * 0.78, 1.54, 0.22], null, [0.24, 0, side * 0.55]);
+    addPart(group, new THREE.ConeGeometry(0.12, 0.68, 7), crestMat, [side * 0.54, 2.74, -0.45], null, [-0.36, 0, side * -0.25]);
+    for (const z of [-0.35, 0.25]) {
+      addPart(group, new THREE.CylinderGeometry(0.055, 0.11, 1.24, 7), crestMat, [side * 0.38, 2.02, z - 0.45], null, [0.64, 0, side * 0.2]);
+    }
+  }
+  for (let rib = 0; rib < 4; rib += 1) {
+    addPart(group, new THREE.TorusGeometry(0.44 + rib * 0.02, 0.042, 6, 12, Math.PI), crestMat, [0, 1.38 + rib * 0.16, -0.4], null, [0, 0, Math.PI / 2]);
+  }
+  const tail = addPart(group, new THREE.CylinderGeometry(0.045, 0.2, 3.45, 9), carapace, [0, 1.15, -1.62]);
+  tail.rotation.x = Math.PI / 2.4;
+  addPart(group, new THREE.ConeGeometry(0.16, 0.78, 5), teeth, [0, 0.92, -3.28], null, [-Math.PI / 2.4, 0, 0]);
+  group.userData.silhouette = 'xeno_praetorian';
+  group.userData.combatRead = 'royal_armored_charge';
+  return group;
+}
+
+function makeXenoCrusher(texture) {
+  const group = new THREE.Group();
+  const armorShell = makeMaterial(0x1b1a19, texture, { roughness: 0.44, metalness: 0.46 });
+  const shieldPlate = makeMaterial(0x3a342c, texture, { roughness: 0.52, metalness: 0.35 });
+  const teeth = makeMaterial(0xcfc8b2, null, { roughness: 0.38, metalness: 0.72 });
+
+  // Corps massif blindé de Concasseur + bouclier céphalique éperonneur
+  addPart(group, new THREE.SphereGeometry(0.84, 14, 10), armorShell, [0, 1.42, -0.05], [1.18, 1.24, 1.18]);
+  addPart(group, new THREE.BoxGeometry(1.56, 0.96, 0.56), shieldPlate, [0, 2.08, 0.88], null, [0.22, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.68, 14, 9), armorShell, [0, 2.04, 0.42], [1.15, 0.76, 1.38]);
+  addPart(group, new THREE.ConeGeometry(0.24, 0.64, 8), teeth, [0, 1.66, 1.16], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.19, 0.25, 1.44, 8), armorShell, [side * 0.58, 0.72, -0.08], null, [0, 0, side * 0.16]);
+    addPart(group, new THREE.CylinderGeometry(0.16, 0.21, 1.46, 8), armorShell, [side * 0.86, 1.38, 0.42], null, [0.32, 0, side * 0.35]);
+    addPart(group, new THREE.BoxGeometry(0.46, 0.56, 0.72), shieldPlate, [side * 0.76, 1.92, 0.48], null, [0, side * 0.28, 0]);
+    addPart(group, new THREE.ConeGeometry(0.14, 0.62, 6), shieldPlate, [side * 0.74, 2.46, 0.92], null, [0.65, 0, side * -0.2]);
+  }
+  for (let spine = 0; spine < 4; spine += 1) {
+    addPart(group, new THREE.ConeGeometry(0.14, 0.72, 6), shieldPlate, [0, 2.28 - spine * 0.08, -0.15 - spine * 0.34], null, [-0.35, 0, 0]);
+  }
+  const tail = addPart(group, new THREE.CylinderGeometry(0.06, 0.24, 3.1, 8), armorShell, [0, 1.1, -1.68]);
+  tail.rotation.x = Math.PI / 2.35;
+  group.userData.silhouette = 'xeno_crusher';
+  group.userData.combatRead = 'armored_battering_ram';
+  return group;
+}
+
+function makeNeomorphStalker(texture) {
+  const group = new THREE.Group();
+  const paleSkin = makeMaterial(0xd8dcd6, texture, { roughness: 0.32, metalness: 0.08 });
+  const boneSpine = makeMaterial(0x9ca6a0, texture, { roughness: 0.48, metalness: 0.12 });
+  const bloodMaw = makeMaterial(0x7f1d1d, null, { roughness: 0.3, metalness: 0.18 });
+
+  // Silhouette fine albinos & crâne échancré de Néomorphe
+  addPart(group, new THREE.SphereGeometry(0.48, 14, 9), paleSkin, [0, 1.24, 0], [0.68, 1.28, 0.7]);
+  addPart(group, new THREE.SphereGeometry(0.42, 14, 9), paleSkin, [0, 1.94, 0.44], [0.68, 0.58, 1.38]);
+  addPart(group, new THREE.ConeGeometry(0.16, 0.48, 7), bloodMaw, [0, 1.74, 0.92], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.09, 0.13, 1.26, 8), paleSkin, [side * 0.34, 0.62, 0], null, [0, 0, side * 0.18]);
+    addPart(group, new THREE.CylinderGeometry(0.07, 0.11, 1.32, 8), paleSkin, [side * 0.58, 1.32, 0.22], null, [0.28, 0, side * 0.52]);
+    for (let claw = -1; claw <= 1; claw += 1) {
+      addPart(group, new THREE.ConeGeometry(0.032, 0.34, 5), boneSpine, [side * 0.78 + claw * 0.035, 0.92, 0.56], null, [Math.PI / 2, 0, 0]);
+    }
+  }
+  for (let spine = 0; spine < 5; spine += 1) {
+    addPart(group, new THREE.ConeGeometry(0.065, 0.46, 6), boneSpine, [0, 1.56 + spine * 0.07, -0.36 + spine * 0.12], null, [-0.5, 0, 0]);
+  }
+  const tail = addPart(group, new THREE.CylinderGeometry(0.025, 0.12, 2.75, 8), paleSkin, [0, 0.96, -1.25]);
+  tail.rotation.x = Math.PI / 2.4;
+  group.userData.silhouette = 'neomorph_stalker';
+  group.userData.combatRead = 'pale_feral_ambush';
+  return group;
+}
+
+function makeSeegsonWorkingJoe(texture) {
+  const group = new THREE.Group();
+  const hazmatSuit = makeMaterial(0x3a4652, texture, { roughness: 0.72, metalness: 0.16 });
+  const rubberHead = makeMaterial(0xe5e0d4, null, { roughness: 0.52, metalness: 0.06 });
+  const orangeEyes = makeMaterial(0xff6d00, null, {
+    roughness: 0.14, metalness: 0.25, emissive: 0xff3d00, emissiveIntensity: 1.85,
+  });
+  const batonMetal = makeMaterial(0x263238, null, { roughness: 0.32, metalness: 0.78 });
+  const arcTip = makeMaterial(0x00e5ff, null, {
+    roughness: 0.12, metalness: 0.3, emissive: 0x00b0ff, emissiveIntensity: 1.9,
+  });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.76, 5, 8), hazmatSuit, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.64, 0.3), hazmatSuit, [0, 1.44, 0]);
+  addPart(group, new THREE.SphereGeometry(0.27, 12, 8), rubberHead, [0, 2.08, 0.03]);
+  // Yeux orangés caractéristiques des Working Joes de Sébastopol
+  addPart(group, new THREE.SphereGeometry(0.045, 7, 6), orangeEyes, [-0.09, 2.1, 0.26]);
+  addPart(group, new THREE.SphereGeometry(0.045, 7, 6), orangeEyes, [0.09, 2.1, 0.26]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), hazmatSuit, [side * 0.2, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.085, 0.62, 4, 7), hazmatSuit, [side * 0.48, 1.3, 0.06], null, [0, 0, side * 0.22]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.26), batonMetal, [side * 0.42, 1.72, 0]);
+  }
+  // Matraque haute tension 10kV Seegson
+  addPart(group, new THREE.CylinderGeometry(0.04, 0.045, 1.05, 8), batonMetal, [0.54, 1.24, 0.48], null, [Math.PI / 2.2, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.075, 8, 6), arcTip, [0.54, 1.32, 0.98]);
+  addPart(group, new THREE.BoxGeometry(0.4, 0.48, 0.18), batonMetal, [0, 1.46, -0.24]);
+  group.userData.silhouette = 'seegson_working_joe';
+  group.userData.combatRead = 'industrial_shock_grapple';
+  return group;
+}
+
+function makeP5000PowerLoader(texture) {
+  const group = new THREE.Group();
+  const safetyYellow = makeMaterial(0xeab308, texture, { roughness: 0.44, metalness: 0.52 });
+  const hydraulics = makeMaterial(0x1f2937, null, { roughness: 0.3, metalness: 0.82 });
+  const beacon = makeMaterial(0xff9100, null, {
+    roughness: 0.14, metalness: 0.2, emissive: 0xff6d00, emissiveIntensity: 1.9,
+  });
+
+  // Châssis industriel jaune Caterpillar P-5000 + arceau de sécurité
+  addPart(group, new THREE.BoxGeometry(1.15, 1.08, 0.86), safetyYellow, [0, 1.56, -0.06]);
+  addPart(group, new THREE.BoxGeometry(0.92, 0.86, 0.68), hydraulics, [0, 1.52, -0.58]);
+  addPart(group, new THREE.CylinderGeometry(0.14, 0.16, 0.22, 10), beacon, [0, 2.74, -0.14]);
+  // Arceau tubulaire de cabine
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.055, 0.055, 1.38, 8), safetyYellow, [side * 0.56, 2.1, 0.28], null, [-0.15, 0, 0]);
+    addPart(group, new THREE.BoxGeometry(0.32, 1.24, 0.42), safetyYellow, [side * 0.44, 0.62, 0]);
+    addPart(group, new THREE.BoxGeometry(0.42, 0.22, 0.72), hydraulics, [side * 0.44, 0.11, 0.12]);
+    // Bras hydrauliques articulés + doubles pinces industrielles
+    addPart(group, new THREE.BoxGeometry(0.26, 0.28, 1.22), safetyYellow, [side * 0.84, 1.66, 0.52]);
+    addPart(group, new THREE.BoxGeometry(0.09, 0.44, 0.58), hydraulics, [side * 0.94, 1.72, 1.28], null, [0, side * -0.22, 0]);
+    addPart(group, new THREE.BoxGeometry(0.09, 0.44, 0.58), hydraulics, [side * 0.72, 1.72, 1.28], null, [0, side * 0.22, 0]);
+  }
+  addPart(group, new THREE.BoxGeometry(1.24, 0.1, 0.88), safetyYellow, [0, 2.62, -0.02]);
+  group.userData.silhouette = 'p5000_power_loader';
+  group.userData.combatRead = 'hydraulic_clamp_slam';
+  return group;
+}
+
+function makeComancheHunter(texture) {
+  const group = new THREE.Group();
+  const buckskin = makeMaterial(0x8d6748, texture, { roughness: 0.92, metalness: 0.02 });
+  const warpaint = makeMaterial(0xb91c1c, null, { roughness: 0.65, metalness: 0.08 });
+  const wood = makeMaterial(0x5c3a21, null, { roughness: 0.76, metalness: 0.06 });
+  const flint = makeMaterial(0xd6d3d1, null, { roughness: 0.35, metalness: 0.42 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.76, 5, 8), buckskin, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.68, 0.54, 0.28), warpaint, [0, 1.46, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.26, 12, 8), buckskin, [0, 2.08, 0.03]);
+  // Plumes & bandeau de traqueur Comanche 1719
+  addPart(group, new THREE.ConeGeometry(0.045, 0.38, 6), flint, [-0.12, 2.38, -0.1], null, [-0.3, 0, 0.2]);
+  addPart(group, new THREE.ConeGeometry(0.045, 0.34, 6), warpaint, [0.1, 2.36, -0.12], null, [-0.35, 0, -0.22]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), buckskin, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), buckskin, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Arc de guerre Comanche tendu + flèche + carquois dorsal
+  addPart(group, new THREE.TorusGeometry(0.56, 0.032, 6, 16, Math.PI), wood, [0.46, 1.42, 0.52], null, [0, Math.PI / 2, 0]);
+  addPart(group, new THREE.CylinderGeometry(0.015, 0.015, 0.96, 6), wood, [0.46, 1.42, 0.68], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.04, 0.16, 4), flint, [0.46, 1.42, 1.18], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.CylinderGeometry(0.09, 0.07, 0.62, 8), wood, [-0.18, 1.54, -0.24], null, [0.12, 0, -0.24]);
+  group.userData.silhouette = 'comanche_hunter';
+  group.userData.combatRead = 'agile_bow_skirmisher';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -1607,6 +1901,13 @@ const meshFactories = Object.freeze({
   owlf_cryo_commando: makeOwlfCryoCommando,
   weyland_expedition_guard: makeWeylandExpeditionGuard,
   gunnison_national_guard: makeGunnisonNationalGuard,
+  engineer_jockey: makeEngineerJockey,
+  xeno_praetorian: makeXenoPraetorian,
+  xeno_crusher: makeXenoCrusher,
+  neomorph_stalker: makeNeomorphStalker,
+  seegson_working_joe: makeSeegsonWorkingJoe,
+  p5000_power_loader: makeP5000PowerLoader,
+  comanche_hunter: makeComancheHunter,
 });
 
 function setPosition(target, value) {
@@ -2987,7 +3288,7 @@ export class HuntNPC {
         if (!material?.color) continue;
         if (mode === 'thermal') {
           const thermalColor = this.type === 'combat_synthetic' || this.type === 'weyland_field_synthetic'
-            || this.type === 'owlf_cryo_commando'
+            || this.type === 'owlf_cryo_commando' || this.type === 'seegson_working_joe' || this.type === 'p5000_power_loader'
             ? 0x74baff
             : this.type === 'thermal_trapper' || this.type === 'jungle_trapper'
               ? 0xffc24d
