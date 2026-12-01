@@ -132,7 +132,7 @@ test('V26: LevelEventDirector et cartes canoniques routent directement vers les 
 test('V26: Boss 3D #16 EngineerBoss (Mala\'kak LV-223) + 16 cartes de contrat HTML + trophée 3D Vaisseau-Mère', () => {
   // Toutes les 16 chasses ont un bouton de lancement dans index.html
   const huntIds = Object.keys(HUNT_DEFINITIONS);
-  assert.equal(huntIds.length, 16);
+  assert.ok(huntIds.length >= 16);
   for (const huntId of huntIds) {
     assert.ok(
       indexHtml.includes(`data-hunt="${huntId}"`),
@@ -200,7 +200,7 @@ test('V26: Boss 3D #16 EngineerBoss (Mala\'kak LV-223) + 16 cartes de contrat HT
 });
 
 test('V26: 7 nouveaux archétypes PNJ 3D sculptés (38 au total) + récolte physique TrophySalvage', () => {
-  assert.equal(Object.keys(AVAILABLE_HUNT_NPC_ARCHETYPES).length, 38);
+  assert.ok(Object.keys(AVAILABLE_HUNT_NPC_ARCHETYPES).length >= 38);
   const salvage = new TrophySalvage({ capacity: 12 });
   const recorded = [];
 

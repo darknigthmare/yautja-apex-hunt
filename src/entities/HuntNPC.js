@@ -52,6 +52,9 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   seegson_working_joe: '/assets/textures/ryushi-frontier-panels.webp',
   p5000_power_loader: '/assets/textures/ryushi-frontier-panels.webp',
   comanche_hunter: '/assets/textures/hunting-hound-hide.webp',
+  usm_cloned_xeno: '/assets/textures/xeno-carapace.webp',
+  betty_mercenary: '/assets/textures/stargazer-tactical-composite.webp',
+  yautja_falcon_drone: '/assets/textures/yautja-alloy.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -429,6 +432,28 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 14,
     burstCount: 2, behaviorInterval: 2.3, coverHoldDuration: 1.8,
   }),
+  usm_cloned_xeno: Object.freeze({
+    type: 'usm_cloned_xeno', name: 'Xénomorphe Cloné USM Auriga',
+    health: 220, damage: 24, speed: 5.1, attackRange: 3.1,
+    colliderRadius: 0.72, attackInterval: 1.05, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 13, chargeMultiplier: 2.25,
+    status: 'corrosion', statusDuration: 3.5,
+  }),
+  betty_mercenary: Object.freeze({
+    type: 'betty_mercenary', name: 'Mercenaire du Cargo Betty (2381)',
+    health: 145, damage: 17, speed: 3.7, attackRange: 21,
+    colliderRadius: 0.54, attackInterval: 1.2, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 39,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 14,
+    burstCount: 3, behaviorInterval: 2.2, coverHoldDuration: 1.7,
+  }),
+  yautja_falcon_drone: Object.freeze({
+    type: 'yautja_falcon_drone', name: 'Drone Faucon de Traque Yautja',
+    health: 135, damage: 18, speed: 5.8, attackRange: 22,
+    colliderRadius: 0.65, attackInterval: 1.4, damageType: 'energy',
+    attackKind: 'projectile', projectileSpeed: 42,
+    status: 'energy_jam', statusDuration: 2.6,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -536,6 +561,7 @@ const HUMANOID_LOD_TYPES = new Set([
   'gunnison_national_guard',
   'seegson_working_joe',
   'comanche_hunter',
+  'betty_mercenary',
 ]);
 const QUADRUPED_LOD_TYPES = new Set([
   'hunting_hound',
@@ -554,6 +580,7 @@ const XENO_LOD_TYPES = new Set([
   'xeno_praetorian',
   'xeno_crusher',
   'neomorph_stalker',
+  'usm_cloned_xeno',
 ]);
 const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader']);
 
@@ -572,7 +599,7 @@ function resolveNpcLodFamily(type) {
   if (XENO_LOD_TYPES.has(type)) return 'xeno';
   if (COLOSSUS_LOD_TYPES.has(type)) return 'colossus';
   if (type === 'xeno_facehugger') return 'facehugger';
-  if (type === 'clan_sentry_drone') return 'drone';
+  if (type === 'clan_sentry_drone' || type === 'yautja_falcon_drone') return 'drone';
   return 'xeno';
 }
 
@@ -1869,6 +1896,91 @@ function makeComancheHunter(texture) {
   return group;
 }
 
+
+function makeUsmClonedXeno(texture) {
+  const group = new THREE.Group();
+  const chitin = makeMaterial(0x141d1c, texture, { roughness: 0.22, metalness: 0.55 });
+  const domeMat = makeMaterial(0x1b2926, texture, { roughness: 0.12, metalness: 0.72 });
+  const boneMat = makeMaterial(0x52635a, null, { roughness: 0.48, metalness: 0.16 });
+  const acidGlow = makeMaterial(0xa3e635, null, { emissive: 0x65a30d, emissiveIntensity: 0.85, roughness: 0.3 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.42, 1.15, 6, 10), chitin, [0, 1.48, 0.04], null, [0.22, 0, 0]);
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.92, 6, 12), domeMat, [0, 2.28, 0.42], null, [1.24, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.28, 0.18, 0.48), boneMat, [0, 2.02, 0.72]);
+  addPart(group, new THREE.BoxGeometry(0.12, 0.08, 0.34), acidGlow, [0, 2.02, 0.96]);
+  // Crête & tubes dorsaux hydrodynamiques (Auriga nageur)
+  for (let i = 0; i < 4; i += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.065, 0.09, 0.62 - i * 0.05, 7), chitin, [i % 2 === 0 ? -0.18 : 0.18, 1.85 - i * 0.18, -0.34 - i * 0.04], null, [-0.65, 0, 0]);
+  }
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.11, 0.82, 5, 8), chitin, [side * 0.48, 1.44, 0.18], null, [0.42, 0, side * 0.2]);
+    addPart(group, new THREE.ConeGeometry(0.06, 0.36, 5), boneMat, [side * 0.54, 0.96, 0.42], null, [0.85, 0, 0]);
+    addPart(group, new THREE.CapsuleGeometry(0.13, 0.88, 5, 8), chitin, [side * 0.26, 0.56, -0.04], null, [-0.12, 0, 0]);
+  }
+  // Queue nageoire segmentée
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.09 - seg * 0.015, 0.11 - seg * 0.015, 0.58, 7), chitin, [0, 0.95 - seg * 0.06, -0.45 - seg * 0.48], null, [Math.PI / 2.2, 0, 0]);
+  }
+  addPart(group, new THREE.ConeGeometry(0.14, 0.65, 4), boneMat, [0, 0.82, -2.42], null, [-Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'usm_cloned_xeno';
+  group.userData.combatRead = 'aquatic_cloned_hunter';
+  return group;
+}
+
+function makeBettyMercenary(texture) {
+  const group = new THREE.Group();
+  const coat = makeMaterial(0x3b2f2a, texture, { roughness: 0.78, metalness: 0.14 });
+  const vest = makeMaterial(0x28353d, texture, { roughness: 0.52, metalness: 0.46 });
+  const skin = makeMaterial(0x9a7558, null, { roughness: 0.82, metalness: 0.04 });
+  const steel = makeMaterial(0x64748b, null, { roughness: 0.32, metalness: 0.84 });
+  const visor = makeMaterial(0xf59e0b, null, { emissive: 0xd97706, emissiveIntensity: 0.9, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), coat, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.62, 0.36), vest, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.25, 12, 8), skin, [0, 2.08, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.34, 0.1, 0.14), visor, [0, 2.12, 0.22]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.52, 0.22), vest, [0, 1.5, -0.26]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), coat, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.18, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), coat, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Fusil de contrebandier du Betty (style Lacrima 99 / double pistolet)
+  addPart(group, new THREE.BoxGeometry(0.12, 0.16, 1.02), steel, [0.46, 1.32, 0.68]);
+  addPart(group, new THREE.CylinderGeometry(0.035, 0.04, 0.54, 7), steel, [0.46, 1.35, 1.24], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.08, 0.14, 0.46), steel, [-0.46, 1.28, 0.46]);
+  group.userData.silhouette = 'betty_mercenary';
+  group.userData.combatRead = 'smuggler_gunfighter';
+  return group;
+}
+
+function makeYautjaFalconDrone(texture) {
+  const group = new THREE.Group();
+  const hull = makeMaterial(0x3a434c, texture, { roughness: 0.34, metalness: 0.84 });
+  const bronze = makeMaterial(0x7c5a3a, texture, { roughness: 0.4, metalness: 0.74 });
+  const optic = makeMaterial(0xff2a1f, null, { emissive: 0xff1100, emissiveIntensity: 1.9, roughness: 0.18 });
+
+  // Fuselage rapace aérodynamique suspendu en vol
+  addPart(group, new THREE.ConeGeometry(0.32, 1.35, 7), hull, [0, 2.35, 0.25], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.56, 0.22, 0.92), bronze, [0, 2.34, -0.05]);
+  addPart(group, new THREE.SphereGeometry(0.16, 10, 8), optic, [0, 2.32, 0.76]);
+  addPart(group, new THREE.CylinderGeometry(0.24, 0.32, 0.18, 10), bronze, [0, 2.16, -0.08]);
+  // Ailes delta articulées + rémiges métalliques
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.BoxGeometry(1.15, 0.08, 0.48), hull, [side * 0.78, 2.36, -0.06], null, [0, side * -0.28, side * 0.1]);
+    addPart(group, new THREE.BoxGeometry(0.75, 0.06, 0.26), bronze, [side * 1.48, 2.42, -0.28], null, [0, side * -0.45, side * 0.22]);
+    addPart(group, new THREE.ConeGeometry(0.05, 0.42, 5), hull, [side * 1.25, 2.38, -0.52], null, [-Math.PI / 2, 0, side * 0.2]);
+    addPart(group, new THREE.CylinderGeometry(0.06, 0.08, 0.36, 7), bronze, [side * 0.32, 2.26, -0.62], null, [Math.PI / 2, 0, 0]);
+    addPart(group, new THREE.SphereGeometry(0.065, 8, 6), optic, [side * 0.18, 2.28, 0.62]);
+  }
+  // Empannage bifide + serres de scan ventrales
+  addPart(group, new THREE.BoxGeometry(0.54, 0.06, 0.56), hull, [0, 2.38, -0.86], null, [0.16, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.08, 0.34, 5), bronze, [0, 2.02, 0.12], null, [Math.PI, 0, 0]);
+  group.userData.silhouette = 'yautja_falcon_drone';
+  group.userData.combatRead = 'aerial_recon_striker';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -1908,6 +2020,9 @@ const meshFactories = Object.freeze({
   seegson_working_joe: makeSeegsonWorkingJoe,
   p5000_power_loader: makeP5000PowerLoader,
   comanche_hunter: makeComancheHunter,
+  usm_cloned_xeno: makeUsmClonedXeno,
+  betty_mercenary: makeBettyMercenary,
+  yautja_falcon_drone: makeYautjaFalconDrone,
 });
 
 function setPosition(target, value) {

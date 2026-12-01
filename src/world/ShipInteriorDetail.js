@@ -183,7 +183,7 @@ export function attachShipInteriorDetail(hub) {
   for (const collider of hub.getColliders?.() ?? []) {
     if (collider.type !== 'box' || !/(bulkhead|divider)/.test(collider.id)) continue;
     const alongX = collider.halfWidth > collider.halfDepth, halfLength = alongX ? collider.halfWidth : collider.halfDepth;
-    for (let offset = -halfLength + 3; offset < halfLength - 1; offset += 5) for (const face of [-1, 1]) {
+    for (let offset = -halfLength + 4; offset < halfLength - 2; offset += 10) for (const face of [-1, 1]) {
       vents.push({ position: [collider.x + (alongX ? offset : face * (collider.halfWidth + 0.09)), 8.6,
         collider.z + (alongX ? face * (collider.halfDepth + 0.09) : offset)], rotation: [0, alongX ? 0 : Math.PI / 2, 0], scale: [1.8, 1.15, 1] });
     }

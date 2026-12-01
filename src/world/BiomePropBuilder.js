@@ -15,6 +15,8 @@ const BIOME_ACCENTS = Object.freeze({
   sevastopol_station: 0x00e5ff,
   lv223_juggernaut: 0x9c6bff,
   great_plains_1719: 0xf4a261,
+  usm_auriga: 0x22d3ee,
+  killer_eras_sanctuary: 0xf97316,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1069,6 +1071,51 @@ export class BiomePropBuilder {
     for (let rib = -3; rib <= 3; rib += 1) {
       addMesh(group, this.geometry('bison-rib', () => new THREE.TorusGeometry(4.2, 0.36, 6, 12, Math.PI)), materials.bone, { position: [rib * 2.2, 1.2, 3.8], rotation: [0.22, Math.PI / 2, 0], name: `${spec.id}-rib-${rib + 4}` });
     }
+    if (spec.type === 'auriga_cloning_vats') {
+      // Salle des 7 cuves de clonage bio-vertes de l'USM Auriga
+      addMesh(group, this.geometry('aur-vat-deck', () => createBeveledSceneryBox(22, 1.4, 15, 0.24)), surface, { position: [0, 0.7, 0], name: `${spec.id}-deck` });
+      for (let i = -2; i <= 2; i += 1) {
+        addMesh(group, this.geometry('aur-vat-base', () => new THREE.CylinderGeometry(1.6, 1.85, 1.6, 10)), materials.dark, { position: [i * 3.9, 2.1, -3.2], name: `${spec.id}-base-${i + 3}` });
+        addMesh(group, this.geometry('aur-vat-tank', () => new THREE.CylinderGeometry(1.32, 1.32, 7.4, 12)), materials.signal, { position: [i * 3.9, 6.5, -3.2], castShadow: false, name: `${spec.id}-tank-${i + 3}` });
+        addMesh(group, this.geometry('aur-vat-cap', () => new THREE.CylinderGeometry(1.75, 1.5, 1.1, 10)), materials.dark, { position: [i * 3.9, 10.6, -3.2], name: `${spec.id}-cap-${i + 3}` });
+      }
+      addMesh(group, this.geometry('aur-vat-header', () => new THREE.BoxGeometry(20.5, 1.2, 3.8)), materials.dark, { position: [0, 11.7, -3.2], name: `${spec.id}-header` });
+      return tagVisual(group, 'auriga_cloning_vats', 'five-vat-auriga-cloning-laboratory');
+    }
+    if (spec.type === 'betty_cargo_bay') {
+      // Soute et coque du cargo contrebandier Betty
+      addMesh(group, this.geometry('betty-pad', () => createBeveledSceneryBox(24, 1.2, 16, 0.25)), surface, { position: [0, 0.6, 0], name: `${spec.id}-pad` });
+      addMesh(group, this.geometry('betty-hull', () => createBeveledSceneryBox(13, 5.2, 8.5, 0.45)), materials.dark, { position: [0, 4.6, -1], name: `${spec.id}-hull` });
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('betty-engine', () => new THREE.CylinderGeometry(1.6, 2.0, 7.2, 10)), materials.dark, { position: [side * 8.4, 4.2, -1.5], rotation: [Math.PI / 2, 0, 0], name: `${spec.id}-eng-${side}` });
+        addMesh(group, this.geometry('betty-glow', () => new THREE.TorusGeometry(1.3, 0.24, 6, 12)), materials.signal, { position: [side * 8.4, 4.2, -5.2], castShadow: false, name: `${spec.id}-glow-${side}` });
+      }
+      addMesh(group, this.geometry('betty-ramp', () => new THREE.BoxGeometry(5.6, 0.45, 6.2)), surface, { position: [0, 1.6, 5.4], rotation: [0.32, 0, 0], name: `${spec.id}-ramp` });
+      return tagVisual(group, 'betty_cargo_bay', 'betty-smuggler-cargo-shuttle-bay');
+    }
+    if (spec.type === 'feudal_torii_dojo') {
+      // Grand portique Torii vermillon + pavillon féodal du clan
+      addMesh(group, this.geometry('torii-deck', () => createBeveledSceneryBox(20, 1.2, 14, 0.2)), this.material('/assets/textures/yautja-stone.webp'), { position: [0, 0.6, 0], name: `${spec.id}-deck` });
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('torii-pillar', () => new THREE.CylinderGeometry(0.92, 1.12, 14.5, 8)), surface, { position: [side * 6.4, 8.0, 2.8], name: `${spec.id}-pillar-${side}` });
+        addMesh(group, this.geometry('torii-lantern', () => new THREE.BoxGeometry(1.6, 2.8, 1.6)), materials.signal, { position: [side * 9.2, 3.2, 4.2], castShadow: false, name: `${spec.id}-lantern-${side}` });
+      }
+      addMesh(group, this.geometry('torii-kasagi', () => new THREE.BoxGeometry(18.5, 1.35, 1.9)), materials.signal, { position: [0, 15.2, 2.8], name: `${spec.id}-kasagi` });
+      addMesh(group, this.geometry('torii-nuki', () => new THREE.BoxGeometry(15.2, 0.85, 1.2)), materials.dark, { position: [0, 12.6, 2.8], name: `${spec.id}-nuki` });
+      addMesh(group, this.geometry('dojo-pavilion', () => createBeveledSceneryBox(12, 7.2, 7.5, 0.25)), materials.dark, { position: [0, 4.6, -3.5], name: `${spec.id}-dojo` });
+      return tagVisual(group, 'feudal_torii_dojo', 'feudal-torii-gate-and-clan-dojo');
+    }
+    if (spec.type === 'viking_longship_wreck') {
+      // Coque de drakkar viking brisé sur les rochers du fjord
+      addMesh(group, this.geometry('drakkar-crag', () => createWeatheredSceneryRock(7.4, 2)), this.material('/assets/textures/bouvetoya-ice-rock.webp'), { position: [-4.5, 3.2, 0], scale: [1.3, 0.85, 1.2], name: `${spec.id}-crag` });
+      addMesh(group, this.geometry('drakkar-hull', () => createBeveledSceneryBox(21, 3.8, 6.2, 0.45)), surface, { position: [1, 2.6, 0], rotation: [0.16, 0.1, 0.14], name: `${spec.id}-hull` });
+      addMesh(group, this.geometry('drakkar-prow', () => new THREE.ConeGeometry(1.6, 7.5, 6)), materials.dark, { position: [11.5, 6.4, 0], rotation: [0, 0, -0.58], name: `${spec.id}-prow` });
+      addMesh(group, this.geometry('drakkar-mast', () => new THREE.CylinderGeometry(0.36, 0.48, 12.5, 8)), surface, { position: [0, 8.2, 0], rotation: [0.12, 0, -0.22], name: `${spec.id}-mast` });
+      for (let s = -2; s <= 2; s += 1) {
+        addMesh(group, this.geometry('drakkar-shield', () => new THREE.CylinderGeometry(1.05, 1.05, 0.22, 10)), materials.signal, { position: [s * 3.1, 3.8, 3.2], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-shield-${s + 3}` });
+      }
+      return tagVisual(group, 'viking_longship_wreck', 'beached-viking-longship-fjord-wreck');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1077,7 +1124,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

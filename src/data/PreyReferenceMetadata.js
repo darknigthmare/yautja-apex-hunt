@@ -23,6 +23,7 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_rhynth_titan: 'rhynth_titan',
   prey_xeno_rogue_titan_king: 'xeno_king',
   prey_engineer_juggernaut_pilot: 'engineer_juggernaut',
+  prey_yautja_falconer_drone: 'falconer_predator',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

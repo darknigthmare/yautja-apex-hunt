@@ -408,11 +408,16 @@ export class Game {
     return applyCraftedEquipmentToPlayer(this.player, this.getCraftedPerks());
   }
 
-  getPlayerOutgoingDamage(amount, kind = 'ranged', target = this.activeBoss) {
+  getPlayerOutgoingDamage(amount, kind = 'ranged', target = this.activeBoss, projectile = null) {
     const reference = target === this.activeBoss ? this.activeCrossoverHunt ?? this.activePreySimulation ?? this.activeSquadHunt : null;
-    return getCraftedOutgoingDamage(amount, this.getCraftedPerks(), {
-      kind, isCrossover: target === this.activeBoss && Boolean(this.activeCrossoverHunt),
+    const armorPenMult = Math.max(1, Number(projectile?.armorPenetrationMultiplier) || 1);
+    const extraBleed = Math.max(0, Number(projectile?.bleedDamage) || 0);
+    const baseAmount = (Number(amount) || 0) * armorPenMult + extraBleed;
+    return getCraftedOutgoingDamage(baseAmount, this.getCraftedPerks(), {
+      kind,
+      isCrossover: target === this.activeBoss && Boolean(this.activeCrossoverHunt),
       isGiant: reference ? reference.scale === 'GEANT' : (target?.colliderRadius ?? 0) >= 7,
+      isArmored: armorPenMult > 1 || (target?.colliderRadius ?? 0) >= 5.5,
     });
   }
 
@@ -3965,6 +3970,7 @@ export class Game {
     if (
       resolvedPlanet === 'hive_lv426'
       || resolvedPlanet === 'sevastopol_station'
+      || resolvedPlanet === 'usm_auriga'
       || resolvedPlanet === 'bouvetoya_pyramid'
       || resolvedPlanet === 'gunnison_outbreak'
       || this.currentHuntType === 'xeno_queen'
@@ -4843,10 +4849,13 @@ export class Game {
           if (target !== this.activeBoss && (outcome?.killed || target.isDead)) this.handleNpcDefeat(target);
         }
         this.hud.showLogMessage('CIBLE IMMOBILISÉE DANS LE FILET!');
-      } else if (Number(projectile.blastRadius) > 0) {
-        this.applyPlayerBlastDamage(projectile, impact);
+      } else if (Number(projectile.blastRadius) > 0 || Number(projectile.splashRadiusM) > 0) {
+        const effectiveBlast = Number(projectile.blastRadius) > 0
+          ? projectile
+          : { ...projectile, blastRadius: Number(projectile.splashRadiusM) * 3 };
+        this.applyPlayerBlastDamage(effectiveBlast, impact);
       } else {
-        const outcome = target.takeDamage(this.getPlayerOutgoingDamage(projectile.damage, 'ranged', target), impact);
+        const outcome = target.takeDamage(this.getPlayerOutgoingDamage(projectile.damage, 'ranged', target, projectile), impact);
         this.reportShieldDeflection(target, outcome);
         this.spawnBloodSpatterVFX(impact, this.getTargetBloodColor(target), 20);
         this.awardHonor(target === this.activeBoss ? 100 : 35, { target });

@@ -14,6 +14,8 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   juggernaut: 'lv223_juggernaut',
   prometheus: 'lv223_juggernaut',
   great_plains: 'great_plains_1719',
+  auriga: 'usm_auriga',
+  killer_eras: 'killer_eras_sanctuary',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -41,6 +43,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'sevastopol_station' ? 'xeno_queen'
       : planetType === 'lv223_juggernaut' ? 'engineer_juggernaut'
       : planetType === 'great_plains_1719' ? 'feral_predator'
+      : planetType === 'usm_auriga' ? 'newborn_auriga'
+      : planetType === 'killer_eras_sanctuary' ? 'falconer_predator'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

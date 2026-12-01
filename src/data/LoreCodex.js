@@ -5234,9 +5234,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: 'Inspiré des Grandes Plaines de Prey (2022) ; carte ouverte procédurale dédiée à la traque du Feral Predator et de la faune de 1719.',
     sources: ['prey2022']
   },
+  {
+    id: 'usm_auriga', entryType: 'location', category: 'lieu', title: 'USM Auriga — Ponts Médicaux & Bassin Submergé (2381)',
+    summary: 'Croiseur scientifique USM Auriga : cuves de clonage, bassin sous-marin inondé, laboratoire de gestation du Newborn et soute du cargo Betty.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré d’Alien: Resurrection (1997) ; carte ouverte procédurale dédiée à la traque du Newborn et des Xénomorphes clonés.',
+    sources: ['aliens1986']
+  },
+  {
+    id: 'killer_eras_sanctuary', entryType: 'location', category: 'lieu', title: 'Sanctuaire des Trois Ères — Fjord Viking & Dojo Féodal',
+    summary: 'Territoire d’épreuves temporelles Yautja mêlant fjord scandinave, torii et bambouseraie du Japon féodal, et champ de carcasses aériennes.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré de Predator: Killer of Killers (2025) ; carte ouverte procédurale réunissant pillards vikings, duellistes féodaux et pilotes de guerre.',
+    sources: ['killerOfKillers']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5347,6 +5361,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
     canonNote: "Inspiré du Dernier Ingénieur de Prometheus (2012) et du combat d'Ahab dans Fire and Stone (2014) ; boss 3D jouable original.",
     sources: ['prometheus2012', 'dh_fire_life_death'], locationIds: ['lv223_juggernaut']
+  },
+  {
+    id: 'newborn_auriga', entryType: 'hunt', category: 'cible', title: 'Newborn — Hybride Apex USM Auriga',
+    summary: "Hybride humano-xénomorphe géant à crâne pâle translucide, cage thoracique exposée et cris corrosifs né dans les cuves de l'USM Auriga.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Newborn d'Alien: Resurrection (1997) ; boss 3D jouable original avec parties destructibles.",
+    sources: ['aliens1986'], locationIds: ['usm_auriga']
+  },
+  {
+    id: 'falconer_predator', entryType: 'hunt', category: 'cible', title: 'Falconer — Super Predator au Drone Faucon',
+    summary: "Super Predator sans canon d'épaule armé d'une lame unique de poignet allongée et assisté en combat par un drone Faucon 3D en orbite.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Falconer de Predators (2010) ; duel d'honneur 3D original avec drone destructible.",
+    sources: ['predators2010'], locationIds: ['killer_eras_sanctuary']
   },
 ]);
 

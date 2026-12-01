@@ -396,6 +396,64 @@ const PLAN_DATA = {
       { id: 'gp-hazard-river-mud', type: 'snare_vines', position: [66, 0, 115], radius: 8, damageType: 'generic', damage: 5, interval: 2.8, status: 'snare', message: 'TOURBIÈRE DE RIVIÈRE — MOBILITÉ ENTRAVÉE' },
     ],
   },
+  usm_auriga: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'aur-cloning-vats', type: 'auriga_cloning_vats', position: [-142, 0, 105], rotation: 0.25, scale: 1.12, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'aur-betty-cargo', type: 'betty_cargo_bay', position: [148, 0, 38], rotation: -0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 15, perchHeight: 14 },
+      { id: 'aur-submerged-bulkhead', type: 'hive_bulkhead', position: [0, 0, -24], rotation: 0.1, scale: 1.12, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 12, perchHeight: 16 },
+      { id: 'aur-nursery-dais', type: 'egg_nursery', position: [-6, 0, -172], rotation: 0, scale: 1.15, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 15 },
+      { id: 'aur-security-cover', type: 'cover_cluster', position: [-94, 0, -82], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'aur-cryo-line', type: 'steel_line', position: [108, 0, -122], rotation: -0.5, scale: 1.02, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'aur-hull-rib-line', type: 'rib_line', position: [78, 0, 132], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'aur-beacon-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'aur-poi-clone-logs', type: 'field_record', label: 'Journal des 7 clones USM Auriga', position: [-128, 0, 122], interactionRadius: 13, interactionType: 'decode_record', honor: 90, message: 'Dossier Dr. Gediman : spécimen n°8 instable — séquence génétique hybride confirmée.' },
+      { id: 'aur-poi-betty-manifest', type: 'hunt_trace', label: 'Manifeste de contrebande du Betty', position: [136, 0, 54], interactionRadius: 13, interactionType: 'scan_archive', honor: 85, message: 'Archive cargo Betty : cargaison cryo livrée au pont médical avant rupture de confinement.' },
+      { id: 'aur-poi-newborn-shed', type: 'trophy_archive', label: 'Mue crânienne du Newborn', position: [12, 0, -158], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Analyse bio-tactique : crâne translucide vulnérable aux perforations haute vélocité.' },
+    ],
+    hazardZones: [
+      { id: 'aur-hazard-acid-breach', type: 'acid_pool', position: [42, 0, -54], radius: 9, damageType: 'acid', damage: 10, interval: 2.3, status: 'corrosion', message: 'BRÈCHE ACIDE AURIGA — CORROSION DE COQUE' },
+      { id: 'aur-hazard-cryo-arc', type: 'containment_arc', position: [-88, 0, 110], radius: 9, damageType: 'energy', damage: 8, interval: 2.6, status: 'energy_jam', message: 'SURTENSION DES CUVES DE CLONAGE — OPTIQUES BROUILLÉES' },
+    ],
+  },
+  killer_eras_sanctuary: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/trophy-bone.webp',
+    ],
+    props: [
+      { id: 'kok-feudal-dojo-gate', type: 'feudal_torii_dojo', position: [146, 0, 34], rotation: -0.35, scale: 1.14, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 16 },
+      { id: 'kok-viking-drakkar', type: 'viking_longship_wreck', position: [-146, 0, 108], rotation: 0.42, scale: 1.14, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 15, perchHeight: 13 },
+      { id: 'kok-central-shrine', type: 'weapon_shrine', position: [0, 0, -22], rotation: 0, scale: 1.14, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 13, perchHeight: 18 },
+      { id: 'kok-falconer-altar', type: 'blooding_dais', position: [6, 0, -175], rotation: 0.12, scale: 1.15, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 19 },
+      { id: 'kok-fjord-rocks', type: 'cover_cluster', position: [-95, 0, -78], rotation: 0.5, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', colliderRadius: 8 },
+      { id: 'kok-katana-stones', type: 'stone_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'kok-runic-bones', type: 'bone_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/trophy-bone.webp', instances: 8 },
+      { id: 'kok-era-totems', type: 'totem_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/trophy-bone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'kok-poi-viking-shield', type: 'hunt_trace', label: 'Bouclier runique du raid viking', position: [-130, 0, 124], interactionRadius: 13, interactionType: 'scan_archive', honor: 90, message: 'Chronique nordique : empreintes de lames plasma gravées sur la proue du drakkar.' },
+      { id: 'kok-poi-katana-scroll', type: 'field_record', label: 'Autel du katana féodal', position: [134, 0, 48], interactionRadius: 13, interactionType: 'decode_record', honor: 90, message: 'Inscription du dojo : un duel d’honneur à la lame unique a scellé cette clairière.' },
+      { id: 'kok-poi-falcon-telemetry', type: 'trophy_archive', label: 'Relais de télémétrie du Falconer', position: [14, 0, -160], interactionRadius: 14, interactionType: 'scan_trophies', honor: 95, message: 'Signal Super Predator : drone Faucon en patrouille haute autour de l’autel des ères.' },
+    ],
+    hazardZones: [
+      { id: 'kok-hazard-plane-fire', type: 'heat_vent', position: [118, 0, -96], radius: 9, damageType: 'fire', damage: 9, interval: 2.5, status: 'energy_jam', message: 'CARCASSE D’AVION EN FLAMMES — SATURATION THERMIQUE' },
+      { id: 'kok-hazard-fjord-ice', type: 'snare_vines', position: [-68, 0, 114], radius: 8, damageType: 'generic', damage: 5, interval: 2.8, status: 'snare', message: 'CREVASSE GLACIALE DU FJORD — DÉPLACEMENT RALENTI' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

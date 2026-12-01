@@ -752,6 +752,11 @@ export class YautjaPlayer {
     this.fatherSwordMesh.add(fatherBlade, fatherGuard, fatherGrip);
     this.fatherSwordMesh.visible = false;
     this.rightArmRig.wrist.add(this.fatherSwordMesh);
+    this.heldWeaponMeshes = this.createHeldWeaponMeshes(armorMat, goldMat, bladeMat);
+    for (const mesh of Object.values(this.heldWeaponMeshes)) {
+      mesh.visible = false;
+      this.rightArmRig.wrist.add(mesh);
+    }
 
     this.wristShieldMesh = new THREE.Group();
     this.wristShieldMesh.name = 'playerWristShield';
@@ -856,6 +861,123 @@ export class YautjaPlayer {
     }
     source.dispose();
     return shell;
+  }
+
+  createHeldWeaponMeshes(armorMat, goldMat, bladeMat) {
+    const meshes = {};
+    const inst = new THREE.Object3D();
+
+    // Slot 3: Combi-Stick (lance télescopique à double pointe — pointes instanciées)
+    const combi = new THREE.Group();
+    combi.name = 'held:yautja_combi_stick';
+    combi.userData.equipmentRole = 'held_combi_stick';
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4.6, 8), armorMat);
+    shaft.rotation.x = Math.PI / 2;
+    const combiTips = new THREE.InstancedMesh(new THREE.ConeGeometry(0.14, 0.65, 6), bladeMat, 2);
+    inst.position.set(0, 0, 2.6);
+    inst.rotation.set(Math.PI / 2, 0, 0);
+    inst.scale.set(1, 1, 1);
+    inst.updateMatrix();
+    combiTips.setMatrixAt(0, inst.matrix);
+    inst.position.set(0, 0, -2.6);
+    inst.rotation.set(-Math.PI / 2, 0, 0);
+    inst.updateMatrix();
+    combiTips.setMatrixAt(1, inst.matrix);
+    combiTips.instanceMatrix.needsUpdate = true;
+    combi.add(shaft, combiTips);
+    combi.position.set(0.12, -0.35, 0.35);
+    meshes[3] = combi;
+
+    // Slot 4: Smart Disc en main
+    const disc = new THREE.Group();
+    disc.name = 'held:yautja_smart_disc';
+    disc.userData.equipmentRole = 'held_smart_disc';
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.09, 6, 16), bladeMat);
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 12), goldMat);
+    core.rotation.x = Math.PI / 2;
+    disc.add(ring, core);
+    disc.position.set(0.18, -0.42, 0.36);
+    meshes[4] = disc;
+
+    // Slot 8: Fouet d'épines segmenté (6 maillons instanciés dans un seul mesh)
+    const whip = new THREE.Group();
+    whip.name = 'held:yautja_whip_thorns';
+    whip.userData.equipmentRole = 'held_whip_thorns';
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.72, 8), goldMat);
+    const whipSegments = new THREE.InstancedMesh(new THREE.ConeGeometry(0.055, 0.42, 5), bladeMat, 6);
+    for (let i = 0; i < 6; i += 1) {
+      inst.position.set(0, -0.45 - i * 0.32, 0.16 + Math.sin(i * 0.6) * 0.18);
+      inst.rotation.set(Math.PI * 0.85, 0, 0);
+      inst.scale.set(1, 1, 1);
+      inst.updateMatrix();
+      whipSegments.setMatrixAt(i, inst.matrix);
+    }
+    whipSegments.instanceMatrix.needsUpdate = true;
+    whip.add(handle, whipSegments);
+    whip.position.set(0.14, -0.32, 0.28);
+    meshes[8] = whip;
+
+    // Slot 9: Arc composite cinétique Yautja
+    const bow = new THREE.Group();
+    bow.name = 'held:yautja_bow';
+    bow.userData.equipmentRole = 'held_yautja_bow';
+    const bowArc = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.06, 6, 16, Math.PI), armorMat);
+    bowArc.rotation.y = Math.PI / 2;
+    const bowString = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.28, 5), bladeMat);
+    bow.add(bowArc, bowString);
+    bow.position.set(0.22, -0.38, 0.55);
+    meshes[9] = bow;
+
+    // Slot 0: Fusil-harpon de précision
+    const speargun = new THREE.Group();
+    speargun.name = 'held:yautja_speargun';
+    speargun.userData.equipmentRole = 'held_speargun';
+    const sgBody = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 1.85), armorMat);
+    const sgBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 1.4, 8), goldMat);
+    sgBarrel.rotation.x = Math.PI / 2;
+    sgBarrel.position.z = 1.45;
+    speargun.add(sgBody, sgBarrel);
+    speargun.position.set(0.16, -0.34, 0.65);
+    meshes[0] = speargun;
+
+    // Slot 10: Lance-traits primitif Feral
+    const feralBolt = new THREE.Group();
+    feralBolt.name = 'held:feral_bolt_launcher';
+    feralBolt.userData.equipmentRole = 'held_feral_bolt_launcher';
+    const fbFrame = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 1.35), goldMat);
+    const fbSpike = new THREE.Mesh(new THREE.ConeGeometry(0.09, 1.15, 6), bladeMat);
+    fbSpike.rotation.x = Math.PI / 2;
+    fbSpike.position.z = 1.08;
+    feralBolt.add(fbFrame, fbSpike);
+    feralBolt.position.set(0.16, -0.32, 0.48);
+    meshes[10] = feralBolt;
+
+    // Slot 13: Poignée & garde de l'Épée Thermique du Père (la lame thermique se déploie à la frappe)
+    const fatherHilt = new THREE.Group();
+    fatherHilt.name = 'held:father_sword_hilt';
+    fatherHilt.userData.equipmentRole = 'held_father_sword_hilt';
+    const fhGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 1.25, 10), armorMat);
+    fhGrip.rotation.x = Math.PI / 2;
+    const fhGuard = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.2, 0.24), bladeMat);
+    fhGuard.position.z = 0.52;
+    fatherHilt.add(fhGrip, fhGuard);
+    fatherHilt.position.set(0.22, -0.3, 0.34);
+    meshes[13] = fatherHilt;
+
+    return meshes;
+  }
+
+  syncSelectedWeaponVisuals() {
+    if (!this.heldWeaponMeshes) return null;
+    const selected = Number(this.selectedWeapon);
+    let visibleSlot = null;
+    for (const [slotKey, mesh] of Object.entries(this.heldWeaponMeshes)) {
+      const slot = Number(slotKey);
+      const active = slot === selected && !(slot === 13 && this.fatherSwordMesh?.visible);
+      if (mesh) mesh.visible = active;
+      if (slot === selected) visibleSlot = slot;
+    }
+    return visibleSlot;
   }
 
   mountWristbladeSocket(wrist, assembly, side) {
@@ -2592,12 +2714,14 @@ export class YautjaPlayer {
       return 'whip_slash';
     }
     else if (this.selectedWeapon === 9) {
-      if (this.stamina < 15) return;
-      this.stamina -= 15;
+      const profile = this.getWeaponRuntimeProfile('yautja_bow');
+      const cost = 15 * profile.energyCostMultiplier;
+      if (this.stamina < cost) return;
+      this.stamina -= cost;
       this.isAttacking = true;
       audioSynth.playSpearThrow();
       this.fireYautjaArrow(targetPos);
-      this.attackTimer = 0.45;
+      this.attackTimer = 0.45 * profile.cooldownMultiplier;
     }
     else if (this.selectedWeapon === 0) {
       const profile = this.getWeaponRuntimeProfile('speargun');
@@ -2610,45 +2734,55 @@ export class YautjaPlayer {
       this.attackTimer = 0.35 * profile.cooldownMultiplier;
     }
     else if (this.selectedWeapon === 10) {
-      if (this.energy < 9) return;
-      this.energy -= 9;
+      const profile = this.getWeaponRuntimeProfile('feral_bolt_launcher');
+      const cost = 9 * profile.energyCostMultiplier;
+      if (this.energy < cost) return;
+      this.energy -= cost;
       this.isAttacking = true;
       audioSynth.playSpearThrow();
       this.fireFeralBolt(targetPos);
-      this.attackTimer = 0.3;
+      this.attackTimer = 0.3 * profile.cooldownMultiplier;
     }
     else if (this.selectedWeapon === 11) {
-      if (this.energy < 34) return;
-      this.energy -= 34;
+      const profile = this.getWeaponRuntimeProfile('wolf_dual_plasma');
+      const cost = 34 * profile.energyCostMultiplier;
+      if (this.energy < cost) return;
+      this.energy -= cost;
       this.isAttacking = true;
       audioSynth.playPlasmacasterBlast();
       this.fireWolfDualPlasma(targetPos);
-      this.attackTimer = 0.72 * (this.craftedEquipmentPerks?.plasmaCooldownMultiplier ?? 1);
+      this.attackTimer = 0.72 * profile.cooldownMultiplier * (this.craftedEquipmentPerks?.plasmaCooldownMultiplier ?? 1);
     }
     else if (this.selectedWeapon === 12) {
-      if (this.energy < 32) return;
-      this.energy -= 32;
+      const profile = this.getWeaponRuntimeProfile('eye_of_ra');
+      const cost = 32 * profile.energyCostMultiplier;
+      if (this.energy < cost) return;
+      this.energy -= cost;
       this.isAttacking = true;
       audioSynth.playPlasmacasterBlast();
       this.fireEyeOfRa(targetPos);
-      this.attackTimer = 0.9 * (this.craftedEquipmentPerks?.plasmaCooldownMultiplier ?? 1);
+      this.attackTimer = 0.9 * profile.cooldownMultiplier * (this.craftedEquipmentPerks?.plasmaCooldownMultiplier ?? 1);
     }
     else if (this.selectedWeapon === 13) {
+      const profile = this.getWeaponRuntimeProfile('father_sword');
       if (this.stamina < 26) return;
       this.stamina -= 26;
       this.isAttacking = true;
+      this.meleeDamageMultiplier *= profile.damageMultiplier;
       if (this.fatherSwordMesh) this.fatherSwordMesh.visible = true;
       audioSynth.playWristbladeSlash();
-      this.attackTimer = 0.62;
+      this.attackTimer = 0.62 * profile.cooldownMultiplier;
       return 'father_sword';
     }
     else if (this.selectedWeapon === 14) {
-      if (this.energy < 28) return;
-      this.energy -= 28;
+      const profile = this.getWeaponRuntimeProfile('wrist_rocket');
+      const cost = 28 * profile.energyCostMultiplier;
+      if (this.energy < cost) return;
+      this.energy -= cost;
       this.isAttacking = true;
       audioSynth.playMineExplosion();
       this.fireWristRocket(targetPos);
-      this.attackTimer = 0.86;
+      this.attackTimer = 0.86 * profile.cooldownMultiplier;
     }
   }
 
@@ -2984,7 +3118,13 @@ export class YautjaPlayer {
     arrow.position.copy(this.mesh.position).add(new THREE.Vector3(0, 4, 0));
     const dir = targetPos.clone().sub(arrow.position).normalize();
     arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
-    this.projectiles.push({ mesh: arrow, dir, speed: 88, type: 'arrow', damage: 72, lifetime: 3.0 });
+    const profile = this.getWeaponRuntimeProfile('yautja_bow');
+    this.projectiles.push({
+      mesh: arrow, dir, speed: 88 * profile.projectileSpeedMultiplier, type: 'arrow',
+      damage: 72 * profile.damageMultiplier, lifetime: 3.0 * profile.rangeMultiplier,
+      variantId: profile.variantId, armorPenetrationMultiplier: profile.armorPenetrationMultiplier,
+      bleedDamage: profile.bleedDamage, splashRadiusM: profile.splashRadiusM,
+    });
     this.scene.add(arrow);
   }
 
@@ -2998,7 +3138,8 @@ export class YautjaPlayer {
     bolt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     const profile = this.getWeaponRuntimeProfile('speargun');
     this.projectiles.push({ mesh: bolt, dir, speed: 118 * profile.projectileSpeedMultiplier, type: 'speargun',
-      damage: 88 * profile.damageMultiplier, lifetime: 2.4, variantId: profile.variantId });
+      damage: 88 * profile.damageMultiplier, lifetime: 2.4 * profile.rangeMultiplier, variantId: profile.variantId,
+      armorPenetrationMultiplier: profile.armorPenetrationMultiplier, bleedDamage: profile.bleedDamage, splashRadiusM: profile.splashRadiusM });
     this.scene.add(bolt);
   }
 
@@ -3010,7 +3151,13 @@ export class YautjaPlayer {
     bolt.position.copy(this.mesh.position).add(new THREE.Vector3(0, 4.15, 0));
     const dir = targetPos.clone().sub(bolt.position).normalize();
     bolt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-    this.projectiles.push({ mesh: bolt, dir, speed: 136, type: 'feral_bolt', damage: 78, lifetime: 2.2 });
+    const profile = this.getWeaponRuntimeProfile('feral_bolt_launcher');
+    this.projectiles.push({
+      mesh: bolt, dir, speed: 136 * profile.projectileSpeedMultiplier, type: 'feral_bolt',
+      damage: 78 * profile.damageMultiplier, lifetime: 2.2 * profile.rangeMultiplier,
+      variantId: profile.variantId, armorPenetrationMultiplier: profile.armorPenetrationMultiplier,
+      bleedDamage: profile.bleedDamage, splashRadiusM: profile.splashRadiusM,
+    });
     this.scene.add(bolt);
     return bolt;
   }
@@ -3025,7 +3172,13 @@ export class YautjaPlayer {
       const dir = targetPos.clone().sub(orb.position).normalize();
       dir.x += offset * 0.035;
       dir.normalize();
-      const shot = { mesh: orb, dir, speed: 72, type: 'wolf_plasma', damage: 34, lifetime: 3 };
+      const profile = this.getWeaponRuntimeProfile('wolf_dual_plasma');
+      const shot = {
+        mesh: orb, dir, speed: 72 * profile.projectileSpeedMultiplier, type: 'wolf_plasma',
+        damage: 34 * profile.damageMultiplier, lifetime: 3 * profile.rangeMultiplier,
+        variantId: profile.variantId, armorPenetrationMultiplier: profile.armorPenetrationMultiplier,
+        splashRadiusM: profile.splashRadiusM,
+      };
       this.projectiles.push(shot);
       shots.push(shot);
       this.scene.add(orb);
@@ -3037,7 +3190,13 @@ export class YautjaPlayer {
     const orb = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 10), ShaderManager.createPlasmaMaterial());
     orb.position.copy(this.mesh.position).add(new THREE.Vector3(-1.45, 5, 0.4));
     const dir = targetPos.clone().sub(orb.position).normalize();
-    this.projectiles.push({ mesh: orb, dir, speed: 90, type: 'eye_of_ra_plasma', damage: 68, lifetime: 2.8 });
+    const profile = this.getWeaponRuntimeProfile('eye_of_ra');
+    this.projectiles.push({
+      mesh: orb, dir, speed: 90 * profile.projectileSpeedMultiplier, type: 'eye_of_ra_plasma',
+      damage: 68 * profile.damageMultiplier, lifetime: 2.8 * profile.rangeMultiplier,
+      variantId: profile.variantId, armorPenetrationMultiplier: profile.armorPenetrationMultiplier,
+      splashRadiusM: profile.splashRadiusM,
+    });
     this.scene.add(orb);
     return orb;
   }
@@ -3457,6 +3616,7 @@ export class YautjaPlayer {
     }
     this.mesh.userData.animationState = state;
     this.mesh.userData.animationClock = this.animationTime;
+    this.syncSelectedWeaponVisuals();
     this.syncAppearanceJointMounts();
     return state;
   }
@@ -3511,6 +3671,7 @@ export class YautjaPlayer {
         this.wristbladeRight.position.z = this.wristbladeRestPositionZ;
         this.wristbladeLeft.position.z = this.wristbladeRestPositionZ;
         if (this.fatherSwordMesh) this.fatherSwordMesh.visible = false;
+        this.syncSelectedWeaponVisuals();
       }
     }
 

@@ -21,6 +21,8 @@ const EXPECTED_BIOMES = [
   'sevastopol_station',
   'lv223_juggernaut',
   'great_plains_1719',
+  'usm_auriga',
+  'killer_eras_sanctuary',
 ];
 
 function horizontalDistance(point) {

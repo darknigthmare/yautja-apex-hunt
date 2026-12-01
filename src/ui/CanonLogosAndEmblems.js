@@ -1204,6 +1204,31 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'newborn_auriga':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-newborn-auriga" role="img" aria-label="Crâne pâle du Newborn — USM Auriga">
+          <circle cx="40" cy="40" r="36" fill="#071a20" stroke="#22d3ee" stroke-width="2.2" />
+          <ellipse cx="40" cy="34" rx="18" ry="20" fill="#e2d4c0" stroke="#94a3b8" stroke-width="2" />
+          <ellipse cx="32" cy="33" rx="5.5" ry="6.5" fill="#09090b" />
+          <ellipse cx="48" cy="33" rx="5.5" ry="6.5" fill="#09090b" />
+          <path d="M30 48 Q40 56 50 48" fill="none" stroke="#451a1a" stroke-width="3" stroke-linecap="round" />
+          <path d="M33 48 L33 53 M37 50 L37 55 M43 50 L43 55 M47 48 L47 53" stroke="#f8fafc" stroke-width="1.6" />
+          <circle cx="40" cy="64" r="4" fill="#a3e635" />
+        </svg>
+      `.trim();
+
+    case 'falconer_predator':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-falconer-predator" role="img" aria-label="Bio-masque et Drone Faucon du Super Predator Falconer">
+          <circle cx="40" cy="40" r="36" fill="#170f0a" stroke="#f97316" stroke-width="2.2" />
+          <polygon points="40,12 58,28 52,58 40,68 28,58 22,28" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+          <polygon points="40,14 44,50 40,56 36,50" fill="#b45309" />
+          <polygon points="27,32 37,35 28,39" fill="#ef4444" />
+          <polygon points="53,32 43,35 52,39" fill="#ef4444" />
+          <path d="M12 22 L28 28 L16 32 Z M68 22 L52 28 L64 32 Z" fill="#f97316" opacity="0.88" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -4916,6 +4941,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#22d3ee',
       label: 'LV-223 JUGGERNAUT'
     };
+  } else if (biomeId.includes('auriga') || mapHint.includes('auriga')) {
+    theme = {
+      primary: '#22d3ee',
+      secondary: '#155e75',
+      dark: '#061a21',
+      accent: '#a3e635',
+      label: 'USM AURIGA LABO'
+    };
+  } else if (biomeId.includes('killer_eras') || mapHint.includes('killer_eras') || mapHint.includes('kok_historical')) {
+    theme = {
+      primary: '#f97316',
+      secondary: '#7c2d12',
+      dark: '#1c0f0a',
+      accent: '#fde047',
+      label: 'SANCTUAIRE TROIS ÈRES'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5019,6 +5060,20 @@ export function getMapMiniatureSvg(map) {
       <path d="M36,54 A24,18 0 1,1 84,54" fill="none" stroke="${theme.accent}" stroke-width="1.1" stroke-dasharray="3,2" opacity="0.75" />
       <polygon points="60,28 70,48 50,48" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.85" />
       <circle cx="60" cy="42" r="3" fill="${theme.accent}" opacity="0.9" />
+    `;
+  } else if (biomeId.includes('auriga') || mapHint.includes('auriga')) {
+    topographyPath = `
+      <rect x="18" y="22" width="84" height="40" rx="6" fill="none" stroke="${theme.primary}" stroke-width="1.3" opacity="0.8" />
+      <circle cx="36" cy="42" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.3" opacity="0.85" />
+      <circle cx="60" cy="42" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.3" opacity="0.85" />
+      <circle cx="84" cy="42" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.3" opacity="0.85" />
+      <path d="M18,54 Q 60,46 102,54" fill="none" stroke="${theme.primary}" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7" />
+    `;
+  } else if (biomeId.includes('killer_eras') || mapHint.includes('killer_eras') || mapHint.includes('kok_historical')) {
+    topographyPath = `
+      <path d="M22,26 L98,26 M32,34 L88,34 M38,26 L38,62 M82,26 L82,62" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.85" />
+      <path d="M0,58 Q 30,44 60,54 T 120,44" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.75" />
+      <circle cx="60" cy="46" r="5" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.85" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

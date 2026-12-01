@@ -27,70 +27,70 @@ const SHIP_COMPARTMENTS = Object.freeze([
     id: 'bridge-cockpit',
     label: 'Pont de commandement et cockpit stellaire',
     deck: 'command',
-    bounds: Object.freeze({ minX: -25, maxX: 25, minZ: -84, maxZ: -56 }),
+    bounds: Object.freeze({ minX: -25, maxX: 25, minZ: -84, maxZ: -52 }),
     inspiration: 'architecture organique, cockpit et hologrammes de navigation',
   }),
   Object.freeze({
     id: HUB_ZONES.VAULT,
     label: 'Galerie cérémonielle des trophées',
     deck: 'ritual',
-    bounds: Object.freeze({ minX: -33, maxX: 33, minZ: -38, maxZ: -21 }),
+    bounds: Object.freeze({ minX: -35, maxX: 35, minZ: -38, maxZ: -16.4 }),
     inspiration: 'chambre des trophées et archives de chasse',
   }),
   Object.freeze({
     id: HUB_ZONES.MISSIONS,
     label: 'Nexus des contrats de chasse',
     deck: 'ritual',
-    bounds: Object.freeze({ minX: -32, maxX: 32, minZ: -21, maxZ: 32 }),
+    bounds: Object.freeze({ minX: -35, maxX: 35, minZ: -16.4, maxZ: 34 }),
     inspiration: 'hologrammes de briefing et glyphes de clan',
   }),
   Object.freeze({
     id: HUB_ZONES.FORGE,
     label: 'Armurerie et forge moléculaire',
     deck: 'starboard',
-    bounds: Object.freeze({ minX: 36, maxX: 64, minZ: -4, maxZ: 30 }),
+    bounds: Object.freeze({ minX: 36, maxX: 66, minZ: -7, maxZ: 40 }),
     inspiration: 'râteliers biomécaniques et atelier de terrain',
   }),
   Object.freeze({
     id: 'cryo-gallery',
     label: 'Galerie de cryostase des chasseurs',
     deck: 'port',
-    bounds: Object.freeze({ minX: -64, maxX: -36, minZ: -40, maxZ: -10 }),
+    bounds: Object.freeze({ minX: -66, maxX: -36, minZ: -52, maxZ: -7 }),
     inspiration: 'alcôves de sommeil et trappes cryogéniques',
   }),
   Object.freeze({
     id: 'escape-pod-bay',
     label: 'Baie des pods d’évacuation et de traque',
     deck: 'port',
-    bounds: Object.freeze({ minX: -64, maxX: -36, minZ: -4, maxZ: 30 }),
+    bounds: Object.freeze({ minX: -66, maxX: -36, minZ: -7, maxZ: 40 }),
     inspiration: 'capsules individuelles enchâssées dans la coque',
   }),
   Object.freeze({
     id: 'cleaner-medbay',
     label: 'Medbay et laboratoire Cleaner',
     deck: 'starboard',
-    bounds: Object.freeze({ minX: 36, maxX: 64, minZ: -40, maxZ: -10 }),
+    bounds: Object.freeze({ minX: 36, maxX: 66, minZ: -52, maxZ: -7 }),
     inspiration: 'équipement de confinement et neutralisation biologique',
   }),
   Object.freeze({
     id: HUB_ZONES.HANGAR,
     label: 'Grand hangar des appareils de chasse',
     deck: 'aft-port',
-    bounds: Object.freeze({ minX: -64, maxX: -16, minZ: 40, maxZ: 80 }),
+    bounds: Object.freeze({ minX: -66, maxX: -15, minZ: 40, maxZ: 86 }),
     inspiration: 'vaisseau éclaireur, navette et berceaux de pods',
   }),
   Object.freeze({
     id: 'engine-core',
     label: 'Noyau énergétique et moteurs',
     deck: 'aft-starboard',
-    bounds: Object.freeze({ minX: 16, maxX: 64, minZ: 40, maxZ: 80 }),
+    bounds: Object.freeze({ minX: 15, maxX: 66, minZ: 40, maxZ: 86 }),
     inspiration: 'réacteur annulaire et conduites de propulsion',
   }),
   Object.freeze({
     id: 'rear-airlock',
     label: 'Sas arrière pressurisé',
     deck: 'aft',
-    bounds: Object.freeze({ minX: -14, maxX: 14, minZ: 58, maxZ: 86 }),
+    bounds: Object.freeze({ minX: -15, maxX: 15, minZ: 40, maxZ: 82 }),
     inspiration: 'sas arrière et écoutille circulaire',
   }),
   Object.freeze({
@@ -104,17 +104,17 @@ const SHIP_COMPARTMENTS = Object.freeze([
 
 const PRESSURE_DOORS = Object.freeze([
   ['bridge-spine-gate', 'bridge-cockpit', 'spine-corridor', 0, -52, 'x', 12],
-  ['vault-port-gate', HUB_ZONES.VAULT, 'spine-corridor', 0, -34, 'x', 14],
-  ['vault-starboard-gate', HUB_ZONES.VAULT, 'spine-corridor', 0, -22, 'x', 14],
-  ['mission-spine-gate', HUB_ZONES.MISSIONS, 'spine-corridor', 0, 32, 'x', 12],
+  ['vault-port-gate', HUB_ZONES.VAULT, 'spine-corridor', 0, -33, 'x', 14],
+  ['vault-starboard-gate', HUB_ZONES.VAULT, 'spine-corridor', 0, -16.4, 'x', 14],
+  ['mission-spine-gate', HUB_ZONES.MISSIONS, 'spine-corridor', 0, 34, 'x', 12],
   ['cryo-spine-gate', 'cryo-gallery', 'spine-corridor', -36, -22, 'z', 10],
   ['cleaner-spine-gate', 'cleaner-medbay', 'spine-corridor', 36, -22, 'z', 10],
   ['pods-spine-gate', 'escape-pod-bay', 'spine-corridor', -36, 12, 'z', 10],
   ['forge-spine-gate', HUB_ZONES.FORGE, 'spine-corridor', 36, 12, 'z', 10],
-  ['hangar-spine-gate', HUB_ZONES.HANGAR, 'spine-corridor', -20, 40, 'x', 12],
-  ['core-spine-gate', 'engine-core', 'spine-corridor', 20, 40, 'x', 12],
-  ['hangar-airlock-gate', HUB_ZONES.HANGAR, 'rear-airlock', -15, 60, 'z', 8],
-  ['core-airlock-gate', 'engine-core', 'rear-airlock', 15, 60, 'z', 8],
+  ['hangar-spine-gate', HUB_ZONES.HANGAR, 'spine-corridor', -25, 40, 'x', 12],
+  ['core-spine-gate', 'engine-core', 'spine-corridor', 25, 40, 'x', 12],
+  ['hangar-airlock-gate', HUB_ZONES.HANGAR, 'rear-airlock', -15, 60, 'z', 10],
+  ['core-airlock-gate', 'engine-core', 'rear-airlock', 15, 60, 'z', 10],
   ['rear-pressure-hatch', 'rear-airlock', 'spine-corridor', 0, 82, 'x', 10],
 ].map(([id, from, to, x, z, axis, width]) => Object.freeze({
   id,
@@ -129,20 +129,39 @@ const PRESSURE_DOORS = Object.freeze([
 })));
 
 const BULKHEAD_SEGMENTS = Object.freeze([
-  ['forward-bulkhead-port', -37.5, -52, 27.5, 0.6],
-  ['forward-bulkhead-starboard', 37.5, -52, 27.5, 0.6],
-  ['port-bulkhead-forward', -36, -40, 0.6, 9],
+  // Cloison avant (Z = -52) : coque [-69] -> jambage [-6] et jambage [+6] -> coque [+69]
+  ['forward-bulkhead-port', -37.5, -52, 31.5, 0.6],
+  ['forward-bulkhead-starboard', 37.5, -52, 31.5, 0.6],
+  // Cloison sud de la galerie des trophées (Z = -22) : mur [-36] -> jambage [-7] et [+7] -> [+36]
+  ['vault-south-bulkhead-port', -21.5, -16.4, 14.5, 0.6],
+  ['vault-south-bulkhead-starboard', 21.5, -16.4, 14.5, 0.6],
+  // Cloison sud du Nexus des contrats (Z = +34) : mur [-36] -> jambage [-6] et [+6] -> [+36]
+  ['nexus-aft-bulkhead-port', -21, 34, 15, 0.6],
+  ['nexus-aft-bulkhead-starboard', 21, 34, 15, 0.6],
+  // Cloisons longitudinales bâbord (X = -36) : Z ∈ [-52,-27], [-17,+7], [+17,+40]
+  ['port-bulkhead-forward', -36, -39.5, 0.6, 12.5],
   ['port-bulkhead-mid', -36, -5, 0.6, 12],
-  ['port-bulkhead-aft', -36, 32, 0.6, 5],
-  ['starboard-bulkhead-forward', 36, -40, 0.6, 9],
+  ['port-bulkhead-aft', -36, 28.5, 0.6, 11.5],
+  // Cloisons longitudinales tribord (X = +36) : Z ∈ [-52,-27], [-17,+7], [+17,+40]
+  ['starboard-bulkhead-forward', 36, -39.5, 0.6, 12.5],
   ['starboard-bulkhead-mid', 36, -5, 0.6, 12],
-  ['starboard-bulkhead-aft', 36, 32, 0.6, 5],
-  ['aft-bulkhead-port', -50, 40, 14, 0.6],
-  ['aft-bulkhead-starboard', 50, 40, 14, 0.6],
-  ['aft-divider-forward', -15, 49, 0.6, 7],
-  ['aft-divider-rear', -15, 73, 0.6, 9],
-  ['aft-starboard-divider-forward', 15, 49, 0.6, 7],
-  ['aft-starboard-divider-rear', 15, 73, 0.6, 9],
+  ['starboard-bulkhead-aft', 36, 28.5, 0.6, 11.5],
+  // Séparations inter-compartiments ailes bâbord/tribord (Z = -7) : Cryo/Pods & Medbay/Forge
+  ['port-wing-divider', -52.5, -7, 16.5, 0.6],
+  ['starboard-wing-divider', 52.5, -7, 16.5, 0.6],
+  // Cloison arrière (Z = +40) : coque [-69] -> [-31], [-19] -> [-15], [+15] -> [+19], [+31] -> [+69]
+  ['aft-bulkhead-port', -50, 40, 19, 0.6],
+  ['aft-bulkhead-port-inner', -17, 40, 2, 0.6],
+  ['aft-bulkhead-starboard-inner', 17, 40, 2, 0.6],
+  ['aft-bulkhead-starboard', 50, 40, 19, 0.6],
+  // Cloisons diviseurs arrière (X = ±15) : Z ∈ [40,55] et [65,92] (encadrent portes Z ∈ [55,65])
+  ['aft-divider-forward', -15, 47.5, 0.6, 7.5],
+  ['aft-divider-rear', -15, 78.5, 0.6, 13.5],
+  ['aft-starboard-divider-forward', 15, 47.5, 0.6, 7.5],
+  ['aft-starboard-divider-rear', 15, 78.5, 0.6, 13.5],
+  // Cloison de confinement du sas arrière scellé (Z = +82) : [-15,-5] et [+5,+15]
+  ['airlock-rear-bulkhead-port', -10, 82, 5, 0.6],
+  ['airlock-rear-bulkhead-starboard', 10, 82, 5, 0.6],
 ].map(([id, x, z, halfWidth, halfDepth]) => Object.freeze({ id, type: 'box', x, z, halfWidth, halfDepth })));
 
 const PERCH_POINTS = Object.freeze([
@@ -160,8 +179,8 @@ const PERCH_POINTS = Object.freeze([
 
 const HANGAR_EXTENSION_CRAFT = Object.freeze([
   Object.freeze({ id: 'hangar-heavy-scout', x: -55, z: 73, radius: 4.4 }),
-  Object.freeze({ id: 'hangar-clan-shuttle', x: -28, z: 73, radius: 4.8 }),
-  Object.freeze({ id: 'hangar-drop-ship', x: -23, z: 54, radius: 5.2 }),
+  Object.freeze({ id: 'hangar-clan-shuttle', x: -30, z: 73, radius: 4.6 }),
+  Object.freeze({ id: 'hangar-drop-ship', x: -26, z: 53, radius: 4.8 }),
 ]);
 
 const SERVICE_CONSOLE_LAYOUT = Object.freeze([
@@ -180,13 +199,17 @@ function getMissionStationPosition(index, count) {
   const isLeft = index < leftCount;
   const sideIndex = isLeft ? index : index - leftCount;
   const sideCount = isLeft ? leftCount : Math.max(1, count - leftCount);
+  const northCount = Math.min(5, sideCount);
+  const z = sideIndex < northCount
+    ? -13.1 + sideIndex * 4.35
+    : 19.1 + (sideIndex - northCount) * 4.05;
   return {
     x: isLeft ? -24 : 24,
-    // Preserve the transverse service aisle at z=12 instead of filling it
-    // with a checkerboard of obstacles between the two side compartments.
-    z: sideIndex < Math.min(5, sideCount) ? -20 + sideIndex * 6 : 20 + (sideIndex - 5) * 6,
+    // Préserve le couloir transversal Z ∈ [7, 17] devant les portes Pods et Forge
+    // et garde jusqu'à 18 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
+    z,
     rotation: isLeft ? Math.PI / 2 : -Math.PI / 2,
-    approachX: isLeft ? -19.2 : 19.2,
+    approachX: isLeft ? -20.1 : 20.1,
   };
 }
 
@@ -579,7 +602,7 @@ export class MothershipHub {
     BULKHEAD_SEGMENTS.forEach((segment) => {
       const horizontal = segment.halfWidth > segment.halfDepth;
       const length = horizontal ? segment.halfWidth * 2 : segment.halfDepth * 2;
-      const plateCount = Math.max(1, Math.ceil(length / 6));
+      const plateCount = Math.max(1, Math.ceil(length / 9));
       for (let index = 0; index < plateCount; index += 1) {
         const offset = (-length / 2) + ((index + 0.5) * (length / plateCount));
         armorTransforms.push({
@@ -650,6 +673,69 @@ export class MothershipHub {
       { doorCount: PRESSURE_DOORS.length },
     );
 
+    // Impostes pleines (Y = 10.8 -> 18.0) reliant chaque linteau au plafond de la cloison,
+    // vantaux blindés rétractés dans les jambages, et bouclier scellé sur l'écoutille arrière.
+    const transomTransforms = [];
+    const leafTransforms = [];
+    const sealedSlabTransforms = [];
+    PRESSURE_DOORS.forEach((door) => {
+      const { x, z } = door.position;
+      const horizontal = door.axis === 'x';
+      transomTransforms.push({
+        position: [x, 14.4, z],
+        scale: [horizontal ? door.width + 0.6 : 1.2, 7.2, horizontal ? 1.2 : door.width + 0.6],
+      });
+      if (door.state === 'sealed') {
+        sealedSlabTransforms.push({
+          position: [x, 5.2, z],
+          scale: [horizontal ? door.width - 0.5 : 0.9, 10.2, horizontal ? 0.9 : door.width - 0.5],
+        });
+      } else {
+        for (const side of [-1, 1]) {
+          leafTransforms.push({
+            position: [
+              x + (horizontal ? side * (door.width * 0.5 - 0.42) : 0),
+              5.1,
+              z + (horizontal ? 0 : side * (door.width * 0.5 - 0.42)),
+            ],
+            scale: [horizontal ? 0.24 : 0.72, 10.0, horizontal ? 0.72 : 0.24],
+          });
+        }
+      }
+    });
+    this.createInstancedBatch(
+      architecture,
+      'pressure-door-transoms',
+      new THREE.BoxGeometry(1, 1, 1),
+      this.createAlloyMaterial(0x222c35),
+      transomTransforms,
+      'hub',
+      'pressure-door-transoms',
+      { doorCount: PRESSURE_DOORS.length, watertightHeader: true },
+    );
+    this.createInstancedBatch(
+      architecture,
+      'pressure-door-retracted-leaves',
+      new THREE.BoxGeometry(1, 1, 1),
+      this.createAlloyMaterial(0x3a4750),
+      leafTransforms,
+      'hub',
+      'pressure-door-leaves',
+      { retracted: true, cameraOcclusion: false },
+    );
+    if (sealedSlabTransforms.length) {
+      this.createInstancedBatch(
+        architecture,
+        'rear-pressure-hatch-seal-slab',
+        new THREE.BoxGeometry(1, 1, 1),
+        this.createAlloyMaterial(0x3a2826),
+        sealedSlabTransforms,
+        'rear-airlock',
+        'sealed-pressure-slab',
+        { sealed: true, collisionMatched: true },
+      );
+    }
+
     const perforationTransforms = [];
     for (let z = -80; z <= 80; z += 4) {
       for (const x of [-6, -2, 2, 6]) {
@@ -679,7 +765,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       architecture,
       'organic-hull-spines',
-      new THREE.TorusGeometry(62, 0.85, 12, 96, Math.PI),
+      new THREE.TorusGeometry(62, 0.85, 8, 48, Math.PI),
       this.createAlloyMaterial(0x35414a),
       archTransforms,
       'hub',
@@ -822,8 +908,8 @@ export class MothershipHub {
     for (const segment of BULKHEAD_SEGMENTS) {
       const horizontal = segment.halfWidth > segment.halfDepth;
       const length = 2 * (horizontal ? segment.halfWidth : segment.halfDepth);
-      const count = Math.max(1, Math.floor(length / 6));
-      const panelWidth = Math.min(4.8, length / count - 0.6);
+      const count = Math.max(1, Math.floor(length / 11));
+      const panelWidth = Math.min(4.8, length / count - 0.8);
       for (let index = 0; index < count; index += 1) {
         const along = -length / 2 + (index + 0.5) * length / count;
         for (const side of [-1, 1]) {
@@ -838,7 +924,7 @@ export class MothershipHub {
               scale: [1.3, 1, 1.3],
             });
           }
-          for (let slat = 0; slat < 6; slat += 1) {
+          for (let slat = 0; slat < 4; slat += 1) {
             vents.push({
               position: [x + (horizontal ? 0 : side * 0.1), 2.75 + slat * 0.27, z + (horizontal ? side * 0.1 : 0)],
               rotation: [0, yaw, 0], scale: [panelWidth * 0.6, 0.055, 0.045],
@@ -1002,7 +1088,8 @@ export class MothershipHub {
     const cryoWindowTransforms = [];
     const hatchTransforms = [];
     for (const x of [-59, -45]) {
-      for (const z of [-35, -29, -23, -17, -11]) {
+      // Laisse un large couloir d'entrée dégagé face à cryo-spine-gate (z = -22)
+      for (const z of [-46, -39.5, -33, -15, -10]) {
         cryoTransforms.push({ position: [x, 3.7, z], scale: [1, 1, 0.72] });
         cryoWindowTransforms.push({ position: [x + (x < -50 ? 0.78 : -0.78), 4, z], scale: [0.58, 0.78, 0.48] });
         hatchTransforms.push({
@@ -1049,7 +1136,8 @@ export class MothershipHub {
     const podRingTransforms = [];
     const clampTransforms = [];
     for (const x of [-59, -45]) {
-      for (const z of [2, 10, 18, 26]) {
+      // Laisse un large couloir d'entrée dégagé face à pods-spine-gate (z = +12)
+      for (const z of [-1, 5, 21, 29]) {
         podTransforms.push({ position: [x, 3.2, z], rotation: [Math.PI / 2, 0, 0], scale: [1, 1, 0.82] });
         for (const offsetY of [1.9, 4.5]) {
           podRingTransforms.push({ position: [x, offsetY, z], rotation: [Math.PI / 2, 0, 0] });
@@ -1381,6 +1469,8 @@ export class MothershipHub {
       rhynth: () => new THREE.BoxGeometry(2.2, 1.8, 2.8),
       xenoKing: () => new THREE.DodecahedronGeometry(1.85, 1),
       engineerJuggernaut: () => new THREE.SphereGeometry(1.7, 12, 10),
+      newbornAuriga: () => new THREE.SphereGeometry(1.65, 10, 8),
+      falconerPredator: () => new THREE.ConeGeometry(1.45, 2.75, 6),
     };
     const trophy = new THREE.Mesh(
       (geometryByType[definition.bossType] ?? (() => new THREE.IcosahedronGeometry(1.55, 1)))(),
@@ -1428,10 +1518,10 @@ export class MothershipHub {
       new THREE.Group(),
       'Mur des trophées et archives de chasse',
     );
-    const wall = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 18, 2), this.createAlloyMaterial(0x202a35), 2);
+    const wall = new THREE.InstancedMesh(new THREE.BoxGeometry(29, 18, 2), this.createAlloyMaterial(0x202a35), 2);
     wall.name = 'vault-flanking-display-walls';
-    wall.setMatrixAt(0, new THREE.Matrix4().makeTranslation(-20, 11, -33));
-    wall.setMatrixAt(1, new THREE.Matrix4().makeTranslation(20, 11, -33));
+    wall.setMatrixAt(0, new THREE.Matrix4().makeTranslation(-21.5, 9, -33));
+    wall.setMatrixAt(1, new THREE.Matrix4().makeTranslation(21.5, 9, -33));
     wall.instanceMatrix.needsUpdate = true;
     vault.add(wall);
 
@@ -1470,7 +1560,10 @@ export class MothershipHub {
     let oddRailIndex = 0;
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const x = index < leftCount ? -30.9 + sideIndex * 3.1 : 8.6 + sideIndex * 3.1;
+      const step = leftCount > 8 ? 2.72 : 3.05;
+      const x = index < leftCount
+        ? -31.8 + sideIndex * step
+        : 9.8 + sideIndex * step;
       const display = new THREE.Group();
       display.name = `vault-display-${definition.id}`;
       display.userData.huntId = definition.id;
@@ -1536,7 +1629,7 @@ export class MothershipHub {
     // Conservé sous cloche de stase énergétique dorée au centre du sanctuaire.
     const reliquary = new THREE.Group();
     reliquary.name = 'vault-reliquary-adolini-1715';
-    reliquary.position.set(-11, 0, -25.5);
+    reliquary.position.set(-11, 0, -27.2);
 
     // Cloche de champ de stase ambrée
     const stasisField = new THREE.Mesh(
@@ -1707,7 +1800,7 @@ export class MothershipHub {
     const nexusDeck = new THREE.Mesh(new THREE.BoxGeometry(62, 0.28, 62), this.createAlloyMaterial(0x1f2933));
     nexusDeck.position.set(0, -0.12, 6);
     missionNexus.add(nexusDeck);
-    const ringGeometry = new THREE.TorusGeometry(2.15, 0.08, 5, 24);
+    const ringGeometry = new THREE.TorusGeometry(1.85, 0.08, 5, 24);
     const ringMatrixSource = new THREE.Object3D();
 
     const pedestalTransforms = [];
@@ -1735,7 +1828,7 @@ export class MothershipHub {
       station.add(rings);
 
       const beam = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.05, 2.05, 7.3, 16, 1, true),
+        new THREE.CylinderGeometry(1.75, 1.75, 7.3, 16, 1, true),
         new THREE.MeshBasicMaterial({
           color,
           transparent: true,
@@ -1760,16 +1853,16 @@ export class MothershipHub {
 
       const control = new THREE.Mesh(createHubPanelGeometry(1.75, 0.16, 0.9, 0.06), this.createInstrumentMaterial(color));
       control.userData.cameraOcclusion = false;
-      control.position.set(0, 3.4, 2.05);
+      control.position.set(0, 3.4, 1.72);
       control.rotation.x = 0.38;
       station.add(control);
       this.registerProp(station, HUB_ZONES.MISSIONS, 'mission-pedestal', { huntId: definition.id });
       missionNexus.add(station);
     });
     this.createInstancedBatch(missionNexus, 'mission-pedestal-shells', new THREE.LatheGeometry([
-      new THREE.Vector2(0, 0), new THREE.Vector2(2.62, 0), new THREE.Vector2(2.8, 0.18),
-      new THREE.Vector2(2.44, 3.22), new THREE.Vector2(2.25, 3.5), new THREE.Vector2(0, 3.5),
-    ], 32), this.createAlloyMaterial(0x27313c), pedestalTransforms, HUB_ZONES.MISSIONS, 'mission-pedestal-shells');
+      new THREE.Vector2(0, 0), new THREE.Vector2(1.74, 0), new THREE.Vector2(1.85, 0.18),
+      new THREE.Vector2(1.68, 3.22), new THREE.Vector2(1.58, 3.5), new THREE.Vector2(0, 3.5),
+    ], 20), this.createAlloyMaterial(0x27313c), pedestalTransforms, HUB_ZONES.MISSIONS, 'mission-pedestal-shells');
 
     this.registerProp(missionNexus, HUB_ZONES.MISSIONS, 'mission-gallery', { stationCount: definitions.length });
     this.group.add(missionNexus);
@@ -2246,19 +2339,19 @@ export class MothershipHub {
     let couplerIndex = 0;
     let ventIndex = 0;
     for (const side of [-1, 1]) {
-      transform.position.set(side * 31, 5.2, 0);
+      transform.position.set(side * 35.1, 11.8, 0);
       transform.rotation.set(Math.PI / 2, 0, 0);
       transform.scale.set(1, 1, 1);
       transform.updateMatrix();
       hotPipes.setMatrixAt(wallIndex, transform.matrix);
 
-      transform.position.set(side * 31, 8.1, 0);
+      transform.position.set(side * 35.1, 14.4, 0);
       transform.updateMatrix();
       coolPipes.setMatrixAt(wallIndex, transform.matrix);
       wallIndex += 1;
 
       for (const z of [-27, -18, -9, 0, 9, 18, 27]) {
-        transform.position.set(side * 31, 5.2, z);
+        transform.position.set(side * 35.1, 11.8, z);
         transform.rotation.set(0, Math.PI / 2, 0);
         transform.updateMatrix();
         couplers.setMatrixAt(couplerIndex, transform.matrix);
@@ -2292,10 +2385,10 @@ export class MothershipHub {
     const beaconGroup = new THREE.Group();
     beaconGroup.name = 'spatial-navigation-beacons';
     const definitions = [
-      { id: 'beacon-hangar', position: [-30, 0, 38], color: SIGNAL_COLORS.hangar, pointsTo: HUB_ZONES.HANGAR },
-      { id: 'beacon-forge', position: [30, 0, 8], color: SIGNAL_COLORS.forge, pointsTo: HUB_ZONES.FORGE },
-      { id: 'beacon-vault-port', position: [-29, 0, -23], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
-      { id: 'beacon-vault-starboard', position: [29, 0, -23], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
+      { id: 'beacon-hangar', position: [-32.5, 0, 37], color: SIGNAL_COLORS.hangar, pointsTo: HUB_ZONES.HANGAR },
+      { id: 'beacon-forge', position: [32.5, 0, 4.5], color: SIGNAL_COLORS.forge, pointsTo: HUB_ZONES.FORGE },
+      { id: 'beacon-vault-port', position: [-29, 0, -27], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
+      { id: 'beacon-vault-starboard', position: [29, 0, -27], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
     ];
     definitions.forEach(({ id, position, color, pointsTo }, index) => {
       const beacon = new THREE.Group();
@@ -2337,14 +2430,14 @@ export class MothershipHub {
         type: 'circle',
         x,
         z,
-        radius: 2.8,
+        radius: 1.85,
       });
     });
 
     colliders.push(
-      { id: 'trophy-vault-wall', type: 'box', x: -20, z: -33, halfWidth: 13, halfDepth: 1 },
-      { id: 'trophy-vault-wall-starboard', type: 'box', x: 20, z: -33, halfWidth: 13, halfDepth: 1 },
-      { id: 'vault-reliquary', type: 'circle', x: -11, z: -25.5, radius: 2.1 },
+      { id: 'trophy-vault-wall', type: 'box', x: -21.5, z: -33, halfWidth: 14.5, halfDepth: 1 },
+      { id: 'trophy-vault-wall-starboard', type: 'box', x: 21.5, z: -33, halfWidth: 14.5, halfDepth: 1 },
+      { id: 'vault-reliquary', type: 'circle', x: -11, z: -27.2, radius: 1.85 },
       { id: 'forge-core', type: 'box', x: 48, z: 12, halfWidth: 3.75, halfDepth: 2.5 },
       { id: 'forge-weapon-rack', type: 'box', x: 58.2, z: 10.5, halfWidth: 0.6, halfDepth: 8 },
       { id: 'forge-manipulator-aft', type: 'circle', x: 44.9, z: 10.3, radius: 0.9 },
@@ -2360,10 +2453,10 @@ export class MothershipHub {
       { id: 'hangar-traffic-console', type: 'box', x: -53, z: 48, halfWidth: 1.6, halfDepth: 0.9 },
       { id: 'hangar-supply-crate', type: 'circle', x: -33.2, z: 60.4, radius: 1.2 },
       { id: 'hangar-fuel-crate', type: 'circle', x: -31.9, z: 61, radius: 0.9 },
-      { id: 'beacon-hangar', type: 'circle', x: -30, z: 38, radius: 0.9 },
-      { id: 'beacon-forge', type: 'circle', x: 30, z: 8, radius: 0.9 },
-      { id: 'beacon-vault-port', type: 'circle', x: -29, z: -23, radius: 0.9 },
-      { id: 'beacon-vault-starboard', type: 'circle', x: 29, z: -23, radius: 0.9 },
+      { id: 'beacon-hangar', type: 'circle', x: -32.5, z: 37, radius: 0.9 },
+      { id: 'beacon-forge', type: 'circle', x: 32.5, z: 4.5, radius: 0.9 },
+      { id: 'beacon-vault-port', type: 'circle', x: -29, z: -27, radius: 0.9 },
+      { id: 'beacon-vault-starboard', type: 'circle', x: 29, z: -27, radius: 0.9 },
     );
 
     BULKHEAD_SEGMENTS.forEach((collider) => colliders.push(collider));
@@ -2403,13 +2496,14 @@ export class MothershipHub {
       { id: 'bridge-pilot-throne', type: 'circle', x: 0, z: -66, radius: 2.5 },
       { id: 'cleaner-surgery-slab', type: 'box', x: 49, z: -24, halfWidth: 4.2, halfDepth: 1.8 },
       { id: 'engine-reactor-core', type: 'circle', x: 43, z: 60, radius: 5.4 },
+      { id: 'rear-pressure-hatch-seal', type: 'box', x: 0, z: 82, halfWidth: 5, halfDepth: 0.6 },
       { id: 'rear-airlock-hatch', type: 'box', x: 0, z: 84.5, halfWidth: 8.8, halfDepth: 0.75 },
     );
     for (const x of [-59, -45]) {
-      for (const z of [-35, -29, -23, -17, -11]) {
+      for (const z of [-46, -39.5, -33, -15, -10]) {
         colliders.push({ id: `cryo-pod-${x}-${z}`, type: 'circle', x, z, radius: 1.65 });
       }
-      for (const z of [2, 10, 18, 26]) {
+      for (const z of [-1, 5, 21, 29]) {
         colliders.push({ id: `escape-pod-${x}-${z}`, type: 'circle', x, z, radius: 2.2 });
       }
     }
@@ -2533,10 +2627,10 @@ export class MothershipHub {
         label: hunt.name,
         prompt: `PRÉPARER : ${hunt.name.toLocaleUpperCase('fr')} [E]`,
         position: new THREE.Vector3(approachX, 0, z),
-        consolePosition: new THREE.Vector3(x + Math.sin(rotation) * 2.05, 3.4, z),
+        consolePosition: new THREE.Vector3(x + Math.sin(rotation) * 1.72, 3.4, z),
         consoleYaw: rotation,
         consolePitch: -Math.PI / 2 + 0.38,
-        interactionRadius: 2.6,
+        interactionRadius: 1.98,
       });
     }));
     const services = { contracts: 'contracts', forge: 'crafting', trophies: 'codex', hangar: 'hangar',

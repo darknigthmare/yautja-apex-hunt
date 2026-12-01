@@ -70,6 +70,8 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   xeno_crusher: profile(3.1, 'height'),
   neomorph_stalker: profile(2.35, 'height'),
   p5000_power_loader: profile(2.9, 'height'),
+  usm_cloned_xeno: profile(2.4, 'height'),
+  yautja_falcon_drone: profile(1.2, 'width'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

@@ -472,6 +472,8 @@ export class LevelEventDirector {
     if (biome.includes('sevastopol')) return 'xeno_runner';
     if (biome.includes('lv223') || biome.includes('juggernaut')) return 'neomorph_stalker';
     if (biome.includes('great_plains')) return 'grizzly';
+    if (biome.includes('auriga')) return 'usm_cloned_xeno';
+    if (biome.includes('killer_eras')) return 'yautja_falcon_drone';
     if (biome.includes('gunnison')) return 'xeno_runner';
     if (biome.includes('los_angeles')) return 'subway_armed_hunter';
     if (biome.includes('bouvet') || biome.includes('pyramid')) return 'xeno_runner';
@@ -487,6 +489,8 @@ export class LevelEventDirector {
     if (biome.includes('sevastopol')) return ['seegson_working_joe', 'xeno_praetorian'];
     if (biome.includes('lv223') || biome.includes('juggernaut')) return ['engineer_jockey', 'neomorph_stalker'];
     if (biome.includes('great_plains')) return ['comanche_hunter', 'grizzly'];
+    if (biome.includes('auriga')) return ['betty_mercenary', 'usm_cloned_xeno'];
+    if (biome.includes('killer_eras')) return ['era_viking_raider', 'era_feudal_duelist'];
     if (biome.includes('gunnison')) return ['gunnison_national_guard', 'xeno_warrior'];
     if (biome.includes('los_angeles')) return ['urban_cartel_enforcer', 'subway_armed_hunter'];
     if (biome.includes('bouvet') || biome.includes('pyramid')) return ['weyland_expedition_guard', 'xeno_warrior'];
@@ -620,6 +624,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'grizzly';
       return 'thermal_trapper';
     }
+    if (biome.includes('auriga') || hunt.includes('newborn')) {
+      if (ordinal === 1) return 'usm_cloned_xeno';
+      if (ordinal === 2) return 'betty_mercenary';
+      return 'xeno_warrior';
+    }
+    if (biome.includes('killer_eras') || hunt.includes('falconer')) {
+      if (ordinal === 1) return 'era_viking_raider';
+      if (ordinal === 2) return 'era_feudal_duelist';
+      return 'yautja_falcon_drone';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -655,7 +669,7 @@ export class LevelEventDirector {
 
   selectHazardType() {
     const biome = String(this.biomeId ?? '').toLowerCase();
-    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains')
+    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains') || biome.includes('killer_eras')
       ? 'rain'
       : 'thermal_storm';
   }
@@ -665,6 +679,8 @@ export class LevelEventDirector {
     if (biome.includes('sevastopol')) return 'cleaner_shuttle';
     if (biome.includes('lv223') || biome.includes('juggernaut')) return 'avp_ritual_ship';
     if (biome.includes('great_plains')) return 'scout_shuttle';
+    if (biome.includes('auriga')) return 'cleaner_shuttle';
+    if (biome.includes('killer_eras')) return 'clan_interceptor';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -679,6 +695,8 @@ export class LevelEventDirector {
     if (biome.includes('sevastopol')) return 'stargazer_salvage';
     if (biome.includes('lv223') || biome.includes('juggernaut')) return 'ritual_weapon_pod';
     if (biome.includes('great_plains')) return 'trophy_reliquary';
+    if (biome.includes('auriga')) return 'medicomp';
+    if (biome.includes('killer_eras')) return 'trophy_reliquary';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';
@@ -914,6 +932,9 @@ export class LevelEventDirector {
         neomorph_stalker: 'enemy_xenomorph_drone',
         engineer_jockey: 'enemy_elite_commando',
         comanche_hunter: 'enemy_comanche_hunter',
+        usm_cloned_xeno: 'enemy_xenomorph_warrior',
+        betty_mercenary: 'enemy_elite_commando',
+        yautja_falcon_drone: 'enemy_super_predator',
       };
       this.enemySpawnCount = ordinal;
       const socket = this.getEncounterSocket(

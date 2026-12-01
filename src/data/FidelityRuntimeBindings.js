@@ -351,6 +351,33 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "laceration",
     "behavior": "cover_burst"
+  },
+  {
+    "id": "usm_cloned_xeno",
+    "name": "Xénomorphe Cloné USM Auriga",
+    "builder": "makeUsmClonedXeno",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "betty_mercenary",
+    "name": "Mercenaire du Cargo Betty (2381)",
+    "builder": "makeBettyMercenary",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "yautja_falcon_drone",
+    "name": "Drone Faucon de Traque Yautja",
+    "builder": "makeYautjaFalconDrone",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "drone",
+    "damageType": "energy",
+    "behavior": "projectile"
   }
 ]);
 
@@ -500,6 +527,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/yautja-stone.webp",
       "/assets/textures/bouvetoya-pyramid-stone.webp",
       "/assets/textures/yautja-energy-lattice.webp"
+    ]
+  },
+  {
+    "id": "newborn_auriga",
+    "bossType": "newbornAuriga",
+    "file": "src/entities/NewbornBoss.js",
+    "className": "NewbornBoss",
+    "textures": [
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/xeno-carapace.webp"
+    ]
+  },
+  {
+    "id": "falconer_predator",
+    "bossType": "falconerPredator",
+    "file": "src/entities/FalconerBoss.js",
+    "className": "FalconerBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-leather-net.webp"
     ]
   }
 ]);

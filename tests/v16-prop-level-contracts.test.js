@@ -22,11 +22,13 @@ const EXPECTED_BIOMES = [
   'gunnison_outbreak',
   'hive_lv426',
   'jungle',
+  'killer_eras_sanctuary',
   'los_angeles_1997',
   'lv223_juggernaut',
   'ryushi_desert',
   'sevastopol_station',
   'stargazer_blacksite',
+  'usm_auriga',
   'yautja_prime',
 ];
 

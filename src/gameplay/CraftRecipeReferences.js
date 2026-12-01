@@ -12,6 +12,7 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'neomorph_stalker',
   'seegson_working_joe',
   'p5000_power_loader',
+  'usm_cloned_xeno',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

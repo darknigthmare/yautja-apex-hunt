@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -100,6 +100,22 @@ export function createShipTrophyGeometry(bossType) {
     for (let ring = 0; ring < 4; ring++) {
       tube('jockey-trunk-ring', [[-0.22, -0.05 - ring * 0.2, 0.82], [0, -0.02 - ring * 0.2, 0.98], [0.22, -0.05 - ring * 0.2, 0.82]], 0.045, 0.9, 4);
     }
+  } else if (bossType === 'newbornAuriga') {
+    sphere('newborn-pale-cranium', [0, 0.34, -0.18], [0.68, 0.66, 0.96], 0.96);
+    sphere('newborn-brow-arch', [0, 0.45, 0.42], [0.58, 0.24, 0.36], 0.92);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.3, 0.22, 0.58], [0.22, 0.2, 0.16], 0.04, 8);
+      tube('newborn-cheekbone', [[side * 0.48, 0.18, 0.2], [side * 0.52, -0.14, 0.42], [side * 0.26, -0.44, 0.52]], 0.08, 0.92, 5);
+    }
+    openJaw(0.46, 0.55);
+  } else if (bossType === 'falconerPredator') {
+    sphere('falconer-helmet-dome', [0, 0.35, -0.05], [0.64, 0.72, 0.78], 0.92);
+    cone('falconer-beak-visor', [0, 0.05, 0.58], 0.46, 0.92, [Math.PI / 2, 0, 0]);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.28, 0.58], [0.16, 0.1, 0.14], 0.05, 8);
+      tube('falconer-crest-blade', [[side * 0.36, 0.72, -0.35], [side * 0.28, 0.62, 0.25], [side * 0.18, 0.36, 0.64]], 0.075, 0.9, 5);
+    }
+    tube('falconer-central-ridge', [[0, 0.96, -0.35], [0, 0.85, 0.12], [0, 0.48, 0.55]], 0.09, 0.94, 5);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

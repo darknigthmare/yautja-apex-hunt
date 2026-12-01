@@ -14,6 +14,8 @@ import { VydrachBoss } from '../entities/VydrachBoss.js';
 import { RhynthBoss } from '../entities/RhynthBoss.js';
 import { XenomorphKingBoss } from '../entities/XenomorphKingBoss.js';
 import { EngineerBoss } from '../entities/EngineerBoss.js';
+import { NewbornBoss } from '../entities/NewbornBoss.js';
+import { FalconerBoss } from '../entities/FalconerBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -39,6 +41,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   rhynth: RhynthBoss,
   xenoKing: XenomorphKingBoss,
   engineerJuggernaut: EngineerBoss,
+  newbornAuriga: NewbornBoss,
+  falconerPredator: FalconerBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -58,6 +62,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   rhynth: 7.8,
   xenoKing: 8.0,
   engineerJuggernaut: 5.8,
+  newbornAuriga: 5.6,
+  falconerPredator: 5.1,
 });
 
 function normalizeBossInterface(boss, bossType) {
