@@ -38905,6 +38905,24 @@ class AudioSynthesizer {
     return descriptor;
   }
 
+  // Porte pressurisée du Vaisseau-Mère Yautja — Glissement pneumatique blindé
+  playPressureDoorSlide(opening = true) {
+    if (!this.ctx) return { opening: Boolean(opening), active: false };
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(opening ? 92 : 165, now);
+    osc.frequency.exponentialRampToValueAtTime(opening ? 175 : 74, now + 0.24);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.28);
+    return { opening: Boolean(opening), active: true };
+  }
+
 }
 
 export const audioSynth = new AudioSynthesizer();

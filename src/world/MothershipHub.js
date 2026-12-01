@@ -2,6 +2,17 @@ import * as THREE from 'three';
 import { HUNT_DEFINITIONS } from '../data/GameConfig.js';
 import { applySurfaceDetail } from '../utils/surfaceDetail.js';
 import { createHubInstrumentTexture, createHubPanelGeometry } from '../utils/hubSurfaceDetail.js';
+import { audioSynth } from '../AudioSynthesizer.js';
+import {
+  createAvpDropPodHullGeometry,
+  createCleanerBioLabSlabGeometry,
+  createCryoSarcophagusGeometry,
+  createCryoStasisWindowGeometry,
+  createPilotCommandThroneGeometry,
+  createPressureDoorLeafGeometry,
+  createYautjaGunshipGeometry,
+  createYautjaScoutShipGeometry,
+} from './ShipCanonModels.js';
 import { ShipNavigation } from './ShipNavigation.js';
 import { attachShipInteriorDetail } from './ShipInteriorDetail.js';
 import { attachShipEquipmentDisplays } from './ShipEquipmentDisplays.js';
@@ -200,13 +211,16 @@ function getMissionStationPosition(index, count) {
   const sideIndex = isLeft ? index : index - leftCount;
   const sideCount = isLeft ? leftCount : Math.max(1, count - leftCount);
   const northCount = Math.min(5, sideCount);
+  const southCount = Math.max(1, sideCount - northCount);
+  const southStep = southCount >= 5 ? 3.25 : 4.05;
+  const southStart = southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
     ? -13.1 + sideIndex * 4.35
-    : 19.1 + (sideIndex - northCount) * 4.05;
+    : southStart + (sideIndex - northCount) * southStep;
   return {
     x: isLeft ? -24 : 24,
     // Préserve le couloir transversal Z ∈ [7, 17] devant les portes Pods et Forge
-    // et garde jusqu'à 18 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
+    // et garde jusqu'à 20 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
     z,
     rotation: isLeft ? Math.PI / 2 : -Math.PI / 2,
     approachX: isLeft ? -20.1 : 20.1,
@@ -678,6 +692,8 @@ export class MothershipHub {
     const transomTransforms = [];
     const leafTransforms = [];
     const sealedSlabTransforms = [];
+    this.animatedDoorStates = [];
+    this.doorLeafTransform = new THREE.Object3D();
     PRESSURE_DOORS.forEach((door) => {
       const { x, z } = door.position;
       const horizontal = door.axis === 'x';
@@ -691,6 +707,7 @@ export class MothershipHub {
           scale: [horizontal ? door.width - 0.5 : 0.9, 10.2, horizontal ? 0.9 : door.width - 0.5],
         });
       } else {
+        const startIdx = leafTransforms.length;
         for (const side of [-1, 1]) {
           leafTransforms.push({
             position: [
@@ -698,9 +715,18 @@ export class MothershipHub {
               5.1,
               z + (horizontal ? 0 : side * (door.width * 0.5 - 0.42)),
             ],
-            scale: [horizontal ? 0.24 : 0.72, 10.0, horizontal ? 0.72 : 0.24],
+            rotation: [0, horizontal ? 0 : Math.PI / 2, 0],
+            scale: [0.36, 10.0, 0.78],
           });
         }
+        this.animatedDoorStates.push({
+          id: door.id,
+          door,
+          openProgress: 1,
+          targetOpen: 1,
+          leafIndices: [startIdx, startIdx + 1],
+          lastTransition: 'open',
+        });
       }
     });
     this.createInstancedBatch(
@@ -713,15 +739,15 @@ export class MothershipHub {
       'pressure-door-transoms',
       { doorCount: PRESSURE_DOORS.length, watertightHeader: true },
     );
-    this.createInstancedBatch(
+    this.pressureDoorLeavesMesh = this.createInstancedBatch(
       architecture,
       'pressure-door-retracted-leaves',
-      new THREE.BoxGeometry(1, 1, 1),
+      createPressureDoorLeafGeometry(),
       this.createAlloyMaterial(0x3a4750),
       leafTransforms,
       'hub',
       'pressure-door-leaves',
-      { retracted: true, cameraOcclusion: false },
+      { retracted: true, proximityAnimated: true, cameraOcclusion: false },
     );
     if (sealedSlabTransforms.length) {
       this.createInstancedBatch(
@@ -992,21 +1018,16 @@ export class MothershipHub {
     const throne = new THREE.Group();
     throne.name = 'bridge-pilot-throne';
     const throneBody = new THREE.Mesh(
-      new THREE.CapsuleGeometry(2.1, 4.8, 10, 20),
+      createPilotCommandThroneGeometry(),
       this.createAlloyMaterial(0x463a37),
     );
-    throneBody.position.y = 3.4;
-    throneBody.scale.set(1, 1, 0.58);
+    throneBody.name = 'bridge-pilot-throne-hull';
     throne.add(throneBody);
-    const throneCrest = new THREE.Mesh(
-      new THREE.ConeGeometry(2.8, 4.2, 9),
-      this.createAlloyMaterial(0x687178),
-    );
-    throneCrest.position.set(0, 6.7, 0.8);
-    throneCrest.rotation.x = -0.28;
-    throne.add(throneCrest);
     throne.position.set(0, 0, -66);
-    this.registerProp(throne, 'bridge-cockpit', 'pilot-throne', { commandSeat: true });
+    this.registerProp(throne, 'bridge-cockpit', 'pilot-throne', {
+      commandSeat: true,
+      canonModel: 'yautja_bridge_pilot_throne',
+    });
     bridge.add(throne);
 
     const consoleTransforms = [];
@@ -1102,22 +1123,22 @@ export class MothershipHub {
     this.createInstancedBatch(
       cryo,
       'cryo-pod-shell-instances',
-      new THREE.CapsuleGeometry(1.5, 4.4, 10, 18),
+      createCryoSarcophagusGeometry(),
       this.createAlloyMaterial(0x3b4750),
       cryoTransforms,
       'cryo-gallery',
       'cryo-array',
-      { podCount: cryoTransforms.length, occupied: 6, sealed: true },
+      { podCount: cryoTransforms.length, occupied: 6, sealed: true, canonModel: 'yautja_cryo_sarcophagus_kok' },
     );
     this.createInstancedBatch(
       cryo,
       'cryo-pod-window-instances',
-      new THREE.CapsuleGeometry(1.35, 3.8, 8, 16),
+      createCryoStasisWindowGeometry(),
       this.createSignalMaterial(0x55c9df, 0.34),
       cryoWindowTransforms,
       'cryo-gallery',
       'cryo-windows',
-      { frostLayer: true },
+      { frostLayer: true, canonModel: 'yautja_cryo_stasis_specimen' },
     );
     this.createInstancedBatch(
       cryo,
@@ -1154,12 +1175,12 @@ export class MothershipHub {
     this.createInstancedBatch(
       podBay,
       'escape-pod-hull-instances',
-      new THREE.CapsuleGeometry(1.55, 4.8, 10, 18),
+      createAvpDropPodHullGeometry(),
       this.createAlloyMaterial(0x4a555d),
       podTransforms,
       'escape-pod-bay',
       'escape-pod-rack',
-      { podCount: podTransforms.length, launchReady: true },
+      { podCount: podTransforms.length, launchReady: true, canonModel: 'avp_2004_drop_pod' },
     );
     this.createInstancedBatch(
       podBay,
@@ -1187,14 +1208,15 @@ export class MothershipHub {
   createCleanerMedbay() {
     const medbay = this.registerCompartmentLandmark('cleaner-medbay', new THREE.Group(), 'Medbay et laboratoire Cleaner');
     const surgeryTable = new THREE.Mesh(
-      new THREE.CapsuleGeometry(1.8, 4.8, 10, 18),
+      createCleanerBioLabSlabGeometry(),
       this.createAlloyMaterial(0x4b555c),
     );
     surgeryTable.name = 'cleaner-surgery-slab';
-    surgeryTable.position.set(49, 2.1, -24);
-    surgeryTable.rotation.z = Math.PI / 2;
-    surgeryTable.scale.set(1, 1.4, 0.46);
-    this.registerProp(surgeryTable, 'cleaner-medbay', 'cleaner-lab', { sterilizationReady: true });
+    surgeryTable.position.set(49, 0, -24);
+    this.registerProp(surgeryTable, 'cleaner-medbay', 'cleaner-lab', {
+      sterilizationReady: true,
+      canonModel: 'wolf_cleaner_autopsy_table_avpr',
+    });
     medbay.add(surgeryTable);
 
     const canisterTransforms = [];
@@ -1558,12 +1580,16 @@ export class MothershipHub {
     oddFrameRails.name = 'vault-frame-rails-odd';
     let evenRailIndex = 0;
     let oddRailIndex = 0;
+    const evenGlyphMatrices = [];
+    const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount > 8 ? 2.72 : 3.05;
+      const step = leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const startLeft = leftCount >= 10 ? -33.4 : -31.8;
+      const startRight = leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
-        ? -31.8 + sideIndex * step
-        : 9.8 + sideIndex * step;
+        ? startLeft + sideIndex * step
+        : startRight + sideIndex * step;
       const display = new THREE.Group();
       display.name = `vault-display-${definition.id}`;
       display.userData.huntId = definition.id;
@@ -1571,10 +1597,10 @@ export class MothershipHub {
       plaqueMatrix.setPosition(x, 6.5, -31.78);
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
-      const frameMaterial = index % 2 === 0 ? evenFrameMaterial : oddFrameMaterial;
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
+      const halfFrameW = leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
-        staticTransform.position.set(x + (side * 1.4), 6.5, -31.25);
+        staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
         staticTransform.scale.set(0.13, 6.8, 0.16);
         staticTransform.updateMatrix();
@@ -1584,25 +1610,22 @@ export class MothershipHub {
       [3.15, 9.85].forEach((y) => {
         staticTransform.position.set(x, y, -31.25);
         staticTransform.rotation.set(0, 0, 0);
-        staticTransform.scale.set(2.9, 0.13, 0.16);
+        staticTransform.scale.set(halfFrameW * 2 + 0.12, 0.13, 0.16);
         staticTransform.updateMatrix();
         const rIdx = index % 2 === 0 ? evenRailIndex++ : oddRailIndex++;
         targetRails.setMatrixAt(rIdx, staticTransform.matrix);
       });
 
-      // Motif déterministe : lisible comme identifiant alien sans faux texte minuscule.
+      // Motif déterministe regroupé en deux lots instanciés pour économiser les draw calls.
       const glyphCount = 2 + (index % 3);
-      const glyphs = new THREE.InstancedMesh(vaultGlyphGeometry, frameMaterial, glyphCount);
-      glyphs.name = `vault-glyphs-${definition.id}`;
+      const targetGlyphs = index % 2 === 0 ? evenGlyphMatrices : oddGlyphMatrices;
       for (let glyphIndex = 0; glyphIndex < glyphCount; glyphIndex += 1) {
-        staticTransform.position.set(x - 0.8 + (glyphIndex * 0.5), 3.75, -31.08);
+        staticTransform.position.set(x - 0.75 + (glyphIndex * 0.48), 3.75, -31.08);
         staticTransform.rotation.set(0, 0, 0);
         staticTransform.scale.set(1, 1, 1);
         staticTransform.updateMatrix();
-        glyphs.setMatrixAt(glyphIndex, staticTransform.matrix);
+        targetGlyphs.push(staticTransform.matrix.clone());
       }
-      glyphs.instanceMatrix.needsUpdate = true;
-      display.add(glyphs);
 
       const material = new THREE.MeshStandardMaterial({
         color: definition.trophyColor ?? 0xddccaa,
@@ -1706,6 +1729,16 @@ export class MothershipHub {
     vault.add(vaultUplights);
     evenFrameRails.instanceMatrix.needsUpdate = true;
     oddFrameRails.instanceMatrix.needsUpdate = true;
+    const evenGlyphsMesh = new THREE.InstancedMesh(vaultGlyphGeometry, evenFrameMaterial, Math.max(1, evenGlyphMatrices.length));
+    evenGlyphsMesh.name = 'vault-glyphs-even';
+    evenGlyphMatrices.forEach((m, i) => evenGlyphsMesh.setMatrixAt(i, m));
+    evenGlyphsMesh.instanceMatrix.needsUpdate = true;
+    const oddGlyphsMesh = new THREE.InstancedMesh(vaultGlyphGeometry, oddFrameMaterial, Math.max(1, oddGlyphMatrices.length));
+    oddGlyphsMesh.name = 'vault-glyphs-odd';
+    oddGlyphMatrices.forEach((m, i) => oddGlyphsMesh.setMatrixAt(i, m));
+    oddGlyphsMesh.instanceMatrix.needsUpdate = true;
+    vault.add(evenGlyphsMesh);
+    vault.add(oddGlyphsMesh);
     vault.add(evenFrameRails);
     vault.add(oddFrameRails);
     vault.add(vaultPlaques);
@@ -2151,42 +2184,33 @@ export class MothershipHub {
       const craft = new THREE.Group();
       craft.name = `hangar-${kind}`;
       const hullGeometry = kind === 'pod'
-        ? new THREE.CapsuleGeometry(1.1, 2.2, 6, 12)
+        ? createAvpDropPodHullGeometry()
         : kind === 'shuttle'
-          ? new THREE.CapsuleGeometry(1.35, 3.8, 7, 12)
-          : new THREE.ConeGeometry(2.2, 6.2, 5);
+          ? createYautjaGunshipGeometry()
+          : createYautjaScoutShipGeometry();
       const hull = new THREE.Mesh(hullGeometry, hullMat);
-      hull.rotation.x = kind === 'scout' ? -Math.PI / 2 : Math.PI / 2;
+      if (kind === 'pod') hull.rotation.x = Math.PI / 2;
       craft.add(hull);
 
-      if (kind !== 'pod') {
-        const wing = new THREE.Mesh(
-          new THREE.BoxGeometry(kind === 'shuttle' ? 5.8 : 7.2, 0.2, kind === 'shuttle' ? 2 : 1.5),
-          hullMat,
-        );
-        wing.position.z = -0.3;
-        craft.add(wing);
-        for (const side of [-1, 1]) {
-          const fin = new THREE.Mesh(new THREE.ConeGeometry(0.58, 2.1, 4), hullMat);
-          fin.position.set(side * (kind === 'shuttle' ? 2.4 : 3.15), 0.55, -0.35);
-          fin.rotation.z = side * -0.58;
-          craft.add(fin);
-        }
-      }
-      const canopy = new THREE.Mesh(new THREE.SphereGeometry(kind === 'pod' ? 0.5 : 0.72, 9, 6), canopyMat);
-      canopy.scale.set(1, 0.55, 1.35);
-      canopy.position.set(0, 0.48, kind === 'pod' ? 0.2 : 1.2);
+      const canopy = new THREE.Mesh(new THREE.SphereGeometry(kind === 'pod' ? 0.52 : 0.78, 8, 6), canopyMat);
+      canopy.scale.set(1, 0.52, 1.45);
+      canopy.position.set(0, kind === 'pod' ? 1.15 : 0.92, kind === 'pod' ? 0.15 : 0.55);
       craft.add(canopy);
-      for (const engineX of [-1, 1]) {
-        const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.52, 1.2, 10), energyMat);
-        engine.rotation.x = Math.PI / 2;
-        engine.position.set(engineX * (kind === 'pod' ? 0.55 : 1.55), 0, -2.5);
-        craft.add(engine);
-      }
+
+      const thrusterGlow = new THREE.Mesh(
+        new THREE.CylinderGeometry(kind === 'pod' ? 0.55 : 0.82, kind === 'pod' ? 0.72 : 1.05, 0.65, 8),
+        energyMat,
+      );
+      thrusterGlow.rotation.x = Math.PI / 2;
+      thrusterGlow.position.set(0, 0, kind === 'pod' ? -3.15 : -3.1);
+      craft.add(thrusterGlow);
 
       craft.position.set(x, 3.4, z);
       craft.scale.setScalar(scale);
-      this.registerProp(craft, HUB_ZONES.HANGAR, 'vehicle-display', { vehicleKind: kind });
+      this.registerProp(craft, HUB_ZONES.HANGAR, 'vehicle-display', {
+        vehicleKind: kind,
+        canonModel: hullGeometry.userData.canonModel,
+      });
       hangar.add(craft);
       this.vehicleDisplays.push(craft);
       this.animatedProps.push({
@@ -2254,18 +2278,21 @@ export class MothershipHub {
 
     const hullTransforms = HANGAR_EXTENSION_CRAFT.map((craft, index) => ({
       position: [craft.x, 3.7 + (index * 0.2), craft.z],
-      rotation: [Math.PI / 2, 0, index === 1 ? 0.12 : -0.08],
-      scale: [1.65 + (index * 0.12), 2.4 + (index * 0.35), 1.15],
+      rotation: [0, index === 1 ? 0.12 : -0.08, 0],
+      scale: [1.18 + (index * 0.08), 1.18 + (index * 0.08), 1.32 + (index * 0.12)],
     }));
     this.createInstancedBatch(
       expansion,
       'hangar-parked-hunt-craft',
-      new THREE.CapsuleGeometry(1.4, 4.6, 10, 20),
+      createYautjaScoutShipGeometry(),
       this.createAlloyMaterial(0x303b43),
       hullTransforms,
       HUB_ZONES.HANGAR,
       'parked-hunt-craft',
-      { craftIds: HANGAR_EXTENSION_CRAFT.map(({ id }) => id) },
+      {
+        craftIds: HANGAR_EXTENSION_CRAFT.map(({ id }) => id),
+        canonModel: 'yautja_scout_ship_p2_avpr',
+      },
     );
 
     const structureTransforms = [];
@@ -2430,7 +2457,7 @@ export class MothershipHub {
         type: 'circle',
         x,
         z,
-        radius: 1.85,
+        radius: 1.55,
       });
     });
 
@@ -3020,8 +3047,62 @@ export class MothershipHub {
     this.group.visible = visible;
   }
 
-  update(delta, reducedMotion = false) {
-    if (this.disposed || !this.group.visible || reducedMotion) return;
+  getDoorOpenProgress(doorId) {
+    if (doorId === 'rear-pressure-hatch') return 0;
+    const state = this.animatedDoorStates?.find((entry) => entry.id === doorId);
+    return state ? state.openProgress : 1;
+  }
+
+  updatePressureDoors(delta, playerPosition = null, reducedMotion = false) {
+    if (!this.pressureDoorLeavesMesh || !this.animatedDoorStates?.length || !playerPosition?.isVector3) return false;
+    const step = reducedMotion ? 1 : Math.min(1, Math.max(0, Number(delta) || 0) * 3.6);
+    let dirty = false;
+    const transform = this.doorLeafTransform ?? new THREE.Object3D();
+    for (const state of this.animatedDoorStates) {
+      const { door } = state;
+      const dist = Math.hypot(playerPosition.x - door.position.x, playerPosition.z - door.position.z);
+      const nextTarget = dist <= 16.5 ? 1 : dist >= 19.0 ? 0 : state.targetOpen;
+      if (nextTarget !== state.targetOpen) {
+        state.targetOpen = nextTarget;
+        state.lastTransition = nextTarget === 1 ? 'opening' : 'closing';
+        audioSynth?.playPressureDoorSlide?.(nextTarget === 1);
+      }
+      const nextProgress = state.openProgress + (state.targetOpen - state.openProgress) * step;
+      const snapped = Math.abs(state.targetOpen - nextProgress) < 0.005 ? state.targetOpen : nextProgress;
+      if (Math.abs(snapped - state.openProgress) > 1e-5) {
+        state.openProgress = snapped;
+        dirty = true;
+      }
+      const horizontal = door.axis === 'x';
+      const halfSpan = door.width * 0.5;
+      // Ouverte (1): vantaux rétractés dans les jambages ; Fermée (0): vantaux joints au centre.
+      const leafWidth = THREE.MathUtils.lerp(halfSpan, 0.36, state.openProgress);
+      const centerOffset = THREE.MathUtils.lerp(halfSpan * 0.5, halfSpan - 0.42, state.openProgress);
+      state.leafIndices.forEach((leafIndex, idx) => {
+        const side = idx === 0 ? -1 : 1;
+        transform.position.set(
+          door.position.x + (horizontal ? side * centerOffset : 0),
+          5.1,
+          door.position.z + (horizontal ? 0 : side * centerOffset),
+        );
+        transform.rotation.set(0, horizontal ? 0 : Math.PI / 2, 0);
+        transform.scale.set(leafWidth, 10.0, 0.78);
+        transform.updateMatrix();
+        this.pressureDoorLeavesMesh.setMatrixAt(leafIndex, transform.matrix);
+      });
+    }
+    if (dirty) {
+      this.pressureDoorLeavesMesh.instanceMatrix.needsUpdate = true;
+    }
+    return dirty;
+  }
+
+  update(delta, reducedMotion = false, playerPosition = null) {
+    if (this.disposed || !this.group.visible) return;
+    if (playerPosition?.isVector3) {
+      this.updatePressureDoors(delta, playerPosition, reducedMotion);
+    }
+    if (reducedMotion) return;
     this.animationTime += delta;
     this.animatedProps.forEach(({ mesh, speed, bob, baseY = mesh.position.y, phase = 0 }) => {
       mesh.rotation.y += delta * speed;

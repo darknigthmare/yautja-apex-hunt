@@ -5248,9 +5248,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: 'Inspiré de Predator: Killer of Killers (2025) ; carte ouverte procédurale réunissant pillards vikings, duellistes féodaux et pilotes de guerre.',
     sources: ['killerOfKillers']
   },
+  {
+    id: 'fiorina_fury_161', entryType: 'location', category: 'lieu', title: 'Fiorina « Fury » 161 — Fonderie Pénitentiaire & Cuve de Plomb',
+    summary: 'Colonie pénitentiaire industrielle battue par les tempêtes, labyrinthe de conduits d’aération et fonderie de plomb en fusion hantée par le Dragon Runner.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré d’Alien³ (1992) ; carte ouverte procédurale dédiée à la traque du Runner quadrupède et des équipes bio-confinement.',
+    sources: ['aliens1986']
+  },
+  {
+    id: 'game_preserve_planet', entryType: 'location', category: 'lieu', title: 'Planète-Réserve de Chasse — Camp des Super Predators (2010)',
+    summary: 'Jungle extraterrestre dominée par des lunes géantes, totems de torture du Clan Berserker, plaine de battue aux Hell-Hounds et campement des Super Predators.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré de Predators (2010) ; carte ouverte procédurale dédiée au clan Berserker, au Tracker et à sa meute de Hell-Hounds.',
+    sources: ['predators2010']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5375,6 +5389,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
     canonNote: "Inspiré du Falconer de Predators (2010) ; duel d'honneur 3D original avec drone destructible.",
     sources: ['predators2010'], locationIds: ['killer_eras_sanctuary']
+  },
+  {
+    id: 'runner_dragon_fiorina', entryType: 'hunt', category: 'cible', title: 'The Dragon — Runner Xénomorphe Fiorina 161',
+    summary: "Xénomorphe quadrupède cuivré issu d'un hôte quadrupède : vélocité extrême, crâne lisse sans tubes dorsaux, crachats acides et queue fouettante.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Dragon / Runner d'Alien³ (1992) ; boss quadrupède 3D original avec dôme et queue destructibles.",
+    sources: ['aliens1986'], locationIds: ['fiorina_fury_161']
+  },
+  {
+    id: 'tracker_predator', entryType: 'hunt', category: 'cible', title: 'Tracker — Super Predator & Meute de Hell-Hounds',
+    summary: "Super Predator reconnaissable à son bio-masque orné de deux défenses géantes, commandant une meute de Hell-Hounds hérissés d'épines.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Tracker de Predators (2010) ; boss 3D original avec masque à défenses et meute de Hell-Hounds destructibles.",
+    sources: ['predators2010'], locationIds: ['game_preserve_planet']
   },
 ]);
 

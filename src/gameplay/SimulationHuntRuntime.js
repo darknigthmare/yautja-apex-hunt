@@ -16,6 +16,9 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   great_plains: 'great_plains_1719',
   auriga: 'usm_auriga',
   killer_eras: 'killer_eras_sanctuary',
+  fiorina: 'fiorina_fury_161',
+  fury161: 'fiorina_fury_161',
+  game_preserve: 'game_preserve_planet',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -45,6 +48,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'great_plains_1719' ? 'feral_predator'
       : planetType === 'usm_auriga' ? 'newborn_auriga'
       : planetType === 'killer_eras_sanctuary' ? 'falconer_predator'
+      : planetType === 'fiorina_fury_161' ? 'runner_dragon_fiorina'
+      : planetType === 'game_preserve_planet' ? 'tracker_predator'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

@@ -474,6 +474,8 @@ export class LevelEventDirector {
     if (biome.includes('great_plains')) return 'grizzly';
     if (biome.includes('auriga')) return 'usm_cloned_xeno';
     if (biome.includes('killer_eras')) return 'yautja_falcon_drone';
+    if (biome.includes('fiorina')) return 'xeno_runner';
+    if (biome.includes('game_preserve')) return 'hell_hound_predators';
     if (biome.includes('gunnison')) return 'xeno_runner';
     if (biome.includes('los_angeles')) return 'subway_armed_hunter';
     if (biome.includes('bouvet') || biome.includes('pyramid')) return 'xeno_runner';
@@ -491,6 +493,8 @@ export class LevelEventDirector {
     if (biome.includes('great_plains')) return ['comanche_hunter', 'grizzly'];
     if (biome.includes('auriga')) return ['betty_mercenary', 'usm_cloned_xeno'];
     if (biome.includes('killer_eras')) return ['era_viking_raider', 'era_feudal_duelist'];
+    if (biome.includes('fiorina')) return ['fiorina_inmate', 'weyland_biohazard_commando'];
+    if (biome.includes('game_preserve')) return ['hell_hound_predators', 'river_ghost'];
     if (biome.includes('gunnison')) return ['gunnison_national_guard', 'xeno_warrior'];
     if (biome.includes('los_angeles')) return ['urban_cartel_enforcer', 'subway_armed_hunter'];
     if (biome.includes('bouvet') || biome.includes('pyramid')) return ['weyland_expedition_guard', 'xeno_warrior'];
@@ -634,6 +638,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'era_feudal_duelist';
       return 'yautja_falcon_drone';
     }
+    if (biome.includes('fiorina') || hunt.includes('runner_dragon')) {
+      if (ordinal === 1) return 'fiorina_inmate';
+      if (ordinal === 2) return 'weyland_biohazard_commando';
+      return 'xeno_runner';
+    }
+    if (biome.includes('game_preserve') || hunt.includes('tracker')) {
+      if (ordinal === 1) return 'hell_hound_predators';
+      if (ordinal === 2) return 'river_ghost';
+      return 'yautja_falcon_drone';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -669,7 +683,7 @@ export class LevelEventDirector {
 
   selectHazardType() {
     const biome = String(this.biomeId ?? '').toLowerCase();
-    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains') || biome.includes('killer_eras')
+    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains') || biome.includes('killer_eras') || biome.includes('game_preserve')
       ? 'rain'
       : 'thermal_storm';
   }
@@ -681,6 +695,8 @@ export class LevelEventDirector {
     if (biome.includes('great_plains')) return 'scout_shuttle';
     if (biome.includes('auriga')) return 'cleaner_shuttle';
     if (biome.includes('killer_eras')) return 'clan_interceptor';
+    if (biome.includes('fiorina')) return 'cleaner_shuttle';
+    if (biome.includes('game_preserve')) return 'clan_interceptor';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -697,6 +713,8 @@ export class LevelEventDirector {
     if (biome.includes('great_plains')) return 'trophy_reliquary';
     if (biome.includes('auriga')) return 'medicomp';
     if (biome.includes('killer_eras')) return 'trophy_reliquary';
+    if (biome.includes('fiorina')) return 'medicomp';
+    if (biome.includes('game_preserve')) return 'trophy_reliquary';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';

@@ -17,6 +17,8 @@ const BIOME_ACCENTS = Object.freeze({
   great_plains_1719: 0xf4a261,
   usm_auriga: 0x22d3ee,
   killer_eras_sanctuary: 0xf97316,
+  fiorina_fury_161: 0xff6b1a,
+  game_preserve_planet: 0xea580c,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1116,6 +1118,50 @@ export class BiomePropBuilder {
       }
       return tagVisual(group, 'viking_longship_wreck', 'beached-viking-longship-fjord-wreck');
     }
+    if (spec.type === 'lead_works_furnace') {
+      // Fonderie de plomb fondu Fiorina 161 : cuve géante incandescente + pont roulant + cheminées
+      addMesh(group, this.geometry('fio-furnace-base', () => createBeveledSceneryBox(24, 1.8, 18, 0.25)), surface, { position: [0, 0.9, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('fio-furnace-vat', () => new THREE.CylinderGeometry(7.2, 8.4, 6.2, 12)), materials.dark, { position: [0, 4.8, 0], name: `${spec.id}-vat` });
+      addMesh(group, this.geometry('fio-molten-pool', () => new THREE.CylinderGeometry(6.1, 6.1, 0.65, 12)), materials.signal, { position: [0, 7.6, 0], castShadow: false, name: `${spec.id}-molten-lead` });
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('fio-stack', () => new THREE.CylinderGeometry(1.4, 2.0, 16.5, 8)), materials.dark, { position: [side * 9.5, 9.6, -5.2], name: `${spec.id}-stack-${side}` });
+        addMesh(group, this.geometry('fio-gantry-leg', () => new THREE.BoxGeometry(1.1, 14.5, 1.1)), surface, { position: [side * 8.6, 8.4, 4.8], name: `${spec.id}-leg-${side}` });
+      }
+      addMesh(group, this.geometry('fio-gantry-beam', () => new THREE.BoxGeometry(18.8, 1.4, 2.2)), materials.dark, { position: [0, 15.6, 4.8], name: `${spec.id}-beam` });
+      return tagVisual(group, 'lead_works_furnace', 'fiorina-molten-lead-foundry-crucible');
+    }
+    if (spec.type === 'fiorina_ventilation_shafts') {
+      // Conduits d'aération pénitentiaires et turbines de Fiorina 161
+      addMesh(group, this.geometry('fio-vent-pad', () => createBeveledSceneryBox(21, 1.3, 15, 0.22)), surface, { position: [0, 0.65, 0], name: `${spec.id}-pad` });
+      for (let i = -1; i <= 1; i += 1) {
+        addMesh(group, this.geometry('fio-duct', () => new THREE.CylinderGeometry(2.4, 2.4, 13.5, 8)), materials.dark, { position: [i * 5.8, 4.6, 0], rotation: [Math.PI / 2, 0, 0], name: `${spec.id}-duct-${i + 2}` });
+        addMesh(group, this.geometry('fio-turbine-ring', () => new THREE.TorusGeometry(2.1, 0.28, 6, 12)), materials.signal, { position: [i * 5.8, 4.6, 6.8], castShadow: false, name: `${spec.id}-ring-${i + 2}` });
+      }
+      addMesh(group, this.geometry('fio-blast-roof', () => new THREE.BoxGeometry(19.5, 1.5, 11.5)), surface, { position: [0, 8.2, 0], name: `${spec.id}-roof` });
+      return tagVisual(group, 'fiorina_ventilation_shafts', 'fiorina-triple-ventilation-tunnel-bank');
+    }
+    if (spec.type === 'super_predator_camp') {
+      // Campement totémique des Super Predators (Predators 2010) : totem central, crânes et braseros
+      addMesh(group, this.geometry('gpp-camp-dais', () => new THREE.CylinderGeometry(11.8, 13.4, 1.6, 10)), this.material('/assets/textures/yautja-stone.webp'), { position: [0, 0.8, 0], name: `${spec.id}-dais` });
+      addMesh(group, this.geometry('gpp-totem-post', () => new THREE.CylinderGeometry(1.15, 1.55, 16.5, 8)), materials.dark, { position: [0, 9.2, 0], name: `${spec.id}-totem` });
+      addMesh(group, this.geometry('gpp-totem-cross', () => new THREE.BoxGeometry(9.2, 1.1, 1.2)), materials.bone, { position: [0, 12.6, 0], name: `${spec.id}-crossbar` });
+      for (let i = 0; i < 4; i += 1) {
+        const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        addMesh(group, this.geometry('gpp-brazier', () => new THREE.CylinderGeometry(1.2, 1.6, 3.6, 7)), materials.dark, { position: [Math.cos(angle) * 7.8, 3.2, Math.sin(angle) * 7.8], name: `${spec.id}-brazier-${i}` });
+        addMesh(group, this.geometry('gpp-flame', () => new THREE.ConeGeometry(0.95, 2.6, 6)), materials.signal, { position: [Math.cos(angle) * 7.8, 6.2, Math.sin(angle) * 7.8], castShadow: false, name: `${spec.id}-flame-${i}` });
+      }
+      return tagVisual(group, 'super_predator_camp', 'berserker-clan-totem-and-braziers');
+    }
+    if (spec.type === 'game_preserve_hunt_field') {
+      // Chenils blindés du Tracker & cages à Hell-Hounds (Predators 2010)
+      addMesh(group, this.geometry('gpp-kennel-deck', () => createBeveledSceneryBox(22, 1.2, 14, 0.2)), surface, { position: [0, 0.6, 0], name: `${spec.id}-deck` });
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('gpp-cage-frame', () => new THREE.BoxGeometry(7.8, 6.2, 8.6)), materials.dark, { position: [side * 5.6, 4.3, 0], name: `${spec.id}-cage-${side}` });
+        addMesh(group, this.geometry('gpp-cage-beacon', () => new THREE.CylinderGeometry(0.35, 0.45, 5.2, 6)), materials.signal, { position: [side * 5.6, 9.6, 0], castShadow: false, name: `${spec.id}-beacon-${side}` });
+      }
+      addMesh(group, this.geometry('gpp-kennel-arch', () => new THREE.TorusGeometry(6.2, 0.55, 6, 14, Math.PI)), materials.bone, { position: [0, 7.2, 0], name: `${spec.id}-arch` });
+      return tagVisual(group, 'game_preserve_hunt_field', 'tracker-hellhound-armored-kennel-cages');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1124,7 +1170,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

@@ -1229,6 +1229,27 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'runner_dragon_fiorina':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-runner-dragon" role="img" aria-label="Runner Dragon Xénomorphe Fiorina 161">
+          <circle cx="40" cy="40" r="36" fill="#1c0f08" stroke="#ea580c" stroke-width="2.2" />
+          <path d="M16 44 C20 20, 56 16, 64 36 C60 48, 42 52, 24 50 Z" fill="#7c3f21" stroke="#fb923c" stroke-width="2" />
+          <path d="M52 46 L66 44 L56 54 Z" fill="#bef264" />
+          <path d="M14 58 Q38 66 64 58" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      `.trim();
+
+    case 'tracker_predator':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-tracker-predator" role="img" aria-label="Super Predator Tracker et Défenses de Sanglier">
+          <circle cx="40" cy="40" r="36" fill="#18120e" stroke="#f59e0b" stroke-width="2.2" />
+          <polygon points="40,14 57,30 53,58 40,67 27,58 23,30" fill="#3f3b38" stroke="#a8a29e" stroke-width="2" />
+          <polygon points="28,33 37,36 29,40" fill="#ef4444" />
+          <polygon points="52,33 43,36 51,40" fill="#ef4444" />
+          <path d="M25 50 Q10 42 14 22 Q18 36 28 42 Z M55 50 Q70 42 66 22 Q62 36 52 42 Z" fill="#e7dcc8" stroke="#78716c" stroke-width="1.2" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -4957,6 +4978,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#fde047',
       label: 'SANCTUAIRE TROIS ÈRES'
     };
+  } else if (biomeId.includes('fiorina') || mapHint.includes('fiorina')) {
+    theme = {
+      primary: '#ea580c',
+      secondary: '#7c2d12',
+      dark: '#1a0c06',
+      accent: '#fdba74',
+      label: 'FIORINA 161 FONDERIE'
+    };
+  } else if (biomeId.includes('game_preserve') || mapHint.includes('game_preserve')) {
+    theme = {
+      primary: '#84cc16',
+      secondary: '#365314',
+      dark: '#0d1709',
+      accent: '#f59e0b',
+      label: 'PLANÈTE-RÉSERVE 2010'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5074,6 +5111,19 @@ export function getMapMiniatureSvg(map) {
       <path d="M22,26 L98,26 M32,34 L88,34 M38,26 L38,62 M82,26 L82,62" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.85" />
       <path d="M0,58 Q 30,44 60,54 T 120,44" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.75" />
       <circle cx="60" cy="46" r="5" fill="none" stroke="${theme.accent}" stroke-width="1.2" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('fiorina') || mapHint.includes('fiorina')) {
+    topographyPath = `
+      <circle cx="60" cy="44" r="16" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.88" />
+      <circle cx="60" cy="44" r="9" fill="none" stroke="${theme.accent}" stroke-width="1.4" stroke-dasharray="4,2" opacity="0.85" />
+      <path d="M16,26 L44,26 M76,26 L104,26 M20,62 L100,62" fill="none" stroke="${theme.primary}" stroke-width="1.3" opacity="0.72" />
+    `;
+  } else if (biomeId.includes('game_preserve') || mapHint.includes('game_preserve')) {
+    topographyPath = `
+      <circle cx="88" cy="24" r="10" fill="none" stroke="${theme.accent}" stroke-width="1.3" opacity="0.85" />
+      <circle cx="72" cy="19" r="5" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.7" />
+      <path d="M0,56 Q 32,40 64,52 T 120,42" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.82" />
+      <path d="M46,62 L46,34 M38,44 L54,44" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.85" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

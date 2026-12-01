@@ -204,6 +204,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0xf97316,
     ground: 0x524c48,
   },
+  fiorina_fury_161: {
+    background: 0x1a0d08,
+    fog: 0.0044,
+    ambient: 0xa26642,
+    ambientIntensity: 1.62,
+    hemisphereSky: 0xfb923c,
+    hemisphereGround: 0x24120a,
+    hemisphereIntensity: 1.45,
+    key: 0xffba7a,
+    keyIntensity: 2.72,
+    sun: 0xff6b1a,
+    ground: 0x4b352a,
+  },
+  game_preserve_planet: {
+    background: 0x0b120e,
+    fog: 0.0029,
+    ambient: 0x769478,
+    ambientIntensity: 1.68,
+    hemisphereSky: 0xb7d89c,
+    hemisphereGround: 0x1a2618,
+    hemisphereIntensity: 1.46,
+    key: 0xffe2b5,
+    keyIntensity: 2.76,
+    sun: 0xf59e0b,
+    ground: 0x3b4d34,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -252,6 +278,10 @@ const PROP_HEIGHTS = Object.freeze({
   betty_cargo_bay: 12,
   feudal_torii_dojo: 16,
   viking_longship_wreck: 13,
+  lead_works_furnace: 17,
+  fiorina_ventilation_shafts: 15,
+  super_predator_camp: 18,
+  game_preserve_hunt_field: 15,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -293,6 +323,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   aurigaVats: 'usm-auriga-bio-vats',
   kokBamboos: 'killer-eras-bamboo-trunks',
   kokStones: 'killer-eras-fjord-monoliths',
+  fiorinaStacks: 'fiorina-foundry-stacks',
+  fiorinaFurnaces: 'fiorina-slag-crucibles',
+  preserveTrunks: 'game-preserve-alien-trunks',
+  preserveCanopies: 'game-preserve-alien-canopies',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -941,6 +975,12 @@ export class Environment {
     } else if (this.currentBiome === 'killer_eras_sanctuary') {
       this.createKillerErasSanctuary();
       this.createDriftingParticles(0xfb923c, 280);
+    } else if (this.currentBiome === 'fiorina_fury_161') {
+      this.createFiorinaFury161();
+      this.createDriftingParticles(0xff7b29, 260);
+    } else if (this.currentBiome === 'game_preserve_planet') {
+      this.createGamePreservePlanet();
+      this.createDriftingParticles(0xa3e635, 320);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -952,7 +992,7 @@ export class Environment {
     this.completeHuntRouteColliderBudget();
     this.createGroundCover();
     if (this.currentBiome === 'gunnison_outbreak') this.setWeatherEvent('rain');
-    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga'].includes(this.currentBiome);
+    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161'].includes(this.currentBiome);
     this.setReducedMotion(this.reducedMotion);
     return true;
   }
@@ -1613,7 +1653,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2134,7 +2174,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -2674,6 +2714,113 @@ export class Environment {
       batch.instanceMatrix.needsUpdate = true;
       batch.userData.staticEnvironmentBatch = true;
       batch.userData.texturePath = batch === bamboos ? '/assets/textures/jungle-bark.webp' : '/assets/textures/bouvetoya-ice-rock.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createFiorinaFury161() {
+    const steelMat = this.createTexturedMaterial({
+      color: 0x4e392d,
+      path: '/assets/textures/ryushi-frontier-panels.webp',
+      repeat: 2,
+      roughness: 0.62,
+      metalness: 0.72,
+    });
+    const moltenMat = new THREE.MeshStandardMaterial({
+      color: 0xff7b22,
+      emissive: 0xd9480f,
+      emissiveIntensity: 1.55,
+      roughness: 0.25,
+      metalness: 0.35,
+    });
+    const count = 24;
+    const stacks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.4, 2.2, 20, 8), steelMat, count);
+    const crucibles = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.8, 1.8, 1.2, 8), moltenMat, count);
+    stacks.name = STATIC_INSTANCE_BATCH_NAMES.fiorinaStacks;
+    crucibles.name = STATIC_INSTANCE_BATCH_NAMES.fiorinaFurnaces;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.14;
+      const dist = 285 + (i % 4) * 76;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.0, `fio-stk-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 10, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      stacks.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 2.2, placed.z);
+      transform.updateMatrix();
+      crucibles.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 20.2, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.6, height: 20, baseY: ground, blocksProjectiles: true, sourceId: `fio-stk-${i + 1}` });
+      }
+    }
+    for (const batch of [stacks, crucibles]) {
+      batch.castShadow = batch === stacks;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = '/assets/textures/ryushi-frontier-panels.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createGamePreservePlanet() {
+    const barkMat = this.createTexturedMaterial({
+      color: 0x3b3024,
+      path: '/assets/textures/jungle-bark.webp',
+      repeat: 2,
+      roughness: 0.84,
+      metalness: 0.06,
+    });
+    const canopyMat = this.createTexturedMaterial({
+      color: 0x2f5a32,
+      path: '/assets/textures/jungle-ground.webp',
+      repeat: 2,
+      roughness: 0.78,
+      metalness: 0.04,
+    });
+    const count = 28;
+    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.15, 1.85, 22, 7), barkMat, count);
+    const canopies = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(6.8, 0), canopyMat, count);
+    trunks.name = STATIC_INSTANCE_BATCH_NAMES.preserveTrunks;
+    canopies.name = STATIC_INSTANCE_BATCH_NAMES.preserveCanopies;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.31;
+      const dist = 288 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 3.8, `gpp-tr-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 11, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(0.95 + (i % 3) * 0.12);
+      transform.updateMatrix();
+      trunks.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 22, placed.z);
+      transform.scale.set(1.15, 0.72, 1.15);
+      transform.updateMatrix();
+      canopies.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 21.5, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.2, height: 22, baseY: ground, blocksProjectiles: true, sourceId: `gpp-tr-${i + 1}` });
+      }
+    }
+    for (const batch of [trunks, canopies]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === trunks ? '/assets/textures/jungle-bark.webp' : '/assets/textures/jungle-ground.webp';
       batch.computeBoundingBox();
       batch.computeBoundingSphere();
       this.biomeGroup.add(batch);
@@ -3705,7 +3852,7 @@ export class Environment {
   setVisible(visible) {
     const isVisible = Boolean(visible);
     this.biomeGroup.visible = isVisible;
-    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga'].includes(this.currentBiome);
+    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161'].includes(this.currentBiome);
     this.ambientLight.visible = isVisible;
     this.hemisphereLight.visible = isVisible;
     this.mainLight.visible = isVisible;

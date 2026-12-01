@@ -55,6 +55,9 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   usm_cloned_xeno: '/assets/textures/xeno-carapace.webp',
   betty_mercenary: '/assets/textures/stargazer-tactical-composite.webp',
   yautja_falcon_drone: '/assets/textures/yautja-alloy.webp',
+  hell_hound_predators: '/assets/textures/hunting-hound-hide.webp',
+  fiorina_inmate: '/assets/textures/ryushi-frontier-panels.webp',
+  weyland_biohazard_commando: '/assets/textures/stargazer-tactical-composite.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -454,6 +457,27 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     attackKind: 'projectile', projectileSpeed: 42,
     status: 'energy_jam', statusDuration: 2.6,
   }),
+  hell_hound_predators: Object.freeze({
+    type: 'hell_hound_predators', name: 'Molosse Hell-Hound du Tracker (2010)',
+    health: 215, damage: 23, speed: 5.45, attackRange: 3.1,
+    colliderRadius: 0.78, attackInterval: 1.0, damageType: 'laceration',
+    attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.35,
+    status: 'bleed', statusDuration: 3.4,
+  }),
+  fiorina_inmate: Object.freeze({
+    type: 'fiorina_inmate', name: 'Détenu de la Fonderie Fiorina 161',
+    health: 120, damage: 14, speed: 3.55, attackRange: 2.8,
+    colliderRadius: 0.5, attackInterval: 1.15, damageType: 'impact',
+    attackKind: 'melee',
+  }),
+  weyland_biohazard_commando: Object.freeze({
+    type: 'weyland_biohazard_commando', name: 'Commando Bio-Confinement Weyland-Yutani',
+    health: 155, damage: 18, speed: 3.65, attackRange: 21,
+    colliderRadius: 0.54, attackInterval: 1.18, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 40,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 15,
+    burstCount: 3, behaviorInterval: 2.1, coverHoldDuration: 1.6,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -571,6 +595,7 @@ const QUADRUPED_LOD_TYPES = new Set([
   'hell_hound_alpha',
   'modified_predator_hound',
   'xeno_runner',
+  'hell_hound_predators',
 ]);
 const XENO_LOD_TYPES = new Set([
   'xeno_drone',
@@ -1981,6 +2006,92 @@ function makeYautjaFalconDrone(texture) {
   return group;
 }
 
+function makeHellHoundPredators(texture) {
+  const group = new THREE.Group();
+  const hide = makeMaterial(0x3a261f, texture, { roughness: 0.78, metalness: 0.14 });
+  const boneSpike = makeMaterial(0xcab999, null, { roughness: 0.56, metalness: 0.08 });
+  const harness = makeMaterial(0x4c3f35, texture, { roughness: 0.42, metalness: 0.65 });
+  const eyeGlow = makeMaterial(0xff5522, null, { emissive: 0xd93800, emissiveIntensity: 1.5, roughness: 0.2 });
+
+  // Torse massif quadrupède + collier/harnais de contrôle du Tracker
+  addPart(group, new THREE.CapsuleGeometry(0.46, 1.05, 6, 10), hide, [0, 0.92, -0.05], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.TorusGeometry(0.48, 0.085, 6, 12), harness, [0, 0.98, 0.42]);
+  // Tête prognathe + double mâchoire + défenses latérales
+  addPart(group, new THREE.BoxGeometry(0.56, 0.44, 0.72), hide, [0, 1.12, 0.92], null, [0.15, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.18, 0.58), hide, [0, 0.88, 1.04], null, [0.22, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.ConeGeometry(0.075, 0.42, 5), boneSpike, [side * 0.28, 1.04, 1.24], null, [1.1, 0, side * -0.35]);
+    addPart(group, new THREE.SphereGeometry(0.065, 7, 6), eyeGlow, [side * 0.2, 1.22, 1.18]);
+    // 4 pattes musclées + griffes
+    for (const z of [-0.58, 0.54]) {
+      addPart(group, new THREE.CapsuleGeometry(0.11, 0.66, 5, 7), hide, [side * 0.4, 0.44, z], null, [z > 0 ? 0.14 : -0.18, 0, 0]);
+      addPart(group, new THREE.ConeGeometry(0.05, 0.24, 5), boneSpike, [side * 0.4, 0.08, z + 0.16], null, [Math.PI / 2, 0, 0]);
+    }
+  }
+  // Hérissement iconique d'épines osseuses dorsales (Predators 2010)
+  for (let row = 0; row < 5; row += 1) {
+    const z = 0.48 - row * 0.28;
+    addPart(group, new THREE.ConeGeometry(0.085, 0.78 - row * 0.06, 5), boneSpike, [0, 1.56 - row * 0.04, z], null, [-0.36, 0, 0]);
+    for (const side of [-1, 1]) {
+      addPart(group, new THREE.ConeGeometry(0.06, 0.58 - row * 0.04, 5), boneSpike, [side * 0.24, 1.38 - row * 0.03, z - 0.05], null, [-0.28, 0, side * -0.58]);
+    }
+  }
+  addPart(group, new THREE.ConeGeometry(0.1, 0.92, 6), hide, [0, 0.88, -1.16], null, [-1.25, 0, 0]);
+  group.userData.silhouette = 'hell_hound_predators';
+  group.userData.combatRead = 'spined_tracker_hound';
+  return group;
+}
+
+function makeFiorinaInmate(texture) {
+  const group = new THREE.Group();
+  const jumpsuit = makeMaterial(0x524638, texture, { roughness: 0.88, metalness: 0.06 });
+  const vest = makeMaterial(0x36312d, texture, { roughness: 0.74, metalness: 0.18 });
+  const skin = makeMaterial(0xa47d62, null, { roughness: 0.84, metalness: 0.04 });
+  const steel = makeMaterial(0x64748b, null, { roughness: 0.36, metalness: 0.82 });
+  const flame = makeMaterial(0xff7b22, null, { emissive: 0xff4800, emissiveIntensity: 1.6, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.78, 5, 8), jumpsuit, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.68, 0.58, 0.34), vest, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.08, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), jumpsuit, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.18, 0.28), vest, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), jumpsuit, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Barre de fonderie + torche incendiaire Fiorina 161
+  addPart(group, new THREE.CylinderGeometry(0.04, 0.045, 1.42, 7), steel, [0.46, 1.48, 0.62], null, [0.68, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.13, 8, 6), flame, [0.46, 1.98, 1.04]);
+  group.userData.silhouette = 'fiorina_inmate';
+  group.userData.combatRead = 'foundry_torch_brawler';
+  return group;
+}
+
+function makeWeylandBiohazardCommando(texture) {
+  const group = new THREE.Group();
+  const suit = makeMaterial(0xd6d3c8, texture, { roughness: 0.52, metalness: 0.24 });
+  const trim = makeMaterial(0xcab028, null, { roughness: 0.48, metalness: 0.2 });
+  const visor = makeMaterial(0x1e293b, null, { roughness: 0.12, metalness: 0.85, emissive: 0x0f3b4c, emissiveIntensity: 0.75 });
+  const steel = makeMaterial(0x334155, null, { roughness: 0.34, metalness: 0.84 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.36, 0.78, 5, 8), suit, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.74, 0.58, 0.38), trim, [0, 1.44, 0.02]);
+  // Casque pressurisé scaphandre "Dog-Catcher" Weyland-Yutani (Alien³)
+  addPart(group, new THREE.SphereGeometry(0.28, 12, 8), suit, [0, 2.09, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.34, 0.2, 0.16), visor, [0, 2.1, 0.24]);
+  addPart(group, new THREE.BoxGeometry(0.52, 0.68, 0.28), suit, [0, 1.5, -0.3]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.105, 0.7, 4, 7), suit, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.23, 0.19, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.085, 0.62, 4, 7), suit, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Fusil de capture / impulsions Weyland Dog-Catcher
+  addPart(group, new THREE.BoxGeometry(0.13, 0.17, 1.08), steel, [0.46, 1.32, 0.72]);
+  addPart(group, new THREE.CylinderGeometry(0.04, 0.045, 0.58, 7), trim, [0.46, 1.36, 1.32], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'weyland_biohazard_commando';
+  group.userData.combatRead = 'biohazard_containment_rifle';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2023,6 +2134,9 @@ const meshFactories = Object.freeze({
   usm_cloned_xeno: makeUsmClonedXeno,
   betty_mercenary: makeBettyMercenary,
   yautja_falcon_drone: makeYautjaFalconDrone,
+  hell_hound_predators: makeHellHoundPredators,
+  fiorina_inmate: makeFiorinaInmate,
+  weyland_biohazard_commando: makeWeylandBiohazardCommando,
 });
 
 function setPosition(target, value) {

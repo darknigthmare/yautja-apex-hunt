@@ -17,6 +17,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BIOME_IDS = Object.keys(BIOME_DEFINITIONS).sort();
 const EXPECTED_BIOMES = [
   'bouvetoya_pyramid',
+  'fiorina_fury_161',
+  'game_preserve_planet',
   'genna_deathworld',
   'great_plains_1719',
   'gunnison_outbreak',

@@ -13,6 +13,7 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'seegson_working_joe',
   'p5000_power_loader',
   'usm_cloned_xeno',
+  'hell_hound_predators',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
@@ -258,7 +259,8 @@ const RECIPE_REFERENCES = Object.freeze({
   },
   "craft_weapon_runner_tail_scythe": {
     "trophySourceIds": [
-      "xeno_runner"
+      "xeno_runner",
+      "runner_dragon_fiorina"
     ],
     "requiredTrophyCount": 1,
     "referencePreyIds": [

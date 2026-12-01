@@ -23,6 +23,8 @@ const EXPECTED_BIOMES = [
   'great_plains_1719',
   'usm_auriga',
   'killer_eras_sanctuary',
+  'fiorina_fury_161',
+  'game_preserve_planet',
 ];
 
 function horizontalDistance(point) {

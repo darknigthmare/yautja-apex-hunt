@@ -5340,7 +5340,7 @@ export class Game {
       this.updateVFX(delta);
 
       if (this.gameState === 'HUB') {
-        this.hub.update(delta, this.settings.reducedMotion);
+        this.hub.update(delta, this.settings.reducedMotion, this.player?.position);
         if (!this.updateHubExploration(delta)) {
           this.updateCamera(delta);
           this.hud.hideActionPrompt();

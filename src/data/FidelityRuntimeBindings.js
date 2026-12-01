@@ -378,6 +378,33 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "drone",
     "damageType": "energy",
     "behavior": "projectile"
+  },
+  {
+    "id": "hell_hound_predators",
+    "name": "Molosse Hell-Hound du Tracker (2010)",
+    "builder": "makeHellHoundPredators",
+    "texture": "/assets/textures/hunting-hound-hide.webp",
+    "family": "quadruped",
+    "damageType": "laceration",
+    "behavior": "charge"
+  },
+  {
+    "id": "fiorina_inmate",
+    "name": "Détenu de la Fonderie Fiorina 161",
+    "builder": "makeFiorinaInmate",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "impact",
+    "behavior": "melee"
+  },
+  {
+    "id": "weyland_biohazard_commando",
+    "name": "Commando Bio-Confinement Weyland-Yutani",
+    "builder": "makeWeylandBiohazardCommando",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
   }
 ]);
 
@@ -547,6 +574,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "textures": [
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/yautja-leather-net.webp"
+    ]
+  },
+  {
+    "id": "runner_dragon_fiorina",
+    "bossType": "runnerDragon",
+    "file": "src/entities/RunnerDragonBoss.js",
+    "className": "RunnerDragonBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "tracker_predator",
+    "bossType": "trackerPredator",
+    "file": "src/entities/TrackerBoss.js",
+    "className": "TrackerBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/hunting-hound-hide.webp"
     ]
   }
 ]);

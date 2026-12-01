@@ -45,7 +45,7 @@ test('physical sources preserve the exact creature instead of substituting anoth
     assert.equal(referenceFor(id).materialAvailability, 'archive_only', id);
   }
   assert.deepEqual(referenceFor('craft_armor_drone_chitin_greaves').trophySourceIds, ['xeno_drone']);
-  assert.deepEqual(referenceFor('craft_weapon_runner_tail_scythe').trophySourceIds, ['xeno_runner']);
+  assert.deepEqual(referenceFor('craft_weapon_runner_tail_scythe').trophySourceIds, ['xeno_runner', 'runner_dragon_fiorina']);
 });
 
 test('multi-component trophies retain their explicit quantity and unknown recipes never mint a material source', () => {

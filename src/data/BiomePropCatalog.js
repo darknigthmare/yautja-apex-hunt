@@ -454,6 +454,64 @@ const PLAN_DATA = {
       { id: 'kok-hazard-fjord-ice', type: 'snare_vines', position: [-68, 0, 114], radius: 8, damageType: 'generic', damage: 5, interval: 2.8, status: 'snare', message: 'CREVASSE GLACIALE DU FJORD — DÉPLACEMENT RALENTI' },
     ],
   },
+  fiorina_fury_161: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'fio-lead-works', type: 'lead_works_furnace', position: [0, 0, -168], rotation: 0, scale: 1.15, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 15, perchHeight: 17 },
+      { id: 'fio-vent-shafts', type: 'fiorina_ventilation_shafts', position: [-144, 0, 98], rotation: 0.32, scale: 1.12, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'fio-blast-bulkhead', type: 'hive_bulkhead', position: [142, 0, 42], rotation: -0.28, scale: 1.12, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 12, perchHeight: 16 },
+      { id: 'fio-abattoir-gate', type: 'ritual_gate', position: [0, 0, -24], rotation: 0, scale: 1.1, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 12, perchHeight: 16 },
+      { id: 'fio-scrap-cover', type: 'cover_cluster', position: [-96, 0, -82], rotation: 0.48, scale: 1.04, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 8 },
+      { id: 'fio-steel-gantries', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'fio-slag-pillars', type: 'stone_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'fio-containment-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'fio-poi-eev-blackbox', type: 'field_record', label: 'Boîte noire de la capsule EEV Sulaco', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'decode_record', honor: 90, message: 'Enregistrement Sulaco : incendie cryo-électrique détecté — passager clandestin biologique à bord.' },
+      { id: 'fio-poi-clemens-autopsy', type: 'hunt_trace', label: 'Dossier d’autopsie du Dr. Clemens', position: [130, 0, 56], interactionRadius: 13, interactionType: 'scan_archive', honor: 85, message: 'Archive infirmerie Fiorina : hôte quadrupède confirmé — vélocité du Runner hors norme.' },
+      { id: 'fio-poi-molten-mould', type: 'trophy_archive', label: 'Console de coulée du moule de plomb', position: [14, 0, -152], interactionRadius: 14, interactionType: 'scan_trophies', honor: 95, message: 'Plan de fonderie : le choc thermique plomb fondu / eau glacée fissure la carapace du Dragon.' },
+    ],
+    hazardZones: [
+      { id: 'fio-hazard-molten-lead', type: 'heat_vent', position: [54, 0, -118], radius: 9, damageType: 'fire', damage: 11, interval: 2.4, status: 'energy_jam', message: 'COULÉE DE PLOMB EN FUSION — CHALEUR EXTRÊME' },
+      { id: 'fio-hazard-acid-drain', type: 'acid_pool', position: [-78, 0, 48], radius: 9, damageType: 'acid', damage: 10, interval: 2.3, status: 'corrosion', message: 'CANIVEAU D’ACIDE DU DRAGON — CORROSION ACTIVE' },
+    ],
+  },
+  game_preserve_planet: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/trophy-bone.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'gpp-super-camp-totem', type: 'super_predator_camp', position: [0, 0, -172], rotation: 0, scale: 1.15, texture: '/assets/textures/trophy-bone.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'gpp-hunt-field-cages', type: 'game_preserve_hunt_field', position: [146, 0, 38], rotation: -0.34, scale: 1.14, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'gpp-classic-shrine', type: 'trophy_tree', position: [-144, 0, 104], rotation: 0.4, scale: 1.12, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 13, perchHeight: 17 },
+      { id: 'gpp-central-dais', type: 'blooding_dais', position: [0, 0, -24], rotation: 0.1, scale: 1.12, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 13, perchHeight: 17 },
+      { id: 'gpp-jungle-boulders', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.52, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'gpp-spike-traps', type: 'bone_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/trophy-bone.webp', instances: 8 },
+      { id: 'gpp-alien-trees', type: 'stone_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/jungle-bark.webp', instances: 8 },
+      { id: 'gpp-hound-totems', type: 'totem_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/trophy-bone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'gpp-poi-drop-chute', type: 'hunt_trace', label: 'Harnais de parachutage de la Réserve', position: [-128, 0, 120], interactionRadius: 13, interactionType: 'scan_archive', honor: 85, message: 'Balise de largage : les proies alpha de la galaxie sont lâchées ici par le clan Berserker.' },
+      { id: 'gpp-poi-tracker-flute', type: 'field_record', label: 'Sifflet de commande de meute du Tracker', position: [134, 0, 52], interactionRadius: 13, interactionType: 'decode_record', honor: 90, message: 'Fréquence subsonique : rappel direct des Hell-Hounds vers le campement Super Predator.' },
+      { id: 'gpp-poi-classic-totem', type: 'trophy_archive', label: 'Totem du Classic Predator enchaîné', position: [12, 0, -156], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Preuve de guerre de sang : le clan Berserker viole le Code en chassant le clan Classic.' },
+    ],
+    hazardZones: [
+      { id: 'gpp-hazard-toxic-spores', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 9, interval: 2.5, status: 'corrosion', message: 'FLORE NEUROTOXIQUE DE LA RÉSERVE — CONTACT CORROSIF' },
+      { id: 'gpp-hazard-plasma-mine', type: 'plasma_brazier', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.5, status: 'energy_jam', message: 'CHAMP DE MINES SUPER PREDATOR — DÉCHARGE PLASMA' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(
