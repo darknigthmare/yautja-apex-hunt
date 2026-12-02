@@ -44,6 +44,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   lethe: 'lethe_port_hills',
   port_hills: 'lethe_port_hills',
   otago: 'lethe_port_hills',
+  gateway: 'gateway_station_2179',
+  sulaco: 'gateway_station_2179',
+  lv742: 'lv742_ancients_shrine',
+  extinction: 'lv742_ancients_shrine',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -87,6 +91,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'siberia_cold_war_1991' ? 'warlord_grendel_kok'
       : planetType === 'lv1201_forward_pods' ? 'kaail_alpha_predator'
       : planetType === 'lethe_port_hills' ? 'cleopatra_predator'
+      : planetType === 'gateway_station_2179' ? 'scar_young_blood'
+      : planetType === 'lv742_ancients_shrine' ? 'palatine_royal_guard'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

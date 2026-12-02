@@ -453,6 +453,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'lethe_port_hills',
     hud: { part1: ['MASQUE PHARAON:', 'pharaohMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON SOLAIRE:', 'solarCasterIntact', 'ACTIF', 'DÉTRUIT'] },
   },
+  scar_young_blood: {
+    id: 'scar_young_blood',
+    name: 'Scar Predator — Jeune Sang Initié de Bouvetøya (AVP 2004)',
+    bossType: 'scarPredator',
+    colliderRadius: 5.0,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'AVP_SCREEN',
+    continuity: "Rite du Sang contre Scar, Jeune Sang ayant forgé son alliance avec Alexa Woods et abattu la Reine de Bouvetøya (AVP 2004)",
+    objective: "Fracturer son bio-masque marqué au sang acide, détruire son canon plasma rituel et parer son shuriken cérémoniel 6 lames.",
+    reward: 4150,
+    trophyColor: 0x9ca3af,
+    recommendedBiome: 'gateway_station_2179',
+    hud: { part1: ['MASQUE MARQUÉ SCAR:', 'scarMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON RITUEL:', 'ritualCasterIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
+  palatine_royal_guard: {
+    id: 'palatine_royal_guard',
+    name: 'Garde Palatin — Élite de la Garde Rapprochée Royale (LV-742)',
+    bossType: 'palatineGuard',
+    colliderRadius: 6.1,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Assaut contre le colosse Garde Palatin de la garde rapprochée royale sur le champ de bataille tri-faction de LV-742 (AVP: Extinction 2003)",
+    objective: "Briser sa crête couronnée impériale pourpre, fracturer sa cuirasse chitineuse royale et survivre à ses charges de bélier.",
+    reward: 4650,
+    trophyColor: 0x581c87,
+    recommendedBiome: 'lv742_ancients_shrine',
+    hud: { part1: ['CRÊTE PALATINE:', 'palatineCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['CUIRASSE ROYALE:', 'royalCarapaceIntact', 'INTACTE', 'BRISÉE'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -649,6 +677,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/bouvetoya-ice-rock.webp',
     structureTexture: '/assets/textures/ryushi-frontier-panels.webp',
+  },
+  gateway_station_2179: {
+    name: 'Station Gateway — Quais Orbitaux & Dock USS Sulaco (2179)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/ryushi-frontier-panels.webp',
+  },
+  lv742_ancients_shrine: {
+    name: 'Planète LV-742 — Sanctuaire des Anciens & Ruches Clandestines (2219)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/yautja-stone.webp',
+    structureTexture: '/assets/textures/bouvetoya-pyramid-stone.webp',
   },
 });
 

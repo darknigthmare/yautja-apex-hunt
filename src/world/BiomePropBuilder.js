@@ -31,6 +31,8 @@ const BIOME_ACCENTS = Object.freeze({
   siberia_cold_war_1991: 0x38bdf8,
   lv1201_forward_pods: 0x22c55e,
   lethe_port_hills: 0xeab308,
+  gateway_station_2179: 0x38bdf8,
+  lv742_ancients_shrine: 0xa855f7,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1416,6 +1418,39 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('let-cerb-beacon', () => new THREE.OctahedronGeometry(2.2, 1)), materials.signal, { position: [0, 19.2, 0], castShadow: false, name: `${spec.id}-beacon` });
       return tagVisual(group, 'lethe_cerberus_relay', 'lethe-cerberus-orbital-blockade-relay');
     }
+    if (spec.type === 'gateway_sulaco_dock') {
+      // Quai d'Amarrage Orbital de l'USS Sulaco — Station Gateway (Aliens 1986)
+      addMesh(group, this.geometry('gtw-dock-deck', () => createBeveledSceneryBox(26, 3.6, 18, 0.28)), surface, { position: [0, 1.8, 0], name: `${spec.id}-deck` });
+      for (const sx of [-9.5, 9.5]) {
+        addMesh(group, this.geometry('gtw-gantry-arm', () => createBeveledSceneryBox(3.4, 15.8, 4.2, 0.2)), materials.dark, { position: [sx, 10.6, -2.5], name: `${spec.id}-gantry-${sx}` });
+      }
+      addMesh(group, this.geometry('gtw-gantry-bridge', () => createBeveledSceneryBox(22.4, 2.4, 4.0, 0.2)), materials.dark, { position: [0, 17.8, -2.5], name: `${spec.id}-bridge` });
+      addMesh(group, this.geometry('gtw-dock-beacon', () => new THREE.BoxGeometry(14, 0.7, 0.8)), materials.signal, { position: [0, 16.2, 0.1], castShadow: false, name: `${spec.id}-beacon` });
+      return tagVisual(group, 'gateway_sulaco_dock', 'gateway-station-uss-sulaco-dock');
+    }
+    if (spec.type === 'gateway_icc_tribunal') {
+      // Salle d'Audience ICC & Anneau d'Observation de la Station Gateway
+      addMesh(group, this.geometry('gtw-icc-base', () => new THREE.CylinderGeometry(11.8, 13.4, 4.2, 12)), surface, { position: [0, 2.1, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('gtw-icc-dome', () => new THREE.CylinderGeometry(8.4, 10.2, 9.6, 12)), materials.dark, { position: [0, 8.8, 0], name: `${spec.id}-rotunda` });
+      addMesh(group, this.geometry('gtw-icc-halo', () => new THREE.TorusGeometry(9.6, 0.45, 6, 18)), materials.signal, { position: [0, 13.8, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-halo` });
+      return tagVisual(group, 'gateway_icc_tribunal', 'gateway-icc-tribunal-rotunda');
+    }
+    if (spec.type === 'lv742_ancients_monolith') {
+      // Sanctuaire Monolithique des Anciens Yautja sur LV-742 (AVP: Extinction 2003)
+      addMesh(group, this.geometry('lv74-shrine-tier1', () => createBeveledSceneryBox(22, 4.4, 22, 0.35)), surface, { position: [0, 2.2, 0], name: `${spec.id}-tier1` });
+      addMesh(group, this.geometry('lv74-shrine-tier2', () => createBeveledSceneryBox(14.5, 6.2, 14.5, 0.3)), materials.dark, { position: [0, 7.5, 0], name: `${spec.id}-tier2` });
+      addMesh(group, this.geometry('lv74-shrine-obelisk', () => new THREE.ConeGeometry(4.8, 11.4, 6)), materials.dark, { position: [0, 15.8, 0], name: `${spec.id}-obelisk` });
+      addMesh(group, this.geometry('lv74-shrine-core', () => new THREE.OctahedronGeometry(2.3, 1)), materials.signal, { position: [0, 11.6, 7.6], castShadow: false, name: `${spec.id}-glyph-core` });
+      return tagVisual(group, 'lv742_ancients_monolith', 'lv742-yautja-ancients-sanctuary-monolith');
+    }
+    if (spec.type === 'lv742_kseries_lab') {
+      // Laboratoire de Synthèse K-Series de Weyland-Yutani sur LV-742
+      addMesh(group, this.geometry('lv74-lab-hull', () => createBeveledSceneryBox(20, 6.8, 14, 0.25)), surface, { position: [0, 3.4, 0], name: `${spec.id}-hull` });
+      for (const sx of [-5.2, 5.2]) {
+        addMesh(group, this.geometry('lv74-lab-vat', () => new THREE.CylinderGeometry(2.2, 2.4, 9.6, 10)), materials.signal, { position: [sx, 11.2, 0], castShadow: false, name: `${spec.id}-kseries-vat-${sx}` });
+      }
+      return tagVisual(group, 'lv742_kseries_lab', 'lv742-kseries-synthesis-lab');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1424,7 +1459,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

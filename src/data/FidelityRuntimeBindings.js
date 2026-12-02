@@ -612,6 +612,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "thermal",
     "behavior": "projectile"
+  },
+  {
+    "id": "dwayne_hicks_corporal",
+    "name": "Caporal Dwayne Hicks — USCM M41A & Ithaca 37",
+    "builder": "makeDwayneHicksCorporal",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "olivia_herrera_marine",
+    "name": "Sergent-Major Olivia Herrera — UAS Endeavor Fireteam",
+    "builder": "makeOliviaHerreraMarine",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "xeno_rhino_crusher",
+    "name": "Xénomorphe Rhinocéros Cuirassé (Bélier LV-742)",
+    "builder": "makeXenoRhinoCrusher",
+    "texture": "/assets/textures/goliath-armored-hide.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "celtic_young_blood",
+    "name": "Chasseur Initié Celtic — Clan de Bouvetøya (AVP 2004)",
+    "builder": "makeCelticYoungBlood",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "humanoid",
+    "damageType": "energy",
+    "behavior": "charge"
   }
 ]);
 
@@ -925,6 +961,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/yautja-ceremonial-bronze.webp",
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "scar_young_blood",
+    "bossType": "scarPredator",
+    "file": "src/entities/ScarPredatorBoss.js",
+    "className": "ScarPredatorBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-leather-net.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "palatine_royal_guard",
+    "bossType": "palatineGuard",
+    "file": "src/entities/PalatineGuardBoss.js",
+    "className": "PalatineGuardBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/goliath-armored-hide.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp"
     ]
   }
 ]);

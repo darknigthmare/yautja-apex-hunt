@@ -860,6 +860,64 @@ const PLAN_DATA = {
       { id: 'let-hazard-mine-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FLAQE ACIDE DES GALERIES DE DEAD HILLS' },
     ],
   },
+  gateway_station_2179: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/hive-resin.webp',
+    ],
+    props: [
+      { id: 'gtw-sulaco-dock', type: 'gateway_sulaco_dock', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'gtw-icc-tribunal', type: 'gateway_icc_tribunal', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'gtw-med-wing', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.38, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'gtw-quarantine-pod', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'gtw-cargo-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 8 },
+      { id: 'gtw-dock-bulkheads', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'gtw-corridor-frames', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 8 },
+      { id: 'gtw-ring-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'gtw-poi-icc-hearing', type: 'field_record', label: "Enregistrement d'audience ICC — Ellen Ripley (2179)", position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: "Archives Gateway 2179 : témoignage d'Ellen Ripley sur LV-426 et ordre d'expédition de l'USS Sulaco." },
+      { id: 'gtw-poi-scar-relic', type: 'trophy_archive', label: 'Marque clanique acide de Scar sur le dock orbital', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Infiltration confirmée du Jeune Sang Scar — trajectoire calibrée sur le quai Sulaco.' },
+      { id: 'gtw-poi-cargo-manifest', type: 'hive_sample', label: 'Manifeste clandestin de la soute de quarantaine', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Spécimens biologiques non déclarés par la division Bio-Armes Weyland-Yutani.' },
+    ],
+    hazardZones: [
+      { id: 'gtw-hazard-plasma-dock', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'ARC MAGNÉTIQUE DU QUAI ORBITAL USS SULACO' },
+      { id: 'gtw-hazard-quarantine-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'CORROSION DE LA SOUTE DE QUARANTAINE GATEWAY' },
+    ],
+  },
+  lv742_ancients_shrine: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/bouvetoya-pyramid-stone.webp',
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'lv74-ancients-monolith', type: 'lv742_ancients_monolith', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'lv74-kseries-lab', type: 'lv742_kseries_lab', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'lv74-wy-bunker', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.38, scale: 1.14, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'lv74-palatine-nest', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'lv74-battle-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 8 },
+      { id: 'lv74-shrine-pillars', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'lv74-hive-ribs', type: 'rib_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'lv74-clan-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'lv74-poi-kseries-log', type: 'field_record', label: 'Dossier génétique K-Series — Dr. Samuel Kadinsky (LV-742)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives LV-742 (Extinction) : guerre totale entre ruches pures, souches K-Series et clans Yautja.' },
+      { id: 'lv74-poi-ancients-stele', type: 'trophy_archive', label: 'Stèle gravée du Sanctuaire des Anciens Yautja', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Site de pèlerinage des Anciens profané par la Garde Palatine Royale.' },
+      { id: 'lv74-poi-rhino-carapace', type: 'hive_sample', label: 'Plaque frontale de Concasseur Rhinocéros LV-742', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Densité chitineuse extrême — blindage conçu pour briser les lignes blindées USCM.' },
+    ],
+    hazardZones: [
+      { id: 'lv74-hazard-palatine-acid', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'BASSIN ACIDE DE LA GARDE PALATINE LV-742' },
+      { id: 'lv74-hazard-shrine-arc', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'IMPULSION RITUELLE DU SANCTUAIRE DES ANCIENS' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

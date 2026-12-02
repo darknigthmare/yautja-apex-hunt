@@ -1370,6 +1370,26 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'scar_young_blood':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-scar-predator" role="img" aria-label="Scar Predator Jeune Sang">
+          <circle cx="40" cy="40" r="36" fill="#0d141c" stroke="#a3e635" stroke-width="2.2" />
+          <path d="M22 24 C30 14, 50 14, 58 24 L56 54 L40 64 L24 54 Z" fill="#7c8794" stroke="#cbd5e1" stroke-width="2" />
+          <path d="M40 20 L40 38 M32 29 L48 29" stroke="#a3e635" stroke-width="2.8" />
+          <circle cx="31" cy="43" r="3.2" fill="#38bdf8" />
+          <circle cx="49" cy="43" r="3.2" fill="#38bdf8" />
+        </svg>
+      `.trim();
+
+    case 'palatine_royal_guard':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-palatine-guard" role="img" aria-label="Garde Palatin Royal LV-742">
+          <circle cx="40" cy="40" r="36" fill="#14091f" stroke="#a855f7" stroke-width="2.2" />
+          <path d="M14 26 L28 14 L52 14 L66 26 L58 58 L40 66 L22 58 Z" fill="#3b0764" stroke="#c084fc" stroke-width="2" />
+          <path d="M24 34 L40 44 L56 34" fill="none" stroke="#e9d5ff" stroke-width="2.5" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5210,6 +5230,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#fef08a',
       label: 'LETHE PORT HILLS'
     };
+  } else if (biomeId.includes('gateway') || mapHint.includes('gateway') || mapHint.includes('sulaco')) {
+    theme = {
+      primary: '#38bdf8',
+      secondary: '#1e3a52',
+      dark: '#08121c',
+      accent: '#bae6fd',
+      label: 'STATION GATEWAY 2179'
+    };
+  } else if (biomeId.includes('lv742') || mapHint.includes('lv742') || mapHint.includes('extinction')) {
+    theme = {
+      primary: '#a855f7',
+      secondary: '#3b1d54',
+      dark: '#12081c',
+      accent: '#e9d5ff',
+      label: 'LV-742 SANCTUAIRE'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5414,6 +5450,18 @@ export function getMapMiniatureSvg(map) {
       <polygon points="22,52 40,34 86,34 98,52" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
       <line x1="60" y1="16" x2="60" y2="34" stroke="${theme.accent}" stroke-width="1.7" opacity="0.92" />
       <circle cx="60" cy="16" r="4" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.9" />
+    `;
+  } else if (biomeId.includes('gateway') || mapHint.includes('gateway') || mapHint.includes('sulaco')) {
+    topographyPath = `
+      <circle cx="60" cy="40" r="20" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.88" />
+      <rect x="44" y="34" width="32" height="12" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <line x1="16" y1="40" x2="40" y2="40" stroke="${theme.primary}" stroke-width="1.4" opacity="0.78" />
+      <line x1="80" y1="40" x2="104" y2="40" stroke="${theme.primary}" stroke-width="1.4" opacity="0.78" />
+    `;
+  } else if (biomeId.includes('lv742') || mapHint.includes('lv742') || mapHint.includes('extinction')) {
+    topographyPath = `
+      <polygon points="28,60 44,32 76,32 92,60" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.86" />
+      <polygon points="48,32 60,14 72,32" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.92" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

@@ -34,6 +34,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'borgia_cyber_samurai',
   'galgo_helder_mercenary',
   'corrigan_lethe_miner',
+  'dwayne_hicks_corporal',
+  'olivia_herrera_marine',
+  'xeno_rhino_crusher',
+  'celtic_young_blood',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

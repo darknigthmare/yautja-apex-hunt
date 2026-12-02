@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -245,6 +245,25 @@ export function createShipTrophyGeometry(bossType) {
     }
     mandibles(0.46);
     openJaw(0.44, 0.58);
+  } else if (bossType === 'scarPredator') {
+    // Bio-masque argenté marqué au sang acide de Scar (AVP 2004)
+    sphere('scar-blooded-dome', [0, 0.32, -0.06], [0.7, 0.74, 0.76], 0.96);
+    add('scar-acid-glyph-v', new THREE.BoxGeometry(0.12, 0.44, 0.12), [0, 0.42, 0.62], [1, 1, 1], [0, 0, 0], 0.6);
+    add('scar-acid-glyph-h', new THREE.BoxGeometry(0.36, 0.1, 0.12), [0, 0.4, 0.62], [1, 1, 1], [0, 0, 0], 0.6);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.27, 0.26, 0.56], [0.15, 0.11, 0.13], 0.05, 8);
+    }
+    mandibles(0.48);
+    openJaw(0.44, 0.58);
+  } else if (bossType === 'palatineGuard') {
+    // Crête couronnée impériale du Garde Palatin Royal (LV-742 / Extinction)
+    sphere('palatine-cranium', [0, 0.16, 0.12], [0.58, 0.52, 0.98], 0.94);
+    add('palatine-crown-crest', new THREE.BoxGeometry(1.75, 0.88, 1.35), [0, 0.86, -0.45], [1, 1, 1], [-0.32, 0, 0], 0.92);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.24, 0.2, 0.66], [0.12, 0.09, 0.12], 0.04, 8);
+      cone('palatine-crown-spine', [side * 0.68, 1.24, -0.82], 0.12, 0.64, [-0.5, 0, side * -0.24]);
+    }
+    openJaw(0.42, 0.92);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

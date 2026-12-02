@@ -52,8 +52,8 @@ test('ship microgeometry stays batched and does not expand solid camera occlusio
     hub.group.traverse((object) => { if (object.isPointLight) pointLights.push(object); });
     assert.ok(pointLights.length <= 7);
     assert.ok(pointLights.every((light) => !light.castShadow));
-    assert.equal(hub.getStations().length, 42);
-    assert.equal(hub.getColliders().length, 184);
+    assert.equal(hub.getStations().length, 44);
+    assert.equal(hub.getColliders().length, 186);
   } finally { hub.dispose(); }
 });
 

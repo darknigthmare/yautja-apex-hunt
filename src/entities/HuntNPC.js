@@ -81,6 +81,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   borgia_cyber_samurai: '/assets/textures/yautja-alloy.webp',
   galgo_helder_mercenary: '/assets/textures/stargazer-tactical-composite.webp',
   corrigan_lethe_miner: '/assets/textures/ryushi-frontier-panels.webp',
+  dwayne_hicks_corporal: '/assets/textures/stargazer-tactical-composite.webp',
+  olivia_herrera_marine: '/assets/textures/stargazer-tactical-composite.webp',
+  xeno_rhino_crusher: '/assets/textures/goliath-armored-hide.webp',
+  celtic_young_blood: '/assets/textures/yautja-alloy.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -669,6 +673,32 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     attackKind: 'projectile', projectileSpeed: 36,
     status: 'burn', statusDuration: 2.6,
   }),
+  dwayne_hicks_corporal: Object.freeze({
+    type: 'dwayne_hicks_corporal', name: 'Caporal Dwayne Hicks — USCM M41A & Ithaca 37',
+    health: 240, damage: 22, speed: 3.8, attackRange: 24,
+    colliderRadius: 0.54, attackInterval: 1.05, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 45,
+  }),
+  olivia_herrera_marine: Object.freeze({
+    type: 'olivia_herrera_marine', name: 'Sergent-Major Olivia Herrera — UAS Endeavor Fireteam',
+    health: 245, damage: 23, speed: 3.9, attackRange: 25,
+    colliderRadius: 0.54, attackInterval: 1.02, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 46,
+  }),
+  xeno_rhino_crusher: Object.freeze({
+    type: 'xeno_rhino_crusher', name: 'Xénomorphe Rhinocéros Cuirassé (Bélier LV-742)',
+    health: 430, damage: 38, speed: 4.8, attackRange: 4.2,
+    colliderRadius: 1.05, attackInterval: 1.08, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 16.5, chargeMultiplier: 2.4,
+    status: 'stagger', statusDuration: 3.4,
+  }),
+  celtic_young_blood: Object.freeze({
+    type: 'celtic_young_blood', name: 'Chasseur Initié Celtic — Clan de Bouvetøya (AVP 2004)',
+    health: 340, damage: 31, speed: 4.9, attackRange: 3.9,
+    colliderRadius: 0.72, attackInterval: 0.96, damageType: 'energy',
+    attackKind: 'charge', chargeRange: 13.5, chargeMultiplier: 2.1,
+    status: 'snare', statusDuration: 3.2,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -807,6 +837,7 @@ const XENO_LOD_TYPES = new Set([
   'xeno_prowler',
   'xeno_exploder',
   'xeno_k_series_yellow',
+  'xeno_rhino_crusher',
 ]);
 const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader', 'engineer_biomorph_guardian', 'weyland_combat_mech_t4']);
 
@@ -2880,6 +2911,111 @@ function makeCorriganLetheMiner(texture) {
   return group;
 }
 
+function makeDwayneHicksCorporal(texture) {
+  const group = new THREE.Group();
+  const oliveArmor = makeMaterial(0x3f4e37, texture, { roughness: 0.54, metalness: 0.36 });
+  const camoFatigues = makeMaterial(0x303b2a, null, { roughness: 0.84, metalness: 0.06 });
+  const skin = makeMaterial(0xb48668, null, { roughness: 0.78, metalness: 0.04 });
+  const gunSteel = makeMaterial(0x272f38, null, { roughness: 0.34, metalness: 0.82 });
+  const heartLock = makeMaterial(0xef4444, null, { emissive: 0x991b1b, emissiveIntensity: 0.8, roughness: 0.32 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.76, 5, 8), camoFatigues, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.58, 0.38), oliveArmor, [0, 1.42, 0.02]);
+  // Fusil à pompe Ithaca 37 rangé en bandoulière dans le dos ("for close encounters")
+  addPart(group, new THREE.CylinderGeometry(0.045, 0.055, 0.92, 7), gunSteel, [-0.14, 1.48, -0.26], null, [0, 0, -0.52]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.04, 0.03]);
+  // Casque USCM M10 avec emblème cœur/cadenas de Hicks
+  addPart(group, new THREE.CylinderGeometry(0.29, 0.31, 0.22, 10), oliveArmor, [0, 2.18, 0]);
+  addPart(group, new THREE.BoxGeometry(0.09, 0.09, 0.04), heartLock, [0.12, 2.18, 0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.098, 0.7, 4, 7), camoFatigues, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), gunSteel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.6, 4, 7), oliveArmor, [side * 0.44, 1.3, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil à impulsions M41A USCM
+  addPart(group, new THREE.BoxGeometry(0.13, 0.19, 1.1), oliveArmor, [0.44, 1.28, 0.72]);
+  addPart(group, new THREE.CylinderGeometry(0.035, 0.035, 0.45, 7), gunSteel, [0.44, 1.24, 1.36], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'dwayne_hicks_corporal';
+  group.userData.combatRead = 'uscm_hicks_m41a_and_ithaca37';
+  return group;
+}
+
+function makeOliviaHerreraMarine(texture) {
+  const group = new THREE.Group();
+  const tacticalSlate = makeMaterial(0x334155, texture, { roughness: 0.46, metalness: 0.56 });
+  const underSuit = makeMaterial(0x1e293b, null, { roughness: 0.74, metalness: 0.18 });
+  const skin = makeMaterial(0x9c6e52, null, { roughness: 0.8, metalness: 0.04 });
+  const hudCyan = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.4, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.33, 0.74, 5, 8), underSuit, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.38), tacticalSlate, [0, 1.42, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.44, 0.5, 0.22), tacticalSlate, [0, 1.44, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 2.02, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.28, 0.09, 0.08), hudCyan, [0, 2.05, 0.22]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.68, 4, 7), underSuit, [side * 0.18, 0.45, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.26), tacticalSlate, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.08, 0.6, 4, 7), tacticalSlate, [side * 0.43, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil à impulsions lourd UAS Endeavor (2202)
+  addPart(group, new THREE.BoxGeometry(0.14, 0.2, 1.14), tacticalSlate, [0.44, 1.28, 0.74]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.07, 0.42), hudCyan, [0.44, 1.42, 0.94]);
+  group.userData.silhouette = 'olivia_herrera_marine';
+  group.userData.combatRead = 'endeavor_fireteam_leader_pulse_rifle';
+  return group;
+}
+
+function makeXenoRhinoCrusher(texture) {
+  const group = new THREE.Group();
+  const rhinoArmor = makeMaterial(0x282321, texture, { roughness: 0.38, metalness: 0.44 });
+  const darkChitin = makeMaterial(0x14171a, null, { roughness: 0.26, metalness: 0.58 });
+  const hornBone = makeMaterial(0xb8ad97, null, { roughness: 0.42, metalness: 0.24 });
+
+  // Corps massif de Concasseur Rhinocéros blindé + bouclier crânien bélier en V
+  addPart(group, new THREE.CapsuleGeometry(0.64, 1.56, 6, 10), rhinoArmor, [0, 1.52, 0], null, [1.22, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(1.52, 0.88, 1.24), rhinoArmor, [0, 1.88, 1.18], null, [0.35, 0, 0]);
+  // Corne-bélier frontale de Xénomorphe Rhinocéros
+  addPart(group, new THREE.ConeGeometry(0.24, 1.15, 6), hornBone, [0, 2.22, 1.88], null, [0.85, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.ConeGeometry(0.18, 0.92, 6), hornBone, [side * 0.56, 2.1, 1.58], null, [0.7, 0, side * -0.35]);
+    addPart(group, new THREE.CylinderGeometry(0.09, 0.14, 1.18, 6), darkChitin, [side * 0.44, 2.18, -0.35], null, [0.64, 0, side * 0.26]);
+    addPart(group, new THREE.CapsuleGeometry(0.19, 1.05, 5, 8), darkChitin, [side * 0.68, 0.72, 0.62], null, [-0.12, 0, side * 0.14]);
+    addPart(group, new THREE.CapsuleGeometry(0.2, 1.08, 5, 8), darkChitin, [side * 0.62, 0.74, -0.68], null, [0.16, 0, side * 0.12]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.14 - seg * 0.022, 0.18 - seg * 0.022, 0.72, 7), rhinoArmor, [0, 1.38 - seg * 0.08, -1.06 - seg * 0.62], null, [Math.PI / 2.15, 0, 0]);
+  }
+  group.userData.silhouette = 'xeno_rhino_crusher';
+  group.userData.combatRead = 'armored_rhino_crusher_ram';
+  return group;
+}
+
+function makeCelticYoungBlood(texture) {
+  const group = new THREE.Group();
+  const celticSteel = makeMaterial(0x646e78, texture, { roughness: 0.3, metalness: 0.84 });
+  const darkNet = makeMaterial(0x232830, null, { roughness: 0.56, metalness: 0.42 });
+  const skin = makeMaterial(0x8a7d60, null, { roughness: 0.64, metalness: 0.08 });
+  const visorRed = makeMaterial(0xef4444, null, { emissive: 0xdc2626, emissiveIntensity: 1.35, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.38, 0.84, 5, 8), skin, [0, 1.32, 0]);
+  addPart(group, new THREE.BoxGeometry(0.82, 0.66, 0.44), celticSteel, [0, 1.48, 0.04]);
+  addPart(group, new THREE.SphereGeometry(0.28, 12, 8), celticSteel, [0, 2.12, 0.04]);
+  // Bio-masque anguleux Celtic à crête centrale & viseur rouge (AVP 2004)
+  addPart(group, new THREE.BoxGeometry(0.08, 0.32, 0.24), darkNet, [0, 2.24, 0.2]);
+  addPart(group, new THREE.BoxGeometry(0.3, 0.08, 0.08), visorRed, [0, 2.14, 0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.11, 0.74, 4, 7), skin, [side * 0.21, 0.48, 0]);
+    addPart(group, new THREE.BoxGeometry(0.24, 0.22, 0.3), celticSteel, [side * 0.21, 0.14, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.64, 4, 7), celticSteel, [side * 0.5, 1.34, 0.08], null, [0.22, 0, side * 0.22]);
+  }
+  // Doubles lames de poignet longues Celtic (droit) & Lance-Filet (gauche)
+  addPart(group, new THREE.BoxGeometry(0.05, 0.12, 1.24), celticSteel, [0.54, 1.24, 0.78]);
+  addPart(group, new THREE.CylinderGeometry(0.09, 0.11, 0.68, 8), darkNet, [-0.52, 1.28, 0.58], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'celtic_young_blood';
+  group.userData.combatRead = 'celtic_avp2004_wristblades_and_netgun';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2948,6 +3084,10 @@ const meshFactories = Object.freeze({
   borgia_cyber_samurai: makeBorgiaCyberSamurai,
   galgo_helder_mercenary: makeGalgoHelderMercenary,
   corrigan_lethe_miner: makeCorriganLetheMiner,
+  dwayne_hicks_corporal: makeDwayneHicksCorporal,
+  olivia_herrera_marine: makeOliviaHerreraMarine,
+  xeno_rhino_crusher: makeXenoRhinoCrusher,
+  celtic_young_blood: makeCelticYoungBlood,
 });
 
 function setPosition(target, value) {

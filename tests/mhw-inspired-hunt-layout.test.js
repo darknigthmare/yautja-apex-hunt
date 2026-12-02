@@ -37,6 +37,8 @@ const EXPECTED_BIOMES = [
   'siberia_cold_war_1991',
   'lv1201_forward_pods',
   'lethe_port_hills',
+  'gateway_station_2179',
+  'lv742_ancients_shrine',
 ];
 
 function horizontalDistance(point) {

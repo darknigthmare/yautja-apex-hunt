@@ -37,6 +37,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_ahab_elder_persée: 'ahab_elder_lv223',
   alien_base_alpha_predator_kaail: 'kaail_alpha_predator',
   alien_base_cleopatra_predator: 'cleopatra_predator',
+  alien_base_scar_young_blood_1719: 'scar_young_blood',
+  prey_xenomorph_palatine_royal: 'palatine_royal_guard',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

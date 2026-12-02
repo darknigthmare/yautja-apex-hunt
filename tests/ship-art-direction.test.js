@@ -107,7 +107,7 @@ test('each cloned contract-ring material has one hub owner and is released exact
     disposals.set(material, 0);
     material.addEventListener('dispose', () => disposals.set(material, disposals.get(material) + 1));
   });
-  assert.equal(disposals.size, 32);
+  assert.equal(disposals.size, 34);
   hub.dispose(); hub.dispose();
   assert.ok([...disposals.values()].every(count => count === 1), 'detail and hub must not both release an external ring');
 });

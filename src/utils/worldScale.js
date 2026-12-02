@@ -94,6 +94,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   borgia_cyber_samurai: profile(1.86, 'height', 'prey_borgia_cyber_samurai'),
   galgo_helder_mercenary: profile(1.83, 'height', 'alien_base_galgo_helder_smuggler'),
   corrigan_lethe_miner: profile(1.76, 'height', 'alien_base_corrigan_dark_descent_orange'),
+  dwayne_hicks_corporal: profile(1.82, 'height', 'alien_base_dwayne_hicks_corporal'),
+  olivia_herrera_marine: profile(1.77, 'height', 'alien_base_herrera_endeavor_commander'),
+  xeno_rhino_crusher: profile(3.8, 'height', 'prey_xeno_rhino_crusher'),
+  celtic_young_blood: profile(2.3, 'height', 'prey_yautja_young_blood_celtic'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

@@ -30,6 +30,8 @@ import { WarlordGrendelBoss } from '../entities/WarlordGrendelBoss.js';
 import { AhabElderBoss } from '../entities/AhabElderBoss.js';
 import { KaailAlphaBoss } from '../entities/KaailAlphaBoss.js';
 import { CleopatraBoss } from '../entities/CleopatraBoss.js';
+import { ScarPredatorBoss } from '../entities/ScarPredatorBoss.js';
+import { PalatineGuardBoss } from '../entities/PalatineGuardBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -71,6 +73,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   ahabElder: AhabElderBoss,
   kaailAlpha: KaailAlphaBoss,
   cleopatraPredator: CleopatraBoss,
+  scarPredator: ScarPredatorBoss,
+  palatineGuard: PalatineGuardBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -106,6 +110,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   ahabElder: 5.1,
   kaailAlpha: 5.3,
   cleopatraPredator: 5.0,
+  scarPredator: 5.0,
+  palatineGuard: 6.1,
 });
 
 function normalizeBossInterface(boss, bossType) {

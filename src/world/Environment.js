@@ -386,6 +386,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0xeab308,
     ground: 0x3e4c59,
   },
+  gateway_station_2179: {
+    background: 0x08111a,
+    fog: 0.0036,
+    ambient: 0x748ea3,
+    ambientIntensity: 1.64,
+    hemisphereSky: 0xbae6fd,
+    hemisphereGround: 0x13202c,
+    hemisphereIntensity: 1.48,
+    key: 0xe0f2fe,
+    keyIntensity: 2.72,
+    sun: 0x38bdf8,
+    ground: 0x384654,
+  },
+  lv742_ancients_shrine: {
+    background: 0x120b1a,
+    fog: 0.0042,
+    ambient: 0x78628c,
+    ambientIntensity: 1.58,
+    hemisphereSky: 0xd8b4fe,
+    hemisphereGround: 0x1b1224,
+    hemisphereIntensity: 1.44,
+    key: 0xf3e8ff,
+    keyIntensity: 2.66,
+    sun: 0xa855f7,
+    ground: 0x352c40,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -462,6 +488,10 @@ const PROP_HEIGHTS = Object.freeze({
   lv1201_canyon_hive_spire: 18,
   lethe_otago_wreckage: 18,
   lethe_cerberus_relay: 19,
+  gateway_sulaco_dock: 19,
+  gateway_icc_tribunal: 17,
+  lv742_ancients_monolith: 19,
+  lv742_kseries_lab: 17,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -531,6 +561,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   lv1201HiveSpires: 'lv1201-canyon-hive-spires',
   letheMineTowers: 'lethe-dead-hills-mine-towers',
   letheIceCrags: 'lethe-port-hills-ice-crags',
+  gatewayDockPylons: 'gateway-orbital-dock-pylons',
+  gatewayHullArches: 'gateway-gravity-ring-arches',
+  lv742ShrineObelisks: 'lv742-ancients-shrine-obelisks',
+  lv742VolcanicSpires: 'lv742-volcanic-hive-spires',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -1221,6 +1255,12 @@ export class Environment {
     } else if (this.currentBiome === 'lethe_port_hills') {
       this.createLethePortHills();
       this.createDriftingParticles(0xbae6fd, 320);
+    } else if (this.currentBiome === 'gateway_station_2179') {
+      this.createGatewayStation2179();
+      this.createDriftingParticles(0x7dd3fc, 250);
+    } else if (this.currentBiome === 'lv742_ancients_shrine') {
+      this.createLv742AncientsShrine();
+      this.createDriftingParticles(0xc084fc, 290);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -1232,7 +1272,7 @@ export class Environment {
     this.completeHuntRouteColliderBudget();
     this.createGroundCover();
     if (this.currentBiome === 'gunnison_outbreak') this.setWeatherEvent('rain');
-    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods'].includes(this.currentBiome);
+    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods', 'gateway_station_2179'].includes(this.currentBiome);
     this.setReducedMotion(this.reducedMotion);
     return true;
   }
@@ -1893,7 +1933,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2414,7 +2454,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180, gateway_station_2179: 96, lv742_ancients_shrine: 200 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -3704,6 +3744,112 @@ export class Environment {
     }
   }
 
+  createGatewayStation2179() {
+    const pylonMat = this.createTexturedMaterial({
+      color: 0x455666,
+      path: '/assets/textures/stargazer-tactical-composite.webp',
+      repeat: 2,
+      roughness: 0.46,
+      metalness: 0.62,
+    });
+    const archMat = this.createTexturedMaterial({
+      color: 0x2c3844,
+      path: '/assets/textures/ryushi-frontier-panels.webp',
+      repeat: 2,
+      roughness: 0.52,
+      metalness: 0.58,
+    });
+    const count = 26;
+    const pylons = new THREE.InstancedMesh(new THREE.BoxGeometry(3.2, 19, 3.2), pylonMat, count);
+    const arches = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.8, 2.2, 16, 8), archMat, count);
+    pylons.name = STATIC_INSTANCE_BATCH_NAMES.gatewayDockPylons;
+    arches.name = STATIC_INSTANCE_BATCH_NAMES.gatewayHullArches;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.12;
+      const dist = 286 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.0, `gtw-pylon-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 9.5, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      pylons.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 8.0, placed.z);
+      transform.updateMatrix();
+      arches.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 19.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.7, height: 19, baseY: ground, blocksProjectiles: true, sourceId: `gtw-pylon-${i + 1}` });
+      }
+    }
+    for (const batch of [pylons, arches]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === pylons ? '/assets/textures/stargazer-tactical-composite.webp' : '/assets/textures/ryushi-frontier-panels.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createLv742AncientsShrine() {
+    const obeliskMat = this.createTexturedMaterial({
+      color: 0x4c4054,
+      path: '/assets/textures/bouvetoya-pyramid-stone.webp',
+      repeat: 2,
+      roughness: 0.68,
+      metalness: 0.24,
+    });
+    const spireMat = this.createTexturedMaterial({
+      color: 0x2c2233,
+      path: '/assets/textures/hive-resin.webp',
+      repeat: 2,
+      roughness: 0.46,
+      metalness: 0.34,
+    });
+    const count = 26;
+    const obelisks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.9, 3.0, 20, 6), obeliskMat, count);
+    const spires = new THREE.InstancedMesh(new THREE.ConeGeometry(3.2, 16, 7), spireMat, count);
+    obelisks.name = STATIC_INSTANCE_BATCH_NAMES.lv742ShrineObelisks;
+    spires.name = STATIC_INSTANCE_BATCH_NAMES.lv742VolcanicSpires;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.18;
+      const dist = 288 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.1, `lv74-obelisk-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 10.0, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      obelisks.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 8.0, placed.z);
+      transform.updateMatrix();
+      spires.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 20.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.8, height: 20, baseY: ground, blocksProjectiles: true, sourceId: `lv74-obelisk-${i + 1}` });
+      }
+    }
+    for (const batch of [obelisks, spires]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === obelisks ? '/assets/textures/bouvetoya-pyramid-stone.webp' : '/assets/textures/hive-resin.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
   createStargazerBlacksite() {
     const composite = this.createTexturedMaterial({
       color: 0x344550,
@@ -4728,7 +4874,7 @@ export class Environment {
   setVisible(visible) {
     const isVisible = Boolean(visible);
     this.biomeGroup.visible = isVisible;
-    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods'].includes(this.currentBiome);
+    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods', 'gateway_station_2179'].includes(this.currentBiome);
     this.ambientLight.visible = isVisible;
     this.hemisphereLight.visible = isVisible;
     this.mainLight.visible = isVisible;

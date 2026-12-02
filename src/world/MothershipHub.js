@@ -220,10 +220,10 @@ function getMissionStationPosition(index, count) {
   const isLeft = index < leftCount;
   const sideIndex = isLeft ? index : index - leftCount;
   const sideCount = isLeft ? leftCount : Math.max(1, count - leftCount);
-  const northCount = sideCount >= 15 ? 8 : sideCount >= 13 ? 7 : sideCount >= 11 ? 6 : Math.min(5, sideCount);
+  const northCount = sideCount >= 17 ? 9 : sideCount >= 15 ? 8 : sideCount >= 13 ? 7 : sideCount >= 11 ? 6 : Math.min(5, sideCount);
   const southCount = Math.max(1, sideCount - northCount);
   const northStart = northCount >= 7 ? -13.5 : northCount >= 6 ? -13.7 : -13.1;
-  const northStep = northCount >= 8 ? 2.6 : northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
+  const northStep = northCount >= 9 ? 2.3 : northCount >= 8 ? 2.6 : northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
   const southStep = southCount >= 8 ? 1.98 : southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
   const southStart = southCount >= 8 ? 17.7 : southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
@@ -788,7 +788,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       architecture,
       'perforated-deck-grille-instances',
-      new THREE.TorusGeometry(0.58, 0.085, 8, 20),
+      new THREE.TorusGeometry(0.58, 0.085, 5, 14),
       this.createAlloyMaterial(0x6a747a),
       perforationTransforms,
       'spine-corridor',
@@ -856,7 +856,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       architecture,
       'extended-utility-couplers',
-      new THREE.TorusGeometry(0.48, 0.1, 8, 18),
+      new THREE.TorusGeometry(0.48, 0.1, 5, 12),
       this.createSignalMaterial(0xff4524, 0.62),
       couplerTransforms,
       HUB_ZONES.UTILITIES,
@@ -1608,8 +1608,8 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 16 ? 1.65 : leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
-      const startLeft = leftCount >= 16 ? -33.3 : leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
+      const step = leftCount >= 17 ? 1.55 : leftCount >= 16 ? 1.65 : leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const startLeft = leftCount >= 17 ? -33.4 : leftCount >= 16 ? -33.3 : leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
       const startRight = leftCount >= 16 ? 8.4 : leftCount >= 15 ? 8.5 : leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
         ? startLeft + sideIndex * step
@@ -1622,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 17 ? 0.7 : leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);

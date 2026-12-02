@@ -5346,9 +5346,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré d'Aliens: Dark Descent (2023) ; carte ouverte procédurale dédiée à Cleopatra Predator, aux mineurs HAZMAT de Dead Hills et aux contrebandiers.",
     sources: ['aliens1986', 'avpOriginalComics']
   },
+  {
+    id: 'gateway_station_2179', entryType: 'location', category: 'lieu', title: 'Station Gateway — Quais Orbitaux & Dock USS Sulaco (2179)',
+    summary: "Spatioport orbital terrien de la Weyland-Yutani doté de la salle d'audience de la Commission ICC, du quai d'amarrage de l'USS Sulaco et de soutes de quarantaine clandestines.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré d'Aliens (1986) ; carte ouverte procédurale dédiée au Jeune Sang Scar, au Caporal Dwayne Hicks et au Sergent-Major Olivia Herrera.",
+    sources: ['aliens1986', 'avp2004']
+  },
+  {
+    id: 'lv742_ancients_shrine', entryType: 'location', category: 'lieu', title: 'Planète LV-742 — Sanctuaire des Anciens & Ruches Clandestines (2219)',
+    summary: "Plateau volcanique de guerre tri-faction où s'affrontent Sanctuaire des Anciens Yautja, laboratoires K-Series de Weyland-Yutani et bastions de la Garde Palatine Royale.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens versus Predator: Extinction (2003) ; carte ouverte procédurale dédiée au Garde Palatin Royal, aux Concasseurs Rhinocéros et à Celtic.",
+    sources: ['avpOriginalComics', 'aliens1986']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5571,6 +5585,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspirée de Cleopatra Predator (Hunting Grounds) ; boss 3D original avec bio-masque pharaonique et canon plasma solaire destructibles.",
     sources: ['avpOriginalComics', 'predator2'], locationIds: ['lethe_port_hills', 'ryushi_desert']
+  },
+  {
+    id: 'scar_young_blood', entryType: 'hunt', category: 'cible', title: 'Scar Predator — Jeune Sang Initié de Bouvetøya (AVP 2004)',
+    summary: "Vétéran du Rite du Sang d'AVP (2004) : bio-masque argenté marqué au sang acide destructible, canon plasma rituel, shuriken cérémoniel 6 lames et Combi-Stick.",
+    sourceTier: 'ORIGINAL', basisTier: 'AVP_SCREEN', isOriginal: true,
+    canonNote: "Inspiré de Scar dans Alien vs. Predator (2004) ; boss 3D original avec bio-masque marqué et canon plasma rituel destructibles.",
+    sources: ['avp2004'], locationIds: ['gateway_station_2179', 'bouvetoya_pyramid']
+  },
+  {
+    id: 'palatine_royal_guard', entryType: 'hunt', category: 'cible', title: 'Garde Palatin — Élite de la Garde Rapprochée Royale (LV-742)',
+    summary: "Colosse Xénomorphe blindé de la garde impériale : crête couronnée pourpre destructible, cuirasse chitineuse thoracique, queue-lance barbelée et acide royal.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Garde Palatin d'Aliens versus Predator: Extinction (2003) ; boss 3D original avec crête couronnée et cuirasse royale destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['lv742_ancients_shrine', 'xenomorph_prime_g435']
   },
 ]);
 
