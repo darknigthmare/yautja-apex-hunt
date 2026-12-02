@@ -38,6 +38,8 @@ const EXPECTED_BIOMES = [
   'lv742_ancients_shrine',
   'neonopolis_2030',
   'nostromo_derelict_lv426',
+  'pine_barrens_1993',
+  'pine_ridge_desert_1991',
   'planet4_necropolis',
   'prodigy_new_siam_2120',
   'renaissance_station_2142',

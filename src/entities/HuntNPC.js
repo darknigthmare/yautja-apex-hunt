@@ -89,6 +89,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   william_hudson_marine: '/assets/textures/stargazer-tactical-composite.webp',
   amanda_ripley_engineer: '/assets/textures/ryushi-frontier-panels.webp',
   rain_carradine_rebel: '/assets/textures/stargazer-tactical-composite.webp',
+  mike_harrigan_lapd: '/assets/textures/stargazer-tactical-composite.webp',
+  royce_mercenary_2010: '/assets/textures/stargazer-tactical-composite.webp',
+  quinn_mckenna_ranger: '/assets/textures/stargazer-tactical-composite.webp',
+  thia_badlands_scout: '/assets/textures/ryushi-frontier-panels.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -726,6 +730,30 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     type: 'rain_carradine_rebel', name: "Rain Carradine — Tireuse de Jackson's Star au Fusil F44AA",
     health: 225, damage: 23, speed: 4.1, attackRange: 26,
     colliderRadius: 0.52, attackInterval: 0.98, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  mike_harrigan_lapd: Object.freeze({
+    type: 'mike_harrigan_lapd', name: 'Lieutenant Mike Harrigan — Détective de Choc LAPD (1997)',
+    health: 245, damage: 24, speed: 3.9, attackRange: 24,
+    colliderRadius: 0.54, attackInterval: 1.0, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 46,
+  }),
+  royce_mercenary_2010: Object.freeze({
+    type: 'royce_mercenary_2010', name: "Royce — Mercenaire d'Élite & Fusil Automatique AA-12",
+    health: 260, damage: 27, speed: 4.0, attackRange: 25,
+    colliderRadius: 0.55, attackInterval: 0.94, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  quinn_mckenna_ranger: Object.freeze({
+    type: 'quinn_mckenna_ranger', name: 'Quinn McKenna — Tireur d’Élite US Army Ranger & Gantelet Yautja',
+    health: 250, damage: 26, speed: 4.1, attackRange: 30,
+    colliderRadius: 0.54, attackInterval: 1.04, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 54,
+  }),
+  thia_badlands_scout: Object.freeze({
+    type: 'thia_badlands_scout', name: 'Thia — Éclaireuse Synthétique Nomade des Terres Dévastées (2025)',
+    health: 235, damage: 22, speed: 4.3, attackRange: 24,
+    colliderRadius: 0.52, attackInterval: 0.96, damageType: 'plasma',
     attackKind: 'projectile', projectileSpeed: 48,
   }),
 });
@@ -3150,6 +3178,109 @@ function makeRainCarradineRebel(texture) {
   return group;
 }
 
+function makeMikeHarriganLapd(texture) {
+  const group = new THREE.Group();
+  const kevlarVest = makeMaterial(0x1f2937, texture, { roughness: 0.62, metalness: 0.32 });
+  const shirtBlue = makeMaterial(0x334155, null, { roughness: 0.8, metalness: 0.08 });
+  const skin = makeMaterial(0x5a3b2c, null, { roughness: 0.76, metalness: 0.04 });
+  const steel = makeMaterial(0x94a3b8, null, { roughness: 0.28, metalness: 0.88 });
+  const badgeGold = makeMaterial(0xf59e0b, null, { emissive: 0xb45309, emissiveIntensity: 0.8, roughness: 0.24 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.74, 5, 8), shirtBlue, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.6, 0.42), kevlarVest, [0, 1.42, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.12, 0.14, 0.04), badgeGold, [-0.18, 1.54, 0.24]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.48, 0.22), kevlarVest, [0, 1.42, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.02, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.096, 0.68, 4, 7), kevlarVest, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.28), kevlarVest, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.6, 4, 7), shirtBlue, [side * 0.44, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil tactique LAPD + Smart-Disc Yautja récupéré à la ceinture (Predator 2 1990)
+  addPart(group, new THREE.BoxGeometry(0.14, 0.2, 1.18), steel, [0.46, 1.28, 0.76]);
+  addPart(group, new THREE.TorusGeometry(0.22, 0.045, 6, 12), steel, [-0.42, 1.02, 0.16], null, [0, Math.PI / 2, 0]);
+  group.userData.silhouette = 'mike_harrigan_lapd';
+  group.userData.combatRead = 'mike_harrigan_lapd_shotgun_and_disc';
+  return group;
+}
+
+function makeRoyceMercenary2010(texture) {
+  const group = new THREE.Group();
+  const tacticalVest = makeMaterial(0x2d322c, texture, { roughness: 0.68, metalness: 0.28 });
+  const darkCamo = makeMaterial(0x262925, null, { roughness: 0.84, metalness: 0.06 });
+  const skin = makeMaterial(0xb88b6e, null, { roughness: 0.76, metalness: 0.04 });
+  const gunSteel = makeMaterial(0x374151, null, { roughness: 0.32, metalness: 0.86 });
+  const opticRed = makeMaterial(0xef4444, null, { emissive: 0xb91c1c, emissiveIntensity: 1.4, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.76, 5, 8), darkCamo, [0, 1.28, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.6, 0.42), tacticalVest, [0, 1.44, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.48, 0.56, 0.26), tacticalVest, [0, 1.44, -0.3]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.04, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.096, 0.68, 4, 7), darkCamo, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.28), gunSteel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.6, 4, 7), darkCamo, [side * 0.44, 1.3, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil à pompe automatique AA-12 avec tambour + machette dorsale (Predators 2010)
+  addPart(group, new THREE.BoxGeometry(0.16, 0.24, 1.24), gunSteel, [0.46, 1.28, 0.78]);
+  addPart(group, new THREE.CylinderGeometry(0.12, 0.12, 0.22, 8), gunSteel, [0.46, 1.12, 0.72], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.06, 0.18), opticRed, [0.46, 1.44, 0.96]);
+  group.userData.silhouette = 'royce_mercenary_2010';
+  group.userData.combatRead = 'royce_aa12_autoshotgun_mercenary';
+  return group;
+}
+
+function makeQuinnMckennaRanger(texture) {
+  const group = new THREE.Group();
+  const rangerCamo = makeMaterial(0x4b533b, texture, { roughness: 0.72, metalness: 0.24 });
+  const plateCarrier = makeMaterial(0x3a3f30, null, { roughness: 0.66, metalness: 0.34 });
+  const skin = makeMaterial(0xc09576, null, { roughness: 0.76, metalness: 0.04 });
+  const sniperSteel = makeMaterial(0x1e293b, null, { roughness: 0.3, metalness: 0.88 });
+  const yautjaGauntlet = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.5, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.33, 0.75, 5, 8), rangerCamo, [0, 1.27, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.4), plateCarrier, [0, 1.43, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.54, 0.24), plateCarrier, [0, 1.43, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.02, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.68, 4, 7), rangerCamo, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.28), sniperSteel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.08, 0.6, 4, 7), rangerCamo, [side * 0.44, 1.29, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil de sniper long US Army + gantelet Yautja récupéré au poignet gauche (The Predator 2018)
+  addPart(group, new THREE.BoxGeometry(0.12, 0.18, 1.52), sniperSteel, [0.46, 1.29, 0.86]);
+  addPart(group, new THREE.BoxGeometry(0.16, 0.18, 0.42), yautjaGauntlet, [-0.46, 1.18, 0.34]);
+  group.userData.silhouette = 'quinn_mckenna_ranger';
+  group.userData.combatRead = 'quinn_mckenna_sniper_and_yautja_gauntlet';
+  return group;
+}
+
+function makeThiaBadlandsScout(texture) {
+  const group = new THREE.Group();
+  const nomadCloak = makeMaterial(0x7c5a40, texture, { roughness: 0.78, metalness: 0.16 });
+  const synthSuit = makeMaterial(0xd4d4d8, null, { roughness: 0.36, metalness: 0.58 });
+  const skin = makeMaterial(0xd8c3b4, null, { roughness: 0.62, metalness: 0.12 });
+  const darkMetal = makeMaterial(0x27272a, null, { roughness: 0.3, metalness: 0.86 });
+  const opticCyan = makeMaterial(0x22d3ee, null, { emissive: 0x0891b2, emissiveIntensity: 1.55, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.3, 0.7, 5, 8), synthSuit, [0, 1.22, 0]);
+  addPart(group, new THREE.BoxGeometry(0.66, 0.54, 0.36), nomadCloak, [0, 1.38, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.58, 0.92, 0.14), nomadCloak, [0, 1.18, -0.26]);
+  addPart(group, new THREE.SphereGeometry(0.22, 12, 8), skin, [0, 1.96, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.18, 0.07, 0.08), opticCyan, [0, 1.98, 0.23]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.088, 0.64, 4, 7), darkMetal, [side * 0.17, 0.43, 0]);
+    addPart(group, new THREE.BoxGeometry(0.19, 0.15, 0.25), darkMetal, [side * 0.17, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.074, 0.56, 4, 7), synthSuit, [side * 0.4, 1.24, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Carabine à impulsions nomade de Genna (Predator: Badlands 2025)
+  addPart(group, new THREE.BoxGeometry(0.13, 0.18, 1.14), darkMetal, [0.42, 1.26, 0.74]);
+  addPart(group, new THREE.CylinderGeometry(0.04, 0.04, 0.45, 7), opticCyan, [0.42, 1.32, 1.38], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'thia_badlands_scout';
+  group.userData.combatRead = 'thia_badlands_synthetic_nomad_scout';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -3226,6 +3357,10 @@ const meshFactories = Object.freeze({
   william_hudson_marine: makeWilliamHudsonMarine,
   amanda_ripley_engineer: makeAmandaRipleyEngineer,
   rain_carradine_rebel: makeRainCarradineRebel,
+  mike_harrigan_lapd: makeMikeHarriganLapd,
+  royce_mercenary_2010: makeRoyceMercenary2010,
+  quinn_mckenna_ranger: makeQuinnMckennaRanger,
+  thia_badlands_scout: makeThiaBadlandsScout,
 });
 
 function setPosition(target, value) {

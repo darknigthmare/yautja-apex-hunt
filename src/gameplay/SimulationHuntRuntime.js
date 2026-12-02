@@ -52,6 +52,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   rogue: 'charon_station_1993',
   innominata: 'innominata_labyrinth_1993',
   labyrinth: 'innominata_labyrinth_1993',
+  pine_ridge: 'pine_ridge_desert_1991',
+  big_game: 'pine_ridge_desert_1991',
+  pine_barrens: 'pine_barrens_1993',
+  bad_blood_woods: 'pine_barrens_1993',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -99,6 +103,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'lv742_ancients_shrine' ? 'palatine_royal_guard'
       : planetType === 'charon_station_1993' ? 'enforcer_predator_council'
       : planetType === 'innominata_labyrinth_1993' ? 'big_mama_matriarch'
+      : planetType === 'pine_ridge_desert_1991' ? 'ravager_elite_blade'
+      : planetType === 'pine_barrens_1993' ? 'monica_red_queen_895'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

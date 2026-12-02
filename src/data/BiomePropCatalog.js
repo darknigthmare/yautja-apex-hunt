@@ -976,6 +976,64 @@ const PLAN_DATA = {
       { id: 'inn-hazard-chute-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'ACIDE CORROSIF DU PUITS DE NOURRISSAGE' },
     ],
   },
+  pine_ridge_desert_1991: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/ryushi-sand.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+    ],
+    props: [
+      { id: 'prg-mesa-arch', type: 'pine_ridge_mesa_arch', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'prg-radar-post', type: 'pine_ridge_military_radar', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'prg-field-hq', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'prg-wreck-site', type: 'expedition_wreck', position: [0, 0, -24], rotation: 0.25, scale: 1.12, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 11 },
+      { id: 'prg-canyon-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'prg-mesa-ribs', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'prg-barricades', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'prg-sensor-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'prg-poi-navajo-glyphs', type: 'honor_archive', label: 'Pétroglyphes Navajo du Chasseur Céleste (Pine Ridge 1991)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Big Game (1991) — traces séculaires d’une chasse rituelle dans les canyons du Nouveau-Mexique.' },
+      { id: 'prg-poi-ravager-marks', type: 'trophy_archive', label: 'Entailles de faux-lames chitineuses sur roche rouge', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Signature tranchante d’un Xénomorphe Ravager identifiée dans l’amphithéâtre de Pine Ridge.' },
+      { id: 'prg-poi-artillery-log', type: 'field_record', label: 'Journal balistique de la base US Army de Pine Ridge', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Communications coupées après l’incursion d’un chasseur camouflé sur la crête radar.' },
+    ],
+    hazardZones: [
+      { id: 'prg-hazard-heat-vent', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 10, interval: 2.4, status: 'thermal_overload', message: 'COURANT THERMIQUE CANICULAIRE DES CANYONS ROUGES' },
+      { id: 'prg-hazard-acid-seep', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'ACIDE DE RAVAGER SUR LES ROCHES DE PINE RIDGE' },
+    ],
+  },
+  pine_barrens_1993: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/jungle-ground.webp',
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/hive-biomechanical-membrane.webp',
+    ],
+    props: [
+      { id: 'pbr-watchtower', type: 'pine_barrens_watchtower', position: [146, 0, 38], rotation: -0.32, scale: 1.15, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 19 },
+      { id: 'pbr-blood-clearing', type: 'pine_barrens_blood_clearing', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'pbr-cia-camp', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'pbr-trophy-tree', type: 'trophy_tree', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 22 },
+      { id: 'pbr-bog-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 8 },
+      { id: 'pbr-pine-trunks', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/jungle-bark.webp', instances: 8 },
+      { id: 'pbr-cia-barriers', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'pbr-snare-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/jungle-bark.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'pbr-poi-cia-dossier', type: 'field_record', label: 'Dossier opérationnel CIA — Traque de Pine Barrens (1993)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Bad Blood (1993) — confinement d’urgence dans les forêts brumeuses du New Jersey.' },
+      { id: 'pbr-poi-monica-spore', type: 'hive_sample', label: 'Échantillon pathogène cramoisi de la Reine Monica', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Biomasse mutagène écarlate à haute toxicité relevée dans la clairière centrale.' },
+      { id: 'pbr-poi-badblood-totem', type: 'trophy_archive', label: 'Totem rituel profané du marais des Pins Noirs', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Preuve irréfutable de violation du Code d’Honneur Yautja dans les marais de Pine Barrens.' },
+    ],
+    hazardZones: [
+      { id: 'pbr-hazard-toxic-bog', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'TOURBIÈRE CORROSIVE CONTAMINÉE PAR LE PATHOGÈNE' },
+      { id: 'pbr-hazard-resin-snare', type: 'resin_snare', position: [56, 0, -118], radius: 9, damageType: 'generic', damage: 10, interval: 2.4, status: 'bleeding', message: 'PIÈGES DE RÉSINE ET PIEUX DES MARAIS PINE BARRENS' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

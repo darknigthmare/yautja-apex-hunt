@@ -62,8 +62,8 @@ test('fifteen source-aware cranial/carapace studies replace abstract trophy and 
   const hub = new MothershipHub(new THREE.Scene());
   try {
     const registry = attachShipEquipmentDisplays(hub);
-    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'trophy').length, 36);
-    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').length, 36);
+    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'trophy').length, 38);
+    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').length, 38);
     for (const definition of Object.values(HUNT_DEFINITIONS)) {
       const trophy = hub.trophyDisplays.get(definition.id), projection = hub.group.getObjectByName(`hologram-${definition.id}`);
       assert.equal(trophy.userData.sourceBossType, definition.bossType);
@@ -83,7 +83,7 @@ test('fifteen source-aware cranial/carapace studies replace abstract trophy and 
     assert.equal(hub.trophyDisplays.get('goliath').material.wireframe, true);
     assert.equal(registry.entries.find(entry => entry.id === 'trophy:wolf_cleaner').unlocked, true);
     assert.equal(registry.entries.find(entry => entry.id === 'trophy:goliath').unlocked, false);
-    assert.ok(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').every(entry => entry.zone === 'mission-nexus'));
+    assert.ok(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').every(entry => ['mission-nexus', 'apex-contract-wing'].includes(entry.zone)));
     assert.deepEqual(hub.trophyDisplays.get('wolf_cleaner').scale.toArray(), [1, 1, 1]);
     assert.deepEqual(hub.trophyDisplays.get('goliath').scale.toArray(), [0.78, 0.78, 0.78]);
   } finally { hub.dispose(); }

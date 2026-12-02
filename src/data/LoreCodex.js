@@ -5374,9 +5374,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré d'Aliens: Labyrinth (1993) ; carte ouverte procédurale dédiée à Big Mama Matriarche, Amanda Ripley et Rain Carradine.",
     sources: ['avpOriginalComics', 'aliens1986']
   },
+  {
+    id: 'pine_ridge_desert_1991', entryType: 'location', category: 'lieu', title: 'Nouveau-Mexique — Réserve de Pine Ridge & Canyons (1991)',
+    summary: "Canyons rouges, mésas escarpées, base balistique US Army et pétroglyphes Navajo du Nouveau-Mexique.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Big Game (1991) ; carte ouverte procédurale dédiée au Xénomorphe Ravager, Quinn McKenna et Royce.",
+    sources: ['comicsDarkHorse1989', 'predator2']
+  },
+  {
+    id: 'pine_barrens_1993', entryType: 'location', category: 'lieu', title: 'New Jersey — Marais de Pine Barrens & Forêt de Sang (1993)',
+    summary: "Forêts denses de pins noirs, tourbières brumeuses et clairières rituelles du New Jersey bouclées par la CIA.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Bad Blood (1993) ; carte ouverte procédurale dédiée à Monica Reine Rouge, Mike Harrigan et Thia.",
+    sources: ['predatorBadBloodComics', 'comicsDarkHorse1989']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5627,6 +5641,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspirée de Big Mama dans AVP: Deadliest of the Species (1993) ; boss 3D original avec bio-masque royal et canon de siège destructibles.",
     sources: ['avpOriginalComics'], locationIds: ['innominata_labyrinth_1993', 'ryushi_desert']
+  },
+  {
+    id: 'ravager_elite_blade', entryType: 'hunt', category: 'cible', title: 'Xénomorphe Ravager — Fléau à Lames (Extinction / Colonial Marines)',
+    summary: "Caste d'assaut lourde armée de doubles faux-lames chitineuses : crête dentelée et faux-lames destructibles, assauts tourbillonnants acides.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Xénomorphe Ravager (AVP: Extinction 2003 & Colonial Marines) ; boss 3D original avec crête et doubles faux-lames destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['pine_ridge_desert_1991', 'lv742_ancients_shrine']
+  },
+  {
+    id: 'monica_red_queen_895', entryType: 'hunt', category: 'cible', title: 'Monica — Reine Rouge Évoluée de LV-895 (Katanga)',
+    summary: "Reine Xénomorphe mutée au Pathogène Noir de la raffinerie Katanga : couronne cramoisie fissurée et sac dorsal pathogène destructibles.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspirée de Monica (Aliens: Fireteam Elite 2021) ; boss 3D original avec couronne mutagène et sac de pathogène destructibles.",
+    sources: ['aliens1986', 'avpOriginalComics'], locationIds: ['pine_barrens_1993', 'katanga_refinery_lv895']
   },
 ]);
 

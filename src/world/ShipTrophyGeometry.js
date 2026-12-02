@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -283,6 +283,24 @@ export function createShipTrophyGeometry(bossType) {
     }
     mandibles(0.52);
     openJaw(0.48, 0.62);
+  } else if (bossType === 'xenoRavager') {
+    // Crâne crêté dentelé à faux-lames du Xénomorphe Ravager (Extinction)
+    sphere('ravager-cranium', [0, 0.18, 0.1], [0.56, 0.5, 0.96], 0.94);
+    add('ravager-serrated-crest', new THREE.BoxGeometry(1.62, 0.78, 1.28), [0, 0.82, -0.42], [1, 1, 1], [-0.34, 0, 0], 0.92);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.24, 0.2, 0.64], [0.12, 0.09, 0.12], 0.04, 8);
+      cone('ravager-crest-blade', [side * 0.62, 1.18, -0.78], 0.11, 0.62, [-0.55, 0, side * -0.26]);
+    }
+    openJaw(0.42, 0.9);
+  } else if (bossType === 'monicaRedQueen') {
+    // Couronne cramoisie mutagène de Monica — Reine Rouge de LV-895 (Katanga)
+    sphere('monica-queen-cranium', [0, 0.18, 0.14], [0.6, 0.54, 1.02], 0.94);
+    add('monica-crimson-crown', new THREE.BoxGeometry(1.92, 0.96, 1.48), [0, 0.94, -0.52], [1, 1, 1], [-0.36, 0, 0], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.26, 0.22, 0.68], [0.13, 0.1, 0.12], 0.04, 8);
+      cone('monica-crown-horn', [side * 0.74, 1.32, -0.9], 0.13, 0.72, [-0.58, 0, side * -0.28]);
+    }
+    openJaw(0.46, 0.94);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

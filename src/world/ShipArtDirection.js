@@ -62,7 +62,8 @@ export function applyShipArtDirection(hub, { group, batch, ownedGeometries, owne
     bridge.traverse(node => { if (node.material) tint(node.material, CYAN, node.material.wireframe ? 0.45 : 0.30); });
   }
   for (const name of ['structural-slit-instances', 'ceiling-strip-instances', 'navigation-route-instances',
-    'pressure-door-teeth', 'extended-utility-couplers', 'vault-frame-rails-even', 'vault-frame-rails-odd', 'vault-trophy-uplights']) {
+    'pressure-door-teeth', 'extended-utility-couplers', 'vault-frame-rails-even', 'vault-frame-rails-odd',
+    'vault-trophy-uplights', 'sanctuary-frame-rails', 'sanctuary-trophy-uplights']) {
     const node = hub.group.getObjectByName(name); if (node?.material) tint(node.material, AMBER, 0.44);
   }
   for (const name of ['corridor-biometric-light-instances', 'cryo-pod-window-instances', 'cryo-hatch-ring-instances', 'escape-pod-seal-rings']) {

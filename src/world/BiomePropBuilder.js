@@ -35,6 +35,8 @@ const BIOME_ACCENTS = Object.freeze({
   lv742_ancients_shrine: 0xa855f7,
   charon_station_1993: 0xf43f5e,
   innominata_labyrinth_1993: 0x14b8a6,
+  pine_ridge_desert_1991: 0xea580c,
+  pine_barrens_1993: 0x4d7c0f,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1484,6 +1486,38 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('inn-spire-lamp', () => new THREE.OctahedronGeometry(2.2, 1)), materials.signal, { position: [0, 18.4, 0], castShadow: false, name: `${spec.id}-lamp` });
       return tagVisual(group, 'innominata_observation_spire', 'innominata-clinical-observation-spire');
     }
+    if (spec.type === 'pine_ridge_mesa_arch') {
+      // Arche Naturelle des Mésas Rouges de Pine Ridge (Predator: Big Game 1991)
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('prg-mesa-pillar', () => createBeveledSceneryBox(6.8, 16.5, 8.2, 0.35)), surface, { position: [side * 8.2, 8.25, 0], name: `${spec.id}-pillar-${side > 0 ? 'east' : 'west'}` });
+      }
+      addMesh(group, this.geometry('prg-mesa-lintel', () => createBeveledSceneryBox(23.5, 4.4, 8.6, 0.35)), surface, { position: [0, 17.6, 0], name: `${spec.id}-arch-span` });
+      addMesh(group, this.geometry('prg-mesa-glyph', () => new THREE.OctahedronGeometry(2.0, 0)), materials.signal, { position: [0, 11.2, 0], castShadow: false, name: `${spec.id}-navajo-beacon` });
+      return tagVisual(group, 'pine_ridge_mesa_arch', 'pine-ridge-red-mesa-arch');
+    }
+    if (spec.type === 'pine_ridge_military_radar') {
+      // Poste Radar Balistique US Army de Pine Ridge (Nouveau-Mexique 1991)
+      addMesh(group, this.geometry('prg-radar-bunker', () => createBeveledSceneryBox(17.5, 5.2, 15.5, 0.25)), surface, { position: [0, 2.6, 0], name: `${spec.id}-bunker` });
+      addMesh(group, this.geometry('prg-radar-mast', () => new THREE.CylinderGeometry(1.4, 2.1, 11.2, 8)), materials.dark, { position: [0, 10.6, 0], name: `${spec.id}-mast` });
+      addMesh(group, this.geometry('prg-radar-dish', () => new THREE.TorusGeometry(4.4, 0.48, 6, 16)), materials.signal, { position: [0, 16.8, 0.6], rotation: [0.42, 0, 0], castShadow: false, name: `${spec.id}-dish` });
+      return tagVisual(group, 'pine_ridge_military_radar', 'pine-ridge-ballistic-radar-post');
+    }
+    if (spec.type === 'pine_barrens_watchtower') {
+      // Tour de Guet Forestière de Pine Barrens (New Jersey 1993)
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        addMesh(group, this.geometry('pbr-tower-leg', () => new THREE.CylinderGeometry(0.55, 0.72, 15.5, 6)), materials.dark, { position: [sx * 4.8, 7.75, sz * 4.8], name: `${spec.id}-leg-${sx}-${sz}` });
+      }
+      addMesh(group, this.geometry('pbr-tower-cabin', () => createBeveledSceneryBox(12.2, 4.6, 12.2, 0.22)), surface, { position: [0, 16.8, 0], name: `${spec.id}-cabin` });
+      addMesh(group, this.geometry('pbr-tower-lamp', () => new THREE.CylinderGeometry(1.6, 1.8, 1.2, 8)), materials.signal, { position: [0, 19.8, 0], castShadow: false, name: `${spec.id}-searchlight` });
+      return tagVisual(group, 'pine_barrens_watchtower', 'pine-barrens-forest-watchtower');
+    }
+    if (spec.type === 'pine_barrens_blood_clearing') {
+      // Clairière Rituelle & Stèle de Chasse de Pine Barrens (Bad Blood 1993)
+      addMesh(group, this.geometry('pbr-clear-dais', () => new THREE.CylinderGeometry(11.5, 13.2, 2.8, 10)), surface, { position: [0, 1.4, 0], name: `${spec.id}-dais` });
+      addMesh(group, this.geometry('pbr-clear-totem', () => new THREE.CylinderGeometry(1.4, 2.1, 13.5, 7)), materials.dark, { position: [0, 9.4, 0], name: `${spec.id}-totem` });
+      addMesh(group, this.geometry('pbr-clear-ring', () => new THREE.TorusGeometry(6.8, 0.42, 6, 18)), materials.signal, { position: [0, 16.2, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-ring` });
+      return tagVisual(group, 'pine_barrens_blood_clearing', 'pine-barrens-blood-clearing-dais');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1492,7 +1526,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

@@ -9,10 +9,12 @@ test('le croiseur v1.13 expose onze compartiments connectés par treize portes',
   const doors = hub.getDoors();
   const zoneIds = new Set(zones.map(({ id }) => id));
 
-  assert.equal(zones.length, 11);
+  assert.equal(zones.length, 13);
   assert.equal(zoneIds.size, zones.length);
-  assert.equal(doors.length, 13);
+  assert.equal(doors.length, 15);
   assert.ok(zoneIds.has('bridge-cockpit'));
+  assert.ok(zoneIds.has('apex-contract-wing'));
+  assert.ok(zoneIds.has('trophy-sanctuary-wing'));
   assert.ok(zoneIds.has('cryo-gallery'));
   assert.ok(zoneIds.has('escape-pod-bay'));
   assert.ok(zoneIds.has('cleaner-medbay'));
@@ -90,7 +92,7 @@ test('le pont, la cryostase, les pods, le Cleaner lab, le noyau et le sas sont r
 
   assert.deepEqual(
     [...hub.compartmentLandmarks.keys()],
-    ['bridge-cockpit', 'cryo-gallery', 'escape-pod-bay', 'cleaner-medbay', 'engine-core', 'rear-airlock'],
+    ['bridge-cockpit', 'cryo-gallery', 'escape-pod-bay', 'cleaner-medbay', 'engine-core', 'rear-airlock', 'trophy-sanctuary-wing', 'apex-contract-wing'],
   );
   hub.dispose();
 });
@@ -98,12 +100,14 @@ test('le pont, la cryostase, les pods, le Cleaner lab, le noyau et le sas sont r
 test('les nouvelles stations interactives restent compatibles avec les quatre stations historiques', () => {
   const hub = new MothershipHub(new THREE.Scene());
   assert.equal(hub.stations.length, 4);
-  assert.equal(hub.getStations().length, 46);
+  assert.equal(hub.getStations().length, 50);
 
   assert.deepEqual(
     hub.compartmentStations.map(({ id, interactionType }) => [id, interactionType]),
     [
       ['bridge-navigation', 'navigation'],
+      ['apex-wing-control', 'contracts'],
+      ['sanctuary-archive-control', 'trophies'],
       ['cryo-control', 'cryo'],
       ['escape-pod-control', 'escape_pods'],
       ['cleaner-lab-control', 'cleaner_lab'],
@@ -123,7 +127,7 @@ test('les coursives, portes et colliders du grand plan restent praticables', () 
   const bounds = hub.getBounds();
   assert.equal(bounds.maxX - bounds.minX, 133);
   assert.equal(bounds.maxZ - bounds.minZ, 173);
-  assert.equal(hub.getColliders().length, 188);
+  assert.equal(hub.getColliders().length, 201);
 
   for (const point of [
     new THREE.Vector3(0, 0, -52),

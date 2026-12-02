@@ -5,13 +5,14 @@ import { createHubPanelGeometry, createShipTerminalAtlas } from '../utils/hubSur
 import { applyShipArtDirection } from './ShipArtDirection.js';
 
 const ROOM_NAMES = {
-  'bridge-cockpit': 'NAVIGATION STELLAIRE', 'trophy-vault': 'ARCHIVES DE CHASSE',
+  'bridge-cockpit': 'NAVIGATION STELLAIRE', 'apex-contract-wing': 'AILE CONTRATS ELITE',
+  'trophy-sanctuary-wing': 'SANCTUAIRE D ELITE', 'trophy-vault': 'ARCHIVES DE CHASSE',
   'mission-nexus': 'NEXUS DES CONTRATS', 'armory-forge': 'FORGE ET ARMURERIE',
   'cryo-gallery': 'GALERIE DE CRYOSTASE', 'escape-pod-bay': 'PODS DE TRAQUE',
   'cleaner-medbay': 'LABORATOIRE CLEANER', 'vehicle-hangar': 'HANGAR DE CHASSE',
   'engine-core': 'NOYAU ENERGETIQUE', 'rear-airlock': 'SAS ARRIERE', 'spine-corridor': 'COURSIVE CENTRALE',
 };
-const COOL_ROOMS = new Set(['bridge-cockpit', 'cryo-gallery', 'cleaner-medbay', 'vehicle-hangar']);
+const COOL_ROOMS = new Set(['bridge-cockpit', 'cryo-gallery', 'cleaner-medbay', 'vehicle-hangar', 'trophy-sanctuary-wing']);
 
 function bake(parts) {
   const result = mergeGeometries(parts, false); parts.forEach(geometry => geometry.dispose()); return result;
@@ -58,7 +59,7 @@ function archGeometry(vault = false) {
   const points = [[-1, 0, 0], [-0.93, 0.53, 0], [-0.72, 0.88, 0], [-0.37, 1.06, 0],
     [0, 1.11, 0], [0.37, 1.06, 0], [0.72, 0.88, 0], [0.93, 0.53, 0], [1, 0, 0]];
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(([x, y, z]) =>
-    new THREE.Vector3(x, vault ? (1 - x * x) * 0.95 : y, z))), 24, 0.028, 8, false);
+    new THREE.Vector3(x, vault ? (1 - x * x) * 0.95 : y, z))), 16, 0.028, 6, false);
 }
 
 function cableGeometry() {
@@ -220,7 +221,8 @@ export function attachShipInteriorDetail(hub) {
   const terminalZones = zones.map(zone => ({ id: zone.id, label: ROOM_NAMES[zone.id] ?? zone.label }));
   const atlas = createShipTerminalAtlas(terminalZones), screenParts = [], frames = [], controls = [], screenPlacements = [];
   const placements = [
-    ['bridge-cockpit', -17, 5.8, -51.1, 0], ['trophy-vault', -20, 5.5, -31.05, 0],
+    ['bridge-cockpit', -17, 5.8, -51.1, 0], ['apex-contract-wing', -35, 5.6, -55.8, Math.PI],
+    ['trophy-sanctuary-wing', 35, 5.6, -55.8, Math.PI], ['trophy-vault', -20, 5.5, -31.05, 0],
     ['mission-nexus', 35.2, 5.6, -6, -Math.PI / 2], ['cryo-gallery', -36.8, 5.6, -38, -Math.PI / 2],
     ['cleaner-medbay', 36.8, 5.6, -38, Math.PI / 2], ['escape-pod-bay', -36.8, 5.6, -5, -Math.PI / 2],
     ['armory-forge', 36.8, 5.6, -5, Math.PI / 2], ['vehicle-hangar', -50, 5.6, 40.8, 0],

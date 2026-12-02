@@ -102,6 +102,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   william_hudson_marine: profile(1.83, 'height', 'alien_base_william_hudson_private'),
   amanda_ripley_engineer: profile(1.73, 'height', 'alien_base_amanda_ripley_sevastopol_engineer'),
   rain_carradine_rebel: profile(1.68, 'height', 'alien_base_rain_carradine_romulus_rebel'),
+  mike_harrigan_lapd: profile(1.88, 'height', 'alien_base_mike_harrigan_lapd'),
+  royce_mercenary_2010: profile(1.85, 'height', 'alien_base_royce_mercenaire_2010'),
+  quinn_mckenna_ranger: profile(1.85, 'height', 'alien_base_quinn_mckenna_ranger_2018'),
+  thia_badlands_scout: profile(1.75, 'height', 'alien_base_thia_badlands_scout_2025'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

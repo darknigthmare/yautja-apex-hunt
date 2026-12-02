@@ -49,28 +49,57 @@ function nativeWeapon(item, hub) {
     source = context.projectiles.at(-1).mesh;
   }
   source.position.set(0, 0, 0); source.quaternion.identity(); source.updateMatrixWorld(true);
-  const byMaterial = new Map(), features = new Set(), sourceGeometries = new Set();
+  const fusedParts = [], features = new Set(), sourceGeometries = new Set(), sourceMaterials = new Set();
   const inverse = source.matrixWorld.clone().invert(), instance = new THREE.Matrix4();
-  source.traverse(node => { if (node.geometry) sourceGeometries.add(node.geometry); });
+  const cachedMaterials = new Set(hub.materialCache ? hub.materialCache.values() : []);
+  source.traverse(node => {
+    if (node.geometry) sourceGeometries.add(node.geometry);
+    if (node.material) (Array.isArray(node.material) ? node.material : [node.material]).forEach(m => sourceMaterials.add(m));
+  });
+  const bakeColoredPart = (geometry, matrix, material) => {
+    const part = bakedGeometry(geometry, matrix);
+    if (!part.getAttribute('normal')) part.computeVertexNormals();
+    const posCount = part.getAttribute('position').count;
+    if (!part.getAttribute('uv')) part.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(posCount * 2), 2));
+    const tint = (material?.color?.isColor ? material.color : new THREE.Color(0x8899a4));
+    const colors = new Float32Array(posCount * 3);
+    for (let i = 0; i < posCount; i += 1) {
+      colors[i * 3] = tint.r;
+      colors[i * 3 + 1] = tint.g;
+      colors[i * 3 + 2] = tint.b;
+    }
+    part.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    for (const attrName of Object.keys(part.attributes)) {
+      if (!['position', 'normal', 'uv', 'color'].includes(attrName)) part.deleteAttribute(attrName);
+    }
+    return part;
+  };
   source.traverseVisible(node => {
     if (!node.isMesh) return;
-    const material = node.material;
-    if (!byMaterial.has(material)) byMaterial.set(material, []);
+    const material = Array.isArray(node.material) ? node.material[0] : node.material;
     if (node.userData.detailRole) features.add(node.userData.detailRole);
     const base = inverse.clone().multiply(node.matrixWorld);
     if (node.isInstancedMesh) for (let index = 0; index < node.count; index++) {
-      node.getMatrixAt(index, instance); byMaterial.get(material).push(bakedGeometry(node.geometry, base.clone().multiply(instance)));
-    } else byMaterial.get(material).push(bakedGeometry(node.geometry, base));
+      node.getMatrixAt(index, instance); fusedParts.push(bakeColoredPart(node.geometry, base.clone().multiply(instance), material));
+    } else fusedParts.push(bakeColoredPart(node.geometry, base, material));
   });
+  const fusedMaterial = applySurfaceDetail(new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: hub.alloyTexture,
+    vertexColors: true,
+    roughness: 0.42,
+    metalness: 0.72,
+  }), { kind: 'metal', repeat: [2, 2], normalStrength: 0.25 });
   const model = new THREE.Group();
-  for (const [material, parts] of byMaterial) {
-    applySurfaceDetail(material, { kind: material.roughness > 0.6 ? 'fabric' : 'metal', repeat: [2, 2], normalStrength: 0.25 });
-    const mesh = new THREE.Mesh(mergedParts(parts), material);
-    mesh.castShadow = mesh.receiveShadow = true; model.add(mesh);
+  if (fusedParts.length) {
+    const mesh = new THREE.Mesh(mergedParts(fusedParts), fusedMaterial);
+    mesh.castShadow = mesh.receiveShadow = true;
+    model.add(mesh);
   }
-  // The source was only a short-lived geometry builder. Its materials now live
-  // on the fused display; cloned source geometries can be freed immediately.
-  sourceGeometries.forEach(geometry => geometry.dispose()); source.clear();
+  // Free temporary builder geometries and non-cached materials immediately.
+  sourceGeometries.forEach(geometry => geometry.dispose());
+  sourceMaterials.forEach(material => { if (!cachedMaterials.has(material)) material.dispose?.(); });
+  source.clear();
   model.userData.runtimeGeometryFeatures = [...features];
   model.userData.modelStatus = 'runtime_weapon_geometry';
   return model;
@@ -151,7 +180,8 @@ function attachArmory(hub, registry) {
 }
 
 function attachTrophyStudies(hub, registry) {
-  const labels = [];
+  const vaultLabels = [];
+  const sanctuaryLabels = [];
   for (const [huntId, trophy] of hub.trophyDisplays ?? []) {
     const definition = HUNT_DEFINITIONS[huntId];
     if (!definition) continue;
@@ -160,37 +190,52 @@ function attachTrophyStudies(hub, registry) {
     const geometry = createShipTrophyGeometry(definition.bossType);
     trophy.geometry = geometry; trophy.material.vertexColors = true; trophy.material.needsUpdate = true;
     trophy.scale.set(1, 1, 1); trophy.userData.baseDisplayScale = [1, 1, 1];
+    const trophyZone = trophy.userData.zone ?? 'trophy-vault';
     const metadata = {
       id: `trophy:${huntId}`, itemId: huntId, huntId, sourceBossType: definition.bossType, label: definition.bossType === 'kalisk' ? 'Étude de la carapace du Kalisk' : `Étude crânienne — ${definition.name}`,
       source: definition.continuity, sources: [...(definition.sources ?? [])], sourceTier: definition.sourceTier,
       referenceTier: definition.basisTier ?? definition.sourceTier, modelSourceTier: 'ORIGINAL',
       modelStatus: geometry.userData.modelStatus, artifactStatus: geometry.userData.artifactStatus,
       displayScale: 'normalized_study', fidelityVerified: false, inspectionType: 'trophy',
-      role: 'hunt-trophy', zone: 'trophy-vault', inspectionRange: 8,
+      role: 'hunt-trophy', zone: trophyZone, inspectionRange: 8,
     };
     Object.assign(trophy.userData, metadata);
     registry.entries.push({ ...metadata, object: trophy, get unlocked() { return trophy.userData.unlocked === true; } });
     oldGeometry.dispose(); freeRetiredResources(oldChildren, hub);
     const text = labelGeometry(`${String(registry.entries.filter(entry => entry.inspectionType === 'trophy').length).padStart(2, '0')}  ${huntId.replaceAll('_', ' ').toUpperCase()}`, 0.18, 2.55);
     // Vault displays remain in their parent's local frame, including a later
-    // room relocation. Labels are one merged draw for the entire archive.
-    const point = trophy.position.clone(); point.y -= 1.8; point.z += 0.28;
-    text.translate(point.x, point.y, point.z); labels.push(text);
+    // room relocation. Labels are one merged draw per trophy wing for streaming.
+    const point = trophy.position.clone(); point.y -= 1.8;
+    if (Math.abs(trophy.rotation.y) > 0.5) {
+      text.rotateY(trophy.rotation.y);
+      point.x -= 0.28;
+    } else {
+      point.z += 0.28;
+    }
+    text.translate(point.x, point.y, point.z);
+    if (trophyZone === 'trophy-sanctuary-wing') sanctuaryLabels.push(text);
+    else vaultLabels.push(text);
     const projection = hub.group.getObjectByName(`hologram-${huntId}`);
     if (projection) {
       projection.geometry.dispose(); projection.geometry = geometry;
       projection.material.wireframe = false; projection.material.transparent = true;
       projection.material.opacity = 0.6; projection.material.depthWrite = false;
       projection.material.vertexColors = true; projection.material.needsUpdate = true;
-      const projectionMetadata = { ...metadata, id: `contract_projection:${huntId}`, inspectionType: 'contract_projection', role: 'contract-projection', zone: 'mission-nexus' };
+      const projectionZone = projection.userData.zone ?? 'mission-nexus';
+      const projectionMetadata = { ...metadata, id: `contract_projection:${huntId}`, inspectionType: 'contract_projection', role: 'contract-projection', zone: projectionZone };
       projection.userData = { ...projection.userData, ...projectionMetadata };
       registry.entries.push({ ...projectionMetadata, object: projection });
     }
   }
   const vault = hub.landmarks?.get('trophy-vault');
-  if (labels.length && vault) {
-    const engraving = new THREE.Mesh(mergedParts(labels), new THREE.MeshBasicMaterial({ color: 0xc1d5cc }));
+  if (vaultLabels.length && vault) {
+    const engraving = new THREE.Mesh(mergedParts(vaultLabels), new THREE.MeshBasicMaterial({ color: 0xc1d5cc }));
     engraving.name = 'trophy-study-identification-engraving'; vault.add(engraving);
+  }
+  const sanctuary = hub.compartmentLandmarks?.get('trophy-sanctuary-wing');
+  if (sanctuaryLabels.length && sanctuary) {
+    const engraving = new THREE.Mesh(mergedParts(sanctuaryLabels), new THREE.MeshBasicMaterial({ color: 0xc1d5cc }));
+    engraving.name = 'sanctuary-study-identification-engraving'; sanctuary.add(engraving);
   }
 }
 

@@ -42,6 +42,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'william_hudson_marine',
   'amanda_ripley_engineer',
   'rain_carradine_rebel',
+  'mike_harrigan_lapd',
+  'royce_mercenary_2010',
+  'quinn_mckenna_ranger',
+  'thia_badlands_scout',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

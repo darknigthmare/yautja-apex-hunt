@@ -15,9 +15,11 @@ test('le hub expose quatre silhouettes spatiales et une allée centrale praticab
   assert.equal(hub.getZoneAt(hub.landmarks.get('vehicle-hangar').position).id, 'vehicle-hangar');
 
   const missionStations = [];
-  hub.landmarks.get('mission-nexus').traverse((object) => {
-    if (object.name.startsWith('mission-station-')) missionStations.push(object);
-  });
+  for (const room of [hub.landmarks.get('mission-nexus'), hub.compartmentLandmarks.get('apex-contract-wing')].filter(Boolean)) {
+    room.traverse((object) => {
+      if (object.name.startsWith('mission-station-')) missionStations.push(object);
+    });
+  }
   assert.equal(missionStations.length, Object.keys(HUNT_DEFINITIONS).length);
   assert.ok(
     missionStations.every(({ position }) => Math.abs(position.x) >= 5),

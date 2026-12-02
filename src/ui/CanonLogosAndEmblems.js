@@ -1409,6 +1409,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'ravager_elite_blade':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-ravager" role="img" aria-label="Xénomorphe Ravager à Lames">
+          <circle cx="40" cy="40" r="36" fill="#0f172a" stroke="#84cc16" stroke-width="2.2" />
+          <path d="M16 56 L34 18 L40 30 L46 18 L64 56 L48 48 L40 62 L32 48 Z" fill="#334155" stroke="#84cc16" stroke-width="2" />
+          <line x1="22" y1="54" x2="58" y2="24" stroke="#e2e8f0" stroke-width="2.6" />
+          <line x1="58" y1="54" x2="22" y2="24" stroke="#e2e8f0" stroke-width="2.6" />
+        </svg>
+      `.trim();
+
+    case 'monica_red_queen_895':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-monica-queen" role="img" aria-label="Monica Reine Rouge de LV-895">
+          <circle cx="40" cy="40" r="36" fill="#22070a" stroke="#f97316" stroke-width="2.2" />
+          <path d="M18 30 L28 14 L40 24 L52 14 L62 30 L54 58 L40 66 L26 58 Z" fill="#7f1d1d" stroke="#f97316" stroke-width="2" />
+          <circle cx="40" cy="40" r="8" fill="#f97316" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5281,6 +5300,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#99f6e4',
       label: 'INNOMINATA LABYRINTHE'
     };
+  } else if (biomeId.includes('pine_ridge') || mapHint.includes('pine_ridge') || mapHint.includes('big_game')) {
+    theme = {
+      primary: '#ea580c',
+      secondary: '#7c2d12',
+      dark: '#2c1208',
+      accent: '#fdba74',
+      label: 'PINE RIDGE 1991'
+    };
+  } else if (biomeId.includes('pine_barrens') || mapHint.includes('pine_barrens') || mapHint.includes('bad_blood')) {
+    theme = {
+      primary: '#65a30d',
+      secondary: '#1e3a24',
+      dark: '#0b160e',
+      accent: '#d9f99d',
+      label: 'PINE BARRENS 1993'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5509,6 +5544,17 @@ export function getMapMiniatureSvg(map) {
       <rect x="24" y="18" width="72" height="44" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
       <rect x="38" y="28" width="44" height="24" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
       <circle cx="60" cy="40" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.92" />
+    `;
+  } else if (biomeId.includes('pine_ridge') || mapHint.includes('pine_ridge') || mapHint.includes('big_game')) {
+    topographyPath = `
+      <path d="M8,60 L26,32 L46,32 L54,54 L68,26 L94,26 L112,60" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.9" />
+      <path d="M36,60 Q60,30 84,60" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.88" />
+    `;
+  } else if (biomeId.includes('pine_barrens') || mapHint.includes('pine_barrens') || mapHint.includes('bad_blood')) {
+    topographyPath = `
+      <polygon points="26,56 36,24 46,56" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
+      <polygon points="50,58 60,18 70,58" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.92" />
+      <polygon points="74,56 84,26 94,56" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

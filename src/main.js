@@ -4063,6 +4063,7 @@ export class Game {
     this.shipInterface?.syncTerminal();
     this.hub.setVisible(true);
     this.hub.setTrophyState(this.player.completedHunts);
+    this.hub.updateRoomStreaming?.(this.player.position);
     this.environment.setVisible(false);
     this.hud.showHubTarget();
     audioSynth.updateAdaptiveBGM('stealth');

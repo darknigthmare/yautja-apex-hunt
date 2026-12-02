@@ -684,6 +684,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "ballistic",
     "behavior": "projectile"
+  },
+  {
+    "id": "mike_harrigan_lapd",
+    "name": "Lieutenant Mike Harrigan — Détective de Choc LAPD (1997)",
+    "builder": "makeMikeHarriganLapd",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "royce_mercenary_2010",
+    "name": "Royce — Mercenaire d'Élite & Fusil Automatique AA-12",
+    "builder": "makeRoyceMercenary2010",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "quinn_mckenna_ranger",
+    "name": "Quinn McKenna — Tireur d’Élite US Army Ranger & Gantelet Yautja",
+    "builder": "makeQuinnMckennaRanger",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "thia_badlands_scout",
+    "name": "Thia — Éclaireuse Synthétique Nomade des Terres Dévastées (2025)",
+    "builder": "makeThiaBadlandsScout",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "projectile"
   }
 ]);
 
@@ -1042,6 +1078,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/yautja-ceremonial-bronze.webp",
       "/assets/textures/yautja-alloy.webp"
     ]
+  },
+  {
+    "id": "ravager_elite_blade",
+    "bossType": "xenoRavager",
+    "file": "src/entities/RavagerXenomorphBoss.js",
+    "className": "RavagerXenomorphBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/goliath-armored-hide.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
+  },
+  {
+    "id": "monica_red_queen_895",
+    "bossType": "monicaRedQueen",
+    "file": "src/entities/MonicaQueenBoss.js",
+    "className": "MonicaQueenBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/goliath-armored-hide.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
   }
 ]);
 
@@ -1054,6 +1112,26 @@ export const DEFAULT_SHIP_FIDELITY_ZONES = freezeRows([
       "maxX": 25,
       "minZ": -84,
       "maxZ": -56
+    }
+  },
+  {
+    "id": "apex-contract-wing",
+    "label": "Aile tactique des contrats d’élite",
+    "bounds": {
+      "minX": -66,
+      "maxX": -25,
+      "minZ": -84,
+      "maxZ": -52
+    }
+  },
+  {
+    "id": "trophy-sanctuary-wing",
+    "label": "Sanctuaire des trophées d’élite",
+    "bounds": {
+      "minX": 25,
+      "maxX": 66,
+      "minZ": -84,
+      "maxZ": -52
     }
   },
   {
@@ -1183,6 +1261,16 @@ export const DEFAULT_SHIP_FIDELITY_STATIONS = freezeRows([
     "id": "bridge-navigation",
     "label": "Navigation stellaire",
     "interactionType": "navigation"
+  },
+  {
+    "id": "apex-wing-control",
+    "label": "Aile des contrats d’élite",
+    "interactionType": "contracts"
+  },
+  {
+    "id": "sanctuary-archive-control",
+    "label": "Sanctuaire des trophées d’élite",
+    "interactionType": "trophies"
   },
   {
     "id": "cryo-control",

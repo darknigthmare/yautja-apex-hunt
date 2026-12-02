@@ -438,6 +438,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0x14b8a6,
     ground: 0x2d4244,
   },
+  pine_ridge_desert_1991: {
+    background: 0x3b1c0e,
+    fog: 0.0028,
+    ambient: 0xc28a62,
+    ambientIntensity: 1.68,
+    hemisphereSky: 0xfdba74,
+    hemisphereGround: 0x451a03,
+    hemisphereIntensity: 1.52,
+    key: 0xffedd5,
+    keyIntensity: 2.85,
+    sun: 0xea580c,
+    ground: 0x7c3e20,
+  },
+  pine_barrens_1993: {
+    background: 0x0c1710,
+    fog: 0.0038,
+    ambient: 0x5c7a62,
+    ambientIntensity: 1.58,
+    hemisphereSky: 0xa7f3d0,
+    hemisphereGround: 0x14261a,
+    hemisphereIntensity: 1.44,
+    key: 0xd9f99d,
+    keyIntensity: 2.62,
+    sun: 0x4d7c0f,
+    ground: 0x263829,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -522,6 +548,10 @@ const PROP_HEIGHTS = Object.freeze({
   charon_kleist_genetics_vat: 17,
   innominata_church_maze_core: 19,
   innominata_observation_spire: 18,
+  pine_ridge_mesa_arch: 19,
+  pine_ridge_military_radar: 18,
+  pine_barrens_watchtower: 19,
+  pine_barrens_blood_clearing: 18,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -599,6 +629,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   charonSteelCols: 'charon-arena-steel-columns',
   innominataGlassWalls: 'innominata-labyrinth-glass-walls',
   innominataMazePillars: 'innominata-panoptic-pillars',
+  pineRidgeMesas: 'pine-ridge-red-mesa-buttes',
+  pineRidgeCanyonSpires: 'pine-ridge-canyon-rock-spires',
+  pineBarrensTrunks: 'pine-barrens-black-pine-trunks',
+  pineBarrensCrowns: 'pine-barrens-black-pine-crowns',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -1301,6 +1335,12 @@ export class Environment {
     } else if (this.currentBiome === 'innominata_labyrinth_1993') {
       this.createInnominataLabyrinth1993();
       this.createDriftingParticles(0x2dd4bf, 270);
+    } else if (this.currentBiome === 'pine_ridge_desert_1991') {
+      this.createPineRidgeDesert1991();
+      this.createDriftingParticles(0xfdba74, 300);
+    } else if (this.currentBiome === 'pine_barrens_1993') {
+      this.createPineBarrens1993();
+      this.createDriftingParticles(0xa3e635, 310);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -1973,7 +2013,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2494,7 +2534,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180, gateway_station_2179: 96, lv742_ancients_shrine: 200, charon_station_1993: 96, innominata_labyrinth_1993: 96 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180, gateway_station_2179: 96, lv742_ancients_shrine: 200, charon_station_1993: 96, innominata_labyrinth_1993: 96, pine_ridge_desert_1991: 210, pine_barrens_1993: 320 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -3989,6 +4029,112 @@ export class Environment {
       batch.instanceMatrix.needsUpdate = true;
       batch.userData.staticEnvironmentBatch = true;
       batch.userData.texturePath = batch === walls ? '/assets/textures/ryushi-frontier-panels.webp' : '/assets/textures/stargazer-tactical-composite.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createPineRidgeDesert1991() {
+    const mesaMat = this.createTexturedMaterial({
+      color: 0x9a4a2a,
+      path: '/assets/textures/yautja-stone.webp',
+      repeat: 2,
+      roughness: 0.78,
+      metalness: 0.14,
+    });
+    const spireMat = this.createTexturedMaterial({
+      color: 0xb4532a,
+      path: '/assets/textures/ryushi-sand.webp',
+      repeat: 2,
+      roughness: 0.84,
+      metalness: 0.1,
+    });
+    const count = 26;
+    const mesas = new THREE.InstancedMesh(new THREE.CylinderGeometry(4.2, 6.4, 17, 7), mesaMat, count);
+    const spires = new THREE.InstancedMesh(new THREE.ConeGeometry(2.6, 19, 6), spireMat, count);
+    mesas.name = STATIC_INSTANCE_BATCH_NAMES.pineRidgeMesas;
+    spires.name = STATIC_INSTANCE_BATCH_NAMES.pineRidgeCanyonSpires;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.17;
+      const dist = 290 + (i % 4) * 76;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.4, `prg-mesa-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 8.5, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      mesas.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x + Math.cos(angle) * 3.8, ground + 9.5, placed.z + Math.sin(angle) * 3.8);
+      transform.updateMatrix();
+      spires.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 17.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 3.4, height: 17, baseY: ground, blocksProjectiles: true, sourceId: `prg-mesa-${i + 1}` });
+      }
+    }
+    for (const batch of [mesas, spires]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === mesas ? '/assets/textures/yautja-stone.webp' : '/assets/textures/ryushi-sand.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createPineBarrens1993() {
+    const trunkMat = this.createTexturedMaterial({
+      color: 0x3b2c20,
+      path: '/assets/textures/jungle-bark.webp',
+      repeat: 2,
+      roughness: 0.86,
+      metalness: 0.08,
+    });
+    const crownMat = this.createTexturedMaterial({
+      color: 0x1e3a24,
+      path: '/assets/textures/jungle-ground.webp',
+      repeat: 2,
+      roughness: 0.78,
+      metalness: 0.08,
+    });
+    const count = 28;
+    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.95, 1.45, 18, 7), trunkMat, count);
+    const crowns = new THREE.InstancedMesh(new THREE.ConeGeometry(4.8, 13, 7), crownMat, count);
+    trunks.name = STATIC_INSTANCE_BATCH_NAMES.pineBarrensTrunks;
+    crowns.name = STATIC_INSTANCE_BATCH_NAMES.pineBarrensCrowns;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.14;
+      const dist = 284 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 3.8, `pbr-pine-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 9.0, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      trunks.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 17.5, placed.z);
+      transform.updateMatrix();
+      crowns.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 18.4, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 1.9, height: 18, baseY: ground, blocksProjectiles: true, sourceId: `pbr-pine-${i + 1}` });
+      }
+    }
+    for (const batch of [trunks, crowns]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === trunks ? '/assets/textures/jungle-bark.webp' : '/assets/textures/jungle-ground.webp';
       batch.computeBoundingBox();
       batch.computeBoundingSphere();
       this.biomeGroup.add(batch);

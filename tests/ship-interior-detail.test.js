@@ -82,7 +82,7 @@ test('new compartment volumes clear the highest perch and standing hunter and pa
       const bounds = roofs.geometry.boundingBox.clone().applyMatrix4(matrix);
       assert.ok(bounds.min.y > highestStandingHunter + 1.5, 'a new ceiling clips a perched hunter');
     }
-    assert.equal(detail.metrics.roofCount, 9);
+    assert.equal(detail.metrics.roofCount, 11);
     assert.ok(detail.metrics.ribCount >= 25);
     assert.equal(detail.group.getObjectByName('ship-overhead-light-diffusers').userData.cameraOcclusion, false);
     const anchor = new THREE.Vector3(-50, 10, -24), camera = new THREE.Vector3(-50, 30, -24);
@@ -104,7 +104,7 @@ test('ship detail is idempotent, preserves station solids, and keeps combined re
     assert.ok(beforeRepeat.triangleEstimate <= 500_000);
     const lights = []; hub.group.traverse(node => { if (node.isPointLight) lights.push(node); });
     assert.ok(lights.length <= 7 && lights.every(light => !light.castShadow));
-    assert.equal(detail.screenPlacements.length, 11);
+    assert.equal(detail.screenPlacements.length, 13);
     assert.ok(detail.group.getObjectByName('ship-live-terminal-screens').material.map === detail.atlas.texture);
     assert.ok(detail.screenPlacements.some(screen => screen.stationId === 'cryo-control' && screen.width === 2.6));
     const fasteners = hub.group.getObjectByName('ship-captive-fasteners').geometry;
@@ -137,7 +137,7 @@ test('all twenty-five station orientation metadata and the ten live displays agr
   const hub = new MothershipHub(new THREE.Scene()), detail = attachShipInteriorDetail(hub);
   try {
     hub.group.updateMatrixWorld(true);
-    assert.equal(hub.getStations().length, 46);
+    assert.equal(hub.getStations().length, 50);
     for (const station of hub.getStations()) {
       const physical = physicalConsoleNormal(hub, station);
       const declared = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(station.consolePitch, station.consoleYaw, 0, 'YXZ'));

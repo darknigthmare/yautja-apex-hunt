@@ -509,6 +509,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'innominata_labyrinth_1993',
     hud: { part1: ['MASQUE MATRIARCHE:', 'matriarchMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON DE SIÈGE:', 'matriarchCasterIntact', 'ACTIF', 'DÉTRUIT'] },
   },
+  ravager_elite_blade: {
+    id: 'ravager_elite_blade',
+    name: 'Xénomorphe Ravager — Fléau à Lames (Extinction / Colonial Marines)',
+    bossType: 'xenoRavager',
+    colliderRadius: 5.9,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Chasse de choc contre le Xénomorphe Ravager, caste d'assaut aux doubles faux-lames chitineuses (AVP: Extinction & Colonial Marines)",
+    objective: "Fracturer sa crête dentelée sensorielle, briser ses doubles faux-lames chitineuses et survivre à ses tourbillons acides.",
+    reward: 4700,
+    trophyColor: 0x64748b,
+    recommendedBiome: 'pine_ridge_desert_1991',
+    hud: { part1: ['CRÊTE DENTELÉE:', 'ravagerCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['FAUX-LAMES:', 'ravagerBladesIntact', 'INTACTES', 'BRISÉES'] },
+  },
+  monica_red_queen_895: {
+    id: 'monica_red_queen_895',
+    name: 'Monica — Reine Rouge Évoluée de LV-895 (Katanga)',
+    bossType: 'monicaRedQueen',
+    colliderRadius: 6.4,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Traque suprême contre Monica, Reine Rouge mutée au Pathogène Noir de la raffinerie Katanga (Aliens: Fireteam Elite 2021)",
+    objective: "Détruire sa couronne cramoisie mutagène, crever son sac dorsal de pathogène ardent et contenir ses salves corrosives.",
+    reward: 4850,
+    trophyColor: 0xdc2626,
+    recommendedBiome: 'pine_barrens_1993',
+    hud: { part1: ['COURONNE CRAMOISIE:', 'monicaCrownIntact', 'INTACTE', 'BRISÉE'], part2: ['SAC PATHOGÈNE:', 'monicaMutagenSacIntact', 'ACTIF', 'CREVÉ'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -733,6 +761,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/ryushi-frontier-panels.webp',
     structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
+  },
+  pine_ridge_desert_1991: {
+    name: 'Nouveau-Mexique — Réserve de Pine Ridge & Canyons (1991)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/ryushi-sand.webp',
+    structureTexture: '/assets/textures/yautja-stone.webp',
+  },
+  pine_barrens_1993: {
+    name: 'New Jersey — Marais de Pine Barrens & Forêt de Sang (1993)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/jungle-ground.webp',
+    structureTexture: '/assets/textures/jungle-bark.webp',
   },
 });
 

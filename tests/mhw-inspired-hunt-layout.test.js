@@ -41,6 +41,8 @@ const EXPECTED_BIOMES = [
   'lv742_ancients_shrine',
   'charon_station_1993',
   'innominata_labyrinth_1993',
+  'pine_ridge_desert_1991',
+  'pine_barrens_1993',
 ];
 
 function horizontalDistance(point) {
