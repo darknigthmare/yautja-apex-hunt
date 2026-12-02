@@ -23,6 +23,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   derelict: 'nostromo_derelict_lv426',
   planet4: 'planet4_necropolis',
   necropolis: 'planet4_necropolis',
+  renaissance: 'renaissance_station_2142',
+  romulus: 'renaissance_station_2142',
+  hadleys_hope: 'hadleys_hope_colony',
+  hadley: 'hadleys_hope_colony',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -56,6 +60,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'game_preserve_planet' ? 'tracker_predator'
       : planetType === 'nostromo_derelict_lv426' ? 'big_chap_nostromo'
       : planetType === 'planet4_necropolis' ? 'deacon_necropolis'
+      : planetType === 'renaissance_station_2142' ? 'offspring_romulus'
+      : planetType === 'hadleys_hope_colony' ? 'red_queen_genocide'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

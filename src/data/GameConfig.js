@@ -313,6 +313,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'planet4_necropolis',
     hud: { part1: ['CRÊTE EN MITRE:', 'mitreCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['POCHE PATHOGÈNE:', 'pathogenSacIntact', 'INTACTE', 'CREVÉE'] },
   },
+  offspring_romulus: {
+    id: 'offspring_romulus',
+    name: "The Offspring — Hybride Composé Z-01 (Station Renaissance)",
+    bossType: 'offspringRomulus',
+    colliderRadius: 5.2,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Traque rituelle contre l’hybride géant issu du Composé Z-01 dans les modules Romulus & Remus de la Station Renaissance (Alien: Romulus 2024)",
+    objective: "Fracturer sa boîte crânienne hybride translucide, briser sa plaque sternale vertébrale et neutraliser sa queue barbelée.",
+    reward: 3750,
+    trophyColor: 0xd8cfc2,
+    recommendedBiome: 'renaissance_station_2142',
+    hud: { part1: ['CRÂNE HYBRIDE Z-01:', 'hybridSkullIntact', 'INTACT', 'FRACTURÉ'], part2: ['PLAQUE STERNALE:', 'sternalSpineIntact', 'INTACTE', 'BRISÉE'] },
+  },
+  red_queen_genocide: {
+    id: 'red_queen_genocide',
+    name: 'Reine Rouge — Matriarche de la Guerre des Ruches',
+    bossType: 'redQueenGenocide',
+    colliderRadius: 6.2,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Affrontement titanesque contre la Matriarche Écarlate rivale de la Guerre des Ruches Rouge & Noire (Aliens: Genocide 1991)",
+    objective: "Briser sa plaque céphalique écarlate bioluminescente, détruire son sac de phéromones royales et survivre à sa charge sismique.",
+    reward: 4100,
+    trophyColor: 0x9b1824,
+    recommendedBiome: 'hadleys_hope_colony',
+    hud: { part1: ['CRÊTE ÉCARLATE:', 'crimsonCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['SAC PHÉROMONES:', 'pheromoneSacIntact', 'INTACT', 'CREVÉ'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -439,6 +467,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'SCREEN',
     texture: '/assets/textures/yautja-stone.webp',
     structureTexture: '/assets/textures/bouvetoya-pyramid-stone.webp',
+  },
+  renaissance_station_2142: {
+    name: 'Station Spatiale Renaissance — Secteurs Romulus & Remus (2142)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/yautja-alloy.webp',
+  },
+  hadleys_hope_colony: {
+    name: "Colonie Hadley's Hope & Processeur Atmosphérique LV-426 (2179)",
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/hive-resin.webp',
+    structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
   },
 });
 

@@ -29,8 +29,8 @@ test('every recipe has an explicit obtainable-material contract or an archive re
       assert.deepEqual(reference.trophySourceIds, [], recipe.id);
     }
   }
-  assert.equal(physical, 27);
-  assert.equal(archive, 23);
+  assert.equal(physical, 33);
+  assert.equal(archive, 17);
   assert.ok(PHYSICAL_NPC_TROPHY_SOURCE_IDS.every(id => AVAILABLE_HUNT_NPC_ARCHETYPES[id]), 'harvested NPC sources must physically exist');
 });
 
@@ -40,8 +40,14 @@ test('physical sources preserve the exact creature instead of substituting anoth
   assert.deepEqual(referenceFor('craft_armor_vydrach_sky_cloak').trophySourceIds, ['vydrach_prime']);
   assert.deepEqual(referenceFor('craft_shield_kalisk_bone').trophySourceIds, ['kalisk']);
   assert.deepEqual(referenceFor('craft_shield_xeno_warrior').trophySourceIds, ['xeno_warrior', 'grid_alien']);
-  for (const id of ['craft_shield_engineer_obsidian', 'craft_weapon_queen_spine_harpoon',
-    'craft_shield_mgalekgolo_carapace', 'craft_shield_skynet_hk_alloy', 'craft_mask_xeno_skull_dome']) {
+  assert.deepEqual(referenceFor('craft_shield_engineer_obsidian').trophySourceIds, ['engineer_biomorph_guardian']);
+  assert.deepEqual(referenceFor('craft_weapon_queen_spine_harpoon').trophySourceIds, ['red_queen_genocide']);
+  assert.deepEqual(referenceFor('craft_mask_xeno_skull_dome').trophySourceIds, ['big_chap_nostromo']);
+  assert.deepEqual(referenceFor('craft_shield_offspring_chitin').trophySourceIds, ['offspring_romulus']);
+  assert.deepEqual(referenceFor('craft_armor_weyland_titanium_harness').trophySourceIds, ['weyland_combat_mech_t4']);
+  assert.deepEqual(referenceFor('craft_totem_romulus_renaissance').trophySourceIds, ['renaissance_android_nd5']);
+  for (const id of ['craft_shield_xeno_queen',
+    'craft_shield_mgalekgolo_carapace', 'craft_shield_skynet_hk_alloy']) {
     assert.equal(referenceFor(id).materialAvailability, 'archive_only', id);
   }
   assert.deepEqual(referenceFor('craft_armor_drone_chitin_greaves').trophySourceIds, ['xeno_drone']);

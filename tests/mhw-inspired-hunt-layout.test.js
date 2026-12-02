@@ -27,6 +27,8 @@ const EXPECTED_BIOMES = [
   'game_preserve_planet',
   'nostromo_derelict_lv426',
   'planet4_necropolis',
+  'renaissance_station_2142',
+  'hadleys_hope_colony',
 ];
 
 function horizontalDistance(point) {

@@ -432,6 +432,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "xeno",
     "damageType": "corrosion",
     "behavior": "charge"
+  },
+  {
+    "id": "renaissance_android_nd5",
+    "name": "Synthétique Weyland-Yutani ND-5 (Module Romulus)",
+    "builder": "makeRenaissanceAndroidNd5",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "engineer_biomorph_guardian",
+    "name": "Sentinelle Biomorphe Ingénieur Altérée",
+    "builder": "makeEngineerBiomorphGuardian",
+    "texture": "/assets/textures/yautja-stone.webp",
+    "family": "colossus",
+    "damageType": "energy",
+    "behavior": "projectile"
+  },
+  {
+    "id": "weyland_combat_mech_t4",
+    "name": "Exosquelette de Choc Weyland Heavy Mech MK IV",
+    "builder": "makeWeylandCombatMechT4",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "colossus",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "hadleys_colonial_marine",
+    "name": "Colonial Marine USCM — 2e Bataillon Sulaco",
+    "builder": "makeHadleysColonialMarine",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
   }
 ]);
 
@@ -638,6 +674,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "bossType": "deaconApex",
     "file": "src/entities/DeaconBoss.js",
     "className": "DeaconBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "offspring_romulus",
+    "bossType": "offspringRomulus",
+    "file": "src/entities/OffspringBoss.js",
+    "className": "OffspringBoss",
+    "textures": [
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/xeno-carapace.webp"
+    ]
+  },
+  {
+    "id": "red_queen_genocide",
+    "bossType": "redQueenGenocide",
+    "file": "src/entities/RedQueenBoss.js",
+    "className": "RedQueenBoss",
     "textures": [
       "/assets/textures/xeno-carapace.webp",
       "/assets/textures/trophy-bone.webp"

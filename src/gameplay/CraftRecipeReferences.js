@@ -15,6 +15,9 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'usm_cloned_xeno',
   'hell_hound_predators',
   'protomorph_covenant',
+  'renaissance_android_nd5',
+  'engineer_biomorph_guardian',
+  'weyland_combat_mech_t4',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
@@ -58,13 +61,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Plastron/carapace du Kalisk réellement rendu."
   },
   "craft_shield_engineer_obsidian": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["engineer_biomorph_guardian"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_engineer_biomorph_guardian"
     ],
     "materialLabel": "Plastron en Obsidienne Vivante d'Ingénieur Altéré",
-    "availabilityReason": "Aucun Ingénieur altéré physique; une simulation proxy ne fournit pas son plastron."
+    "availabilityReason": "Plastron d'obsidienne vivante prélevé sur Sentinelle Biomorphe Ingénieur Altérée physique."
   },
   "craft_weapon_tail_blade_glaive": {
     "trophySourceIds": [
@@ -97,13 +100,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Faux chitinique prélevée sur Prétorien de Ruche physique."
   },
   "craft_weapon_queen_spine_harpoon": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["red_queen_genocide"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_red_queen_hive_matriarch"
     ],
     "materialLabel": "Plaque Céphalique Écarlate de la Reine Rouge",
-    "availabilityReason": "La Reine Rouge de Genocide ne correspond pas au boss Reine générique."
+    "availabilityReason": "Plaque céphalique écarlate prélevée sur la Reine Rouge physique (Aliens: Genocide)."
   },
   "craft_mask_xeno_jaw_berserker": {
     "trophySourceIds": [
@@ -178,13 +181,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Membrane du Vy’drach ailé physique; jamais substituer Goliath."
   },
   "craft_armor_weyland_titanium_harness": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["weyland_combat_mech_t4"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_synthetic_combat_mech_t4"
     ],
     "materialLabel": "Module de Commande Tactique Weyland MK IV",
-    "availabilityReason": "Pas de mécha/exosquelette Weyland MK IV; synthétique de combat différent."
+    "availabilityReason": "Module de commande démonté sur Exosquelette de Choc Weyland Heavy Mech MK IV physique."
   },
   "craft_banner_xeno_queen_crest": {
     "trophySourceIds": [
@@ -296,11 +299,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Fragment de crête de Reine physique; dorure attribuable à la confection, sans inventer une espèce dorée."
   },
   "craft_mask_xeno_skull_dome": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["big_chap_nostromo"],
     "requiredTrophyCount": 1,
-    "referencePreyIds": [],
+    "referencePreyIds": ["prey_xeno_drone_1979"],
     "materialLabel": "Calotte Lisse Translucide de Drone Big Chap",
-    "availabilityReason": "Big Chap 1979 absent; candidate xeno_drone seulement après recette générique assumée."
+    "availabilityReason": "Calotte translucide prélevée sur le spécimen Big Chap physique de l'USCSS Nostromo."
   },
   "craft_mask_crusher_bone_visor": {
     "trophySourceIds": ["xeno_crusher"],
@@ -397,11 +400,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "HK/Scarab/Cyberdemon simulés. HK4.5m et Cyberdemon5.5m ne sont pas GEANT au barème >=8m."
   },
   "craft_shield_offspring_chitin": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["offspring_romulus"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_offspring_romulus_hybrid"],
     "materialLabel": "Vertèbres Cervicales Hybrides de l'Offspring",
-    "availabilityReason": "Spécimen hybride de la station Renaissance; prélèvement physique en cours de classification."
+    "availabilityReason": "Plaque sternale et vertèbres prélevées sur The Offspring physique de la Station Renaissance."
   },
   "craft_shield_working_joe_hazard": {
     "trophySourceIds": ["seegson_working_joe"],
@@ -460,11 +463,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Trophée commémoratif du remorqueur interstellaire Nostromo 1979."
   },
   "craft_totem_romulus_renaissance": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["renaissance_android_nd5"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_andy_synthetic_nd5_upgraded"],
     "materialLabel": "Puce Directrice Weyland-Yutani Upgrade Romulus d'Andy",
-    "availabilityReason": "Modules de laboratoire prélevés dans la station de recherche orbitale Renaissance."
+    "availabilityReason": "Puce directrice Romulus extraite d'un Synthétique ND-5 physique sur la Station Renaissance."
   }
 });
 

@@ -5276,9 +5276,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: 'Inspiré d’Alien: Covenant (2017) et Prometheus (2012) ; carte ouverte procédurale dédiée au Deacon, aux Protomorphes et aux Néomorphes.',
     sources: ['alienCovenant2017', 'prometheus2012']
   },
+  {
+    id: 'renaissance_station_2142', entryType: 'location', category: 'lieu', title: 'Station Spatiale Renaissance — Secteurs Romulus & Remus (2142)',
+    summary: 'Station de recherche orbitale Weyland-Yutani en dérive vers les anneaux de LV-410 : laboratoire Composé Z-01, corridor Gravité Zéro et baie cryo Facehuggers.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré d’Alien: Romulus (2024) ; carte ouverte procédurale dédiée à The Offspring et aux synthétiques ND-5.',
+    sources: ['alienRomulus2024']
+  },
+  {
+    id: 'hadleys_hope_colony', entryType: 'location', category: 'lieu', title: "Colonie Hadley's Hope & Processeur Atmosphérique LV-426 (2179)",
+    summary: 'Colonie de terraformation Weyland-Yutani en surcharge thermonucléaire, garage tactique APC M577, tourelles UA 571-C et ruche du Processeur Atmosphérique n°1.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré d’Aliens (1986) et Aliens: Genocide (1991) ; carte ouverte procédurale dédiée aux Marines USCM, aux exosquelettes Weyland MK IV et à la Reine Rouge.",
+    sources: ['aliens1986', 'avpOriginalComics']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5431,6 +5445,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
     canonNote: "Inspiré du Deacon de Prometheus (2012) ; boss 3D original avec crête en mitre et poche mutagène destructibles.",
     sources: ['prometheus2012', 'alienCovenant2017'], locationIds: ['planet4_necropolis']
+  },
+  {
+    id: 'offspring_romulus', entryType: 'hunt', category: 'cible', title: 'The Offspring — Hybride Composé Z-01 (Station Renaissance)',
+    summary: "Titan hybride squelettique né du Composé Z-01 : crâne allongé hybride translucide, plaque sternale vertébrale, longs bras griffus et queue barbelée.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré de The Offspring d'Alien: Romulus (2024) ; boss 3D original avec crâne hybride et plaque sternale destructibles.",
+    sources: ['alienRomulus2024'], locationIds: ['renaissance_station_2142']
+  },
+  {
+    id: 'red_queen_genocide', entryType: 'hunt', category: 'cible', title: 'Reine Rouge — Matriarche de la Guerre des Ruches',
+    summary: "Matriarche royale carmin rivale de la Guerre des Ruches : immense crête céphalique écarlate, sac dorsal de phéromones royales et queue-harpon titanesque.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspirée de la Reine Rouge d'Aliens: Genocide (1991) ; boss 3D original avec plaque céphalique écarlate et sac de phéromones destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['hadleys_hope_colony']
   },
 ]);
 

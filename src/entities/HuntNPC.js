@@ -61,6 +61,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   nostromo_crew_survivor: '/assets/textures/ryushi-frontier-panels.webp',
   covenant_colonist_trooper: '/assets/textures/stargazer-tactical-composite.webp',
   protomorph_covenant: '/assets/textures/xeno-carapace.webp',
+  renaissance_android_nd5: '/assets/textures/stargazer-tactical-composite.webp',
+  engineer_biomorph_guardian: '/assets/textures/yautja-stone.webp',
+  weyland_combat_mech_t4: '/assets/textures/yautja-alloy.webp',
+  hadleys_colonial_marine: '/assets/textures/stargazer-tactical-composite.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -504,6 +508,37 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.3,
     status: 'corrosion', statusDuration: 3.6,
   }),
+  renaissance_android_nd5: Object.freeze({
+    type: 'renaissance_android_nd5', name: 'Synthétique Weyland-Yutani ND-5 (Module Romulus)',
+    health: 175, damage: 20, speed: 3.7, attackRange: 23,
+    colliderRadius: 0.54, attackInterval: 1.08, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 44,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 16,
+    burstCount: 3, behaviorInterval: 1.9, coverHoldDuration: 1.5,
+  }),
+  engineer_biomorph_guardian: Object.freeze({
+    type: 'engineer_biomorph_guardian', name: 'Sentinelle Biomorphe Ingénieur Altérée',
+    health: 360, damage: 34, speed: 3.9, attackRange: 16,
+    colliderRadius: 0.96, attackInterval: 1.45, damageType: 'energy',
+    attackKind: 'projectile', projectileSpeed: 38,
+    status: 'corrosion', statusDuration: 3.2,
+  }),
+  weyland_combat_mech_t4: Object.freeze({
+    type: 'weyland_combat_mech_t4', name: 'Exosquelette de Choc Weyland Heavy Mech MK IV',
+    health: 390, damage: 32, speed: 3.3, attackRange: 24,
+    colliderRadius: 1.02, attackInterval: 1.25, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 46,
+    behaviorKind: 'cover_burst', coverSearchRange: 14, preferredRange: 17,
+    burstCount: 4, behaviorInterval: 2.0, coverHoldDuration: 1.4,
+  }),
+  hadleys_colonial_marine: Object.freeze({
+    type: 'hadleys_colonial_marine', name: 'Colonial Marine USCM — 2e Bataillon Sulaco',
+    health: 162, damage: 19, speed: 3.8, attackRange: 23,
+    colliderRadius: 0.54, attackInterval: 1.1, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 43,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 16,
+    burstCount: 3, behaviorInterval: 1.95, coverHoldDuration: 1.5,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -634,7 +669,7 @@ const XENO_LOD_TYPES = new Set([
   'usm_cloned_xeno',
   'protomorph_covenant',
 ]);
-const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader']);
+const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader', 'engineer_biomorph_guardian', 'weyland_combat_mech_t4']);
 
 const NPC_LOD_FAMILIES = Object.freeze({
   humanoid: Object.freeze({ primary: 0x39433c, secondary: 0x171c1c, accent: 0x69766a }),
@@ -2200,6 +2235,112 @@ function makeProtomorphCovenant(texture) {
   return group;
 }
 
+function makeRenaissanceAndroidNd5(texture) {
+  const group = new THREE.Group();
+  const jumpsuit = makeMaterial(0x3b4d5e, texture, { roughness: 0.62, metalness: 0.24 });
+  const vest = makeMaterial(0x202934, texture, { roughness: 0.48, metalness: 0.48 });
+  const synthSkin = makeMaterial(0x9a7b66, null, { roughness: 0.72, metalness: 0.08 });
+  const romulusChip = makeMaterial(0x38bdf8, null, { emissive: 0x0ea5e9, emissiveIntensity: 1.45, roughness: 0.16 });
+  const steel = makeMaterial(0x475569, null, { roughness: 0.34, metalness: 0.82 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.78, 5, 8), jumpsuit, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.36), vest, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), synthSkin, [0, 2.08, 0.03]);
+  // Puce Directrice Weyland-Yutani Romulus implantée dans la nuque
+  addPart(group, new THREE.BoxGeometry(0.14, 0.12, 0.14), romulusChip, [0, 1.98, -0.2]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), jumpsuit, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.18, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), jumpsuit, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Fusil F44AA Pulse Rifle à viseur auto-track (Alien: Romulus 2024)
+  addPart(group, new THREE.BoxGeometry(0.13, 0.2, 1.12), steel, [0.46, 1.32, 0.74]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.07, 0.36), romulusChip, [0.46, 1.46, 0.92]);
+  group.userData.silhouette = 'renaissance_android_nd5';
+  group.userData.combatRead = 'romulus_nd5_f44aa_synthetic';
+  return group;
+}
+
+function makeEngineerBiomorphGuardian(texture) {
+  const group = new THREE.Group();
+  const obsidian = makeMaterial(0x161c24, texture, { roughness: 0.24, metalness: 0.72 });
+  const ribArmor = makeMaterial(0x2d3744, texture, { roughness: 0.36, metalness: 0.56 });
+  const pathogenVein = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.35, roughness: 0.18 });
+  const helmMat = makeMaterial(0x64748b, null, { roughness: 0.32, metalness: 0.64 });
+
+  // Torse massif d'Ingénieur en obsidienne vivante fracturée de veines mutagènes
+  addPart(group, new THREE.CapsuleGeometry(0.62, 1.35, 6, 10), obsidian, [0, 2.05, 0]);
+  addPart(group, new THREE.BoxGeometry(1.36, 1.05, 0.66), ribArmor, [0, 2.26, 0.04]);
+  addPart(group, new THREE.BoxGeometry(0.95, 0.22, 0.72), pathogenVein, [0, 2.34, 0.08]);
+  addPart(group, new THREE.SphereGeometry(0.36, 12, 8), helmMat, [0, 3.24, 0.06]);
+  // Trompe biomécanique d'exosquelette Mala'kak
+  addPart(group, new THREE.CylinderGeometry(0.1, 0.16, 0.68, 7), obsidian, [0, 2.94, 0.38], null, [0.58, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.2, 1.15, 5, 8), obsidian, [side * 0.38, 0.76, 0]);
+    addPart(group, new THREE.BoxGeometry(0.42, 0.28, 0.52), ribArmor, [side * 0.38, 0.16, 0.1]);
+    addPart(group, new THREE.CapsuleGeometry(0.17, 1.08, 5, 8), obsidian, [side * 0.86, 2.05, 0.12], null, [0.2, 0, side * 0.22]);
+  }
+  // Lance énergétique biomorphe d'obsidienne
+  addPart(group, new THREE.CylinderGeometry(0.08, 0.11, 2.4, 8), obsidian, [0.88, 2.0, 0.72], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.16, 0.56, 6), pathogenVein, [0.88, 2.0, 2.08], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'engineer_biomorph_guardian';
+  group.userData.combatRead = 'obsidian_biomorph_sentinel';
+  return group;
+}
+
+function makeWeylandCombatMechT4(texture) {
+  const group = new THREE.Group();
+  const titanium = makeMaterial(0x4b5563, texture, { roughness: 0.36, metalness: 0.78 });
+  const cautionYellow = makeMaterial(0xd97706, texture, { roughness: 0.44, metalness: 0.42 });
+  const darkFrame = makeMaterial(0x1f2937, null, { roughness: 0.52, metalness: 0.72 });
+  const tacticalCore = makeMaterial(0xf97316, null, { emissive: 0xea580c, emissiveIntensity: 1.35, roughness: 0.18 });
+
+  // Châssis lourd Weyland Heavy Mech MK IV avec arceau blindé & module tactique dorsal
+  addPart(group, new THREE.BoxGeometry(1.42, 1.38, 0.94), titanium, [0, 2.1, 0]);
+  addPart(group, new THREE.BoxGeometry(1.52, 0.44, 1.02), cautionYellow, [0, 2.75, 0.04]);
+  addPart(group, new THREE.BoxGeometry(0.76, 0.62, 0.46), tacticalCore, [0, 2.38, -0.58]);
+  addPart(group, new THREE.BoxGeometry(0.68, 0.48, 0.52), darkFrame, [0, 3.16, 0.08]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.16, 0.12), tacticalCore, [0, 3.18, 0.36]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.BoxGeometry(0.42, 1.28, 0.46), darkFrame, [side * 0.46, 0.8, 0]);
+    addPart(group, new THREE.BoxGeometry(0.56, 0.28, 0.76), titanium, [side * 0.46, 0.16, 0.14]);
+    addPart(group, new THREE.BoxGeometry(0.34, 1.1, 0.36), cautionYellow, [side * 0.98, 2.08, 0.12]);
+  }
+  // Canon rotatif d'assaut sur bras droit + pince hydraulique gauche
+  addPart(group, new THREE.CylinderGeometry(0.14, 0.16, 1.55, 8), darkFrame, [0.98, 1.88, 0.92], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.32, 0.36, 0.92), titanium, [-0.98, 1.88, 0.68]);
+  group.userData.silhouette = 'weyland_combat_mech_t4';
+  group.userData.combatRead = 'weyland_heavy_mech_mk4';
+  return group;
+}
+
+function makeHadleysColonialMarine(texture) {
+  const group = new THREE.Group();
+  const armorM3 = makeMaterial(0x3f4e38, texture, { roughness: 0.56, metalness: 0.34 });
+  const camo = makeMaterial(0x525d46, texture, { roughness: 0.78, metalness: 0.12 });
+  const skin = makeMaterial(0xa87c60, null, { roughness: 0.84, metalness: 0.04 });
+  const steel = makeMaterial(0x334155, null, { roughness: 0.32, metalness: 0.85 });
+  const lamp = makeMaterial(0xfef08a, null, { emissive: 0xfacc15, emissiveIntensity: 1.2, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), camo, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.76, 0.64, 0.4), armorM3, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.25, 12, 8), skin, [0, 2.08, 0.03]);
+  // Casque M10 USCM avec caméra tactique latérale + lampe d'épaule
+  addPart(group, new THREE.SphereGeometry(0.29, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), armorM3, [0, 2.13, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.14, 0.14, 0.24), lamp, [-0.42, 1.78, 0.16]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.105, 0.7, 4, 7), camo, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.23, 0.18, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.62, 4, 7), camo, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // M41A Pulse Rifle avec lance-grenades sous-canon 30mm
+  addPart(group, new THREE.BoxGeometry(0.14, 0.22, 1.08), armorM3, [0.46, 1.32, 0.72]);
+  addPart(group, new THREE.CylinderGeometry(0.045, 0.045, 0.56, 7), steel, [0.46, 1.24, 1.24], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'hadleys_colonial_marine';
+  group.userData.combatRead = 'uscm_m41a_pulse_rifle_marine';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2248,6 +2389,10 @@ const meshFactories = Object.freeze({
   nostromo_crew_survivor: makeNostromoCrewSurvivor,
   covenant_colonist_trooper: makeCovenantColonistTrooper,
   protomorph_covenant: makeProtomorphCovenant,
+  renaissance_android_nd5: makeRenaissanceAndroidNd5,
+  engineer_biomorph_guardian: makeEngineerBiomorphGuardian,
+  weyland_combat_mech_t4: makeWeylandCombatMechT4,
+  hadleys_colonial_marine: makeHadleysColonialMarine,
 });
 
 function setPosition(target, value) {

@@ -74,6 +74,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   yautja_falcon_drone: profile(1.2, 'width'),
   hell_hound_predators: profile(1.4, 'height', 'prey_hell_hound_tracker'),
   protomorph_covenant: profile(2.35, 'height'),
+  renaissance_android_nd5: profile(1.8, 'height', 'alien_base_andy_synthetic_nd5_upgraded'),
+  engineer_biomorph_guardian: profile(3.8, 'height', 'prey_engineer_biomorph_guardian'),
+  weyland_combat_mech_t4: profile(3.5, 'height', 'prey_synthetic_combat_mech_t4'),
+  hadleys_colonial_marine: profile(1.82, 'height'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

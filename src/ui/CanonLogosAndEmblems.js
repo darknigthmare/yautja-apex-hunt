@@ -1270,6 +1270,27 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'offspring_romulus':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-offspring" role="img" aria-label="The Offspring Hybride Composé Z-01 Station Renaissance">
+          <circle cx="40" cy="40" r="36" fill="#0d1117" stroke="#f97316" stroke-width="2.2" />
+          <path d="M22 28 C32 14, 54 16, 58 34 C56 50, 44 58, 30 56 C22 52, 18 40, 22 28 Z" fill="#d9d2c5" stroke="#4ade80" stroke-width="2" />
+          <circle cx="34" cy="36" r="4.5" fill="#0f172a" />
+          <circle cx="48" cy="36" r="4.5" fill="#0f172a" />
+          <path d="M32 49 L50 49 L41 56 Z" fill="#1e293b" />
+        </svg>
+      `.trim();
+
+    case 'red_queen_genocide':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-red-queen" role="img" aria-label="Reine Rouge Matriarche de la Guerre des Ruches">
+          <circle cx="40" cy="40" r="36" fill="#17060a" stroke="#ef4444" stroke-width="2.2" />
+          <polygon points="14,18 64,28 58,54 28,56" fill="#7c121e" stroke="#f87171" stroke-width="2" />
+          <path d="M22 24 L40 40 L58 30" fill="none" stroke="#fca5a5" stroke-width="2" />
+          <path d="M44 50 L64 48 L52 58 Z" fill="#fecaca" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5030,6 +5051,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#38bdf8',
       label: 'PLANÈTE 4 NÉCROPOLE'
     };
+  } else if (biomeId.includes('renaissance') || mapHint.includes('renaissance') || mapHint.includes('romulus')) {
+    theme = {
+      primary: '#f97316',
+      secondary: '#334155',
+      dark: '#0b1018',
+      accent: '#4ade80',
+      label: 'RENAISSANCE ROMULUS'
+    };
+  } else if (biomeId.includes('hadleys_hope') || mapHint.includes('hadley')) {
+    theme = {
+      primary: '#ef4444',
+      secondary: '#451a1f',
+      dark: '#12080a',
+      accent: '#facc15',
+      label: "HADLEY'S HOPE LV-426"
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5172,6 +5209,18 @@ export function getMapMiniatureSvg(map) {
       <circle cx="60" cy="46" r="18" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.82" />
       <polygon points="60,20 72,56 48,56" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.85" />
       <path d="M18,62 L102,62" fill="none" stroke="${theme.primary}" stroke-width="1.2" opacity="0.68" />
+    `;
+  } else if (biomeId.includes('renaissance') || mapHint.includes('renaissance') || mapHint.includes('romulus')) {
+    topographyPath = `
+      <ellipse cx="60" cy="44" rx="44" ry="12" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.82" />
+      <circle cx="44" cy="44" r="9" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.88" />
+      <circle cx="76" cy="44" r="9" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.88" />
+    `;
+  } else if (biomeId.includes('hadleys_hope') || mapHint.includes('hadley')) {
+    topographyPath = `
+      <rect x="46" y="22" width="28" height="36" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.88" />
+      <path d="M18,58 L46,42 M102,58 L74,42" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.82" />
+      <circle cx="60" cy="36" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.88" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

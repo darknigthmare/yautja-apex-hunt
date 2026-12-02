@@ -570,6 +570,64 @@ const PLAN_DATA = {
       { id: 'p4-hazard-ion-discharge', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 9, interval: 2.5, status: 'energy_jam', message: 'ORAGE IONIQUE DE PLANÈTE 4 — OPTIQUES PERTURBÉES' },
     ],
   },
+  renaissance_station_2142: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/hive-resin.webp',
+    ],
+    props: [
+      { id: 'ren-romulus-lab', type: 'renaissance_romulus_lab', position: [0, 0, -170], rotation: 0, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'ren-zerog-ring', type: 'renaissance_zerog_corridor', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'ren-remus-cryo', type: 'sevastopol_cryo_bay', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'ren-corbelan-bay', type: 'betty_cargo_bay', position: [146, 0, 38], rotation: -0.34, scale: 1.12, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'ren-bulkhead-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'ren-conduit-ribs', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'ren-hive-nodes', type: 'rib_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'ren-gravity-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'ren-poi-z01-compound', type: 'field_record', label: 'Console Scientifique Rook — Composé Z-01', position: [14, 0, -154], interactionRadius: 14, interactionType: 'decode_record', honor: 95, message: 'Archives Romulus : synthèse du Composé Z-01 extrait du Big Chap récupéré en orbite.' },
+      { id: 'ren-poi-facehugger-racks', type: 'hive_sample', label: 'Racks cryogéniques de 47 Facehuggers', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 90, message: 'Dégel en chaîne détecté : rupture des stases biologiques du module Remus.' },
+      { id: 'ren-poi-corbelan-log', type: 'trophy_archive', label: 'Boîte noire de l’USCSS Corbelan IV', position: [132, 0, 54], interactionRadius: 13, interactionType: 'scan_trophies', honor: 100, message: 'Collision imminente avec les anneaux planétaires de LV-410 — gravité instable.' },
+    ],
+    hazardZones: [
+      { id: 'ren-hazard-zerog-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'SANG ACIDE EN GRAVITÉ ZÉRO — GOUTTELETTES CORROSIVES EN SUSPENSION' },
+      { id: 'ren-hazard-cryo-surge', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 9, interval: 2.5, status: 'energy_jam', message: 'PURGE DE GRAVITÉ ARTIFICIELLE — DÉRIVE ÉLECTROMAGNÉTIQUE' },
+    ],
+  },
+  hadleys_hope_colony: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'hh-atmosphere-proc', type: 'hadleys_atmosphere_processor', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'hh-uscm-apc-garage', type: 'hadleys_uscm_apc_bay', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 16 },
+      { id: 'hh-operations-bunker', type: 'stargazer_containment_lab', position: [-144, 0, 104], rotation: 0.4, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'hh-hive-sublevel', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'hh-barricade-cover', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.5, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'hh-sentry-corridor', type: 'steel_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'hh-resin-pillars', type: 'rib_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'hh-colony-towers', type: 'pylon_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'hh-poi-processor-meltdown', type: 'field_record', label: 'Console de surcharge — Processeur Atmosphérique', position: [14, 0, -156], interactionRadius: 14, interactionType: 'decode_record', honor: 100, message: 'Alerte critique : refroidissement primaire rompu — détonation 40 mégatonnes imminente.' },
+      { id: 'hh-poi-apc-m577-log', type: 'hunt_trace', label: 'Transpondeur tactique APC M577 & Tourelles UA 571-C', position: [134, 0, 52], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Journal USCM Sulaco : 500 munitions 10 mm explosives épuisées face à la vague xénomorphe.' },
+      { id: 'hh-poi-colony-manifest', type: 'trophy_archive', label: 'Registre de la colonie Hadley’s Hope (158 colons)', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Transmission Weyland-Yutani : signal du Derelict capté en secteur Ilium — colonie perdue.' },
+    ],
+    hazardZones: [
+      { id: 'hh-hazard-thermal-vent', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'CONDUIT DE RÉACTIF ACIDE & SURCHARGE DU PROCESSEUR' },
+      { id: 'hh-hazard-sentry-grid', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'TIR AUTOMATIQUE UA 571-C & ARCS HAUTE TENSION' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

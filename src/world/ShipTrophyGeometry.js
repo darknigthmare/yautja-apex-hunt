@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -148,6 +148,25 @@ export function createShipTrophyGeometry(bossType) {
       sphere('orbital-cavity', [side * 0.24, 0.18, 0.52], [0.11, 0.1, 0.12], 0.05, 8);
     }
     openJaw(0.34, 0.72);
+  } else if (bossType === 'offspringRomulus') {
+    // Crâne hybride squelettique Z-01 de The Offspring (Alien: Romulus 2024)
+    sphere('offspring-engineer-face', [0, 0.08, 0.26], [0.46, 0.62, 0.56], 0.96);
+    sphere('offspring-elongated-dome', [0, 0.34, -0.42], [0.44, 0.48, 1.38], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.2, 0.16, 0.62], [0.14, 0.16, 0.12], 0.04, 8);
+    }
+    openJaw(0.32, 0.74);
+  } else if (bossType === 'redQueenGenocide') {
+    // Crâne royal à immense crête céphalique écarlate de la Reine Rouge (Aliens: Genocide 1991)
+    sphere('redqueen-royal-cranium', [0, 0.18, 0.22], [0.48, 0.44, 1.15], 0.92);
+    add('redqueen-crimson-crest', new THREE.BoxGeometry(1.42, 0.22, 1.85), [0, 0.62, -0.58], [1, 1, 1], [0.46, 0, 0], 0.86);
+    for (let s = -2; s <= 2; s += 1) {
+      cone('redqueen-crest-spike', [s * 0.3, 0.96, -1.24], 0.09, 0.52, [-0.95, 0, 0]);
+    }
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.22, 0.12, 0.58], [0.1, 0.09, 0.1], 0.04, 8);
+    }
+    openJaw(0.38, 0.92);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

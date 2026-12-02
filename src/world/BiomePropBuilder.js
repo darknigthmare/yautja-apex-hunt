@@ -21,6 +21,8 @@ const BIOME_ACCENTS = Object.freeze({
   game_preserve_planet: 0xea580c,
   nostromo_derelict_lv426: 0x38bdf8,
   planet4_necropolis: 0x94a3b8,
+  renaissance_station_2142: 0xf97316,
+  hadleys_hope_colony: 0xef4444,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1210,6 +1212,60 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('p4-pathogen-orb', () => new THREE.OctahedronGeometry(1.85, 0)), materials.signal, { position: [0, 14.5, -1.8], castShadow: false, name: `${spec.id}-orb` });
       return tagVisual(group, 'david_anatomy_citadel', 'david8-necropolis-anatomy-citadel');
     }
+    if (spec.type === 'renaissance_romulus_lab') {
+      // Laboratoire scientifique Composé Z-01 & racks cryo Facehuggers — Station Renaissance (Alien: Romulus 2024)
+      addMesh(group, this.geometry('ren-lab-deck', () => createBeveledSceneryBox(23, 1.4, 16, 0.22)), surface, { position: [0, 0.7, 0], name: `${spec.id}-deck` });
+      addMesh(group, this.geometry('ren-z01-core', () => new THREE.CylinderGeometry(3.2, 3.6, 10.4, 10)), materials.dark, { position: [0, 6.4, -2.2], name: `${spec.id}-z01-core` });
+      addMesh(group, this.geometry('ren-z01-fluid', () => new THREE.CylinderGeometry(2.1, 2.1, 7.6, 10)), materials.signal, { position: [0, 6.4, -2.2], castShadow: false, name: `${spec.id}-z01-fluid` });
+      for (let i = 0; i < 4; i += 1) {
+        const x = -7.5 + i * 5.0;
+        addMesh(group, this.geometry('ren-cryo-rack', () => createBeveledSceneryBox(2.2, 5.4, 2.2, 0.14)), materials.dark, { position: [x, 4.1, 4.6], name: `${spec.id}-rack-${i}` });
+        addMesh(group, this.geometry('ren-cryo-strip', () => new THREE.BoxGeometry(1.6, 3.6, 0.22)), materials.signal, { position: [x, 4.2, 5.75], castShadow: false, name: `${spec.id}-strip-${i}` });
+      }
+      addMesh(group, this.geometry('ren-canopy', () => createBeveledSceneryBox(21, 1.4, 13, 0.2)), surface, { position: [0, 12.1, -1.0], name: `${spec.id}-canopy` });
+      return tagVisual(group, 'renaissance_romulus_lab', 'renaissance-romulus-z01-compound-lab');
+    }
+    if (spec.type === 'renaissance_zerog_corridor') {
+      // Corridor Gravité Zéro à anneaux de gravité artificielle & nacelle Corbelan — Station Renaissance
+      addMesh(group, this.geometry('ren-zg-floor', () => createBeveledSceneryBox(12, 1.2, 22, 0.2)), surface, { position: [0, 0.6, 0], name: `${spec.id}-floor` });
+      for (const z of [-8.0, -2.8, 2.8, 8.0]) {
+        addMesh(group, this.geometry('ren-zg-ring', () => new THREE.TorusGeometry(6.8, 0.62, 7, 16)), materials.dark, { position: [0, 7.2, z], name: `${spec.id}-ring-${z}` });
+      }
+      addMesh(group, this.geometry('ren-zg-rail-l', () => new THREE.BoxGeometry(0.65, 0.9, 21)), materials.signal, { position: [-5.2, 2.2, 0], castShadow: false, name: `${spec.id}-rail-l` });
+      addMesh(group, this.geometry('ren-zg-rail-r', () => new THREE.BoxGeometry(0.65, 0.9, 21)), materials.signal, { position: [5.2, 2.2, 0], castShadow: false, name: `${spec.id}-rail-r` });
+      return tagVisual(group, 'renaissance_zerog_corridor', 'renaissance-zero-gravity-bulkhead-corridor');
+    }
+    if (spec.type === 'hadleys_atmosphere_processor') {
+      // Processeur Atmosphérique n°1 de Hadley's Hope (Aliens 1986) — tour thermique géante
+      addMesh(group, this.geometry('hh-proc-base', () => createBeveledSceneryBox(24, 2.2, 18, 0.28)), surface, { position: [0, 1.1, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('hh-proc-tower', () => new THREE.CylinderGeometry(5.8, 7.4, 16.2, 8)), materials.dark, { position: [0, 10.2, -1.5], name: `${spec.id}-tower` });
+      for (let i = 0; i < 4; i += 1) {
+        const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        addMesh(group, this.geometry('hh-proc-fin', () => createBeveledSceneryBox(2.2, 13.5, 4.6, 0.16)), surface, { position: [Math.cos(a) * 7.6, 8.8, -1.5 + Math.sin(a) * 7.6], rotation: [0, -a, 0], name: `${spec.id}-fin-${i}` });
+      }
+      addMesh(group, this.geometry('hh-proc-glow', () => new THREE.TorusGeometry(6.3, 0.48, 6, 18)), materials.signal, { position: [0, 15.6, -1.5], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-overload-ring` });
+      return tagVisual(group, 'hadleys_atmosphere_processor', 'hadleys-hope-atmosphere-processor-reactor');
+    }
+    if (spec.type === 'hadleys_uscm_apc_bay') {
+      // Aire tactique USCM — Blindé M577 APC 1:1 + Tourelles automatiques UA 571-C + Dropship UD-4L
+      addMesh(group, this.geometry('hh-bay-pad', () => createBeveledSceneryBox(22, 1.1, 16, 0.2)), surface, { position: [0, 0.55, 0], name: `${spec.id}-pad` });
+      // Châssis blindé bas & profilé du M577 APC (Aliens 1986)
+      addMesh(group, this.geometry('hh-m577-hull', () => createBeveledSceneryBox(9.2, 2.4, 3.6, 0.25)), materials.dark, { position: [-2.4, 2.9, 1.2], name: `${spec.id}-m577-apc` });
+      addMesh(group, this.geometry('hh-m577-turret', () => new THREE.BoxGeometry(2.6, 0.9, 1.5)), materials.signal, { position: [-4.2, 4.4, 1.2], castShadow: false, name: `${spec.id}-m577-turret` });
+      for (const wx of [-5.6, 0.8]) {
+        for (const wz of [-0.7, 3.1]) {
+          addMesh(group, this.geometry('hh-m577-wheel', () => new THREE.CylinderGeometry(1.15, 1.15, 0.72, 10)), materials.dark, { position: [wx, 1.85, wz], rotation: [Math.PI / 2, 0, 0], name: `${spec.id}-wheel-${wx}-${wz}` });
+        }
+      }
+      // 2 Tourelles automatiques UA 571-C Sentry Gun en couverture
+      for (const sx of [5.8, 8.2]) {
+        addMesh(group, this.geometry('hh-sentry-tripod', () => new THREE.CylinderGeometry(0.42, 0.95, 2.1, 6)), materials.dark, { position: [sx, 2.1, -3.2], name: `${spec.id}-ua571c-base-${sx}` });
+        addMesh(group, this.geometry('hh-sentry-barrel', () => new THREE.BoxGeometry(0.65, 0.55, 2.4)), materials.signal, { position: [sx, 3.3, -2.5], castShadow: false, name: `${spec.id}-ua571c-gun-${sx}` });
+      }
+      // Portique de débarquement UD-4L Cheyenne
+      addMesh(group, this.geometry('hh-ud4l-gantry', () => createBeveledSceneryBox(16, 1.5, 4.2, 0.2)), surface, { position: [0, 10.6, -4.6], name: `${spec.id}-ud4l-gantry` });
+      return tagVisual(group, 'hadleys_uscm_apc_bay', 'hadleys-hope-m577-apc-and-ua571c-bay');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1218,7 +1274,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

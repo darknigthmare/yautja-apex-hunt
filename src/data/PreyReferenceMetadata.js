@@ -28,6 +28,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_yautja_tracker_flute: 'tracker_predator',
   prey_xeno_drone_1979: 'big_chap_nostromo',
   prey_deacon_titan: 'deacon_necropolis',
+  alien_base_offspring_romulus_hybrid: 'offspring_romulus',
+  prey_red_queen_hive_matriarch: 'red_queen_genocide',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

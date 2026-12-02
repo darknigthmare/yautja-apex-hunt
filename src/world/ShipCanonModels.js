@@ -538,3 +538,113 @@ export function createBridgeStarMapProjectorGeometry() {
     canonFeatures: Object.freeze(['dual_astrolabe_rings', 'four_converging_holo_emitters']),
   });
 }
+
+/**
+ * Console Tactique Yautja 1:1 (Predator 2 / AVP / AVP:R) — socle trapézoïdal biseauté,
+ * pupitre de commande incliné, capot anti-éblouissement et nervures tribales fusionnés.
+ */
+export function createYautjaTacticalConsoleGeometry() {
+  const parts = [
+    // Socle trapézoïdal biseauté
+    { geometry: new THREE.CylinderGeometry(1.18, 1.48, 0.92, 6, 1), position: [0, 0.46, 0], rotation: [0, Math.PI / 6, 0] },
+    // Colonne de support blindée
+    { geometry: new THREE.BoxGeometry(2.85, 0.68, 1.52), position: [0, 1.18, -0.05] },
+    // Visière / capot supérieur blindé
+    { geometry: new THREE.BoxGeometry(3.05, 0.2, 0.56), position: [0, 2.0, -0.44], rotation: [0.22, 0, 0] },
+    // Joues latérales de protection du pupitre
+    { geometry: new THREE.BoxGeometry(0.22, 0.62, 1.38), position: [-1.42, 1.66, -0.12], rotation: [0.32, 0, 0] },
+    { geometry: new THREE.BoxGeometry(0.22, 0.62, 1.38), position: [1.42, 1.66, -0.12], rotation: [0.32, 0, 0] },
+    // Bandeau frontal nervuré
+    { geometry: new THREE.BoxGeometry(2.4, 0.16, 0.18), position: [0, 1.36, 0.72] },
+  ];
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_tactical_console',
+    canonSource: 'Predator 2 (1990) / AVP:R (2007)',
+    canonFeatures: Object.freeze(['hex_beveled_pedestal', 'hooded_glyph_desk', 'armored_side_cheeks']),
+  });
+}
+
+/**
+ * Caisse de Munitions & Matériel de Chasse Yautja 1:1 — caisson octogonal blindé
+ * à ceinture de renfort, cornières chanfreinées et poignées de verrouillage.
+ */
+export function createYautjaMunitionCrateGeometry() {
+  const parts = [
+    // Corps principal octogonal couché
+    { geometry: new THREE.BoxGeometry(2.42, 1.56, 1.88), position: [0, 0.88, 0] },
+    // Couvercle supérieur biseauté
+    { geometry: new THREE.BoxGeometry(2.14, 0.26, 1.62), position: [0, 1.74, 0] },
+    // Socle antidérapant rainuré
+    { geometry: new THREE.BoxGeometry(2.54, 0.18, 2.02), position: [0, 0.09, 0] },
+    // 2 nervures de cerclage blindées
+    { geometry: new THREE.BoxGeometry(0.24, 1.74, 2.02), position: [-0.82, 0.92, 0] },
+    { geometry: new THREE.BoxGeometry(0.24, 1.74, 2.02), position: [0.82, 0.92, 0] },
+    // Poignées latérales
+    { geometry: new THREE.BoxGeometry(0.18, 0.28, 0.72), position: [-1.28, 1.02, 0] },
+    { geometry: new THREE.BoxGeometry(0.18, 0.28, 0.72), position: [1.28, 1.02, 0] },
+  ];
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_munition_crate',
+    canonSource: 'AVP:R (2007) — Armurerie du Scout Ship',
+    canonFeatures: Object.freeze(['ribbed_armored_chest', 'beveled_lid', 'reinforced_tie_straps']),
+  });
+}
+
+/**
+ * Cuve de Bio-Confinement & Solvant Bleu du Cleaner 1:1 (AVP:R 2007).
+ * Base hexagonale, corps cylindrique nervuré, 3 colliers pressurisés et tête-valve.
+ */
+export function createCleanerBioCanisterGeometry() {
+  const parts = [
+    // Embase hexagonale blindée
+    { geometry: new THREE.CylinderGeometry(1.48, 1.62, 0.72, 6, 1), position: [0, -2.54, 0] },
+    // Coque haute et basse laissant voir le cœur liquide central
+    { geometry: new THREE.CylinderGeometry(1.32, 1.44, 1.18, 12, 1), position: [0, -1.62, 0] },
+    { geometry: new THREE.CylinderGeometry(1.26, 1.32, 1.12, 12, 1), position: [0, 1.78, 0] },
+    // Dôme-valve supérieur pressurisé
+    { geometry: new THREE.CylinderGeometry(0.54, 1.24, 0.62, 8, 1), position: [0, 2.64, 0] },
+    // 3 colliers de confinement radiaux
+    { geometry: new THREE.TorusGeometry(1.36, 0.12, 6, 16), position: [0, -0.95, 0], rotation: [Math.PI / 2, 0, 0] },
+    { geometry: new THREE.TorusGeometry(1.34, 0.12, 6, 16), position: [0, 0.05, 0], rotation: [Math.PI / 2, 0, 0] },
+    { geometry: new THREE.TorusGeometry(1.32, 0.12, 6, 16), position: [0, 1.08, 0], rotation: [Math.PI / 2, 0, 0] },
+  ];
+  // 4 montants verticaux de cage anti-choc
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+    parts.push({
+      geometry: new THREE.BoxGeometry(0.18, 4.4, 0.18),
+      position: [Math.cos(a) * 1.38, 0.05, Math.sin(a) * 1.38],
+      rotation: [0, -a, 0],
+    });
+  }
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_cleaner_bio_canister',
+    canonSource: 'AVP:R (2007) — Bio-confinement du Cleaner Wolf',
+    canonFeatures: Object.freeze(['hex_pressure_base', 'triple_containment_rings', 'protective_cage_struts', 'top_valve_dome']),
+  });
+}
+
+/**
+ * Bras Collimateur Articulé de la Forge Moléculaire Yautja 1:1.
+ * Fusionne le mât hydraulique, la rotule d'épaule et le bras-guide en un seul draw call.
+ */
+export function createForgeCollimatorArmGeometry(sideSign = 1) {
+  const s = sideSign < 0 ? -1 : 1;
+  const parts = [
+    // Socle ancré
+    { geometry: new THREE.CylinderGeometry(0.46, 0.56, 0.65, 8, 1), position: [0, 0.32, 0] },
+    // Mât principal hydraulique
+    { geometry: new THREE.CylinderGeometry(0.22, 0.34, 5.5, 8, 1), position: [0, 3.35, 0] },
+    // Rotule d'épaule blindée
+    { geometry: new THREE.BoxGeometry(0.62, 0.62, 0.68), position: [0, 6.08, 0] },
+    // Bras porte-collimateur
+    { geometry: new THREE.BoxGeometry(0.36, 0.38, 3.1), position: [0, 6.1, s * -1.45] },
+    // Bague porte-émetteur
+    { geometry: new THREE.CylinderGeometry(0.32, 0.32, 0.35, 8, 1), position: [0, 5.95, s * -2.85] },
+  ];
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_forge_collimator_arm',
+    canonSource: 'Yautja Mothership Molecular Forge',
+    canonFeatures: Object.freeze(['hydraulic_mast', 'armored_shoulder_joint', 'cantilever_collimator_boom']),
+  });
+}

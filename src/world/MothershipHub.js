@@ -5,9 +5,11 @@ import { createHubInstrumentTexture, createHubPanelGeometry } from '../utils/hub
 import { audioSynth } from '../AudioSynthesizer.js';
 import {
   createAvpDropPodHullGeometry,
+  createCleanerBioCanisterGeometry,
   createCleanerBioLabSlabGeometry,
   createCryoSarcophagusGeometry,
   createCryoStasisWindowGeometry,
+  createForgeCollimatorArmGeometry,
   createPilotCommandThroneGeometry,
   createPressureDoorLeafGeometry,
   createArmoryLoadoutLockerGeometry,
@@ -17,7 +19,9 @@ import {
   createMolecularForgeStationGeometry,
   createPlasmaReactorCoreGeometry,
   createYautjaGunshipGeometry,
+  createYautjaMunitionCrateGeometry,
   createYautjaScoutShipGeometry,
+  createYautjaTacticalConsoleGeometry,
 } from './ShipCanonModels.js';
 import { ShipNavigation } from './ShipNavigation.js';
 import { attachShipInteriorDetail } from './ShipInteriorDetail.js';
@@ -220,15 +224,15 @@ function getMissionStationPosition(index, count) {
   const southCount = Math.max(1, sideCount - northCount);
   const northStart = northCount >= 6 ? -13.7 : -13.1;
   const northStep = northCount >= 6 ? 3.62 : 4.35;
-  const southStep = southCount >= 5 ? 3.25 : 4.05;
-  const southStart = southCount >= 5 ? 18.3 : 19.1;
+  const southStep = southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
+  const southStart = southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
     ? northStart + sideIndex * northStep
     : southStart + (sideIndex - northCount) * southStep;
   return {
     x: isLeft ? -24 : 24,
     // Préserve le couloir transversal Z ∈ [7, 17] devant les portes Pods et Forge
-    // et garde jusqu'à 22 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
+    // et garde jusqu'à 24+ piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
     z,
     rotation: isLeft ? Math.PI / 2 : -Math.PI / 2,
     approachX: isLeft ? -20.1 : 20.1,
@@ -1244,7 +1248,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       medbay,
       'cleaner-containment-canisters',
-      new THREE.CylinderGeometry(1.25, 1.5, 5.8, 20),
+      createCleanerBioCanisterGeometry(),
       this.createAlloyMaterial(0x44515a),
       canisterTransforms,
       'cleaner-medbay',
@@ -1604,7 +1608,7 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const step = leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
       const startLeft = leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
       const startRight = leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
@@ -1618,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
@@ -1817,8 +1821,8 @@ export class MothershipHub {
     consoleGroup.position.copy(position);
     consoleGroup.scale.y = 1.65;
     consoleGroup.rotation.y = rotationY;
-    const base = new THREE.Mesh(createHubPanelGeometry(3.2, 1.5, 1.8, 0.14), this.createAlloyMaterial(0x252e37));
-    base.position.y = 0.75;
+    const base = new THREE.Mesh(createYautjaTacticalConsoleGeometry(), this.createAlloyMaterial(0x252e37));
+    base.name = `${id}-chassis`;
     consoleGroup.add(base);
     const screen = new THREE.Mesh(
       createHubPanelGeometry(2.6, 0.12, 1.45, 0.05),
@@ -1828,15 +1832,17 @@ export class MothershipHub {
     screen.position.set(0, 1.72, -0.08);
     screen.rotation.x = 0.48;
     consoleGroup.add(screen);
-    const hood = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.18, 0.4), this.createAlloyMaterial(0x434b54));
-    hood.position.set(0, 2.02, -0.42);
-    consoleGroup.add(hood);
+    const pips = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.06, 0.12), this.createSignalMaterial(signalColor), 3);
+    const pipTransform = new THREE.Object3D();
     for (let indicator = 0; indicator < 3; indicator += 1) {
-      const pip = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.06, 0.12), this.createSignalMaterial(signalColor));
-      pip.position.set(-0.45 + (indicator * 0.45), 1.82, -0.58);
-      pip.rotation.x = 0.48;
-      consoleGroup.add(pip);
+      pipTransform.position.set(-0.45 + (indicator * 0.45), 1.82, -0.58);
+      pipTransform.rotation.set(0.48, 0, 0);
+      pipTransform.updateMatrix();
+      pips.setMatrixAt(indicator, pipTransform.matrix);
     }
+    pips.instanceMatrix.needsUpdate = true;
+    pips.userData.instanceCount = 3;
+    consoleGroup.add(pips);
     this.registerProp(consoleGroup, zone, 'interactive-console', { consoleId: id });
     parent.add(consoleGroup);
     return consoleGroup;
@@ -1857,6 +1863,23 @@ export class MothershipHub {
     const ringMatrixSource = new THREE.Object3D();
 
     const pedestalTransforms = [];
+    const beamMesh = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(1.75, 1.75, 7.3, 16, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+      definitions.length,
+    );
+    beamMesh.name = 'mission-pedestal-beams';
+    beamMesh.userData.instanceCount = definitions.length;
+    const controlGeometry = createHubPanelGeometry(1.75, 0.16, 0.9, 0.06);
+    const instTransform = new THREE.Object3D();
+    const beamColor = new THREE.Color();
+
     definitions.forEach((definition, index) => {
       const { x, z, rotation } = getMissionStationPosition(index, definitions.length);
       pedestalTransforms.push({ position: [x, 0, z] });
@@ -1866,7 +1889,6 @@ export class MothershipHub {
       station.position.set(x, 0, z);
       station.rotation.y = rotation;
       station.userData.huntId = definition.id;
-
 
       const rings = new THREE.InstancedMesh(ringGeometry, this.createSignalMaterial(color, 0.78), 3);
       [3.55, 6.5, 10.2].forEach((y, ringIndex) => {
@@ -1880,18 +1902,12 @@ export class MothershipHub {
       rings.userData.instanceCount = 3;
       station.add(rings);
 
-      const beam = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.75, 1.75, 7.3, 16, 1, true),
-        new THREE.MeshBasicMaterial({
-          color,
-          transparent: true,
-          opacity: 0.18,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        }),
-      );
-      beam.position.y = 7.25;
-      station.add(beam);
+      instTransform.position.set(x, 7.25, z);
+      instTransform.rotation.set(0, 0, 0);
+      instTransform.scale.set(1, 1, 1);
+      instTransform.updateMatrix();
+      beamMesh.setMatrixAt(index, instTransform.matrix);
+      beamMesh.setColorAt(index, beamColor.setHex(color));
 
       const geometry = definition.bossType === 'superPredator'
         ? new THREE.DodecahedronGeometry(1.25, 0)
@@ -1904,14 +1920,18 @@ export class MothershipHub {
       station.add(hologram);
       this.animatedProps.push({ mesh: hologram, speed: 1.5, huntId: definition.id });
 
-      const control = new THREE.Mesh(createHubPanelGeometry(1.75, 0.16, 0.9, 0.06), this.createInstrumentMaterial(color));
+      const control = new THREE.Mesh(controlGeometry, this.createInstrumentMaterial(color));
       control.userData.cameraOcclusion = false;
       control.position.set(0, 3.4, 1.72);
       control.rotation.x = 0.38;
       station.add(control);
+
       this.registerProp(station, HUB_ZONES.MISSIONS, 'mission-pedestal', { huntId: definition.id });
       missionNexus.add(station);
     });
+    beamMesh.instanceMatrix.needsUpdate = true;
+    if (beamMesh.instanceColor) beamMesh.instanceColor.needsUpdate = true;
+    missionNexus.add(beamMesh);
     this.createInstancedBatch(missionNexus, 'mission-pedestal-shells', new THREE.LatheGeometry([
       new THREE.Vector2(0, 0), new THREE.Vector2(1.74, 0), new THREE.Vector2(1.85, 0.18),
       new THREE.Vector2(1.68, 3.22), new THREE.Vector2(1.58, 3.5), new THREE.Vector2(0, 3.5),
@@ -1926,8 +1946,8 @@ export class MothershipHub {
     crate.name = id;
     crate.position.copy(position);
     crate.scale.setScalar(scale);
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.8, 2), this.createAlloyMaterial(0x353d43));
-    shell.position.y = 0.9;
+    const shell = new THREE.Mesh(createYautjaMunitionCrateGeometry(), this.createAlloyMaterial(0x353d43));
+    shell.name = `${id}-hull`;
     crate.add(shell);
     const latch = new THREE.Mesh(
       new THREE.BoxGeometry(0.68, 0.3, 0.12),
@@ -2129,12 +2149,9 @@ export class MothershipHub {
     for (const side of [-1, 1]) {
       const manipulator = new THREE.Group();
       manipulator.name = `forge-manipulator-${side < 0 ? 'aft' : 'fore'}`;
-      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 5.8, 8), this.createAlloyMaterial(0x4c555c));
-      mast.position.y = 3.4;
-      manipulator.add(mast);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 3.2), this.createAlloyMaterial(0x6b4a35));
-      arm.position.set(0, 6.1, side * -1.4);
-      manipulator.add(arm);
+      const armFrame = new THREE.Mesh(createForgeCollimatorArmGeometry(side), this.createAlloyMaterial(0x555c63));
+      armFrame.name = `forge-manipulator-frame-${side < 0 ? 'aft' : 'fore'}`;
+      manipulator.add(armFrame);
       const tool = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.35, 7), this.createSignalMaterial(0xff5a1e, 0.8));
       tool.position.set(0, 5.55, side * -2.8);
       tool.rotation.x = side * 0.45;
@@ -2471,6 +2488,7 @@ export class MothershipHub {
 
     const colliders = [];
     const definitions = Object.values(HUNT_DEFINITIONS);
+    const pedestalRadius = definitions.length >= 24 ? 1.25 : 1.45;
     definitions.forEach((definition, index) => {
       const { x, z } = getMissionStationPosition(index, definitions.length);
       colliders.push({
@@ -2478,7 +2496,7 @@ export class MothershipHub {
         type: 'circle',
         x,
         z,
-        radius: 1.45,
+        radius: pedestalRadius,
       });
     });
 
