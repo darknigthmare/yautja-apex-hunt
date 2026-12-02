@@ -58,6 +58,9 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   hell_hound_predators: '/assets/textures/hunting-hound-hide.webp',
   fiorina_inmate: '/assets/textures/ryushi-frontier-panels.webp',
   weyland_biohazard_commando: '/assets/textures/stargazer-tactical-composite.webp',
+  nostromo_crew_survivor: '/assets/textures/ryushi-frontier-panels.webp',
+  covenant_colonist_trooper: '/assets/textures/stargazer-tactical-composite.webp',
+  protomorph_covenant: '/assets/textures/xeno-carapace.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -478,6 +481,29 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 15,
     burstCount: 3, behaviorInterval: 2.1, coverHoldDuration: 1.6,
   }),
+  nostromo_crew_survivor: Object.freeze({
+    type: 'nostromo_crew_survivor', name: 'Survivant USCSS Nostromo (2122)',
+    health: 138, damage: 16, speed: 3.6, attackRange: 18,
+    colliderRadius: 0.52, attackInterval: 1.24, damageType: 'thermal',
+    attackKind: 'projectile', projectileSpeed: 34,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 13,
+    burstCount: 2, behaviorInterval: 2.2, coverHoldDuration: 1.7,
+  }),
+  covenant_colonist_trooper: Object.freeze({
+    type: 'covenant_colonist_trooper', name: 'Soldat de Sécurité USCSS Covenant (2104)',
+    health: 158, damage: 18, speed: 3.72, attackRange: 22,
+    colliderRadius: 0.54, attackInterval: 1.15, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 41,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 15,
+    burstCount: 3, behaviorInterval: 2.0, coverHoldDuration: 1.6,
+  }),
+  protomorph_covenant: Object.freeze({
+    type: 'protomorph_covenant', name: 'Protomorphe de Planète 4 (2104)',
+    health: 235, damage: 26, speed: 5.35, attackRange: 3.2,
+    colliderRadius: 0.74, attackInterval: 1.0, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.3,
+    status: 'corrosion', statusDuration: 3.6,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -606,6 +632,7 @@ const XENO_LOD_TYPES = new Set([
   'xeno_crusher',
   'neomorph_stalker',
   'usm_cloned_xeno',
+  'protomorph_covenant',
 ]);
 const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader']);
 
@@ -2092,6 +2119,87 @@ function makeWeylandBiohazardCommando(texture) {
   return group;
 }
 
+function makeNostromoCrewSurvivor(texture) {
+  const group = new THREE.Group();
+  const suit = makeMaterial(0xcbd5c8, texture, { roughness: 0.62, metalness: 0.16 });
+  const vest = makeMaterial(0x6b5c48, texture, { roughness: 0.74, metalness: 0.22 });
+  const skin = makeMaterial(0xa47d62, null, { roughness: 0.84, metalness: 0.04 });
+  const steel = makeMaterial(0x475569, null, { roughness: 0.36, metalness: 0.82 });
+  const flame = makeMaterial(0xf97316, null, { emissive: 0xea580c, emissiveIntensity: 1.4, roughness: 0.22 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), suit, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.36), vest, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.25, 12, 8), skin, [0, 2.08, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.58, 0.24), vest, [0, 1.48, -0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), suit, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.18, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), suit, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Incinérateur artisanal Nostromo (1979) avec bouteille de carburant & flamme pilote
+  addPart(group, new THREE.BoxGeometry(0.14, 0.18, 1.05), steel, [0.46, 1.32, 0.7]);
+  addPart(group, new THREE.CylinderGeometry(0.08, 0.08, 0.44, 8), flame, [0.46, 1.15, 0.78]);
+  addPart(group, new THREE.SphereGeometry(0.09, 8, 6), flame, [0.46, 1.34, 1.28]);
+  group.userData.silhouette = 'nostromo_crew_survivor';
+  group.userData.combatRead = 'nostromo_incinerator_unit';
+  return group;
+}
+
+function makeCovenantColonistTrooper(texture) {
+  const group = new THREE.Group();
+  const fatigues = makeMaterial(0x3a4236, texture, { roughness: 0.76, metalness: 0.18 });
+  const armor = makeMaterial(0x232924, texture, { roughness: 0.48, metalness: 0.52 });
+  const visor = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 0.9, roughness: 0.16 });
+  const steel = makeMaterial(0x334155, null, { roughness: 0.32, metalness: 0.85 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), fatigues, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.74, 0.62, 0.38), armor, [0, 1.44, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.27, 12, 8), armor, [0, 2.09, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.34, 0.14, 0.14), visor, [0, 2.11, 0.24]);
+  addPart(group, new THREE.BoxGeometry(0.5, 0.64, 0.26), armor, [0, 1.5, -0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.105, 0.7, 4, 7), fatigues, [side * 0.19, 0.46, 0], null, [0, 0, side * 0.05]);
+    addPart(group, new THREE.BoxGeometry(0.23, 0.18, 0.28), steel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.62, 4, 7), fatigues, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.22]);
+  }
+  // Fusil bullpup Thales F90 USCSS Covenant
+  addPart(group, new THREE.BoxGeometry(0.12, 0.17, 1.06), steel, [0.46, 1.32, 0.72]);
+  addPart(group, new THREE.CylinderGeometry(0.036, 0.04, 0.56, 7), steel, [0.46, 1.36, 1.3], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'covenant_colonist_trooper';
+  group.userData.combatRead = 'covenant_f90_bullpup_trooper';
+  return group;
+}
+
+function makeProtomorphCovenant(texture) {
+  const group = new THREE.Group();
+  const fleshChitin = makeMaterial(0x161a17, texture, { roughness: 0.26, metalness: 0.44 });
+  const sinew = makeMaterial(0x282d26, texture, { roughness: 0.38, metalness: 0.34 });
+  const boneMat = makeMaterial(0xb4b8a8, null, { roughness: 0.42, metalness: 0.22 });
+  const acidGlow = makeMaterial(0xa3e635, null, { emissive: 0x65a30d, emissiveIntensity: 0.85, roughness: 0.3 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.41, 1.18, 6, 10), fleshChitin, [0, 1.5, 0.04], null, [0.24, 0, 0]);
+  // Crâne organique strié du Protomorphe (Covenant 2017) sans dôme lisse
+  addPart(group, new THREE.CapsuleGeometry(0.3, 0.96, 6, 12), sinew, [0, 2.3, 0.44], null, [1.26, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.28, 0.18, 0.52), boneMat, [0, 2.02, 0.74]);
+  addPart(group, new THREE.BoxGeometry(0.12, 0.08, 0.36), acidGlow, [0, 2.02, 0.98]);
+  // Côtes dorsales tendues & vertèbres saillantes
+  for (let i = 0; i < 4; i += 1) {
+    addPart(group, new THREE.ConeGeometry(0.075, 0.56 - i * 0.04, 6), sinew, [i % 2 === 0 ? -0.16 : 0.16, 1.9 - i * 0.18, -0.32 - i * 0.04], null, [-0.72, 0, 0]);
+  }
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.11, 0.84, 5, 8), fleshChitin, [side * 0.48, 1.46, 0.18], null, [0.42, 0, side * 0.22]);
+    addPart(group, new THREE.ConeGeometry(0.06, 0.38, 5), boneMat, [side * 0.54, 0.96, 0.44], null, [0.85, 0, 0]);
+    addPart(group, new THREE.CapsuleGeometry(0.13, 0.9, 5, 8), fleshChitin, [side * 0.26, 0.56, -0.04], null, [-0.14, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.085 - seg * 0.015, 0.105 - seg * 0.015, 0.58, 7), fleshChitin, [0, 0.96 - seg * 0.06, -0.46 - seg * 0.48], null, [Math.PI / 2.2, 0, 0]);
+  }
+  addPart(group, new THREE.ConeGeometry(0.14, 0.68, 4), boneMat, [0, 0.82, -2.44], null, [-Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'protomorph_covenant';
+  group.userData.combatRead = 'hyper_aggressive_protomorph';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2137,6 +2245,9 @@ const meshFactories = Object.freeze({
   hell_hound_predators: makeHellHoundPredators,
   fiorina_inmate: makeFiorinaInmate,
   weyland_biohazard_commando: makeWeylandBiohazardCommando,
+  nostromo_crew_survivor: makeNostromoCrewSurvivor,
+  covenant_colonist_trooper: makeCovenantColonistTrooper,
+  protomorph_covenant: makeProtomorphCovenant,
 });
 
 function setPosition(target, value) {

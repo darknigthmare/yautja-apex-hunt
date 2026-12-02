@@ -26,6 +26,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_yautja_falconer_drone: 'falconer_predator',
   prey_xeno_runner_dog_alien: 'runner_dragon_fiorina',
   prey_yautja_tracker_flute: 'tracker_predator',
+  prey_xeno_drone_1979: 'big_chap_nostromo',
+  prey_deacon_titan: 'deacon_necropolis',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

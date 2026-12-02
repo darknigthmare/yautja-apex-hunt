@@ -18,6 +18,8 @@ import { NewbornBoss } from '../entities/NewbornBoss.js';
 import { FalconerBoss } from '../entities/FalconerBoss.js';
 import { RunnerDragonBoss } from '../entities/RunnerDragonBoss.js';
 import { TrackerBoss } from '../entities/TrackerBoss.js';
+import { BigChapBoss } from '../entities/BigChapBoss.js';
+import { DeaconBoss } from '../entities/DeaconBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -47,6 +49,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   falconerPredator: FalconerBoss,
   runnerDragon: RunnerDragonBoss,
   trackerPredator: TrackerBoss,
+  bigChap: BigChapBoss,
+  deaconApex: DeaconBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -70,6 +74,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   falconerPredator: 5.1,
   runnerDragon: 4.9,
   trackerPredator: 5.3,
+  bigChap: 5.0,
+  deaconApex: 5.1,
 });
 
 function normalizeBossInterface(boss, bossType) {

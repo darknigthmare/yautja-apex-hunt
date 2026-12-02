@@ -405,6 +405,33 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "ballistic",
     "behavior": "cover_burst"
+  },
+  {
+    "id": "nostromo_crew_survivor",
+    "name": "Survivant USCSS Nostromo (2122)",
+    "builder": "makeNostromoCrewSurvivor",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "thermal",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "covenant_colonist_trooper",
+    "name": "Soldat de Sécurité USCSS Covenant (2104)",
+    "builder": "makeCovenantColonistTrooper",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "protomorph_covenant",
+    "name": "Protomorphe de Planète 4 (2104)",
+    "builder": "makeProtomorphCovenant",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
   }
 ]);
 
@@ -594,6 +621,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "textures": [
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/hunting-hound-hide.webp"
+    ]
+  },
+  {
+    "id": "big_chap_nostromo",
+    "bossType": "bigChap",
+    "file": "src/entities/BigChapBoss.js",
+    "className": "BigChapBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "deacon_necropolis",
+    "bossType": "deaconApex",
+    "file": "src/entities/DeaconBoss.js",
+    "className": "DeaconBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
     ]
   }
 ]);

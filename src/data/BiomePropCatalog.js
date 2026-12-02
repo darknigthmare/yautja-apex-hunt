@@ -512,6 +512,64 @@ const PLAN_DATA = {
       { id: 'gpp-hazard-plasma-mine', type: 'plasma_brazier', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.5, status: 'energy_jam', message: 'CHAMP DE MINES SUPER PREDATOR — DÉCHARGE PLASMA' },
     ],
   },
+  nostromo_derelict_lv426: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'nos-jockey-seat', type: 'derelict_space_jockey_chamber', position: [0, 0, -170], rotation: 0, scale: 1.15, texture: '/assets/textures/hive-resin.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'nos-muthur-deck', type: 'nostromo_muthur_bridge', position: [146, 0, 38], rotation: -0.34, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'nos-egg-silo', type: 'egg_nursery', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 15 },
+      { id: 'nos-air-bulkhead', type: 'hive_bulkhead', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/hive-resin.webp', colliderRadius: 12, perchHeight: 16 },
+      { id: 'nos-cargo-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'nos-derelict-ribs', type: 'rib_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'nos-duct-frames', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'nos-beacon-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'nos-poi-special-order-937', type: 'field_record', label: 'Terminal MU/TH/UR — Ordre Spécial 937', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Priorité absolue : assurer le retour de l’organisme. Équipage sacrifiable.' },
+      { id: 'nos-poi-blue-mist-eggs', type: 'hive_sample', label: 'Couche de brouillard laser de la cale', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 90, message: 'Champ de stase du Derelict : milliers d’ovomorphs intacts sous membrane bleue.' },
+      { id: 'nos-poi-jockey-fossil', type: 'trophy_archive', label: 'Cage thoracique éclatée du Space Jockey', position: [12, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Fossile Mala’kak : éruption thoracique interne confirmant la naissance du spécimen.' },
+    ],
+    hazardZones: [
+      { id: 'nos-hazard-acid-breach', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'SANG ACIDE MOLECULAIRE — COQUE DU NOSTROMO PERFORÉE' },
+      { id: 'nos-hazard-coolant-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 9, interval: 2.5, status: 'energy_jam', message: 'SURCHARGE D’AUTODESTRUCTION NOSTROMO — ARC ÉLECTRIQUE' },
+    ],
+  },
+  planet4_necropolis: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/bouvetoya-pyramid-stone.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/trophy-bone.webp',
+    ],
+    props: [
+      { id: 'p4-plaza-monoliths', type: 'necropolis_petrified_plaza', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'p4-david-citadel', type: 'david_anatomy_citadel', position: [0, 0, -172], rotation: 0, scale: 1.15, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'p4-juggernaut-wreck', type: 'juggernaut_monolith', position: [146, 0, 38], rotation: -0.35, scale: 1.12, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'p4-spore-vault', type: 'ampoule_vault', position: [-144, 0, 104], rotation: 0.4, scale: 1.12, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'p4-ruin-cover', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.5, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'p4-petrified-columns', type: 'stone_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', instances: 8 },
+      { id: 'p4-fossil-bones', type: 'bone_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/trophy-bone.webp', instances: 8 },
+      { id: 'p4-citadel-totems', type: 'totem_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-stone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'p4-poi-david-sketches', type: 'field_record', label: 'Carnet d’anatomie & dessins de David 8', position: [14, 0, -156], interactionRadius: 14, interactionType: 'decode_record', honor: 95, message: 'Archives David 8 : hybridation du Pathogène Noir vers l’organisme parfait Protomorphe.' },
+      { id: 'p4-poi-shaw-transmission', type: 'hunt_trace', label: 'Balise de détresse du Dr. Elizabeth Shaw', position: [134, 0, 52], interactionRadius: 13, interactionType: 'scan_archive', honor: 90, message: 'Signal du Juggernaut écrasé : provenance LV-223 — cargaison complète de pathogène larguée.' },
+      { id: 'p4-poi-petrified-crowd', type: 'trophy_archive', label: 'Stèle des Ingénieurs pétrifiés', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Chronique de la Nécropole : toute la cité fut calcifiée sous une pluie de Pathogène Noir.' },
+    ],
+    hazardZones: [
+      { id: 'p4-hazard-spore-field', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 10, interval: 2.4, status: 'corrosion', message: 'GOUSSES DE SPORES NOIRES — CONTAMINATION MUTAGÈNE' },
+      { id: 'p4-hazard-ion-discharge', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 9, interval: 2.5, status: 'energy_jam', message: 'ORAGE IONIQUE DE PLANÈTE 4 — OPTIQUES PERTURBÉES' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

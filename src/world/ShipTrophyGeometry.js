@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -132,6 +132,22 @@ export function createShipTrophyGeometry(bossType) {
       tube('tracker-boar-tusk', [[side * 0.46, -0.14, 0.48], [side * 0.84, -0.05, 0.78], [side * 0.72, 0.48, 0.92]], 0.11, 0.86, 6);
     }
     openJaw(0.42, 0.56);
+  } else if (bossType === 'bigChap') {
+    // Crâne Big Chap 1979 : dôme translucide allongé sur cavités orbitaires humaines sous-jacentes
+    sphere('bigchap-translucent-dome', [0, 0.3, -0.32], [0.48, 0.52, 1.42], 0.96);
+    sphere('bigchap-snout', [0, -0.06, 0.64], [0.34, 0.24, 0.54], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.22, 0.16, 0.44], [0.13, 0.14, 0.12], 0.04, 8);
+    }
+    openJaw(0.36, 0.86);
+  } else if (bossType === 'deaconApex') {
+    // Crâne conique pointu en mitre du Deacon (Prometheus 2012)
+    sphere('deacon-skull-base', [0, 0.16, 0.12], [0.54, 0.58, 0.72], 0.94);
+    cone('deacon-mitre-crest', [0, 0.65, -0.58], 0.46, 1.45, [-0.85, 0, 0]);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.24, 0.18, 0.52], [0.11, 0.1, 0.12], 0.05, 8);
+    }
+    openJaw(0.34, 0.72);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

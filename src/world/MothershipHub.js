@@ -10,6 +10,12 @@ import {
   createCryoStasisWindowGeometry,
   createPilotCommandThroneGeometry,
   createPressureDoorLeafGeometry,
+  createArmoryLoadoutLockerGeometry,
+  createBridgeStarMapProjectorGeometry,
+  createIrisAirlockPetalGeometry,
+  createIrisAirlockRingGeometry,
+  createMolecularForgeStationGeometry,
+  createPlasmaReactorCoreGeometry,
   createYautjaGunshipGeometry,
   createYautjaScoutShipGeometry,
 } from './ShipCanonModels.js';
@@ -210,17 +216,19 @@ function getMissionStationPosition(index, count) {
   const isLeft = index < leftCount;
   const sideIndex = isLeft ? index : index - leftCount;
   const sideCount = isLeft ? leftCount : Math.max(1, count - leftCount);
-  const northCount = Math.min(5, sideCount);
+  const northCount = sideCount >= 11 ? 6 : Math.min(5, sideCount);
   const southCount = Math.max(1, sideCount - northCount);
+  const northStart = northCount >= 6 ? -13.7 : -13.1;
+  const northStep = northCount >= 6 ? 3.62 : 4.35;
   const southStep = southCount >= 5 ? 3.25 : 4.05;
   const southStart = southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
-    ? -13.1 + sideIndex * 4.35
+    ? northStart + sideIndex * northStep
     : southStart + (sideIndex - northCount) * southStep;
   return {
     x: isLeft ? -24 : 24,
     // Préserve le couloir transversal Z ∈ [7, 17] devant les portes Pods et Forge
-    // et garde jusqu'à 20 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
+    // et garde jusqu'à 22 piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
     z,
     rotation: isLeft ? Math.PI / 2 : -Math.PI / 2,
     approachX: isLeft ? -20.1 : 20.1,
@@ -896,12 +904,12 @@ export class MothershipHub {
     this.createInstancedBatch(
       architecture,
       'armory-loadout-locker-instances',
-      new THREE.DodecahedronGeometry(0.7, 0),
+      createArmoryLoadoutLockerGeometry(),
       this.createAlloyMaterial(0x4c555d),
       lockerTransforms,
       HUB_ZONES.FORGE,
       'loadout-lockers',
-      { lockerCount: lockerTransforms.length, missionIssueOnly: true },
+      { lockerCount: lockerTransforms.length, missionIssueOnly: true, canonModel: 'yautja_armory_loadout_locker' },
     );
 
     this.registerProp(architecture, 'hub', 'compartment-network', {
@@ -1076,6 +1084,12 @@ export class MothershipHub {
       new THREE.MeshBasicMaterial({ color: 0x72f7e7, wireframe: true, transparent: true, opacity: 0.76 }),
     );
     hologram.add(starCore);
+    const astrolabeFrame = new THREE.Mesh(
+      createBridgeStarMapProjectorGeometry(),
+      this.createAlloyMaterial(0x4e5b64),
+    );
+    astrolabeFrame.name = 'bridge-astrolabe-projector';
+    hologram.add(astrolabeFrame);
     const orbitTransforms = [
       { rotation: [Math.PI / 2, 0, 0], scale: [1, 1, 1] },
       { rotation: [Math.PI / 2.8, 0.25, 0], scale: [1.35, 1.35, 1.35] },
@@ -1362,12 +1376,15 @@ export class MothershipHub {
   createEngineCoreAndAirlock() {
     const engine = this.registerCompartmentLandmark('engine-core', new THREE.Group(), 'Noyau énergétique et moteurs');
     const core = new THREE.Mesh(
-      new THREE.CylinderGeometry(4.2, 5.1, 14, 32, 4),
-      this.createSignalMaterial(0xff542b, 0.54),
+      createPlasmaReactorCoreGeometry(),
+      this.createSignalMaterial(0xff542b, 0.58),
     );
     core.name = 'engine-reactor-core';
-    core.position.set(43, 7.2, 60);
-    this.registerProp(core, 'engine-core', 'engine-reactor', { outputState: 'nominal' });
+    core.position.set(43, 7.4, 60);
+    this.registerProp(core, 'engine-core', 'engine-reactor', {
+      outputState: 'nominal',
+      canonModel: 'yautja_plasma_reactor_core',
+    });
     engine.add(core);
 
     const ringTransforms = [];
@@ -1433,12 +1450,15 @@ export class MothershipHub {
 
     const airlock = this.registerCompartmentLandmark('rear-airlock', new THREE.Group(), 'Sas arrière pressurisé');
     const hatch = new THREE.Mesh(
-      new THREE.TorusGeometry(8.2, 0.62, 14, 64),
+      createIrisAirlockRingGeometry(),
       this.createAlloyMaterial(0x59636a),
     );
     hatch.name = 'rear-airlock-hatch';
     hatch.position.set(0, 8.5, 84.5);
-    this.registerProp(hatch, 'rear-airlock', 'rear-airlock', { pressureState: 'sealed' });
+    this.registerProp(hatch, 'rear-airlock', 'rear-airlock', {
+      pressureState: 'sealed',
+      canonModel: 'yautja_iris_airlock_ring',
+    });
     airlock.add(hatch);
 
     const petalTransforms = [];
@@ -1447,18 +1467,18 @@ export class MothershipHub {
       petalTransforms.push({
         position: [Math.cos(angle) * 5.2, 8.5 + (Math.sin(angle) * 5.2), 84.2],
         rotation: [0, 0, angle + (Math.PI / 2)],
-        scale: [0.75, 3.8, 0.35],
+        scale: [0.85, 3.8, 0.42],
       });
     }
     this.createInstancedBatch(
       airlock,
       'rear-airlock-iris-petals',
-      new THREE.BoxGeometry(1, 1, 1),
+      createIrisAirlockPetalGeometry(),
       this.createAlloyMaterial(0x343e46),
       petalTransforms,
       'rear-airlock',
       'airlock-iris',
-      { petalCount: petalTransforms.length, state: 'sealed' },
+      { petalCount: petalTransforms.length, state: 'sealed', canonModel: 'yautja_iris_airlock_petal' },
     );
 
     const containment = new THREE.Mesh(
@@ -1584,9 +1604,9 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
-      const startLeft = leftCount >= 10 ? -33.4 : -31.8;
-      const startRight = leftCount >= 10 ? 9.4 : 9.8;
+      const step = leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const startLeft = leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
+      const startRight = leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
         ? startLeft + sideIndex * step
         : startRight + sideIndex * step;
@@ -1598,7 +1618,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
@@ -2074,8 +2094,9 @@ export class MothershipHub {
     const platform = new THREE.Mesh(new THREE.BoxGeometry(15, 0.5, 13), this.createAlloyMaterial(0x292d32));
     platform.position.y = 0.25;
     forge.add(platform);
-    const station = new THREE.Mesh(new THREE.BoxGeometry(7.5, 3.3, 5), this.createAlloyMaterial(0x4a1914));
-    station.position.set(-1, 1.9, 0);
+    const station = new THREE.Mesh(createMolecularForgeStationGeometry(), this.createAlloyMaterial(0x4a1914));
+    station.name = 'molecular-forge-anvil-station';
+    station.position.set(-1, 0.45, 0);
     forge.add(station);
 
     const hearth = new THREE.Mesh(
@@ -2457,7 +2478,7 @@ export class MothershipHub {
         type: 'circle',
         x,
         z,
-        radius: 1.55,
+        radius: 1.45,
       });
     });
 

@@ -19,6 +19,8 @@ const BIOME_ACCENTS = Object.freeze({
   killer_eras_sanctuary: 0xf97316,
   fiorina_fury_161: 0xff6b1a,
   game_preserve_planet: 0xea580c,
+  nostromo_derelict_lv426: 0x38bdf8,
+  planet4_necropolis: 0x94a3b8,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1162,6 +1164,52 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('gpp-kennel-arch', () => new THREE.TorusGeometry(6.2, 0.55, 6, 14, Math.PI)), materials.bone, { position: [0, 7.2, 0], name: `${spec.id}-arch` });
       return tagVisual(group, 'game_preserve_hunt_field', 'tracker-hellhound-armored-kennel-cages');
     }
+    if (spec.type === 'derelict_space_jockey_chamber') {
+      // Chambre monumentale du Space Jockey pétrifié (Alien 1979) : siège télescope biomécanique + côtes Giger
+      addMesh(group, this.geometry('nos-jockey-dais', () => new THREE.CylinderGeometry(11.5, 13.5, 2.2, 12)), surface, { position: [0, 1.1, 0], name: `${spec.id}-dais` });
+      addMesh(group, this.geometry('nos-jockey-pedestal', () => new THREE.CylinderGeometry(3.2, 4.4, 7.5, 10)), materials.dark, { position: [0, 5.4, 0], name: `${spec.id}-pedestal` });
+      // Canon-télescope du pilote pétrifié incliné vers le ciel
+      addMesh(group, this.geometry('nos-jockey-scope', () => new THREE.CylinderGeometry(1.1, 1.8, 12.5, 9)), materials.dark, { position: [0, 11.4, 3.6], rotation: [0.85, 0, 0], name: `${spec.id}-telescope` });
+      addMesh(group, this.geometry('nos-jockey-fossil', () => new THREE.CapsuleGeometry(1.3, 3.2, 6, 10)), materials.bone, { position: [0, 9.8, -0.4], rotation: [-0.25, 0, 0], name: `${spec.id}-fossil` });
+      for (let r = -2; r <= 2; r += 1) {
+        addMesh(group, this.geometry('nos-giger-rib', () => new THREE.TorusGeometry(10.8, 0.78, 6, 16, Math.PI * 0.8)), materials.dark, { position: [r * 3.6, 8.2, -2.5], rotation: [0.1, Math.PI / 2, 0], name: `${spec.id}-rib-${r + 3}` });
+      }
+      addMesh(group, this.geometry('nos-mist-ring', () => new THREE.TorusGeometry(9.6, 0.28, 6, 20)), materials.signal, { position: [0, 2.5, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-mist` });
+      return tagVisual(group, 'derelict_space_jockey_chamber', 'petrified-space-jockey-telescope-chamber');
+    }
+    if (spec.type === 'nostromo_muthur_bridge') {
+      // Passerelle rétro-futuriste & salle MU/TH/UR 6000 de l'USCSS Nostromo (1979)
+      addMesh(group, this.geometry('nos-bridge-pad', () => createBeveledSceneryBox(22, 1.3, 15, 0.22)), surface, { position: [0, 0.65, 0], name: `${spec.id}-pad` });
+      addMesh(group, this.geometry('nos-muthur-shell', () => new THREE.CylinderGeometry(5.6, 6.2, 7.6, 8)), materials.dark, { position: [0, 5.1, -1.5], name: `${spec.id}-shell` });
+      for (let i = 0; i < 6; i += 1) {
+        const a = (i / 6) * Math.PI * 2;
+        addMesh(group, this.geometry('nos-muthur-bank', () => new THREE.BoxGeometry(2.1, 4.8, 0.4)), materials.signal, { position: [Math.cos(a) * 5.9, 5.1, -1.5 + Math.sin(a) * 5.9], rotation: [0, -a + Math.PI / 2, 0], castShadow: false, name: `${spec.id}-bank-${i}` });
+      }
+      addMesh(group, this.geometry('nos-bulkhead-arch', () => new THREE.BoxGeometry(18.5, 1.5, 3.2)), surface, { position: [0, 10.2, 4.8], name: `${spec.id}-arch` });
+      return tagVisual(group, 'nostromo_muthur_bridge', 'nostromo-muthur-6000-mainframe-bridge');
+    }
+    if (spec.type === 'necropolis_petrified_plaza') {
+      // Grande Place circulaire des Ingénieurs pétrifiés (Alien: Covenant 2017)
+      addMesh(group, this.geometry('p4-plaza-floor', () => new THREE.CylinderGeometry(12.2, 13.8, 1.6, 12)), surface, { position: [0, 0.8, 0], name: `${spec.id}-floor` });
+      for (let i = 0; i < 6; i += 1) {
+        const a = (i / 6) * Math.PI * 2;
+        addMesh(group, this.geometry('p4-column', () => new THREE.CylinderGeometry(1.15, 1.45, 14.2, 8)), materials.dark, { position: [Math.cos(a) * 9.2, 8.2, Math.sin(a) * 9.2], name: `${spec.id}-col-${i}` });
+      }
+      addMesh(group, this.geometry('p4-obelisk', () => new THREE.ConeGeometry(2.4, 15.5, 6)), materials.bone, { position: [0, 9.2, 0], name: `${spec.id}-obelisk` });
+      addMesh(group, this.geometry('p4-ring-seal', () => new THREE.TorusGeometry(6.8, 0.35, 6, 18)), materials.signal, { position: [0, 1.9, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-seal` });
+      return tagVisual(group, 'necropolis_petrified_plaza', 'planet4-petrified-engineers-colonnade');
+    }
+    if (spec.type === 'david_anatomy_citadel') {
+      // Citadelle gothique & laboratoire d'hybridation de David 8 (Planète 4)
+      addMesh(group, this.geometry('p4-citadel-base', () => createBeveledSceneryBox(23, 1.6, 16, 0.25)), surface, { position: [0, 0.8, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('p4-citadel-hall', () => createBeveledSceneryBox(15, 11.2, 9.5, 0.35)), materials.dark, { position: [0, 7.2, -1.8], name: `${spec.id}-hall` });
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('p4-spire', () => new THREE.ConeGeometry(2.2, 16.5, 6)), surface, { position: [side * 8.6, 9.8, -1.8], name: `${spec.id}-spire-${side}` });
+      }
+      addMesh(group, this.geometry('p4-autopsy-slab', () => new THREE.BoxGeometry(4.8, 1.4, 2.4)), materials.bone, { position: [0, 2.2, 5.2], name: `${spec.id}-slab` });
+      addMesh(group, this.geometry('p4-pathogen-orb', () => new THREE.OctahedronGeometry(1.85, 0)), materials.signal, { position: [0, 14.5, -1.8], castShadow: false, name: `${spec.id}-orb` });
+      return tagVisual(group, 'david_anatomy_citadel', 'david8-necropolis-anatomy-citadel');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1170,7 +1218,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

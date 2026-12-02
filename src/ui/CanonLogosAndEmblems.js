@@ -1250,6 +1250,26 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'big_chap_nostromo':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-big-chap" role="img" aria-label="Big Chap Spécimen Originel Nostromo 1979">
+          <circle cx="40" cy="40" r="36" fill="#07131a" stroke="#38bdf8" stroke-width="2.2" />
+          <path d="M16 40 C20 16, 56 14, 65 34 C62 48, 44 54, 24 50 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="2" />
+          <circle cx="50" cy="34" r="7" fill="#cbd5e1" opacity="0.45" />
+          <path d="M48 48 L66 46 L54 56 Z" fill="#e2e8f0" />
+        </svg>
+      `.trim();
+
+    case 'deacon_necropolis':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-deacon-apex" role="img" aria-label="Le Deacon Proto-Xénomorphe Planète 4">
+          <circle cx="40" cy="40" r="36" fill="#0b1118" stroke="#94a3b8" stroke-width="2.2" />
+          <polygon points="18,22 60,36 54,56 30,52" fill="#1e2c38" stroke="#cbd5e1" stroke-width="2" />
+          <path d="M44 48 L62 47 L52 56 Z" fill="#e2c8be" />
+          <circle cx="32" cy="40" r="5" fill="#38bdf8" opacity="0.82" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -4994,6 +5014,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#f59e0b',
       label: 'PLANÈTE-RÉSERVE 2010'
     };
+  } else if (biomeId.includes('nostromo') || mapHint.includes('nostromo') || mapHint.includes('derelict')) {
+    theme = {
+      primary: '#38bdf8',
+      secondary: '#1e3a5f',
+      dark: '#06121e',
+      accent: '#a3e635',
+      label: 'NOSTROMO / DERELICT 79'
+    };
+  } else if (biomeId.includes('planet4') || biomeId.includes('necropolis') || mapHint.includes('planet4') || mapHint.includes('necropolis')) {
+    theme = {
+      primary: '#94a3b8',
+      secondary: '#334155',
+      dark: '#0c1017',
+      accent: '#38bdf8',
+      label: 'PLANÈTE 4 NÉCROPOLE'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5124,6 +5160,18 @@ export function getMapMiniatureSvg(map) {
       <circle cx="72" cy="19" r="5" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.7" />
       <path d="M0,56 Q 32,40 64,52 T 120,42" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.82" />
       <path d="M46,62 L46,34 M38,44 L54,44" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('nostromo') || mapHint.includes('nostromo') || mapHint.includes('derelict')) {
+    topographyPath = `
+      <path d="M24,52 A36,24 0 1,1 96,52" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.88" />
+      <circle cx="60" cy="46" r="8" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.85" />
+      <line x1="60" y1="38" x2="76" y2="24" stroke="${theme.accent}" stroke-width="1.6" opacity="0.82" />
+    `;
+  } else if (biomeId.includes('planet4') || biomeId.includes('necropolis') || mapHint.includes('planet4') || mapHint.includes('necropolis')) {
+    topographyPath = `
+      <circle cx="60" cy="46" r="18" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.82" />
+      <polygon points="60,20 72,56 48,56" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.85" />
+      <path d="M18,62 L102,62" fill="none" stroke="${theme.primary}" stroke-width="1.2" opacity="0.68" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

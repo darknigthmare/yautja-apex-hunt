@@ -230,6 +230,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0xf59e0b,
     ground: 0x3b4d34,
   },
+  nostromo_derelict_lv426: {
+    background: 0x060f17,
+    fog: 0.0046,
+    ambient: 0x5c8098,
+    ambientIntensity: 1.56,
+    hemisphereSky: 0x7dd3fc,
+    hemisphereGround: 0x0b1922,
+    hemisphereIntensity: 1.42,
+    key: 0xbae6fd,
+    keyIntensity: 2.65,
+    sun: 0x38bdf8,
+    ground: 0x263842,
+  },
+  planet4_necropolis: {
+    background: 0x10141b,
+    fog: 0.0036,
+    ambient: 0x828c9c,
+    ambientIntensity: 1.64,
+    hemisphereSky: 0xcbd5e1,
+    hemisphereGround: 0x1d232b,
+    hemisphereIntensity: 1.48,
+    key: 0xe2e8f0,
+    keyIntensity: 2.68,
+    sun: 0x94a3b8,
+    ground: 0x454d58,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -282,6 +308,10 @@ const PROP_HEIGHTS = Object.freeze({
   fiorina_ventilation_shafts: 15,
   super_predator_camp: 18,
   game_preserve_hunt_field: 15,
+  derelict_space_jockey_chamber: 18,
+  nostromo_muthur_bridge: 15,
+  necropolis_petrified_plaza: 17,
+  david_anatomy_citadel: 18,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -327,6 +357,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   fiorinaFurnaces: 'fiorina-slag-crucibles',
   preserveTrunks: 'game-preserve-alien-trunks',
   preserveCanopies: 'game-preserve-alien-canopies',
+  nostromoRibs: 'nostromo-derelict-biomech-ribs',
+  nostromoPipes: 'nostromo-industrial-conduits',
+  necropolisMonoliths: 'planet4-necropolis-monoliths',
+  necropolisArches: 'planet4-citadel-arches',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -981,6 +1015,12 @@ export class Environment {
     } else if (this.currentBiome === 'game_preserve_planet') {
       this.createGamePreservePlanet();
       this.createDriftingParticles(0xa3e635, 320);
+    } else if (this.currentBiome === 'nostromo_derelict_lv426') {
+      this.createNostromoDerelict();
+      this.createDriftingParticles(0x38bdf8, 250);
+    } else if (this.currentBiome === 'planet4_necropolis') {
+      this.createPlanet4Necropolis();
+      this.createDriftingParticles(0x94a3b8, 300);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -992,7 +1032,7 @@ export class Environment {
     this.completeHuntRouteColliderBudget();
     this.createGroundCover();
     if (this.currentBiome === 'gunnison_outbreak') this.setWeatherEvent('rain');
-    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161'].includes(this.currentBiome);
+    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426'].includes(this.currentBiome);
     this.setReducedMotion(this.reducedMotion);
     return true;
   }
@@ -1653,7 +1693,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2174,7 +2214,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -2821,6 +2861,112 @@ export class Environment {
       batch.instanceMatrix.needsUpdate = true;
       batch.userData.staticEnvironmentBatch = true;
       batch.userData.texturePath = batch === trunks ? '/assets/textures/jungle-bark.webp' : '/assets/textures/jungle-ground.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createNostromoDerelict() {
+    const ribMat = this.createTexturedMaterial({
+      color: 0x2a363c,
+      path: '/assets/textures/hive-resin.webp',
+      repeat: 2,
+      roughness: 0.45,
+      metalness: 0.52,
+    });
+    const pipeMat = this.createTexturedMaterial({
+      color: 0x475569,
+      path: '/assets/textures/stargazer-tactical-composite.webp',
+      repeat: 2,
+      roughness: 0.38,
+      metalness: 0.78,
+    });
+    const count = 24;
+    const ribs = new THREE.InstancedMesh(new THREE.TorusGeometry(6.8, 0.72, 6, 14, Math.PI), ribMat, count);
+    const pipes = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.65, 0.85, 19, 8), pipeMat, count);
+    ribs.name = STATIC_INSTANCE_BATCH_NAMES.nostromoRibs;
+    pipes.name = STATIC_INSTANCE_BATCH_NAMES.nostromoPipes;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.17;
+      const dist = 286 + (i % 4) * 75;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.2, `nos-rib-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 8.5, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      ribs.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 9.5, placed.z);
+      transform.updateMatrix();
+      pipes.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 19.2, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.8, height: 19, baseY: ground, blocksProjectiles: true, sourceId: `nos-rib-${i + 1}` });
+      }
+    }
+    for (const batch of [ribs, pipes]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === ribs ? '/assets/textures/hive-resin.webp' : '/assets/textures/stargazer-tactical-composite.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createPlanet4Necropolis() {
+    const stoneMat = this.createTexturedMaterial({
+      color: 0x4b535d,
+      path: '/assets/textures/yautja-stone.webp',
+      repeat: 2,
+      roughness: 0.78,
+      metalness: 0.18,
+    });
+    const archMat = this.createTexturedMaterial({
+      color: 0x333a44,
+      path: '/assets/textures/bouvetoya-pyramid-stone.webp',
+      repeat: 2,
+      roughness: 0.72,
+      metalness: 0.24,
+    });
+    const count = 26;
+    const monoliths = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.5, 2.4, 21, 7), stoneMat, count);
+    const arches = new THREE.InstancedMesh(new THREE.BoxGeometry(7.2, 1.8, 2.2), archMat, count);
+    monoliths.name = STATIC_INSTANCE_BATCH_NAMES.necropolisMonoliths;
+    arches.name = STATIC_INSTANCE_BATCH_NAMES.necropolisArches;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.22;
+      const dist = 288 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 3.9, `p4-mon-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 10.5, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      monoliths.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 20.5, placed.z);
+      transform.updateMatrix();
+      arches.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 21.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.5, height: 21, baseY: ground, blocksProjectiles: true, sourceId: `p4-mon-${i + 1}` });
+      }
+    }
+    for (const batch of [monoliths, arches]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === monoliths ? '/assets/textures/yautja-stone.webp' : '/assets/textures/bouvetoya-pyramid-stone.webp';
       batch.computeBoundingBox();
       batch.computeBoundingSphere();
       this.biomeGroup.add(batch);
@@ -3852,7 +3998,7 @@ export class Environment {
   setVisible(visible) {
     const isVisible = Boolean(visible);
     this.biomeGroup.visible = isVisible;
-    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161'].includes(this.currentBiome);
+    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426'].includes(this.currentBiome);
     this.ambientLight.visible = isVisible;
     this.hemisphereLight.visible = isVisible;
     this.mainLight.visible = isVisible;

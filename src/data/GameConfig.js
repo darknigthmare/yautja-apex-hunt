@@ -285,6 +285,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'game_preserve_planet',
     hud: { part1: ['MASQUE À DÉFENSES:', 'tusksMaskIntact', 'INTACT', 'BRISÉ'], part2: ['MEUTE HELL-HOUNDS:', 'houndPackIntact', 'ACTIVE', 'DISPERSÉE'] },
   },
+  big_chap_nostromo: {
+    id: 'big_chap_nostromo',
+    name: 'Big Chap — Spécimen Originel USCSS Nostromo',
+    bossType: 'bigChap',
+    colliderRadius: 5.0,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Chasse rituelle contre le spécimen Xénomorphe originel du Nostromo et du Derelict LV-426 (Alien 1979)",
+    objective: "Fracturer son dôme translucide révélant le crâne sous-jacent, détruire ses tubes dorsaux biomécaniques et neutraliser sa double mâchoire.",
+    reward: 3550,
+    trophyColor: 0x1b2b30,
+    recommendedBiome: 'nostromo_derelict_lv426',
+    hud: { part1: ['DÔME TRANSLUCIDE:', 'translucentDomeIntact', 'INTACT', 'BRISÉ'], part2: ['TUBES DORSAUX:', 'dorsalTubesIntact', 'INTACTS', 'ARRACHÉS'] },
+  },
+  deacon_necropolis: {
+    id: 'deacon_necropolis',
+    name: 'Le Deacon — Proto-Xénomorphe Apex de Planète 4',
+    bossType: 'deaconApex',
+    colliderRadius: 5.1,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Affrontement contre le Proto-Xénomorphe Deacon issu du Pathogène Noir des Ingénieurs (Prometheus 2012 / Planète 4)",
+    objective: "Briser sa crête crânienne conique en mitre, percer sa poche mutagène dorsale de Pathogène Noir et triompher de sa mâchoire protractile.",
+    reward: 3600,
+    trophyColor: 0x263848,
+    recommendedBiome: 'planet4_necropolis',
+    hud: { part1: ['CRÊTE EN MITRE:', 'mitreCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['POCHE PATHOGÈNE:', 'pathogenSacIntact', 'INTACTE', 'CREVÉE'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -397,6 +425,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'SCREEN',
     texture: '/assets/textures/jungle-ground.webp',
     structureTexture: '/assets/textures/jungle-bark.webp',
+  },
+  nostromo_derelict_lv426: {
+    name: 'USCSS Nostromo & Derelict LV-426 — Chambre du Space Jockey (1979)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/hive-resin.webp',
+    structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
+  },
+  planet4_necropolis: {
+    name: 'Planète 4 — Nécropole des Ingénieurs & Citadelle de David 8 (2017)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/yautja-stone.webp',
+    structureTexture: '/assets/textures/bouvetoya-pyramid-stone.webp',
   },
 });
 

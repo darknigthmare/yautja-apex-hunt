@@ -5262,9 +5262,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: 'Inspiré de Predators (2010) ; carte ouverte procédurale dédiée au clan Berserker, au Tracker et à sa meute de Hell-Hounds.',
     sources: ['predators2010']
   },
+  {
+    id: 'nostromo_derelict_lv426', entryType: 'location', category: 'lieu', title: 'USCSS Nostromo & Derelict LV-426 — Chambre du Space Jockey (1979)',
+    summary: 'Remorqueur stellaire USCSS Nostromo, passerelle MU/TH/UR 6000, cale aux œufs sous brouillard laser bleu et chambre monumentale du Space Jockey pétrifié.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré d’Alien (1979) ; carte ouverte procédurale dédiée à la traque du Big Chap originel et de l’équipage du Nostromo.',
+    sources: ['alien1979']
+  },
+  {
+    id: 'planet4_necropolis', entryType: 'location', category: 'lieu', title: 'Planète 4 — Nécropole des Ingénieurs & Citadelle de David 8 (2017)',
+    summary: 'Cité funéraire calcifiée par le Pathogène Noir, colonnades d’Ingénieurs pétrifiés, champs de spores mutagènes et citadelle d’anatomie de David 8.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: 'Inspiré d’Alien: Covenant (2017) et Prometheus (2012) ; carte ouverte procédurale dédiée au Deacon, aux Protomorphes et aux Néomorphes.',
+    sources: ['alienCovenant2017', 'prometheus2012']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5403,6 +5417,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
     canonNote: "Inspiré du Tracker de Predators (2010) ; boss 3D original avec masque à défenses et meute de Hell-Hounds destructibles.",
     sources: ['predators2010'], locationIds: ['game_preserve_planet']
+  },
+  {
+    id: 'big_chap_nostromo', entryType: 'hunt', category: 'cible', title: 'Big Chap — Spécimen Originel USCSS Nostromo',
+    summary: "Spécimen biomécanique originel du remorqueur Nostromo : dôme translucide sur crâne humain, quatre grands tubes dorsaux et double mâchoire chromée.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Xénomorphe originel d'Alien (1979) ; boss 3D original avec dôme translucide et tubes dorsaux destructibles.",
+    sources: ['alien1979'], locationIds: ['nostromo_derelict_lv426']
+  },
+  {
+    id: 'deacon_necropolis', entryType: 'hunt', category: 'cible', title: 'Le Deacon — Proto-Xénomorphe Apex de Planète 4',
+    summary: "Proto-Xénomorphe bleu-ardoise né de l'hybridation du Pathogène Noir : crête conique en mitre, mâchoire protractile pâle et poche mutagène dorsale.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Deacon de Prometheus (2012) ; boss 3D original avec crête en mitre et poche mutagène destructibles.",
+    sources: ['prometheus2012', 'alienCovenant2017'], locationIds: ['planet4_necropolis']
   },
 ]);
 

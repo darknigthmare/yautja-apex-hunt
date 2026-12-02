@@ -7,7 +7,7 @@ import { ShipNavigation } from '../src/world/ShipNavigation.js';
 test('every ship service is backed by a physical terminal in its room with a clear operating approach', () => {
   const hub = new MothershipHub(new THREE.Scene());
   try {
-    assert.equal(hub.getStations().length, 30);
+    assert.equal(hub.getStations().length, 32);
     for (const station of hub.getStations()) {
       assert.ok(hub.group.getObjectByName(station.consoleId), `${station.id}: the service has no physical terminal`);
       assert.equal(hub.getZoneAt(station.approachPosition)?.id, station.zoneId, `${station.id}: the operating point is in another compartment`);

@@ -27,6 +27,8 @@ const EXPECTED_BIOMES = [
   'killer_eras_sanctuary',
   'los_angeles_1997',
   'lv223_juggernaut',
+  'nostromo_derelict_lv426',
+  'planet4_necropolis',
   'ryushi_desert',
   'sevastopol_station',
   'stargazer_blacksite',

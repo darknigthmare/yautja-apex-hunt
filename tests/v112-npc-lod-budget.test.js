@@ -32,7 +32,7 @@ function collectMaterials(root) {
 
 test('les 31 archétypes disposent de deux niveaux visuels et réduisent les draws distants d’au moins 75 %', () => {
   const types = Object.keys(AVAILABLE_HUNT_NPC_ARCHETYPES);
-  assert.equal(types.length, 44);
+  assert.equal(types.length, 47);
   assert.deepEqual(Object.keys(HUNT_NPC_LOD_PROFILES).sort(), [...types].sort());
 
   for (const type of types) {

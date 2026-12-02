@@ -374,3 +374,167 @@ export function createPressureDoorLeafGeometry() {
     canonFeatures: Object.freeze(['armored_core_slab', 'triple_chevron_ribs', 'central_pressure_seal']),
   });
 }
+
+/**
+ * Réacteur / Cœur Plasma du Vaisseau-Mère Yautja 1:1 (Predator 2 / AVP 2004).
+ * Colonne plasma centrale fuselée, 6 bobines de confinement radiales et couronnes collectrices.
+ */
+export function createPlasmaReactorCoreGeometry() {
+  const parts = [
+    // Colonne centrale de plasma confinée (octogonale à taille pincée)
+    { geometry: new THREE.CylinderGeometry(3.2, 4.4, 5.2, 10, 1), position: [0, -4.4, 0] },
+    { geometry: new THREE.CylinderGeometry(2.6, 3.2, 4.4, 10, 1), position: [0, 0, 0] },
+    { geometry: new THREE.CylinderGeometry(4.2, 2.6, 4.8, 10, 1), position: [0, 4.5, 0] },
+    // Couronnes collectrices supérieure & inférieure
+    { geometry: new THREE.CylinderGeometry(5.1, 5.4, 1.1, 10, 1), position: [0, -6.9, 0] },
+    { geometry: new THREE.CylinderGeometry(5.2, 4.8, 1.1, 10, 1), position: [0, 6.9, 0] },
+  ];
+  for (let i = 0; i < 6; i += 1) {
+    const angle = (i / 6) * Math.PI * 2;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    // 6 bobines inductrices radiales biomécaniques
+    parts.push({
+      geometry: new THREE.BoxGeometry(0.92, 12.6, 1.45),
+      position: [cos * 3.85, 0, sin * 3.85],
+      rotation: [0, -angle, 0],
+    });
+    // Stabilisateur diagonal central
+    parts.push({
+      geometry: new THREE.ConeGeometry(0.75, 2.2, 5, 1),
+      position: [cos * 4.55, 0, sin * 4.55],
+      rotation: [sin * (Math.PI / 2), 0, -cos * (Math.PI / 2)],
+    });
+  }
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_plasma_reactor_core',
+    canonSource: 'Predator 2 (1990) / AVP (2004)',
+    canonFeatures: Object.freeze([
+      'pinched_plasma_column',
+      'six_radial_inductor_coils',
+      'collector_crowns',
+    ]),
+  });
+}
+
+/**
+ * Anneau blindé du Sas Iris Arrière 1:1 (Predator 2 / AVP).
+ * Cadre octodécagonal à 12 verrous hydrauliques radiaux.
+ */
+export function createIrisAirlockRingGeometry() {
+  const parts = [
+    { geometry: new THREE.TorusGeometry(8.2, 0.72, 8, 24), position: [0, 0, 0] },
+    { geometry: new THREE.TorusGeometry(7.25, 0.28, 6, 24), position: [0, 0, 0.35] },
+  ];
+  for (let i = 0; i < 12; i += 1) {
+    const angle = (i / 12) * Math.PI * 2;
+    parts.push({
+      geometry: new THREE.BoxGeometry(1.15, 0.95, 1.45),
+      position: [Math.cos(angle) * 8.4, Math.sin(angle) * 8.4, 0.05],
+      rotation: [0, 0, angle],
+    });
+  }
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_iris_airlock_ring',
+    canonSource: 'Predator 2 (1990) / AVP (2004)',
+    canonFeatures: Object.freeze(['armored_iris_ring', 'twelve_hydraulic_locks']),
+  });
+}
+
+/**
+ * Pétale biseauté du diaphragme Iris Yautja (utilisé dans rear-airlock-iris-petals).
+ */
+export function createIrisAirlockPetalGeometry() {
+  const parts = [
+    { geometry: new THREE.BoxGeometry(1.0, 0.88, 0.82), position: [0, 0, 0] },
+    { geometry: new THREE.ConeGeometry(0.55, 0.45, 4, 1), position: [0, 0.62, 0], rotation: [0, Math.PI / 4, 0] },
+    { geometry: new THREE.BoxGeometry(0.24, 0.94, 1.05), position: [0, 0, 0.08] },
+  ];
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_iris_airlock_petal',
+    canonFeatures: Object.freeze(['interlocking_tapered_petal', 'central_lock_spine']),
+  });
+}
+
+/**
+ * Enclume & Station de Forge Moléculaire Yautja 1:1.
+ * Autel de forge biseauté à 4 contreforts inclinés et rigole d'alliage daktari.
+ */
+export function createMolecularForgeStationGeometry() {
+  const parts = [
+    // Socle inférieur évasé
+    { geometry: new THREE.CylinderGeometry(3.4, 4.1, 1.1, 8, 1), position: [0, 0.55, 0] },
+    // Corps principal octogonal de la forge
+    { geometry: new THREE.BoxGeometry(6.8, 2.2, 4.5), position: [0, 2.05, 0] },
+    // Table supérieure à rigole d'alliage
+    { geometry: new THREE.BoxGeometry(7.6, 0.48, 5.2), position: [0, 3.35, 0] },
+  ];
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      parts.push({
+        geometry: new THREE.BoxGeometry(0.85, 2.85, 0.85),
+        position: [sx * 3.45, 1.75, sz * 2.25],
+        rotation: [sz * 0.16, 0, sx * -0.16],
+      });
+    }
+  }
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_molecular_forge_anvil',
+    canonFeatures: Object.freeze(['octagonal_forge_plinth', 'buttressed_anvil_deck', 'alloy_channel_rim']),
+  });
+}
+
+/**
+ * Casier d'Armurerie & d'Équipement de Chasse Yautja 1:1 (remplace les dodécaèdres).
+ * Normalisé dans [-0.5..0.5]^3 pour mise à l'échelle dans InstancedMesh.
+ */
+export function createArmoryLoadoutLockerGeometry() {
+  const parts = [
+    // Caisson principal blindé
+    { geometry: new THREE.BoxGeometry(0.92, 0.96, 0.84), position: [0, 0, 0] },
+    // Corniche supérieure biseautée & socle
+    { geometry: new THREE.BoxGeometry(1.0, 0.1, 0.94), position: [0, 0.46, 0.02] },
+    { geometry: new THREE.BoxGeometry(1.0, 0.1, 0.94), position: [0, -0.46, 0.02] },
+    // Double battant nervuré & barre de verrouillage verticale
+    { geometry: new THREE.BoxGeometry(0.1, 0.84, 0.14), position: [0, 0, 0.44] },
+    { geometry: new THREE.BoxGeometry(0.86, 0.08, 0.14), position: [0, 0.22, 0.43] },
+    { geometry: new THREE.BoxGeometry(0.86, 0.08, 0.14), position: [0, -0.22, 0.43] },
+  ];
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_armory_loadout_locker',
+    canonFeatures: Object.freeze(['armored_locker_cabinet', 'ribbed_double_doors', 'vertical_lock_bar']),
+  });
+}
+
+/**
+ * Cadre Astrolabe du Projecteur Holographique Stellaire du Pont 1:1 (AVP 2004 / Prometheus).
+ * Anneau de projection à 4 lentilles focales convergentes entourant la sphère stellaire.
+ */
+export function createBridgeStarMapProjectorGeometry() {
+  const parts = [
+    { geometry: new THREE.TorusGeometry(4.4, 0.18, 6, 24), position: [0, -2.8, 0], rotation: [Math.PI / 2, 0, 0] },
+    { geometry: new THREE.TorusGeometry(3.2, 0.12, 6, 24), position: [0, 2.8, 0], rotation: [Math.PI / 2, 0, 0] },
+  ];
+  for (let i = 0; i < 4; i += 1) {
+    const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    // 4 bras astrolabes courbes reliant les couronnes inférieure et supérieure
+    parts.push({
+      geometry: new THREE.BoxGeometry(0.28, 5.8, 0.34),
+      position: [cos * 3.8, 0, sin * 3.8],
+      rotation: [sin * 0.18, -angle, -cos * 0.18],
+    });
+    // Lentille focale holographique pointée vers le cœur stellaire
+    parts.push({
+      geometry: new THREE.ConeGeometry(0.42, 0.95, 6, 1),
+      position: [cos * 4.15, -2.4, sin * 4.15],
+      rotation: [sin * -0.9, 0, cos * 0.9],
+    });
+  }
+  return mergePartsToBufferGeometry(parts, {
+    canonModel: 'yautja_bridge_astrolabe_projector',
+    canonSource: 'AVP (2004) / Prometheus (2012)',
+    canonFeatures: Object.freeze(['dual_astrolabe_rings', 'four_converging_holo_emitters']),
+  });
+}

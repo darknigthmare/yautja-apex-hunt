@@ -476,6 +476,8 @@ export class LevelEventDirector {
     if (biome.includes('killer_eras')) return 'yautja_falcon_drone';
     if (biome.includes('fiorina')) return 'xeno_runner';
     if (biome.includes('game_preserve')) return 'hell_hound_predators';
+    if (biome.includes('nostromo')) return 'xeno_drone';
+    if (biome.includes('planet4') || biome.includes('necropolis')) return 'protomorph_covenant';
     if (biome.includes('gunnison')) return 'xeno_runner';
     if (biome.includes('los_angeles')) return 'subway_armed_hunter';
     if (biome.includes('bouvet') || biome.includes('pyramid')) return 'xeno_runner';
@@ -495,6 +497,8 @@ export class LevelEventDirector {
     if (biome.includes('killer_eras')) return ['era_viking_raider', 'era_feudal_duelist'];
     if (biome.includes('fiorina')) return ['fiorina_inmate', 'weyland_biohazard_commando'];
     if (biome.includes('game_preserve')) return ['hell_hound_predators', 'river_ghost'];
+    if (biome.includes('nostromo')) return ['nostromo_crew_survivor', 'xeno_drone'];
+    if (biome.includes('planet4') || biome.includes('necropolis')) return ['covenant_colonist_trooper', 'protomorph_covenant'];
     if (biome.includes('gunnison')) return ['gunnison_national_guard', 'xeno_warrior'];
     if (biome.includes('los_angeles')) return ['urban_cartel_enforcer', 'subway_armed_hunter'];
     if (biome.includes('bouvet') || biome.includes('pyramid')) return ['weyland_expedition_guard', 'xeno_warrior'];
@@ -648,6 +652,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'river_ghost';
       return 'yautja_falcon_drone';
     }
+    if (biome.includes('nostromo') || hunt.includes('big_chap')) {
+      if (ordinal === 1) return 'nostromo_crew_survivor';
+      if (ordinal === 2) return 'xeno_facehugger';
+      return 'xeno_drone';
+    }
+    if (biome.includes('planet4') || biome.includes('necropolis') || hunt.includes('deacon')) {
+      if (ordinal === 1) return 'covenant_colonist_trooper';
+      if (ordinal === 2) return 'neomorph_stalker';
+      return 'protomorph_covenant';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -697,6 +711,8 @@ export class LevelEventDirector {
     if (biome.includes('killer_eras')) return 'clan_interceptor';
     if (biome.includes('fiorina')) return 'cleaner_shuttle';
     if (biome.includes('game_preserve')) return 'clan_interceptor';
+    if (biome.includes('nostromo')) return 'cleaner_shuttle';
+    if (biome.includes('planet4') || biome.includes('necropolis')) return 'avp_ritual_ship';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -715,6 +731,8 @@ export class LevelEventDirector {
     if (biome.includes('killer_eras')) return 'trophy_reliquary';
     if (biome.includes('fiorina')) return 'medicomp';
     if (biome.includes('game_preserve')) return 'trophy_reliquary';
+    if (biome.includes('nostromo')) return 'medicomp';
+    if (biome.includes('planet4') || biome.includes('necropolis')) return 'ritual_weapon_pod';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';

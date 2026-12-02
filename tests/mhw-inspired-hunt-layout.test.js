@@ -25,6 +25,8 @@ const EXPECTED_BIOMES = [
   'killer_eras_sanctuary',
   'fiorina_fury_161',
   'game_preserve_planet',
+  'nostromo_derelict_lv426',
+  'planet4_necropolis',
 ];
 
 function horizontalDistance(point) {
