@@ -138,9 +138,10 @@ function attachArmory(hub, registry) {
   const shield = rack.getObjectByName('rack-feral-shield');
   shield?.removeFromParent();
   const retired = [...rack.children]; retired.forEach(child => rack.remove(child));
-  const back = new THREE.Mesh(createHubPanelGeometry(0.55, 9.4, 16, 0.1), hub.createAlloyMaterial(0x27343d));
-  back.position.y = 4.8; back.name = 'armory-equipment-backed-cabinet'; rack.add(back);
-  const supports = [], engravings = [];
+  const cabinetBase = createHubPanelGeometry(0.55, 9.4, 16, 0.1);
+  cabinetBase.translate(0, 4.8, 0);
+  const supports = [bakedGeometry(cabinetBase, new THREE.Matrix4())], engravings = [];
+  cabinetBase.dispose();
   const transform = new THREE.Object3D();
   const vertical = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0));
   for (const item of SHIP_EQUIPMENT_DISPLAY_ITEMS) {
@@ -171,8 +172,8 @@ function attachArmory(hub, registry) {
     const text = labelGeometry(item.engraving);
     text.rotateY(-Math.PI / 2); text.translate(-0.3, item.labelY, item.position[2]); engravings.push(text);
   }
-  const pegMesh = new THREE.Mesh(mergedParts(supports), hub.createAlloyMaterial(0x8b9898));
-  pegMesh.name = 'armory-equipment-retention-clamps'; rack.add(pegMesh);
+  const pegMesh = new THREE.Mesh(mergedParts(supports), hub.createAlloyMaterial(0x27343d));
+  pegMesh.name = 'armory-equipment-backed-cabinet'; rack.add(pegMesh);
   const lettering = new THREE.Mesh(mergedParts(engravings), new THREE.MeshBasicMaterial({ color: 0xc2e5da }));
   lettering.name = 'armory-equipment-identification-engraving'; rack.add(lettering);
   rack.userData.displayItemIds = registry.entries.filter(entry => entry.inspectionType === 'equipment').map(entry => entry.itemId);

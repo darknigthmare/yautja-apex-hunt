@@ -5388,9 +5388,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré de Predator: Bad Blood (1993) ; carte ouverte procédurale dédiée à Monica Reine Rouge, Mike Harrigan et Thia.",
     sources: ['predatorBadBloodComics', 'comicsDarkHorse1989']
   },
+  {
+    id: 'mount_fuji_1993', entryType: 'location', category: 'lieu', title: 'Mont Fuji (1993) — Temple Ancestral, Forêts de Bambous & Dojos d\'Hiver',
+    summary: "Sanctuaire bouddhiste enneigé perché sur les crêtes brumeuses du Mont Fuji, entouré de forêts de bambous géants et de portails Torii.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Blood Feud (1993) ; carte ouverte procédurale dédiée au Prétorien Garde Royale, Dutch Schaefer 2025 et King Willie.",
+    sources: ['comicsDarkHorse1989', 'predator2']
+  },
+  {
+    id: 'yellowstone_geysers_1999', entryType: 'location', category: 'lieu', title: 'Yellowstone (1999) — Bassin Géothermique & Geysers de Soufre',
+    summary: "Territoire volcanique actif du parc national de Yellowstone saturé de geysers bouillonnants et de sources acides soufrées.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Homeworld (1999) ; carte ouverte procédurale dédiée à Gargantua Seigneur de Guerre Titan, Dillon et Rook.",
+    sources: ['comicsDarkHorse1989', 'predator2']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5655,6 +5669,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspirée de Monica (Aliens: Fireteam Elite 2021) ; boss 3D original avec couronne mutagène et sac de pathogène destructibles.",
     sources: ['aliens1986', 'avpOriginalComics'], locationIds: ['pine_barrens_1993', 'katanga_refinery_lv895']
+  },
+  {
+    id: 'praetorian_royal_guard', entryType: 'hunt', category: 'cible', title: 'Prétorien — Garde Royale Blindée (AVP 2010)',
+    summary: "Caste d'élite gardienne de la Reine Xénomorphe : crête frontale royale d'obsidienne destructible, carapace dorsale blindée et ondes de choc acides.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Prétorien Garde Royale (Aliens vs. Predator 2010) ; boss 3D original avec crête royale et carapace blindée destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['mount_fuji_1993', 'bg386_freyas_prospect']
+  },
+  {
+    id: 'gargantua_titan_warlord', entryType: 'hunt', category: 'cible', title: 'Gargantua — Seigneur de Guerre Yautja Titan Berserker',
+    summary: "Colosse Yautja génétiquement augmenté de 5,5 m : bio-masque de siège destructible, batterie plasma dorsale surchargée et hache de guerre géante.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Seigneur de Guerre Titan Berserker (The Predator: Hunters and Hunted 2018) ; boss 3D original avec masque de siège et batterie plasma destructibles.",
+    sources: ['thePredator2018', 'comicsDarkHorse1989'], locationIds: ['yellowstone_geysers_1999', 'yautja_prime']
   },
 ]);
 

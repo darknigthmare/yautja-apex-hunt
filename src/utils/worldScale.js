@@ -106,6 +106,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   royce_mercenary_2010: profile(1.85, 'height', 'alien_base_royce_mercenaire_2010'),
   quinn_mckenna_ranger: profile(1.85, 'height', 'alien_base_quinn_mckenna_ranger_2018'),
   thia_badlands_scout: profile(1.75, 'height', 'alien_base_thia_badlands_scout_2025'),
+  dutch_schaefer_2025: profile(1.88, 'height', 'alien_base_dutch_2025_owlf'),
+  king_willie_voodoo: profile(1.83, 'height', 'alien_base_king_willie_voodoo_priest'),
+  dillon_fiorina_161: profile(1.94, 'height', 'alien_base_dillon_fiorina_161'),
+  rook_romulus_android: profile(1.82, 'height', 'alien_base_rook_romulus_android'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

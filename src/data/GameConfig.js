@@ -537,6 +537,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'pine_barrens_1993',
     hud: { part1: ['COURONNE CRAMOISIE:', 'monicaCrownIntact', 'INTACTE', 'BRISÉE'], part2: ['SAC PATHOGÈNE:', 'monicaMutagenSacIntact', 'ACTIF', 'CREVÉ'] },
   },
+  praetorian_royal_guard: {
+    id: 'praetorian_royal_guard',
+    name: 'Prétorien — Garde Royale d’Élite (AVP 2010)',
+    bossType: 'xenoPraetorian',
+    colliderRadius: 6.2,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Affrontement brutal contre le Prétorien de la Garde Royale (Aliens vs. Predator 2010), colosse blindé à crête cannelée pare-balles",
+    objective: "Fracturer sa crête royale cannelée, percer sa carapace thoracique pare-balles et survivre à ses charges sismiques.",
+    reward: 5000,
+    trophyColor: 0x4b3c28,
+    recommendedBiome: 'mount_fuji_1993',
+    hud: { part1: ['CRÊTE PRÉTORIENNE:', 'praetorianCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['CARAPACE BLINDÉE:', 'praetorianCarapaceIntact', 'INTACTE', 'PERCÉE'] },
+  },
+  gargantua_titan_warlord: {
+    id: 'gargantua_titan_warlord',
+    name: 'Seigneur de Guerre Yautja — Titan Berserker (Hunters and Hunted)',
+    bossType: 'gargantuaWarlord',
+    colliderRadius: 6.6,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Duel titanesque contre le Seigneur de Guerre Gargantua (The Predator: Hunters and Hunted 2018), colosse de 5,5 m en armure d'obsidienne et d'or",
+    objective: "Briser son bio-masque titanesque à défenses, détruire sa batterie double plasma dorsale et esquiver sa hache-marteau de guerre.",
+    reward: 5250,
+    trophyColor: 0xb45309,
+    recommendedBiome: 'yellowstone_geysers_1999',
+    hud: { part1: ['MASQUE TITAN:', 'warlordMaskIntact', 'INTACT', 'BRISÉ'], part2: ['BATTERIE PLASMA:', 'warlordBatteryIntact', 'ACTIVE', 'DÉTRUITE'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -775,6 +803,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/jungle-ground.webp',
     structureTexture: '/assets/textures/jungle-bark.webp',
+  },
+  mount_fuji_1993: {
+    name: "Mont Fuji — Temple Ancestral, Bambous & Dojos d'Hiver (1993)",
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/bouvetoya-ice-rock.webp',
+    structureTexture: '/assets/textures/jungle-bark.webp',
+  },
+  yellowstone_geysers_1999: {
+    name: 'Yellowstone — Bassin Géothermique & Geysers de Soufre (1999)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/genna-deathworld-ground.webp',
+    structureTexture: '/assets/textures/yautja-stone.webp',
   },
 });
 

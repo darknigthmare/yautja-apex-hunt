@@ -31,7 +31,7 @@ function grilleGeometry() {
 }
 
 function vaultGeometry() {
-  const vertices = [], uvs = [], indices = [], steps = 16;
+  const vertices = [], uvs = [], indices = [], steps = 12;
   for (let face = 0; face < 2; face++) for (let row = 0; row <= steps; row++) {
     const x = -1 + row / steps * 2, y = (1 - x * x) * 0.95 + face * 0.055;
     vertices.push(x, y, -1, x, y, 1); uvs.push(row / steps * 4, 0, row / steps * 4, 4);

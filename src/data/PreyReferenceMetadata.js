@@ -43,6 +43,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_yautja_big_mama: 'big_mama_matriarch',
   prey_xeno_ravager_blades: 'ravager_elite_blade',
   alien_base_monica_leon_895: 'monica_red_queen_895',
+  prey_xeno_praetorian_royal: 'praetorian_royal_guard',
+  prey_yautja_gargantua_warlord: 'gargantua_titan_warlord',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

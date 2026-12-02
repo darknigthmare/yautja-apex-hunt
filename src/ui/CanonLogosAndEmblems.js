@@ -1428,6 +1428,26 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'praetorian_royal_guard':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-praetorian-royal" role="img" aria-label="Prétorien Garde Royale">
+          <circle cx="40" cy="40" r="36" fill="#0d0a1a" stroke="#c084fc" stroke-width="2.2" />
+          <path d="M18 32 L30 12 L40 24 L50 12 L62 32 L52 60 L40 68 L28 60 Z" fill="#2e1065" stroke="#c084fc" stroke-width="2" />
+          <polygon points="40,26 48,44 40,56 32,44" fill="#c084fc" />
+        </svg>
+      `.trim();
+
+    case 'gargantua_titan_warlord':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-gargantua-warlord" role="img" aria-label="Gargantua Seigneur de Guerre Titan">
+          <circle cx="40" cy="40" r="36" fill="#1a1106" stroke="#f59e0b" stroke-width="2.2" />
+          <polygon points="40,10 62,28 56,62 40,70 24,62 18,28" fill="#451a03" stroke="#f59e0b" stroke-width="2" />
+          <circle cx="32" cy="36" r="3.5" fill="#fbbf24" />
+          <circle cx="48" cy="36" r="3.5" fill="#fbbf24" />
+          <circle cx="40" cy="24" r="3.5" fill="#fbbf24" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5316,6 +5336,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#d9f99d',
       label: 'PINE BARRENS 1993'
     };
+  } else if (biomeId.includes('mount_fuji') || mapHint.includes('mount_fuji') || mapHint.includes('blood_feud')) {
+    theme = {
+      primary: '#f472b6',
+      secondary: '#334155',
+      dark: '#0f172a',
+      accent: '#fbcfe8',
+      label: 'MONT FUJI 1993'
+    };
+  } else if (biomeId.includes('yellowstone') || mapHint.includes('yellowstone') || mapHint.includes('homeworld')) {
+    theme = {
+      primary: '#eab308',
+      secondary: '#5c4d26',
+      dark: '#1c170b',
+      accent: '#fef08a',
+      label: 'YELLOWSTONE 1999'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5555,6 +5591,18 @@ export function getMapMiniatureSvg(map) {
       <polygon points="26,56 36,24 46,56" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
       <polygon points="50,58 60,18 70,58" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.92" />
       <polygon points="74,56 84,26 94,56" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
+    `;
+  } else if (biomeId.includes('mount_fuji') || mapHint.includes('mount_fuji') || mapHint.includes('blood_feud')) {
+    topographyPath = `
+      <path d="M12,60 L48,18 L72,18 L108,60" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
+      <line x1="36" y1="34" x2="84" y2="34" stroke="${theme.primary}" stroke-width="1.8" opacity="0.9" />
+      <line x1="46" y1="34" x2="46" y2="58" stroke="${theme.primary}" stroke-width="1.5" opacity="0.85" />
+      <line x1="74" y1="34" x2="74" y2="58" stroke="${theme.primary}" stroke-width="1.5" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('yellowstone') || mapHint.includes('yellowstone') || mapHint.includes('homeworld')) {
+    topographyPath = `
+      <ellipse cx="60" cy="54" rx="34" ry="8" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.88" />
+      <path d="M54,52 Q52,32 48,18 M60,52 L60,14 M66,52 Q68,32 72,18" fill="none" stroke="${theme.accent}" stroke-width="1.7" opacity="0.92" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

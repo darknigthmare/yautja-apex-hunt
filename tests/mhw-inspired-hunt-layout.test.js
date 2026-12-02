@@ -43,6 +43,8 @@ const EXPECTED_BIOMES = [
   'innominata_labyrinth_1993',
   'pine_ridge_desert_1991',
   'pine_barrens_1993',
+  'mount_fuji_1993',
+  'yellowstone_geysers_1999',
 ];
 
 function horizontalDistance(point) {

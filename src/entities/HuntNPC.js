@@ -93,6 +93,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   royce_mercenary_2010: '/assets/textures/stargazer-tactical-composite.webp',
   quinn_mckenna_ranger: '/assets/textures/stargazer-tactical-composite.webp',
   thia_badlands_scout: '/assets/textures/ryushi-frontier-panels.webp',
+  dutch_schaefer_2025: '/assets/textures/stargazer-tactical-composite.webp',
+  king_willie_voodoo: '/assets/textures/los-angeles-heatwave-urban.webp',
+  dillon_fiorina_161: '/assets/textures/ryushi-frontier-panels.webp',
+  rook_romulus_android: '/assets/textures/stargazer-tactical-composite.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -755,6 +759,30 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     health: 235, damage: 22, speed: 4.3, attackRange: 24,
     colliderRadius: 0.52, attackInterval: 0.96, damageType: 'plasma',
     attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  dutch_schaefer_2025: Object.freeze({
+    type: 'dutch_schaefer_2025', name: "Major Alan 'Dutch' Schaefer — Vétéran OWLF & Fusil QR5 Hammerhead (2025)",
+    health: 280, damage: 28, speed: 4.1, attackRange: 28,
+    colliderRadius: 0.56, attackInterval: 0.92, damageType: 'plasma',
+    attackKind: 'projectile', projectileSpeed: 52,
+  }),
+  king_willie_voodoo: Object.freeze({
+    type: 'king_willie_voodoo', name: 'King Willie — Patriarche Occulte du Cartel Vaudou (Predator 2)',
+    health: 240, damage: 26, speed: 4.0, attackRange: 4.2,
+    colliderRadius: 0.54, attackInterval: 0.88, damageType: 'melee',
+    attackKind: 'melee',
+  }),
+  dillon_fiorina_161: Object.freeze({
+    type: 'dillon_fiorina_161', name: 'Dillon — Prédicateur & Meneur des Détenus de la Fonderie Fiorina 161',
+    health: 270, damage: 25, speed: 3.9, attackRange: 3.8,
+    colliderRadius: 0.58, attackInterval: 0.95, damageType: 'melee',
+    attackKind: 'melee',
+  }),
+  rook_romulus_android: Object.freeze({
+    type: 'rook_romulus_android', name: 'Officier Scientifique Rook — Synthétique Renaissance ND-5 (2142)',
+    health: 230, damage: 22, speed: 3.8, attackRange: 24,
+    colliderRadius: 0.52, attackInterval: 1.02, damageType: 'plasma',
+    attackKind: 'projectile', projectileSpeed: 46,
   }),
 });
 
@@ -3281,6 +3309,118 @@ function makeThiaBadlandsScout(texture) {
   return group;
 }
 
+function makeDutchSchaefer2025(texture) {
+  const group = new THREE.Group();
+  const owlfArmor = makeMaterial(0x36413b, texture, { roughness: 0.62, metalness: 0.36 });
+  const fatiguedOlive = makeMaterial(0x2c362f, null, { roughness: 0.82, metalness: 0.08 });
+  const skin = makeMaterial(0xbe9072, null, { roughness: 0.74, metalness: 0.04 });
+  const silverHair = makeMaterial(0xcbd5e1, null, { roughness: 0.65, metalness: 0.1 });
+  const gunSteel = makeMaterial(0x1f2937, null, { roughness: 0.28, metalness: 0.88 });
+  const plasmaRail = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.55, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), fatiguedOlive, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.76, 0.64, 0.44), owlfArmor, [0, 1.46, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.48, 0.56, 0.28), owlfArmor, [0, 1.46, -0.32]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.06, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.38, 0.12, 0.36), silverHair, [0, 2.24, 0.01]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.68, 4, 7), fatiguedOlive, [side * 0.2, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), gunSteel, [side * 0.2, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.086, 0.62, 4, 7), fatiguedOlive, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil QR5 Hammerhead OWLF à rail plasma + couteau de combat tactique (Predator: Hunting Grounds 2025)
+  addPart(group, new THREE.BoxGeometry(0.15, 0.22, 1.36), gunSteel, [0.48, 1.3, 0.82]);
+  addPart(group, new THREE.BoxGeometry(0.07, 0.08, 0.88), plasmaRail, [0.48, 1.44, 0.94]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.36, 0.1), gunSteel, [-0.48, 1.14, 0.32]);
+  group.userData.silhouette = 'dutch_schaefer_2025';
+  group.userData.combatRead = 'dutch_schaefer_2025_owlf_hammerhead_veteran';
+  return group;
+}
+
+function makeKingWillieVoodoo(texture) {
+  const group = new THREE.Group();
+  const ritualCoat = makeMaterial(0x1f1924, texture, { roughness: 0.78, metalness: 0.18 });
+  const crimsonTrim = makeMaterial(0x6b1d2f, null, { roughness: 0.72, metalness: 0.12 });
+  const skin = makeMaterial(0x5a3b2c, null, { roughness: 0.74, metalness: 0.04 });
+  const dreadBlack = makeMaterial(0x141214, null, { roughness: 0.88, metalness: 0.04 });
+  const bladeSteel = makeMaterial(0x94a3b8, null, { roughness: 0.22, metalness: 0.92 });
+  const talismanGold = makeMaterial(0xf59e0b, null, { emissive: 0xb45309, emissiveIntensity: 1.45, roughness: 0.24 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.74, 5, 8), ritualCoat, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.94, 0.42), ritualCoat, [0, 1.18, 0.01]);
+  addPart(group, new THREE.BoxGeometry(0.64, 0.86, 0.14), crimsonTrim, [0, 1.22, -0.26]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 2.02, 0.03]);
+  // Dreadlocks longues & collier de talismans occultes (Predator 2)
+  addPart(group, new THREE.BoxGeometry(0.14, 0.56, 0.24), dreadBlack, [-0.22, 1.9, -0.04]);
+  addPart(group, new THREE.BoxGeometry(0.14, 0.56, 0.24), dreadBlack, [0.22, 1.9, -0.04]);
+  addPart(group, new THREE.BoxGeometry(0.36, 0.62, 0.16), dreadBlack, [0, 1.88, -0.2]);
+  addPart(group, new THREE.TorusGeometry(0.22, 0.045, 6, 12), talismanGold, [0, 1.72, 0.12], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.09, 0.66, 4, 7), ritualCoat, [side * 0.18, 0.45, 0]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.15, 0.26), dreadBlack, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), ritualCoat, [side * 0.43, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Sabre rituel vaudou + sceptre ambre
+  addPart(group, new THREE.BoxGeometry(0.06, 0.1, 1.22), bladeSteel, [0.46, 1.28, 0.78]);
+  addPart(group, new THREE.OctahedronGeometry(0.14, 0), talismanGold, [-0.46, 1.24, 0.48]);
+  group.userData.silhouette = 'king_willie_voodoo';
+  group.userData.combatRead = 'king_willie_voodoo_cane_sword_patriarch';
+  return group;
+}
+
+function makeDillonFiorina161(texture) {
+  const group = new THREE.Group();
+  const foundryJacket = makeMaterial(0x4b443b, texture, { roughness: 0.84, metalness: 0.12 });
+  const workTunic = makeMaterial(0x36312c, null, { roughness: 0.86, metalness: 0.08 });
+  const skin = makeMaterial(0x634131, null, { roughness: 0.76, metalness: 0.04 });
+  const ironSteel = makeMaterial(0x475569, null, { roughness: 0.36, metalness: 0.84 });
+  const forgeEmber = makeMaterial(0xf97316, null, { emissive: 0xc2410c, emissiveIntensity: 1.5, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.37, 0.82, 5, 8), workTunic, [0, 1.34, 0]);
+  addPart(group, new THREE.BoxGeometry(0.8, 0.74, 0.46), foundryJacket, [0, 1.48, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.68, 0.18, 0.48), foundryJacket, [0, 1.84, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.1, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.105, 0.7, 4, 7), workTunic, [side * 0.21, 0.48, 0]);
+    addPart(group, new THREE.BoxGeometry(0.23, 0.17, 0.3), ironSteel, [side * 0.21, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.09, 0.64, 4, 7), foundryJacket, [side * 0.49, 1.36, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Barre de coulée en fer de la fonderie Fiorina 161 à pointe incandescente + lanterne d'aciérie (Alien³ 1992)
+  addPart(group, new THREE.CylinderGeometry(0.055, 0.055, 1.55, 8), ironSteel, [0.52, 1.34, 0.86], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.08, 0.28, 6), forgeEmber, [0.52, 1.34, 1.7], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.CylinderGeometry(0.09, 0.09, 0.24, 8), forgeEmber, [-0.46, 1.12, 0.26]);
+  group.userData.silhouette = 'dillon_fiorina_161';
+  group.userData.combatRead = 'dillon_fiorina_161_foundry_iron_bar_preacher';
+  return group;
+}
+
+function makeRookRomulusAndroid(texture) {
+  const group = new THREE.Group();
+  const labCoat = makeMaterial(0xdbe2e8, texture, { roughness: 0.56, metalness: 0.22 });
+  const synthCore = makeMaterial(0x94a3b8, null, { roughness: 0.34, metalness: 0.78 });
+  const paleSkin = makeMaterial(0xe2d5cb, null, { roughness: 0.52, metalness: 0.14 });
+  const whiteBlood = makeMaterial(0xf8fafc, null, { emissive: 0xbae6fd, emissiveIntensity: 0.85, roughness: 0.18 });
+  const logicCyan = makeMaterial(0x22d3ee, null, { emissive: 0x0891b2, emissiveIntensity: 1.65, roughness: 0.14 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.31, 0.72, 5, 8), synthCore, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.68, 0.82, 0.38), labCoat, [0, 1.3, 0.01]);
+  addPart(group, new THREE.BoxGeometry(0.34, 0.26, 0.12), whiteBlood, [0, 1.38, 0.21]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), paleSkin, [0, 2.0, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.08, 0.08, 0.14), logicCyan, [0.22, 2.04, 0.08]);
+  addPart(group, new THREE.BoxGeometry(0.28, 0.08, 0.12), logicCyan, [0, 1.68, 0.21]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.088, 0.65, 4, 7), synthCore, [side * 0.18, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.19, 0.15, 0.26), synthCore, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.075, 0.58, 4, 7), labCoat, [side * 0.41, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Injecteur de composé noir Z-01 & balise télémétrique Weyland-Yutani (Alien: Romulus 2024)
+  addPart(group, new THREE.BoxGeometry(0.12, 0.16, 0.96), synthCore, [0.43, 1.28, 0.68]);
+  addPart(group, new THREE.CylinderGeometry(0.05, 0.05, 0.36, 8), logicCyan, [0.43, 1.38, 1.18], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'rook_romulus_android';
+  group.userData.combatRead = 'rook_romulus_weyland_science_android';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -3361,6 +3501,10 @@ const meshFactories = Object.freeze({
   royce_mercenary_2010: makeRoyceMercenary2010,
   quinn_mckenna_ranger: makeQuinnMckennaRanger,
   thia_badlands_scout: makeThiaBadlandsScout,
+  dutch_schaefer_2025: makeDutchSchaefer2025,
+  king_willie_voodoo: makeKingWillieVoodoo,
+  dillon_fiorina_161: makeDillonFiorina161,
+  rook_romulus_android: makeRookRomulusAndroid,
 });
 
 function setPosition(target, value) {

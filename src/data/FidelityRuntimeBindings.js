@@ -720,6 +720,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "plasma",
     "behavior": "projectile"
+  },
+  {
+    "id": "dutch_schaefer_2025",
+    "name": "Major Alan 'Dutch' Schaefer — Vétéran OWLF & Fusil QR5 Hammerhead (2025)",
+    "builder": "makeDutchSchaefer2025",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "projectile"
+  },
+  {
+    "id": "king_willie_voodoo",
+    "name": "King Willie — Patriarche Occulte du Cartel Vaudou (Predator 2)",
+    "builder": "makeKingWillieVoodoo",
+    "texture": "/assets/textures/los-angeles-heatwave-urban.webp",
+    "family": "humanoid",
+    "damageType": "melee",
+    "behavior": "melee"
+  },
+  {
+    "id": "dillon_fiorina_161",
+    "name": "Dillon — Prédicateur & Meneur des Détenus de la Fonderie Fiorina 161",
+    "builder": "makeDillonFiorina161",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "melee",
+    "behavior": "melee"
+  },
+  {
+    "id": "rook_romulus_android",
+    "name": "Officier Scientifique Rook — Synthétique Renaissance ND-5 (2142)",
+    "builder": "makeRookRomulusAndroid",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "projectile"
   }
 ]);
 
@@ -1099,6 +1135,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/xeno-carapace.webp",
       "/assets/textures/goliath-armored-hide.webp",
       "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
+  },
+  {
+    "id": "praetorian_royal_guard",
+    "bossType": "xenoPraetorian",
+    "file": "src/entities/PraetorianRoyalBoss.js",
+    "className": "PraetorianRoyalBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/goliath-armored-hide.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
+  },
+  {
+    "id": "gargantua_titan_warlord",
+    "bossType": "gargantuaWarlord",
+    "file": "src/entities/GargantuaWarlordBoss.js",
+    "className": "GargantuaWarlordBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/trophy-bone.webp"
     ]
   }
 ]);

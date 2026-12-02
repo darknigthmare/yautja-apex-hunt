@@ -36,6 +36,7 @@ const EXPECTED_BIOMES = [
   'lv1201_forward_pods',
   'lv223_juggernaut',
   'lv742_ancients_shrine',
+  'mount_fuji_1993',
   'neonopolis_2030',
   'nostromo_derelict_lv426',
   'pine_barrens_1993',
@@ -50,6 +51,7 @@ const EXPECTED_BIOMES = [
   'usm_auriga',
   'xenomorph_prime_g435',
   'yautja_prime',
+  'yellowstone_geysers_1999',
 ];
 
 function asPosition(value, label) {

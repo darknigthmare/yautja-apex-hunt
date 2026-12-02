@@ -1034,6 +1034,64 @@ const PLAN_DATA = {
       { id: 'pbr-hazard-resin-snare', type: 'resin_snare', position: [56, 0, -118], radius: 9, damageType: 'generic', damage: 10, interval: 2.4, status: 'bleeding', message: 'PIÈGES DE RÉSINE ET PIEUX DES MARAIS PINE BARRENS' },
     ],
   },
+  mount_fuji_1993: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/yautja-ceremonial-bronze.webp',
+    ],
+    props: [
+      { id: 'fuj-pagoda', type: 'fuji_blood_feud_pagoda', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'fuj-torii', type: 'fuji_snow_torii_sanctum', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/yautja-ceremonial-bronze.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'fuj-dojo-camp', type: 'weapon_shrine', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'fuj-dais', type: 'blooding_dais', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/bouvetoya-ice-rock.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'fuj-snow-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'fuj-stone-wall', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'fuj-lantern-row', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/jungle-bark.webp', instances: 8 },
+      { id: 'fuj-sacred-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/bouvetoya-ice-rock.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'fuj-poi-murakami-scroll', type: 'honor_archive', label: 'Parchemin ancestral du Clan Murakami — Blood Feud (1993)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Blood Feud (1993) — vendetta séculaire entre samouraïs japonais et chasseurs Yautja.' },
+      { id: 'fuj-poi-praetorian-crest', type: 'trophy_archive', label: 'Fragment de crête cannelée d’un Prétorien Royal', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Résidu de chitine blindée pare-balles relevé sur les marches enneigées de la pagode.' },
+      { id: 'fuj-poi-katana-shrine', type: 'weapon_archive', label: 'Autel des katanas brisés du Dojo d’Hiver', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Traces d’acier forgé et de plasma refroidi dans la neige du Mont Fuji.' },
+    ],
+    hazardZones: [
+      { id: 'fuj-hazard-ember-pit', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 10, interval: 2.4, status: 'burn', message: 'BRASEROS D’ENCENS ENFLAMMÉS DU DOJO DU MONT FUJI' },
+      { id: 'fuj-hazard-royal-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'SANG ACIDE DE PRÉTORIEN SUR LA NEIGE DU TEMPLE' },
+    ],
+  },
+  yellowstone_geysers_1999: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/genna-deathworld-ground.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/jungle-bark.webp',
+    ],
+    props: [
+      { id: 'yls-grand-geyser', type: 'yellowstone_grand_geyser', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'yls-ranger-lodge', type: 'yellowstone_ranger_lodge', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'yls-owlf-camp', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'yls-elder-shrine', type: 'trophy_gallery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'yls-basalt-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 8 },
+      { id: 'yls-sulfur-rocks', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'yls-boardwalk', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'yls-steam-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-stone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'yls-poi-homeworld-log', type: 'field_record', label: 'Journal des Rangers de Yellowstone — Homeworld (1999)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Homeworld (1999) — les vapeurs de soufre masquent les signatures infrarouges des chasseurs.' },
+      { id: 'yls-poi-warlord-sigil', type: 'trophy_archive', label: 'Sceau de guerre titanesque du Seigneur Gargantua', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Marque de hache-marteau titanesque profondément gravée dans le basalte volcanique.' },
+      { id: 'yls-poi-thermal-probe', type: 'seismic_array', label: 'Sonde géothermique OWLF du bassin de soufre', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Anomalie thermique de haute amplitude détectée au cœur de la caldeira.' },
+    ],
+    hazardZones: [
+      { id: 'yls-hazard-sulfur-vent', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 11, interval: 2.3, status: 'thermal_overload', message: 'GEYSER DE SOUFRE BRÛLANT DE YELLOWSTONE' },
+      { id: 'yls-hazard-boiling-pool', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'BASSIN GÉOTHERMIQUE ACIDE EN ÉBULLITION' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

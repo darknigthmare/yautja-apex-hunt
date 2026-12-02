@@ -335,6 +335,8 @@ export class MothershipHub {
       unloadedRooms: new Set(),
       preloadDistance: 22.0,
       adjacency: new Map(),
+      instancedRecords: [],
+      lastStreamKey: null,
     };
     this.propRegistry = [];
     this.materialCache = new Map();
@@ -1196,7 +1198,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       hologram,
       'stellar-orbit-rings',
-      new THREE.TorusGeometry(3.2, 0.045, 6, 64),
+      new THREE.TorusGeometry(3.2, 0.045, 6, 40),
       this.createSignalMaterial(0x78f4e3, 0.5),
       orbitTransforms,
       'bridge-cockpit',
@@ -1657,16 +1659,18 @@ export class MothershipHub {
       new THREE.Group(),
       'Mur des trophées et archives de chasse',
     );
-    const wall = new THREE.InstancedMesh(new THREE.BoxGeometry(29, 18, 2), this.createAlloyMaterial(0x202a35), 2);
+    const wall = new THREE.InstancedMesh(new THREE.BoxGeometry(29, 18, 2), this.createAlloyMaterial(0x202a35), 3);
     wall.name = 'vault-flanking-display-walls';
     wall.setMatrixAt(0, new THREE.Matrix4().makeTranslation(-21.5, 9, -33));
     wall.setMatrixAt(1, new THREE.Matrix4().makeTranslation(21.5, 9, -33));
+    wall.setMatrixAt(2, new THREE.Matrix4().compose(
+      new THREE.Vector3(0, 20.25, -32.25),
+      new THREE.Quaternion(),
+      new THREE.Vector3(62 / 29, 1.1 / 18, 3.4 / 2),
+    ));
     wall.instanceMatrix.needsUpdate = true;
     vault.add(wall);
 
-    const canopy = new THREE.Mesh(new THREE.BoxGeometry(62, 1.1, 3.4), this.createAlloyMaterial(0x3b2830));
-    canopy.position.set(0, 20.25, -32.25);
-    vault.add(canopy);
     const vaultSignal = new THREE.Mesh(
       new THREE.BoxGeometry(55, 0.18, 0.22),
       this.createSignalMaterial(SIGNAL_COLORS.vault, 0.82),
@@ -1682,7 +1686,7 @@ export class MothershipHub {
     const vaultPlaques = new THREE.InstancedMesh(vaultPlaqueGeometry, this.createAlloyMaterial(0x313b46), mainDefs.length);
     vaultPlaques.name = 'vault-trophy-plaques';
     const plaqueMatrix = new THREE.Matrix4();
-    const vaultUplightGeometry = new THREE.CylinderGeometry(0.7, 1, 0.25, 8);
+    const vaultUplightGeometry = new THREE.CylinderGeometry(0.7, 1, 0.25, 6);
     const vaultUplights = new THREE.InstancedMesh(vaultUplightGeometry, this.createSignalMaterial(0xff7722, 0.65), mainDefs.length);
     vaultUplights.name = 'vault-trophy-uplights';
     const uplightMatrix = new THREE.Matrix4();
@@ -1690,15 +1694,9 @@ export class MothershipHub {
     const vaultGlyphGeometry = new THREE.BoxGeometry(0.42, 0.12, 0.1);
     const staticTransform = new THREE.Object3D();
     const evenFrameMaterial = this.createSignalMaterial(0xff4a22, 0.74);
-    const oddFrameMaterial = this.createSignalMaterial(0x8b43ff, 0.74);
-    const evenRailCount = Math.ceil(mainDefs.length / 2) * 4;
-    const oddRailCount = Math.floor(mainDefs.length / 2) * 4;
-    const evenFrameRails = new THREE.InstancedMesh(frameRailGeometry, evenFrameMaterial, evenRailCount);
-    const oddFrameRails = new THREE.InstancedMesh(frameRailGeometry, oddFrameMaterial, Math.max(1, oddRailCount));
+    const evenFrameRails = new THREE.InstancedMesh(frameRailGeometry, evenFrameMaterial, mainDefs.length * 4);
     evenFrameRails.name = 'vault-frame-rails-even';
-    oddFrameRails.name = 'vault-frame-rails-odd';
     let evenRailIndex = 0;
-    let oddRailIndex = 0;
     const vaultGlyphMatrices = [];
     const vaultGlyphColors = [];
     mainDefs.forEach((definition, index) => {
@@ -1716,23 +1714,20 @@ export class MothershipHub {
       plaqueMatrix.setPosition(x, 6.5, -31.78);
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
-      const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
       const halfFrameW = leftCount >= 18 ? 0.66 : leftCount >= 17 ? 0.7 : leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
         staticTransform.scale.set(0.13, 6.8, 0.16);
         staticTransform.updateMatrix();
-        const rIdx = index % 2 === 0 ? evenRailIndex++ : oddRailIndex++;
-        targetRails.setMatrixAt(rIdx, staticTransform.matrix);
+        evenFrameRails.setMatrixAt(evenRailIndex++, staticTransform.matrix);
       });
       [3.15, 9.85].forEach((y) => {
         staticTransform.position.set(x, y, -31.25);
         staticTransform.rotation.set(0, 0, 0);
         staticTransform.scale.set(halfFrameW * 2 + 0.12, 0.13, 0.16);
         staticTransform.updateMatrix();
-        const rIdx = index % 2 === 0 ? evenRailIndex++ : oddRailIndex++;
-        targetRails.setMatrixAt(rIdx, staticTransform.matrix);
+        evenFrameRails.setMatrixAt(evenRailIndex++, staticTransform.matrix);
       });
 
       const glyphCount = 2 + (index % 3);
@@ -1846,7 +1841,6 @@ export class MothershipHub {
     vaultUplights.instanceMatrix.needsUpdate = true;
     vault.add(vaultUplights);
     evenFrameRails.instanceMatrix.needsUpdate = true;
-    oddFrameRails.instanceMatrix.needsUpdate = true;
     const vaultGlyphMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map: this.energyTexture,
@@ -1869,7 +1863,6 @@ export class MothershipHub {
     if (vaultGlyphsMesh.instanceColor) vaultGlyphsMesh.instanceColor.needsUpdate = true;
     vault.add(vaultGlyphsMesh);
     vault.add(evenFrameRails);
-    vault.add(oddFrameRails);
     vault.add(vaultPlaques);
     vault.add(reliquary);
 
@@ -1905,13 +1898,14 @@ export class MothershipHub {
       new THREE.Group(),
       'Sanctuaire des trophées d’élite',
     );
-    const sanctuaryWall = new THREE.Mesh(new THREE.BoxGeometry(35, 18, 2), this.createAlloyMaterial(0x202a35));
-    sanctuaryWall.name = 'sanctuary-display-wall-north';
-    sanctuaryWall.position.set(45.5, 9, -83);
-    sanctuary.add(sanctuaryWall);
+    const sPlaques = new THREE.InstancedMesh(frameRailGeometry, this.createAlloyMaterial(0x2a343f), sanctuaryDefs.length + 1);
+    sPlaques.name = 'sanctuary-trophy-plaques';
+    staticTransform.position.set(45.5, 9, -83);
+    staticTransform.rotation.set(0, 0, 0);
+    staticTransform.scale.set(35, 18, 2);
+    staticTransform.updateMatrix();
+    sPlaques.setMatrixAt(0, staticTransform.matrix);
     if (sanctuaryDefs.length) {
-      const sPlaques = new THREE.InstancedMesh(vaultPlaqueGeometry, this.createAlloyMaterial(0x313b46), sanctuaryDefs.length);
-      sPlaques.name = 'sanctuary-trophy-plaques';
       const sUplights = new THREE.InstancedMesh(vaultUplightGeometry, this.createSignalMaterial(0xff7722, 0.65), sanctuaryDefs.length);
       sUplights.name = 'sanctuary-trophy-uplights';
       const sFrameRails = new THREE.InstancedMesh(frameRailGeometry, evenFrameMaterial, sanctuaryDefs.length * 4);
@@ -1931,15 +1925,15 @@ export class MothershipHub {
         display.userData.huntId = definition.id;
 
         if (onNorthWall) {
-          plaqueMatrix.makeTranslation(x, 6.5, -81.78);
+          staticTransform.position.set(x, 6.5, -81.78);
+          staticTransform.rotation.set(0, 0, 0);
         } else {
           staticTransform.position.set(64.2, 6.5, zWall);
           staticTransform.rotation.set(0, -Math.PI / 2, 0);
-          staticTransform.scale.set(1, 1, 1);
-          staticTransform.updateMatrix();
-          plaqueMatrix.copy(staticTransform.matrix);
         }
-        sPlaques.setMatrixAt(sIndex, plaqueMatrix);
+        staticTransform.scale.set(3, 7.4, 0.72);
+        staticTransform.updateMatrix();
+        sPlaques.setMatrixAt(sIndex + 1, staticTransform.matrix);
 
         const halfW = northSlots <= 8 ? 1.25 : 0.92;
         [-1, 1].forEach((side) => {
@@ -1982,11 +1976,12 @@ export class MothershipHub {
         sUplights.setMatrixAt(sIndex, uplightMatrix);
         sanctuary.add(display);
       });
-      sPlaques.instanceMatrix.needsUpdate = true;
       sUplights.instanceMatrix.needsUpdate = true;
       sFrameRails.instanceMatrix.needsUpdate = true;
-      sanctuary.add(sPlaques, sUplights, sFrameRails);
+      sanctuary.add(sUplights, sFrameRails);
     }
+    sPlaques.instanceMatrix.needsUpdate = true;
+    sanctuary.add(sPlaques);
     this.registerProp(sanctuary, HUB_ZONES.TROPHY_SANCTUARY, 'trophy-sanctuary', { trophyCount: sanctuaryDefs.length });
     this.group.add(sanctuary);
   }
@@ -2334,9 +2329,35 @@ export class MothershipHub {
       'Forge, maintenance et armurerie',
     );
     forge.position.set(49, 0, 12);
-    const platform = new THREE.Mesh(new THREE.BoxGeometry(15, 0.5, 13), this.createAlloyMaterial(0x292d32));
-    platform.position.y = 0.25;
-    forge.add(platform);
+    // Fusion de la plateforme, l'anneau de confinement et le conduit d'extraction en 1 seul draw call
+    const forgeStructParts = [];
+    const bakeForgePart = (geo, rot, pos) => {
+      const b = geo.index ? geo.toNonIndexed() : geo;
+      if (b !== geo) geo.dispose();
+      b.applyMatrix4(new THREE.Matrix4().compose(
+        new THREE.Vector3(...pos),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)),
+        new THREE.Vector3(1, 1, 1),
+      ));
+      forgeStructParts.push(b);
+    };
+    bakeForgePart(new THREE.BoxGeometry(15, 0.5, 13), [0, 0, 0], [0, 0.25, 0]);
+    bakeForgePart(new THREE.TorusGeometry(2.25, 0.16, 6, 20), [Math.PI / 2, 0, 0], [-1, 4.5, 0]);
+    bakeForgePart(new THREE.CylinderGeometry(1.1, 1.6, 5.2, 8), [0, 0, 0], [-1, 10.2, 0]);
+    const forgeStructGeo = new THREE.BufferGeometry();
+    for (const attr of ['position', 'normal', 'uv']) {
+      const itemSize = forgeStructParts[0].getAttribute(attr).itemSize;
+      const totalLen = forgeStructParts.reduce((s, p) => s + p.getAttribute(attr).array.length, 0);
+      const arr = new Float32Array(totalLen);
+      let off = 0;
+      for (const p of forgeStructParts) { arr.set(p.getAttribute(attr).array, off); off += p.getAttribute(attr).array.length; }
+      forgeStructGeo.setAttribute(attr, new THREE.BufferAttribute(arr, itemSize));
+    }
+    forgeStructParts.forEach((p) => p.dispose());
+    forgeStructGeo.computeBoundingSphere();
+    const forgeStructure = new THREE.Mesh(forgeStructGeo, this.createAlloyMaterial(0x323b43));
+    forgeStructure.name = 'forge-platform-and-hood';
+    forge.add(forgeStructure);
     const station = new THREE.Mesh(createMolecularForgeStationGeometry(), this.createAlloyMaterial(0x4a1914));
     station.name = 'molecular-forge-anvil-station';
     station.position.set(-1, 0.45, 0);
@@ -2359,13 +2380,6 @@ export class MothershipHub {
     forgeSignalGlows.setMatrixAt(1, glowXf.matrix);
     forgeSignalGlows.instanceMatrix.needsUpdate = true;
     forge.add(forgeSignalGlows);
-    const containmentRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.25, 0.16, 7, 24),
-      this.createAlloyMaterial(0x866046),
-    );
-    containmentRing.position.set(-1, 4.5, 0);
-    containmentRing.rotation.x = Math.PI / 2;
-    forge.add(containmentRing);
 
     const forgeLight = new THREE.PointLight(0xff8a18, 3, 15);
     forgeLight.name = 'forge-local-light';
@@ -2417,10 +2431,6 @@ export class MothershipHub {
     this.createCrate(forge, new THREE.Vector3(4.5, 0, 3.5), 0.72, 'forge-alloy-crate', HUB_ZONES.FORGE, SIGNAL_COLORS.forge);
     this.createCrate(forge, new THREE.Vector3(6.1, 0, 4.2), 0.55, 'forge-component-crate', HUB_ZONES.FORGE, 0x55ddff, { instanced: true });
 
-    const duct = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.6, 5.2, 8), this.createAlloyMaterial(0x323b43));
-    duct.position.set(-1, 10.2, 0);
-    forge.add(duct);
-
     this.registerProp(forge, HUB_ZONES.FORGE, 'forge-workcell', { keepsMainAisleClear: true });
     this.group.add(forge);
   }
@@ -2432,20 +2442,14 @@ export class MothershipHub {
       'Hangar des véhicules de chasse',
     );
     hangar.position.set(-42, 0, 56);
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(24, 0.24, 13), this.createAlloyMaterial(0x202a35));
-    deck.position.y = -0.04;
-    hangar.add(deck);
 
-    const energyMat = new THREE.MeshStandardMaterial({
-      color: 0x39464d,
-      map: this.energyTexture,
-      emissive: 0x073e4a,
-      emissiveIntensity: 0.8,
-      metalness: 0.86,
-      roughness: 0.32,
-    });
-    const hullMat = this.createAlloyMaterial(0x303840);
-    const canopyMat = this.createSignalMaterial(0x1aa7c5, 0.72);
+    const craftMat = applySurfaceDetail(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: this.alloyTexture,
+      vertexColors: true,
+      metalness: 0.78,
+      roughness: 0.38,
+    }), { kind: 'metal', repeat: [2, 2], normalStrength: 0.25 });
 
     const padRings = new THREE.InstancedMesh(
       new THREE.TorusGeometry(3.1, 0.1, 6, 22),
@@ -2472,12 +2476,10 @@ export class MothershipHub {
         : kind === 'shuttle'
           ? createYautjaGunshipGeometry()
           : createYautjaScoutShipGeometry();
-      const hull = new THREE.Mesh(hullGeometry, hullMat);
-      if (kind === 'pod') hull.rotation.x = Math.PI / 2;
-      craft.add(hull);
+      const canonModel = hullGeometry.userData.canonModel;
 
-      const glowParts = [];
-      const bakeGlow = (geo, rot, pos, scl) => {
+      const craftParts = [];
+      const bakeCraftPart = (geo, rot, pos, scl, hexColor) => {
         const b = geo.index ? geo.toNonIndexed() : geo;
         if (b !== geo) geo.dispose();
         b.applyMatrix4(new THREE.Matrix4().compose(
@@ -2485,28 +2487,37 @@ export class MothershipHub {
           new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)),
           new THREE.Vector3(...scl),
         ));
-        glowParts.push(b);
+        if (!b.getAttribute('normal')) b.computeVertexNormals();
+        const cnt = b.getAttribute('position').count;
+        if (!b.getAttribute('uv')) b.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(cnt * 2), 2));
+        const col = new THREE.Color(hexColor);
+        const colors = new Float32Array(cnt * 3);
+        for (let i = 0; i < cnt; i += 1) { colors[i * 3] = col.r; colors[i * 3 + 1] = col.g; colors[i * 3 + 2] = col.b; }
+        b.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        craftParts.push(b);
       };
-      bakeGlow(new THREE.SphereGeometry(kind === 'pod' ? 0.52 : 0.78, 8, 6), [0, 0, 0], [0, kind === 'pod' ? 1.15 : 0.92, kind === 'pod' ? 0.15 : 0.55], [1, 0.52, 1.45]);
-      bakeGlow(new THREE.CylinderGeometry(kind === 'pod' ? 0.55 : 0.82, kind === 'pod' ? 0.72 : 1.05, 0.65, 8), [Math.PI / 2, 0, 0], [0, 0, kind === 'pod' ? -3.15 : -3.1], [1, 1, 1]);
-      const mergedGlow = new THREE.BufferGeometry();
-      for (const attr of ['position', 'normal', 'uv']) {
-        const itemSize = glowParts[0].getAttribute(attr).itemSize;
-        const totalLen = glowParts.reduce((s, p) => s + p.getAttribute(attr).array.length, 0);
+      bakeCraftPart(hullGeometry, [kind === 'pod' ? Math.PI / 2 : 0, 0, 0], [0, 0, 0], [1, 1, 1], 0x303840);
+      bakeCraftPart(new THREE.SphereGeometry(kind === 'pod' ? 0.52 : 0.78, 8, 6), [0, 0, 0], [0, kind === 'pod' ? 1.15 : 0.92, kind === 'pod' ? 0.15 : 0.55], [1, 0.52, 1.45], 0x1aa7c5);
+      bakeCraftPart(new THREE.CylinderGeometry(kind === 'pod' ? 0.55 : 0.82, kind === 'pod' ? 0.72 : 1.05, 0.65, 8), [Math.PI / 2, 0, 0], [0, 0, kind === 'pod' ? -3.15 : -3.1], [1, 1, 1], 0x20d8ff);
+      const mergedCraft = new THREE.BufferGeometry();
+      for (const attr of ['position', 'normal', 'uv', 'color']) {
+        const itemSize = craftParts[0].getAttribute(attr).itemSize;
+        const totalLen = craftParts.reduce((s, p) => s + p.getAttribute(attr).array.length, 0);
         const arr = new Float32Array(totalLen);
         let off = 0;
-        for (const p of glowParts) { arr.set(p.getAttribute(attr).array, off); off += p.getAttribute(attr).array.length; }
-        mergedGlow.setAttribute(attr, new THREE.BufferAttribute(arr, itemSize));
+        for (const p of craftParts) { arr.set(p.getAttribute(attr).array, off); off += p.getAttribute(attr).array.length; }
+        mergedCraft.setAttribute(attr, new THREE.BufferAttribute(arr, itemSize));
       }
-      glowParts.forEach((p) => p.dispose());
-      mergedGlow.computeBoundingSphere();
-      craft.add(new THREE.Mesh(mergedGlow, energyMat));
+      craftParts.forEach((p) => p.dispose());
+      mergedCraft.computeBoundingSphere();
+      mergedCraft.userData.canonModel = canonModel;
+      craft.add(new THREE.Mesh(mergedCraft, craftMat));
 
       craft.position.set(x, 3.4, z);
       craft.scale.setScalar(scale);
       this.registerProp(craft, HUB_ZONES.HANGAR, 'vehicle-display', {
         vehicleKind: kind,
-        canonModel: hullGeometry.userData.canonModel,
+        canonModel,
       });
       hangar.add(craft);
       this.vehicleDisplays.push(craft);
@@ -2527,7 +2538,7 @@ export class MothershipHub {
     const gantryFrame = new THREE.InstancedMesh(
       new THREE.BoxGeometry(1, 1, 1),
       this.createAlloyMaterial(0x59636b),
-      3,
+      4,
     );
     gantryFrame.name = 'hangar-gantry-frame';
     const gXf = new THREE.Object3D();
@@ -2535,6 +2546,7 @@ export class MothershipHub {
       { pos: [0, 8.6, -4.8], scale: [21, 0.45, 0.65] },
       { pos: [-9.2, 4.6, -4.8], scale: [0.5, 8, 0.5] },
       { pos: [9.2, 4.6, -4.8], scale: [0.5, 8, 0.5] },
+      { pos: [0, -0.04, 0], scale: [24, 0.24, 13] },
     ].forEach(({ pos, scale }, idx) => {
       gXf.position.set(...pos);
       gXf.rotation.set(0, 0, 0);
@@ -2633,7 +2645,7 @@ export class MothershipHub {
     this.createInstancedBatch(
       expansion,
       'grand-hangar-docking-rings',
-      new THREE.TorusGeometry(4, 0.13, 8, 40),
+      new THREE.TorusGeometry(4, 0.13, 6, 24),
       this.createSignalMaterial(SIGNAL_COLORS.hangar, 0.66),
       padTransforms,
       HUB_ZONES.HANGAR,
@@ -3414,6 +3426,110 @@ export class MothershipHub {
     )) ?? null;
   }
 
+  indexStreamedInstancedMeshes() {
+    const STREAMED_BATCH_NAMES = new Set([
+      'deck-recessed-joints',
+      'ship-captive-fasteners',
+      'bulkhead-service-panels',
+      'bulkhead-vent-louvers',
+      'ship-room-vault-shells',
+      'ship-room-transverse-ribs',
+      'ship-suspended-service-cables',
+      'ship-conduit-retainer-collars',
+      'ship-bulkhead-service-grilles',
+      'ship-overhead-light-casings',
+      'ship-overhead-light-diffusers',
+      'ship-static-ambient-contact-decals',
+    ]);
+    this.group.updateMatrixWorld(true);
+    const records = [];
+    const instanceMatrix = new THREE.Matrix4();
+    const worldMatrix = new THREE.Matrix4();
+    const worldPos = new THREE.Vector3();
+    const margin = 1.8;
+    const roomZones = this.zones.filter((zone) => zone.id !== 'spine-corridor');
+
+    this.group.traverse((object) => {
+      if (!object.isInstancedMesh || !STREAMED_BATCH_NAMES.has(object.name) || object.count <= 0) return;
+      const fullCount = object.count;
+      const matrices = new Float32Array(object.instanceMatrix.array);
+      const colors = object.instanceColor ? new Float32Array(object.instanceColor.array) : null;
+      const instanceZones = new Array(fullCount);
+
+      for (let i = 0; i < fullCount; i += 1) {
+        object.getMatrixAt(i, instanceMatrix);
+        worldMatrix.multiplyMatrices(object.matrixWorld, instanceMatrix);
+        worldPos.setFromMatrixPosition(worldMatrix);
+        const touched = [];
+        for (const zone of roomZones) {
+          const b = zone.bounds;
+          if (worldPos.x >= b.minX - margin && worldPos.x <= b.maxX + margin
+            && worldPos.z >= b.minZ - margin && worldPos.z <= b.maxZ + margin) {
+            touched.push(zone.id);
+          }
+        }
+        instanceZones[i] = touched.length ? touched : ['spine-corridor'];
+      }
+      object.userData._streamFullCount = fullCount;
+      records.push({ mesh: object, fullCount, matrices, colors, instanceZones });
+    });
+    this.roomStreaming.instancedRecords = records;
+  }
+
+  applyInstancedRoomStreaming(loadedRooms, spineVisible) {
+    const records = this.roomStreaming.instancedRecords;
+    if (!records?.length) return;
+    for (const record of records) {
+      const { mesh, fullCount, matrices, colors, instanceZones } = record;
+      const dstMat = mesh.instanceMatrix.array;
+      const dstCol = mesh.instanceColor?.array ?? null;
+      let activeCount = 0;
+      for (let i = 0; i < fullCount; i += 1) {
+        const zones = instanceZones[i];
+        let keep = false;
+        for (let z = 0; z < zones.length; z += 1) {
+          const zid = zones[z];
+          if (loadedRooms.has(zid) || (spineVisible && zid === 'spine-corridor')) {
+            keep = true;
+            break;
+          }
+        }
+        if (!keep) continue;
+        const srcOff = i * 16;
+        const dstOff = activeCount * 16;
+        for (let k = 0; k < 16; k += 1) dstMat[dstOff + k] = matrices[srcOff + k];
+        if (colors && dstCol) {
+          const cSrc = i * 3;
+          const cDst = activeCount * 3;
+          dstCol[cDst] = colors[cSrc];
+          dstCol[cDst + 1] = colors[cSrc + 1];
+          dstCol[cDst + 2] = colors[cSrc + 2];
+        }
+        activeCount += 1;
+      }
+      mesh.count = activeCount;
+      mesh.visible = activeCount > 0;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+  }
+
+  restoreInstancedRoomStreaming() {
+    const records = this.roomStreaming.instancedRecords;
+    if (!records?.length) return;
+    for (const record of records) {
+      const { mesh, fullCount, matrices, colors } = record;
+      mesh.instanceMatrix.array.set(matrices);
+      if (colors && mesh.instanceColor) {
+        mesh.instanceColor.array.set(colors);
+        mesh.instanceColor.needsUpdate = true;
+      }
+      mesh.count = fullCount;
+      mesh.visible = true;
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+
   initializeRoomStreaming() {
     const adjacency = new Map();
     for (const zone of this.zones) {
@@ -3429,6 +3545,8 @@ export class MothershipHub {
     this.roomStreaming.unloadedRooms = new Set();
     this.roomStreaming.enabled = false;
     this.roomStreaming.activeZoneId = null;
+    this.roomStreaming.lastStreamKey = null;
+    this.indexStreamedInstancedMeshes();
   }
 
   isRoomLoaded(zoneId) {
@@ -3443,11 +3561,13 @@ export class MothershipHub {
     this.roomStreaming.enabled = nextEnabled;
     if (!nextEnabled) {
       this.roomStreaming.activeZoneId = null;
+      this.roomStreaming.lastStreamKey = null;
       this.roomStreaming.loadedRooms = new Set(this.roomObjects.keys());
       this.roomStreaming.unloadedRooms.clear();
       this.roomObjects.forEach((objects) => {
         objects.forEach((object) => { object.visible = true; });
       });
+      this.restoreInstancedRoomStreaming();
       return true;
     }
     if (playerPosition?.isVector3) {
@@ -3456,7 +3576,7 @@ export class MothershipHub {
     return true;
   }
 
-  updateRoomStreaming(playerPosition, { preloadDistance = this.roomStreaming.preloadDistance } = {}) {
+  updateRoomStreaming(playerPosition, { preloadDistance = this.roomStreaming.preloadDistance, force = false } = {}) {
     if (this.disposed || !playerPosition?.isVector3) return null;
     this.roomStreaming.enabled = true;
     const activeZoneId = this.getZoneAt(playerPosition)?.id ?? 'spine-corridor';
@@ -3485,6 +3605,17 @@ export class MothershipHub {
       });
     });
 
+    const spineVisible = activeZoneId === 'spine-corridor'
+      || nextLoaded.has(HUB_ZONES.MISSIONS)
+      || nextLoaded.has(HUB_ZONES.VAULT)
+      || nextLoaded.has('bridge-cockpit')
+      || nextLoaded.has('rear-airlock');
+    const streamKey = `${activeZoneId}|${spineVisible ? 1 : 0}|${[...nextLoaded].sort().join(',')}`;
+    if (force || streamKey !== this.roomStreaming.lastStreamKey) {
+      this.applyInstancedRoomStreaming(nextLoaded, spineVisible);
+      this.roomStreaming.lastStreamKey = streamKey;
+    }
+
     this.roomStreaming.activeZoneId = activeZoneId;
     this.roomStreaming.loadedRooms = nextLoaded;
     this.roomStreaming.unloadedRooms = nextUnloaded;
@@ -3499,12 +3630,21 @@ export class MothershipHub {
     const streamingSavingsPercent = total.drawCallEstimate > 0
       ? Number(((culledDrawCalls / total.drawCallEstimate) * 100).toFixed(1))
       : 0;
+    const triangleSavingsPercent = total.triangleEstimate > 0
+      ? Number(((culledTriangles / total.triangleEstimate) * 100).toFixed(1))
+      : 0;
+    const records = this.roomStreaming.instancedRecords ?? [];
+    const totalInstanceCount = records.reduce((s, r) => s + r.fullCount, 0);
+    const activeInstanceCount = records.reduce((s, r) => s + r.mesh.count, 0);
     return Object.freeze({
       enabled: this.roomStreaming.enabled,
       activeZoneId: this.roomStreaming.activeZoneId,
       totalRooms: this.roomObjects.size,
       loadedRooms: Object.freeze([...this.roomStreaming.loadedRooms].sort()),
       unloadedRooms: Object.freeze([...this.roomStreaming.unloadedRooms].sort()),
+      streamedInstancedMeshCount: records.length,
+      activeInstanceCount,
+      totalInstanceCount,
       activeMeshCount: active.meshCount,
       activeDrawCallEstimate: active.drawCallEstimate,
       activeTriangleEstimate: active.triangleEstimate,
@@ -3514,6 +3654,7 @@ export class MothershipHub {
       culledDrawCalls,
       culledTriangles,
       streamingSavingsPercent,
+      triangleSavingsPercent,
     });
   }
 
@@ -3534,7 +3675,10 @@ export class MothershipHub {
           const baseTriangleCount = object.geometry.index
             ? object.geometry.index.count / 3
             : (object.geometry.attributes.position?.count ?? 0) / 3;
-          triangleEstimate += baseTriangleCount * (object.isInstancedMesh ? object.count : 1);
+          const count = object.isInstancedMesh
+            ? (activeOnly ? object.count : (object.userData._streamFullCount ?? object.count))
+            : 1;
+          triangleEstimate += baseTriangleCount * count;
         }
 
         const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
@@ -3677,6 +3821,8 @@ export class MothershipHub {
     this.roomStreaming.loadedRooms.clear();
     this.roomStreaming.unloadedRooms.clear();
     this.roomStreaming.adjacency.clear();
+    this.roomStreaming.instancedRecords.length = 0;
+    this.roomStreaming.lastStreamKey = null;
     this.roomStreaming.enabled = false;
     this.roomStreaming.activeZoneId = null;
     this.materialCache.clear();

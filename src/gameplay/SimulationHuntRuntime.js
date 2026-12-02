@@ -56,6 +56,11 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   big_game: 'pine_ridge_desert_1991',
   pine_barrens: 'pine_barrens_1993',
   bad_blood_woods: 'pine_barrens_1993',
+  fuji: 'mount_fuji_1993',
+  mount_fuji: 'mount_fuji_1993',
+  blood_feud: 'mount_fuji_1993',
+  yellowstone: 'yellowstone_geysers_1999',
+  homeworld: 'yellowstone_geysers_1999',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -105,6 +110,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'innominata_labyrinth_1993' ? 'big_mama_matriarch'
       : planetType === 'pine_ridge_desert_1991' ? 'ravager_elite_blade'
       : planetType === 'pine_barrens_1993' ? 'monica_red_queen_895'
+      : planetType === 'mount_fuji_1993' ? 'praetorian_royal_guard'
+      : planetType === 'yellowstone_geysers_1999' ? 'gargantua_titan_warlord'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

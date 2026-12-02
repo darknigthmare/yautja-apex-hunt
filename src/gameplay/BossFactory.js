@@ -36,6 +36,8 @@ import { EnforcerPredatorBoss } from '../entities/EnforcerPredatorBoss.js';
 import { BigMamaBoss } from '../entities/BigMamaBoss.js';
 import { RavagerXenomorphBoss } from '../entities/RavagerXenomorphBoss.js';
 import { MonicaQueenBoss } from '../entities/MonicaQueenBoss.js';
+import { PraetorianRoyalBoss } from '../entities/PraetorianRoyalBoss.js';
+import { GargantuaWarlordBoss } from '../entities/GargantuaWarlordBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -83,6 +85,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   bigMamaPredator: BigMamaBoss,
   xenoRavager: RavagerXenomorphBoss,
   monicaRedQueen: MonicaQueenBoss,
+  xenoPraetorian: PraetorianRoyalBoss,
+  gargantuaWarlord: GargantuaWarlordBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -124,6 +128,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   bigMamaPredator: 5.3,
   xenoRavager: 5.9,
   monicaRedQueen: 6.4,
+  xenoPraetorian: 6.2,
+  gargantuaWarlord: 6.6,
 });
 
 function normalizeBossInterface(boss, bossType) {

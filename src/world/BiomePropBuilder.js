@@ -37,6 +37,8 @@ const BIOME_ACCENTS = Object.freeze({
   innominata_labyrinth_1993: 0x14b8a6,
   pine_ridge_desert_1991: 0xea580c,
   pine_barrens_1993: 0x4d7c0f,
+  mount_fuji_1993: 0xf472b6,
+  yellowstone_geysers_1999: 0xeab308,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1518,6 +1520,42 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('pbr-clear-ring', () => new THREE.TorusGeometry(6.8, 0.42, 6, 18)), materials.signal, { position: [0, 16.2, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-ring` });
       return tagVisual(group, 'pine_barrens_blood_clearing', 'pine-barrens-blood-clearing-dais');
     }
+    if (spec.type === 'fuji_blood_feud_pagoda') {
+      // Pagode Bouddhiste Millénaire & Dojo d'Hiver du Mont Fuji (Predator: Blood Feud 1993)
+      addMesh(group, this.geometry('fuji-pagoda-base', () => createBeveledSceneryBox(18.5, 3.6, 16.5, 0.28)), surface, { position: [0, 1.8, 0], name: `${spec.id}-terrace` });
+      addMesh(group, this.geometry('fuji-pagoda-tier1', () => createBeveledSceneryBox(13.2, 5.2, 12.2, 0.24)), materials.dark, { position: [0, 6.2, 0], name: `${spec.id}-dojo-tier1` });
+      addMesh(group, this.geometry('fuji-pagoda-eaves1', () => createBeveledSceneryBox(16.8, 1.1, 15.6, 0.22)), surface, { position: [0, 9.2, 0], name: `${spec.id}-snow-eaves1` });
+      addMesh(group, this.geometry('fuji-pagoda-tier2', () => createBeveledSceneryBox(8.6, 4.4, 8.2, 0.2)), materials.dark, { position: [0, 12.0, 0], name: `${spec.id}-dojo-tier2` });
+      addMesh(group, this.geometry('fuji-pagoda-eaves2', () => new THREE.ConeGeometry(8.2, 4.2, 4)), surface, { position: [0, 16.2, 0], rotation: [0, Math.PI / 4, 0], name: `${spec.id}-roof-spire` });
+      addMesh(group, this.geometry('fuji-pagoda-lantern', () => new THREE.OctahedronGeometry(1.5, 0)), materials.signal, { position: [0, 19.2, 0], castShadow: false, name: `${spec.id}-sacred-lantern` });
+      return tagVisual(group, 'fuji_blood_feud_pagoda', 'mount-fuji-blood-feud-snow-pagoda');
+    }
+    if (spec.type === 'fuji_snow_torii_sanctum') {
+      // Grand Portail Torii Vermillon & Jardin Zen des Stèles (Mont Fuji 1993)
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('fuji-torii-pillar', () => new THREE.CylinderGeometry(1.05, 1.35, 16.2, 8)), materials.dark, { position: [side * 7.2, 8.1, 0], name: `${spec.id}-torii-pillar-${side > 0 ? 'east' : 'west'}` });
+      }
+      addMesh(group, this.geometry('fuji-torii-kasagi', () => createBeveledSceneryBox(21.4, 1.8, 2.8, 0.25)), surface, { position: [0, 16.8, 0], name: `${spec.id}-torii-kasagi` });
+      addMesh(group, this.geometry('fuji-torii-nuki', () => createBeveledSceneryBox(17.8, 1.2, 1.8, 0.16)), materials.dark, { position: [0, 13.6, 0], name: `${spec.id}-torii-nuki` });
+      addMesh(group, this.geometry('fuji-torii-plaque', () => new THREE.BoxGeometry(2.4, 2.8, 0.7)), materials.signal, { position: [0, 15.1, 0.6], castShadow: false, name: `${spec.id}-clan-crest-plaque` });
+      return tagVisual(group, 'fuji_snow_torii_sanctum', 'mount-fuji-snow-torii-sanctum');
+    }
+    if (spec.type === 'yellowstone_grand_geyser') {
+      // Cône Géothermique Soufré & Grand Geyser Bouillonnant de Yellowstone (Homeworld 1999)
+      addMesh(group, this.geometry('yst-geyser-rim', () => new THREE.CylinderGeometry(9.6, 13.4, 3.2, 12)), surface, { position: [0, 1.6, 0], name: `${spec.id}-sinter-terrace` });
+      addMesh(group, this.geometry('yst-geyser-cone', () => new THREE.CylinderGeometry(3.4, 6.8, 7.6, 10)), materials.dark, { position: [0, 6.2, 0], name: `${spec.id}-sulfur-cone` });
+      addMesh(group, this.geometry('yst-geyser-plume', () => new THREE.ConeGeometry(4.2, 11.4, 10, 1, true)), materials.signal, { position: [0, 13.6, 0], castShadow: false, name: `${spec.id}-steam-plume` });
+      return tagVisual(group, 'yellowstone_grand_geyser', 'yellowstone-geothermal-grand-geyser');
+    }
+    if (spec.type === 'yellowstone_ranger_lodge') {
+      // Poste de Rangers & Station Météo Géologique de Yellowstone (Homeworld 1999)
+      addMesh(group, this.geometry('yst-lodge-deck', () => createBeveledSceneryBox(19.2, 2.0, 14.4, 0.22)), surface, { position: [0, 1.0, 0], name: `${spec.id}-timber-deck` });
+      addMesh(group, this.geometry('yst-lodge-cabin', () => createBeveledSceneryBox(14.8, 6.8, 10.6, 0.24)), materials.dark, { position: [0, 5.4, -0.6], name: `${spec.id}-ranger-cabin` });
+      addMesh(group, this.geometry('yst-lodge-roof', () => new THREE.ConeGeometry(10.8, 4.6, 4)), surface, { position: [0, 11.0, -0.6], rotation: [0, Math.PI / 4, 0], name: `${spec.id}-gable-roof` });
+      addMesh(group, this.geometry('yst-lodge-mast', () => new THREE.CylinderGeometry(0.45, 0.65, 8.6, 7)), materials.dark, { position: [6.4, 13.4, 3.2], name: `${spec.id}-radio-mast` });
+      addMesh(group, this.geometry('yst-lodge-beacon', () => new THREE.SphereGeometry(1.15, 8, 8)), materials.signal, { position: [6.4, 18.0, 3.2], castShadow: false, name: `${spec.id}-weather-beacon` });
+      return tagVisual(group, 'yellowstone_ranger_lodge', 'yellowstone-national-park-ranger-lodge');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1526,7 +1564,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing', 'fuji_blood_feud_pagoda', 'fuji_snow_torii_sanctum', 'yellowstone_grand_geyser', 'yellowstone_ranger_lodge'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

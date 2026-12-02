@@ -46,6 +46,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'royce_mercenary_2010',
   'quinn_mckenna_ranger',
   'thia_badlands_scout',
+  'dutch_schaefer_2025',
+  'king_willie_voodoo',
+  'dillon_fiorina_161',
+  'rook_romulus_android',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

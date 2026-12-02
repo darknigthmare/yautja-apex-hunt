@@ -464,6 +464,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0x4d7c0f,
     ground: 0x263829,
   },
+  mount_fuji_1993: {
+    background: 0x161b2e,
+    fog: 0.0032,
+    ambient: 0x9aa9c4,
+    ambientIntensity: 1.66,
+    hemisphereSky: 0xfbcfe8,
+    hemisphereGround: 0x1e293b,
+    hemisphereIntensity: 1.52,
+    key: 0xfff1f2,
+    keyIntensity: 2.78,
+    sun: 0xf472b6,
+    ground: 0x7b8794,
+  },
+  yellowstone_geysers_1999: {
+    background: 0x1e1912,
+    fog: 0.0035,
+    ambient: 0xa89b78,
+    ambientIntensity: 1.64,
+    hemisphereSky: 0xfef08a,
+    hemisphereGround: 0x2b2416,
+    hemisphereIntensity: 1.48,
+    key: 0xfef9c3,
+    keyIntensity: 2.76,
+    sun: 0xeab308,
+    ground: 0x5c5138,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -552,6 +578,10 @@ const PROP_HEIGHTS = Object.freeze({
   pine_ridge_military_radar: 18,
   pine_barrens_watchtower: 19,
   pine_barrens_blood_clearing: 18,
+  fuji_blood_feud_pagoda: 20,
+  fuji_snow_torii_sanctum: 18,
+  yellowstone_grand_geyser: 19,
+  yellowstone_ranger_lodge: 18,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -633,6 +663,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   pineRidgeCanyonSpires: 'pine-ridge-canyon-rock-spires',
   pineBarrensTrunks: 'pine-barrens-black-pine-trunks',
   pineBarrensCrowns: 'pine-barrens-black-pine-crowns',
+  fujiBamboos: 'mount-fuji-snow-bamboo-stalks',
+  fujiLanterns: 'mount-fuji-stone-lantern-posts',
+  yellowstoneGeysers: 'yellowstone-geothermal-sulfur-cones',
+  yellowstoneConifers: 'yellowstone-rocky-mountain-pines',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -1341,6 +1375,12 @@ export class Environment {
     } else if (this.currentBiome === 'pine_barrens_1993') {
       this.createPineBarrens1993();
       this.createDriftingParticles(0xa3e635, 310);
+    } else if (this.currentBiome === 'mount_fuji_1993') {
+      this.createMountFuji1993();
+      this.createDriftingParticles(0xfce7f3, 330);
+    } else if (this.currentBiome === 'yellowstone_geysers_1999') {
+      this.createYellowstoneGeysers1999();
+      this.createDriftingParticles(0xfef08a, 300);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -2013,7 +2053,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2534,7 +2574,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180, gateway_station_2179: 96, lv742_ancients_shrine: 200, charon_station_1993: 96, innominata_labyrinth_1993: 96, pine_ridge_desert_1991: 210, pine_barrens_1993: 320 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180, gateway_station_2179: 96, lv742_ancients_shrine: 200, charon_station_1993: 96, innominata_labyrinth_1993: 96, pine_ridge_desert_1991: 210, pine_barrens_1993: 320, mount_fuji_1993: 280, yellowstone_geysers_1999: 240 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -4135,6 +4175,113 @@ export class Environment {
       batch.instanceMatrix.needsUpdate = true;
       batch.userData.staticEnvironmentBatch = true;
       batch.userData.texturePath = batch === trunks ? '/assets/textures/jungle-bark.webp' : '/assets/textures/jungle-ground.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createMountFuji1993() {
+    const bambooMat = this.createTexturedMaterial({
+      color: 0x3f6246,
+      path: '/assets/textures/jungle-bark.webp',
+      repeat: 2,
+      roughness: 0.72,
+      metalness: 0.08,
+    });
+    const lanternMat = this.createTexturedMaterial({
+      color: 0x94a3b8,
+      path: '/assets/textures/bouvetoya-ice-rock.webp',
+      repeat: 2,
+      roughness: 0.65,
+      metalness: 0.14,
+    });
+    const count = 28;
+    const bamboos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.58, 19, 6), bambooMat, count);
+    const lanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.15, 1.45, 7.2, 6), lanternMat, count);
+    bamboos.name = STATIC_INSTANCE_BATCH_NAMES.fujiBamboos;
+    lanterns.name = STATIC_INSTANCE_BATCH_NAMES.fujiLanterns;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.18;
+      const dist = 280 + (i % 4) * 72;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 3.6, `fuji-bamboo-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 9.5, placed.z);
+      transform.rotation.set((i % 3 - 1) * 0.04, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      bamboos.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x + Math.cos(angle) * 3.4, ground + 3.6, placed.z + Math.sin(angle) * 3.4);
+      transform.rotation.set(0, angle, 0);
+      transform.updateMatrix();
+      lanterns.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 18.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 1.7, height: 18, baseY: ground, blocksProjectiles: true, sourceId: `fuji-bamboo-${i + 1}` });
+      }
+    }
+    for (const batch of [bamboos, lanterns]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === bamboos ? '/assets/textures/jungle-bark.webp' : '/assets/textures/bouvetoya-ice-rock.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createYellowstoneGeysers1999() {
+    const geyserMat = this.createTexturedMaterial({
+      color: 0xa18852,
+      path: '/assets/textures/ryushi-sand.webp',
+      repeat: 2,
+      roughness: 0.78,
+      metalness: 0.1,
+    });
+    const coniferMat = this.createTexturedMaterial({
+      color: 0x2f4b32,
+      path: '/assets/textures/jungle-ground.webp',
+      repeat: 2,
+      roughness: 0.82,
+      metalness: 0.06,
+    });
+    const count = 26;
+    const geysers = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.6, 3.2, 6.4, 8), geyserMat, count);
+    const conifers = new THREE.InstancedMesh(new THREE.ConeGeometry(4.4, 17, 7), coniferMat, count);
+    geysers.name = STATIC_INSTANCE_BATCH_NAMES.yellowstoneGeysers;
+    conifers.name = STATIC_INSTANCE_BATCH_NAMES.yellowstoneConifers;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.11;
+      const dist = 286 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.2, `yst-cone-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 3.2, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      geysers.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x + Math.cos(angle) * 4.5, ground + 8.5, placed.z + Math.sin(angle) * 4.5);
+      transform.updateMatrix();
+      conifers.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x + Math.cos(angle) * 4.5, ground + 17.2, placed.z + Math.sin(angle) * 4.5));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.8, height: 14, baseY: ground, blocksProjectiles: true, sourceId: `yst-cone-${i + 1}` });
+      }
+    }
+    for (const batch of [geysers, conifers]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === geysers ? '/assets/textures/ryushi-sand.webp' : '/assets/textures/jungle-ground.webp';
       batch.computeBoundingBox();
       batch.computeBoundingSphere();
       this.biomeGroup.add(batch);

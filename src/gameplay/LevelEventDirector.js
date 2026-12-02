@@ -774,6 +774,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'thia_badlands_scout';
       return 'xeno_prowler';
     }
+    if (biome.includes('mount_fuji') || biome.includes('fuji') || hunt.includes('praetorian')) {
+      if (ordinal === 1) return 'dutch_schaefer_2025';
+      if (ordinal === 2) return 'king_willie_voodoo';
+      return 'xeno_praetorian';
+    }
+    if (biome.includes('yellowstone') || hunt.includes('gargantua')) {
+      if (ordinal === 1) return 'dillon_fiorina_161';
+      if (ordinal === 2) return 'rook_romulus_android';
+      return 'dutch_schaefer_2025';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -809,7 +819,7 @@ export class LevelEventDirector {
 
   selectHazardType() {
     const biome = String(this.biomeId ?? '').toLowerCase();
-    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains') || biome.includes('killer_eras') || biome.includes('game_preserve')
+    return biome.includes('jungle') || biome.includes('hive') || biome.includes('bouvet') || biome.includes('gunnison') || biome.includes('great_plains') || biome.includes('killer_eras') || biome.includes('game_preserve') || biome.includes('mount_fuji')
       ? 'rain'
       : 'thermal_storm';
   }
@@ -841,6 +851,8 @@ export class LevelEventDirector {
     if (biome.includes('innominata')) return 'clan_interceptor';
     if (biome.includes('pine_ridge')) return 'fugitive_escape_craft';
     if (biome.includes('pine_barrens')) return 'clan_interceptor';
+    if (biome.includes('mount_fuji') || biome.includes('fuji')) return 'clan_interceptor';
+    if (biome.includes('yellowstone')) return 'avp_ritual_ship';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -877,6 +889,8 @@ export class LevelEventDirector {
     if (biome.includes('innominata')) return 'owlf_cold_cache';
     if (biome.includes('pine_ridge')) return 'stargazer_salvage';
     if (biome.includes('pine_barrens')) return 'owlf_cold_cache';
+    if (biome.includes('mount_fuji') || biome.includes('fuji')) return 'trophy_reliquary';
+    if (biome.includes('yellowstone')) return 'ritual_weapon_pod';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';

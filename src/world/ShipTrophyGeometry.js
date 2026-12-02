@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen', 'xenoPraetorian', 'gargantuaWarlord']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -301,6 +301,25 @@ export function createShipTrophyGeometry(bossType) {
       cone('monica-crown-horn', [side * 0.74, 1.32, -0.9], 0.13, 0.72, [-0.58, 0, side * -0.28]);
     }
     openJaw(0.46, 0.94);
+  } else if (bossType === 'xenoPraetorian') {
+    // Crête royale cannelée pare-balles du Prétorien (AVP 2010)
+    sphere('praetorian-cranium', [0, 0.18, 0.12], [0.6, 0.54, 1.0], 0.94);
+    add('praetorian-ribbed-crest', new THREE.BoxGeometry(1.85, 0.92, 1.42), [0, 0.9, -0.48], [1, 1, 1], [-0.34, 0, 0], 0.92);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.25, 0.2, 0.66], [0.12, 0.09, 0.12], 0.04, 8);
+      cone('praetorian-crest-rib', [side * 0.72, 1.26, -0.84], 0.12, 0.66, [-0.52, 0, side * -0.24]);
+    }
+    openJaw(0.44, 0.92);
+  } else if (bossType === 'gargantuaWarlord') {
+    // Bio-masque titanesque à défenses du Seigneur de Guerre Gargantua
+    sphere('gargantua-warlord-dome', [0, 0.34, -0.06], [0.78, 0.8, 0.82], 0.96);
+    add('gargantua-war-crest', new THREE.BoxGeometry(0.28, 0.74, 0.48), [0, 0.82, 0.2], [1, 1, 1], [0, 0, 0], 0.88);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.3, 0.28, 0.62], [0.16, 0.12, 0.14], 0.05, 8);
+      cone('gargantua-war-tusk', [side * 0.52, -0.14, 0.78], 0.13, 0.78, [0.52, 0, side * -0.38]);
+    }
+    mandibles(0.56);
+    openJaw(0.5, 0.64);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);
