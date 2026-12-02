@@ -85,6 +85,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   olivia_herrera_marine: '/assets/textures/stargazer-tactical-composite.webp',
   xeno_rhino_crusher: '/assets/textures/goliath-armored-hide.webp',
   celtic_young_blood: '/assets/textures/yautja-alloy.webp',
+  jenette_vasquez_smartgunner: '/assets/textures/stargazer-tactical-composite.webp',
+  william_hudson_marine: '/assets/textures/stargazer-tactical-composite.webp',
+  amanda_ripley_engineer: '/assets/textures/ryushi-frontier-panels.webp',
+  rain_carradine_rebel: '/assets/textures/stargazer-tactical-composite.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -698,6 +702,31 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     colliderRadius: 0.72, attackInterval: 0.96, damageType: 'energy',
     attackKind: 'charge', chargeRange: 13.5, chargeMultiplier: 2.1,
     status: 'snare', statusDuration: 3.2,
+  }),
+  jenette_vasquez_smartgunner: Object.freeze({
+    type: 'jenette_vasquez_smartgunner', name: "Soldat Jenette Vasquez — Artilleuse d'Assaut M56 Smartgun",
+    health: 240, damage: 25, speed: 3.8, attackRange: 26,
+    colliderRadius: 0.54, attackInterval: 0.92, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  william_hudson_marine: Object.freeze({
+    type: 'william_hudson_marine', name: 'Première Classe William Hudson — Détecteur M314 & M41A',
+    health: 215, damage: 20, speed: 3.9, attackRange: 24,
+    colliderRadius: 0.54, attackInterval: 1.06, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 44,
+  }),
+  amanda_ripley_engineer: Object.freeze({
+    type: 'amanda_ripley_engineer', name: 'Amanda Ripley — Ingénieure de Sauvetage de Sébastopol',
+    health: 230, damage: 22, speed: 3.9, attackRange: 20,
+    colliderRadius: 0.52, attackInterval: 1.1, damageType: 'thermal',
+    attackKind: 'projectile', projectileSpeed: 38,
+    status: 'burn', statusDuration: 3.0,
+  }),
+  rain_carradine_rebel: Object.freeze({
+    type: 'rain_carradine_rebel', name: "Rain Carradine — Tireuse de Jackson's Star au Fusil F44AA",
+    health: 225, damage: 23, speed: 4.1, attackRange: 26,
+    colliderRadius: 0.52, attackInterval: 0.98, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 48,
   }),
 });
 
@@ -3016,6 +3045,111 @@ function makeCelticYoungBlood(texture) {
   return group;
 }
 
+function makeJenetteVasquezSmartgunner(texture) {
+  const group = new THREE.Group();
+  const armorGreen = makeMaterial(0x3a4a36, texture, { roughness: 0.52, metalness: 0.42 });
+  const gunMetal = makeMaterial(0x252c34, null, { roughness: 0.3, metalness: 0.86 });
+  const skin = makeMaterial(0xa47456, null, { roughness: 0.78, metalness: 0.04 });
+  const redBandana = makeMaterial(0xdc2626, null, { roughness: 0.72, metalness: 0.06 });
+  const targetHud = makeMaterial(0xfbbf24, null, { emissive: 0xd97706, emissiveIntensity: 1.35, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.72, 5, 8), armorGreen, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.4), armorGreen, [0, 1.4, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.56, 0.28), gunMetal, [0, 1.42, -0.3]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 1.98, 0.03]);
+  // Bandana rouge & oculaire de visée Smartgun (Aliens 1986)
+  addPart(group, new THREE.TorusGeometry(0.22, 0.045, 6, 12), redBandana, [0, 2.08, 0.02], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.11, 0.08, 0.08), targetHud, [0.1, 2.0, 0.24]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.092, 0.66, 4, 7), armorGreen, [side * 0.18, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.16, 0.26), gunMetal, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), skin, [side * 0.42, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Bras articulé stabilisé + mitrailleuse lourde M56 Smartgun
+  addPart(group, new THREE.BoxGeometry(0.2, 0.26, 1.52), gunMetal, [0.46, 1.18, 0.88]);
+  addPart(group, new THREE.CylinderGeometry(0.04, 0.04, 0.64, 7), targetHud, [0.46, 1.24, 1.72], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'jenette_vasquez_smartgunner';
+  group.userData.combatRead = 'vasquez_m56_smartgun_heavy_suppression';
+  return group;
+}
+
+function makeWilliamHudsonMarine(texture) {
+  const group = new THREE.Group();
+  const oliveArmor = makeMaterial(0x3f4e37, texture, { roughness: 0.54, metalness: 0.36 });
+  const camoFatigues = makeMaterial(0x2f3a2a, null, { roughness: 0.84, metalness: 0.06 });
+  const skin = makeMaterial(0xba8d70, null, { roughness: 0.78, metalness: 0.04 });
+  const gunSteel = makeMaterial(0x272f38, null, { roughness: 0.34, metalness: 0.82 });
+  const trackerCyan = makeMaterial(0x22d3ee, null, { emissive: 0x0891b2, emissiveIntensity: 1.5, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.76, 5, 8), camoFatigues, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.58, 0.38), oliveArmor, [0, 1.42, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.04, 0.03]);
+  addPart(group, new THREE.CylinderGeometry(0.29, 0.31, 0.22, 10), oliveArmor, [0, 2.18, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.098, 0.7, 4, 7), camoFatigues, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), gunSteel, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.6, 4, 7), oliveArmor, [side * 0.44, 1.3, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Détecteur de mouvements M314 lumineux (bras gauche) & Fusil M41A (bras droit)
+  addPart(group, new THREE.BoxGeometry(0.2, 0.24, 0.16), gunSteel, [-0.46, 1.32, 0.52]);
+  addPart(group, new THREE.BoxGeometry(0.14, 0.16, 0.04), trackerCyan, [-0.46, 1.34, 0.61]);
+  addPart(group, new THREE.BoxGeometry(0.13, 0.19, 1.1), oliveArmor, [0.44, 1.28, 0.72]);
+  group.userData.silhouette = 'william_hudson_marine';
+  group.userData.combatRead = 'hudson_m314_motion_tracker_and_m41a';
+  return group;
+}
+
+function makeAmandaRipleyEngineer(texture) {
+  const group = new THREE.Group();
+  const engineerJacket = makeMaterial(0x4b5952, texture, { roughness: 0.76, metalness: 0.16 });
+  const cargoPants = makeMaterial(0x283138, null, { roughness: 0.82, metalness: 0.08 });
+  const skin = makeMaterial(0xc0957a, null, { roughness: 0.76, metalness: 0.04 });
+  const steel = makeMaterial(0x3a444e, null, { roughness: 0.34, metalness: 0.8 });
+  const pilotFlame = makeMaterial(0xf97316, null, { emissive: 0xea580c, emissiveIntensity: 1.6, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.72, 5, 8), engineerJacket, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.66, 0.52, 0.36), engineerJacket, [0, 1.38, 0.02]);
+  // Clé de maintenance lourde & réservoir de carburant dorsal (Alien: Isolation)
+  addPart(group, new THREE.CylinderGeometry(0.16, 0.16, 0.64, 8), steel, [0, 1.42, -0.3]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 1.98, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.092, 0.66, 4, 7), cargoPants, [side * 0.18, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.16, 0.26), steel, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), engineerJacket, [side * 0.42, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Lance-flammes M240 à flamme pilote de Sébastopol
+  addPart(group, new THREE.BoxGeometry(0.15, 0.2, 1.18), steel, [0.44, 1.26, 0.74]);
+  addPart(group, new THREE.SphereGeometry(0.1, 8, 6), pilotFlame, [0.44, 1.28, 1.38]);
+  group.userData.silhouette = 'amanda_ripley_engineer';
+  group.userData.combatRead = 'amanda_ripley_sevastopol_flamethrower';
+  return group;
+}
+
+function makeRainCarradineRebel(texture) {
+  const group = new THREE.Group();
+  const colonyJacket = makeMaterial(0x52483c, texture, { roughness: 0.78, metalness: 0.14 });
+  const darkPants = makeMaterial(0x1f252c, null, { roughness: 0.82, metalness: 0.1 });
+  const skin = makeMaterial(0xc49a80, null, { roughness: 0.76, metalness: 0.04 });
+  const f44White = makeMaterial(0xd6dce2, null, { roughness: 0.34, metalness: 0.68 });
+  const autoAimCyan = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.5, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.31, 0.7, 5, 8), colonyJacket, [0, 1.22, 0]);
+  addPart(group, new THREE.BoxGeometry(0.64, 0.5, 0.34), colonyJacket, [0, 1.36, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.4, 0.48, 0.2), darkPants, [0, 1.38, -0.26]);
+  addPart(group, new THREE.SphereGeometry(0.22, 12, 8), skin, [0, 1.96, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.09, 0.64, 4, 7), darkPants, [side * 0.17, 0.43, 0]);
+    addPart(group, new THREE.BoxGeometry(0.19, 0.15, 0.25), darkPants, [side * 0.17, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.075, 0.56, 4, 7), colonyJacket, [side * 0.4, 1.24, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil à impulsions F44AA à visée assistée (Alien: Romulus 2024)
+  addPart(group, new THREE.BoxGeometry(0.13, 0.2, 1.12), f44White, [0.42, 1.26, 0.74]);
+  addPart(group, new THREE.BoxGeometry(0.07, 0.08, 0.38), autoAimCyan, [0.42, 1.4, 0.92]);
+  group.userData.silhouette = 'rain_carradine_rebel';
+  group.userData.combatRead = 'rain_carradine_f44aa_autoaim_rifle';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -3088,6 +3222,10 @@ const meshFactories = Object.freeze({
   olivia_herrera_marine: makeOliviaHerreraMarine,
   xeno_rhino_crusher: makeXenoRhinoCrusher,
   celtic_young_blood: makeCelticYoungBlood,
+  jenette_vasquez_smartgunner: makeJenetteVasquezSmartgunner,
+  william_hudson_marine: makeWilliamHudsonMarine,
+  amanda_ripley_engineer: makeAmandaRipleyEngineer,
+  rain_carradine_rebel: makeRainCarradineRebel,
 });
 
 function setPosition(target, value) {

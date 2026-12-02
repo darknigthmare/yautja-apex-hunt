@@ -18,6 +18,7 @@ const BIOME_IDS = Object.keys(BIOME_DEFINITIONS).sort();
 const EXPECTED_BIOMES = [
   'bg386_freyas_prospect',
   'bouvetoya_pyramid',
+  'charon_station_1993',
   'fiorina_fury_161',
   'game_preserve_planet',
   'gateway_station_2179',
@@ -26,6 +27,7 @@ const EXPECTED_BIOMES = [
   'gunnison_outbreak',
   'hadleys_hope_colony',
   'hive_lv426',
+  'innominata_labyrinth_1993',
   'jungle',
   'katanga_refinery_lv895',
   'killer_eras_sanctuary',

@@ -490,6 +490,8 @@ export class LevelEventDirector {
     if (biome.includes('lethe')) return 'corrigan_lethe_miner';
     if (biome.includes('gateway')) return 'dwayne_hicks_corporal';
     if (biome.includes('lv742')) return 'xeno_rhino_crusher';
+    if (biome.includes('charon')) return 'jenette_vasquez_smartgunner';
+    if (biome.includes('innominata')) return 'amanda_ripley_engineer';
     if (biome.includes('gunnison')) return 'xeno_runner';
     if (biome.includes('los_angeles')) return 'subway_armed_hunter';
     if (biome.includes('bouvet') || biome.includes('pyramid')) return 'xeno_runner';
@@ -523,6 +525,8 @@ export class LevelEventDirector {
     if (biome.includes('lethe')) return ['corrigan_lethe_miner', 'galgo_helder_mercenary'];
     if (biome.includes('gateway')) return ['dwayne_hicks_corporal', 'olivia_herrera_marine'];
     if (biome.includes('lv742')) return ['xeno_rhino_crusher', 'celtic_young_blood'];
+    if (biome.includes('charon')) return ['jenette_vasquez_smartgunner', 'william_hudson_marine'];
+    if (biome.includes('innominata')) return ['amanda_ripley_engineer', 'rain_carradine_rebel'];
     if (biome.includes('gunnison')) return ['gunnison_national_guard', 'xeno_warrior'];
     if (biome.includes('los_angeles')) return ['urban_cartel_enforcer', 'subway_armed_hunter'];
     if (biome.includes('bouvet') || biome.includes('pyramid')) return ['weyland_expedition_guard', 'xeno_warrior'];
@@ -746,6 +750,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'celtic_young_blood';
       return 'olivia_herrera_marine';
     }
+    if (biome.includes('charon') || hunt.includes('enforcer')) {
+      if (ordinal === 1) return 'jenette_vasquez_smartgunner';
+      if (ordinal === 2) return 'william_hudson_marine';
+      return 'rain_carradine_rebel';
+    }
+    if (biome.includes('innominata') || hunt.includes('big_mama')) {
+      if (ordinal === 1) return 'amanda_ripley_engineer';
+      if (ordinal === 2) return 'rain_carradine_rebel';
+      return 'xeno_lurker';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -809,6 +823,8 @@ export class LevelEventDirector {
     if (biome.includes('lethe')) return 'cleaner_shuttle';
     if (biome.includes('gateway')) return 'cleaner_shuttle';
     if (biome.includes('lv742')) return 'avp_ritual_ship';
+    if (biome.includes('charon')) return 'cleaner_shuttle';
+    if (biome.includes('innominata')) return 'clan_interceptor';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -841,6 +857,8 @@ export class LevelEventDirector {
     if (biome.includes('lethe')) return 'stargazer_salvage';
     if (biome.includes('gateway')) return 'stargazer_salvage';
     if (biome.includes('lv742')) return 'ritual_weapon_pod';
+    if (biome.includes('charon')) return 'stargazer_salvage';
+    if (biome.includes('innominata')) return 'owlf_cold_cache';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';

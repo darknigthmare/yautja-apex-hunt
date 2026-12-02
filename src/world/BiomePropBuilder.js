@@ -33,6 +33,8 @@ const BIOME_ACCENTS = Object.freeze({
   lethe_port_hills: 0xeab308,
   gateway_station_2179: 0x38bdf8,
   lv742_ancients_shrine: 0xa855f7,
+  charon_station_1993: 0xf43f5e,
+  innominata_labyrinth_1993: 0x14b8a6,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1451,6 +1453,37 @@ export class BiomePropBuilder {
       }
       return tagVisual(group, 'lv742_kseries_lab', 'lv742-kseries-synthesis-lab');
     }
+    if (spec.type === 'charon_rogue_arena') {
+      // Grande Arène Expérimentale de la Station Charon (Aliens: Rogue 1993)
+      addMesh(group, this.geometry('chr-arena-ring', () => new THREE.CylinderGeometry(13.2, 14.6, 3.8, 12)), surface, { position: [0, 1.9, 0], name: `${spec.id}-base` });
+      for (const sx of [-9.4, 9.4]) {
+        addMesh(group, this.geometry('chr-arena-pylon', () => createBeveledSceneryBox(3.4, 15.2, 3.4, 0.22)), materials.dark, { position: [sx, 10.6, 0], name: `${spec.id}-pylon-${sx}` });
+      }
+      addMesh(group, this.geometry('chr-arena-halo', () => new THREE.TorusGeometry(10.8, 0.55, 6, 18)), materials.signal, { position: [0, 16.2, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-halo` });
+      return tagVisual(group, 'charon_rogue_arena', 'charon-station-rogue-combat-arena');
+    }
+    if (spec.type === 'charon_kleist_genetics_vat') {
+      // Cuves Bio-Génétiques du Pr. Kleist — Station Charon
+      addMesh(group, this.geometry('chr-vat-plinth', () => createBeveledSceneryBox(18, 4.4, 14, 0.25)), surface, { position: [0, 2.2, 0], name: `${spec.id}-plinth` });
+      for (const sx of [-4.8, 0, 4.8]) {
+        addMesh(group, this.geometry('chr-vat-tube', () => new THREE.CylinderGeometry(1.9, 2.1, 10.8, 10)), materials.signal, { position: [sx, 9.8, 0], castShadow: false, name: `${spec.id}-vat-${sx}` });
+      }
+      return tagVisual(group, 'charon_kleist_genetics_vat', 'charon-kleist-bio-genetics-vats');
+    }
+    if (spec.type === 'innominata_church_maze_core') {
+      // Noyau Panoptique du Labyrinthe de Verre du Dr. Church (Aliens: Labyrinth 1993)
+      addMesh(group, this.geometry('inn-maze-base', () => createBeveledSceneryBox(22, 5.2, 22, 0.28)), surface, { position: [0, 2.6, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('inn-maze-prism', () => new THREE.CylinderGeometry(6.8, 8.2, 11.4, 8)), materials.dark, { position: [0, 10.8, 0], name: `${spec.id}-panoptic-core` });
+      addMesh(group, this.geometry('inn-maze-eye', () => new THREE.TorusGeometry(7.6, 0.48, 6, 16)), materials.signal, { position: [0, 15.6, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-scanner-ring` });
+      return tagVisual(group, 'innominata_church_maze_core', 'innominata-dr-church-panoptic-maze');
+    }
+    if (spec.type === 'innominata_observation_spire') {
+      // Tour d'Observation Clinique de la Station Innominata
+      addMesh(group, this.geometry('inn-spire-base', () => createBeveledSceneryBox(16, 4.8, 16, 0.25)), surface, { position: [0, 2.4, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('inn-spire-shaft', () => new THREE.CylinderGeometry(2.6, 3.8, 13.4, 8)), materials.dark, { position: [0, 11.4, 0], name: `${spec.id}-shaft` });
+      addMesh(group, this.geometry('inn-spire-lamp', () => new THREE.OctahedronGeometry(2.2, 1)), materials.signal, { position: [0, 18.4, 0], castShadow: false, name: `${spec.id}-lamp` });
+      return tagVisual(group, 'innominata_observation_spire', 'innominata-clinical-observation-spire');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1459,7 +1492,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

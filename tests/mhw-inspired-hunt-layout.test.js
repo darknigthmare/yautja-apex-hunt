@@ -39,6 +39,8 @@ const EXPECTED_BIOMES = [
   'lethe_port_hills',
   'gateway_station_2179',
   'lv742_ancients_shrine',
+  'charon_station_1993',
+  'innominata_labyrinth_1993',
 ];
 
 function horizontalDistance(point) {

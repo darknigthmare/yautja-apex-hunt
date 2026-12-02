@@ -39,6 +39,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   alien_base_cleopatra_predator: 'cleopatra_predator',
   alien_base_scar_young_blood_1719: 'scar_young_blood',
   prey_xenomorph_palatine_royal: 'palatine_royal_guard',
+  prey_yautja_enforcer_council: 'enforcer_predator_council',
+  prey_yautja_big_mama: 'big_mama_matriarch',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

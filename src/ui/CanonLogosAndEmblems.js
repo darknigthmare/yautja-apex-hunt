@@ -1390,6 +1390,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'enforcer_predator_council':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-enforcer" role="img" aria-label="Exécuteur du Grand Conseil Yautja">
+          <circle cx="40" cy="40" r="36" fill="#180a10" stroke="#f43f5e" stroke-width="2.2" />
+          <path d="M22 24 C30 14, 50 14, 58 24 L56 54 L40 64 L24 54 Z" fill="#94a3b8" stroke="#fda4af" stroke-width="2" />
+          <line x1="28" y1="38" x2="52" y2="38" stroke="#f43f5e" stroke-width="2.8" />
+          <line x1="40" y1="24" x2="40" y2="52" stroke="#f43f5e" stroke-width="2.8" />
+        </svg>
+      `.trim();
+
+    case 'big_mama_matriarch':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-big-mama" role="img" aria-label="Big Mama Matriarche Yautja">
+          <circle cx="40" cy="40" r="36" fill="#091618" stroke="#2dd4bf" stroke-width="2.2" />
+          <path d="M22 26 C30 12, 50 12, 58 26 L56 54 L40 66 L24 54 Z" fill="#e7e2d6" stroke="#a4793c" stroke-width="2" />
+          <line x1="28" y1="39" x2="52" y2="39" stroke="#2dd4bf" stroke-width="3" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5246,6 +5265,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#e9d5ff',
       label: 'LV-742 SANCTUAIRE'
     };
+  } else if (biomeId.includes('charon') || mapHint.includes('charon') || mapHint.includes('rogue')) {
+    theme = {
+      primary: '#f43f5e',
+      secondary: '#4c1d2b',
+      dark: '#180910',
+      accent: '#fda4af',
+      label: 'STATION CHARON 1993'
+    };
+  } else if (biomeId.includes('innominata') || mapHint.includes('innominata') || mapHint.includes('labyrinth')) {
+    theme = {
+      primary: '#14b8a6',
+      secondary: '#174247',
+      dark: '#081618',
+      accent: '#99f6e4',
+      label: 'INNOMINATA LABYRINTHE'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5462,6 +5497,18 @@ export function getMapMiniatureSvg(map) {
     topographyPath = `
       <polygon points="28,60 44,32 76,32 92,60" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.86" />
       <polygon points="48,32 60,14 72,32" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.92" />
+    `;
+  } else if (biomeId.includes('charon') || mapHint.includes('charon') || mapHint.includes('rogue')) {
+    topographyPath = `
+      <ellipse cx="60" cy="44" rx="34" ry="14" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.88" />
+      <rect x="42" y="20" width="10" height="20" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <rect x="68" y="20" width="10" height="20" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+    `;
+  } else if (biomeId.includes('innominata') || mapHint.includes('innominata') || mapHint.includes('labyrinth')) {
+    topographyPath = `
+      <rect x="24" y="18" width="72" height="44" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
+      <rect x="38" y="28" width="44" height="24" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <circle cx="60" cy="40" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.92" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

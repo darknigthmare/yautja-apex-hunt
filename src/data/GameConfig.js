@@ -481,6 +481,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'lv742_ancients_shrine',
     hud: { part1: ['CRÊTE PALATINE:', 'palatineCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['CUIRASSE ROYALE:', 'royalCarapaceIntact', 'INTACTE', 'BRISÉE'] },
   },
+  enforcer_predator_council: {
+    id: 'enforcer_predator_council',
+    name: 'Exécuteur Légiste — Justicier du Grand Conseil Yautja (Bad Blood)',
+    bossType: 'enforcerPredator',
+    colliderRadius: 5.2,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Sentence rituelle face à l'Exécuteur Légiste du Grand Conseil chargé de purger les chasseurs renégats (Predator: Bad Blood 1993)",
+    objective: "Fracturer son bio-masque judiciaire chromé à croix de visée, détruire son double canon plasma d'exécution et parer son épée de jugement.",
+    reward: 4500,
+    trophyColor: 0xcbd5e1,
+    recommendedBiome: 'charon_station_1993',
+    hud: { part1: ['MASQUE JUDICIAIRE:', 'enforcerMaskIntact', 'INTACT', 'BRISÉ'], part2: ['DOUBLE CANON:', 'enforcerCasterIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
+  big_mama_matriarch: {
+    id: 'big_mama_matriarch',
+    name: 'Big Mama — Matriarche Yautja Proscrite (Deadliest of the Species)',
+    bossType: 'bigMamaPredator',
+    colliderRadius: 5.3,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Duel légendaire contre Big Mama, puissante matriarche guerrière Yautja en armure blanche et bronze (AVP: Deadliest of the Species 1993)",
+    objective: "Briser son bio-masque royal à crête d'os blanc, neutraliser son canon plasma de siège et parer sa grande lance cérémonielle.",
+    reward: 4600,
+    trophyColor: 0xe7e5e4,
+    recommendedBiome: 'innominata_labyrinth_1993',
+    hud: { part1: ['MASQUE MATRIARCHE:', 'matriarchMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON DE SIÈGE:', 'matriarchCasterIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -691,6 +719,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/yautja-stone.webp',
     structureTexture: '/assets/textures/bouvetoya-pyramid-stone.webp',
+  },
+  charon_station_1993: {
+    name: 'Station Charon — Laboratoires de Bio-Génétique & Arène Rogue (2195)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/yautja-alloy.webp',
+  },
+  innominata_labyrinth_1993: {
+    name: 'Station Innominata — Le Labyrinthe du Dr. Paul Church (2194)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/ryushi-frontier-panels.webp',
+    structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
   },
 });
 

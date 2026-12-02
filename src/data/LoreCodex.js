@@ -5360,9 +5360,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré d'Aliens versus Predator: Extinction (2003) ; carte ouverte procédurale dédiée au Garde Palatin Royal, aux Concasseurs Rhinocéros et à Celtic.",
     sources: ['avpOriginalComics', 'aliens1986']
   },
+  {
+    id: 'charon_station_1993', entryType: 'location', category: 'lieu', title: 'Station Charon — Laboratoires de Bio-Génétique & Arène Rogue (2195)',
+    summary: "Complexe scientifique clandestin du Pr. Ernst Kleist dédié à la bio-génétique Xénomorphe, abritant cuves d'hybridation et arène de combat du Projet Rogue.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens: Rogue (1993) ; carte ouverte procédurale dédiée à l'Exécuteur Légiste du Grand Conseil, à Jenette Vasquez et à William Hudson.",
+    sources: ['aliensRogue1993', 'aliens1986']
+  },
+  {
+    id: 'innominata_labyrinth_1993', entryType: 'location', category: 'lieu', title: 'Station Innominata — Le Labyrinthe du Dr. Paul Church (2194)',
+    summary: "Station orbitale expérimentale renfermant un labyrinthe panoptique de verre et d'acier conçu par le Dr. Church pour observer les ruches captives.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens: Labyrinth (1993) ; carte ouverte procédurale dédiée à Big Mama Matriarche, Amanda Ripley et Rain Carradine.",
+    sources: ['avpOriginalComics', 'aliens1986']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5599,6 +5613,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré du Garde Palatin d'Aliens versus Predator: Extinction (2003) ; boss 3D original avec crête couronnée et cuirasse royale destructibles.",
     sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['lv742_ancients_shrine', 'xenomorph_prime_g435']
+  },
+  {
+    id: 'enforcer_predator_council', entryType: 'hunt', category: 'cible', title: 'Exécuteur Légiste — Justicier du Grand Conseil Yautja (Bad Blood)',
+    summary: "Justicier impitoyable traqueur de renégats : bio-masque judiciaire chromé à croix de visée destructible, double canon plasma d'exécution et grande épée de jugement.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de l'Enforcer Predator de Predator: Bad Blood (1993) ; boss 3D original avec bio-masque judiciaire et double canon destructibles.",
+    sources: ['predatorBadBloodComics'], locationIds: ['charon_station_1993', 'yautja_prime']
+  },
+  {
+    id: 'big_mama_matriarch', entryType: 'hunt', category: 'cible', title: 'Big Mama — Matriarche Yautja Proscrite (Deadliest of the Species)',
+    summary: "Légendaire matriarche guerrière en armure blanche et bronze : bio-masque royal à crête d'os destructible, canon plasma de siège et grande lance cérémonielle.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspirée de Big Mama dans AVP: Deadliest of the Species (1993) ; boss 3D original avec bio-masque royal et canon de siège destructibles.",
+    sources: ['avpOriginalComics'], locationIds: ['innominata_labyrinth_1993', 'ryushi_desert']
   },
 ]);
 

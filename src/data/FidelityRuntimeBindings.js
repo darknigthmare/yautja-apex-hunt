@@ -648,6 +648,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "energy",
     "behavior": "charge"
+  },
+  {
+    "id": "jenette_vasquez_smartgunner",
+    "name": "Soldat Jenette Vasquez — Artilleuse d'Assaut M56 Smartgun",
+    "builder": "makeJenetteVasquezSmartgunner",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "william_hudson_marine",
+    "name": "Première Classe William Hudson — Détecteur M314 & M41A",
+    "builder": "makeWilliamHudsonMarine",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "amanda_ripley_engineer",
+    "name": "Amanda Ripley — Ingénieure de Sauvetage de Sébastopol",
+    "builder": "makeAmandaRipleyEngineer",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "thermal",
+    "behavior": "projectile"
+  },
+  {
+    "id": "rain_carradine_rebel",
+    "name": "Rain Carradine — Tireuse de Jackson's Star au Fusil F44AA",
+    "builder": "makeRainCarradineRebel",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
   }
 ]);
 
@@ -983,6 +1019,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/xeno-carapace.webp",
       "/assets/textures/goliath-armored-hide.webp",
       "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
+  },
+  {
+    "id": "enforcer_predator_council",
+    "bossType": "enforcerPredator",
+    "file": "src/entities/EnforcerPredatorBoss.js",
+    "className": "EnforcerPredatorBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "big_mama_matriarch",
+    "bossType": "bigMamaPredator",
+    "file": "src/entities/BigMamaBoss.js",
+    "className": "BigMamaBoss",
+    "textures": [
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/yautja-alloy.webp"
     ]
   }
 ]);

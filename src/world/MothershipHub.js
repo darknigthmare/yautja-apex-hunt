@@ -224,8 +224,8 @@ function getMissionStationPosition(index, count) {
   const southCount = Math.max(1, sideCount - northCount);
   const northStart = northCount >= 7 ? -13.5 : northCount >= 6 ? -13.7 : -13.1;
   const northStep = northCount >= 9 ? 2.3 : northCount >= 8 ? 2.6 : northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
-  const southStep = southCount >= 8 ? 1.98 : southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
-  const southStart = southCount >= 8 ? 17.7 : southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
+  const southStep = southCount >= 9 ? 1.75 : southCount >= 8 ? 1.98 : southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
+  const southStart = southCount >= 9 ? 17.5 : southCount >= 8 ? 17.7 : southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
     ? northStart + sideIndex * northStep
     : southStart + (sideIndex - northCount) * southStep;
@@ -1608,8 +1608,8 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 17 ? 1.55 : leftCount >= 16 ? 1.65 : leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
-      const startLeft = leftCount >= 17 ? -33.4 : leftCount >= 16 ? -33.3 : leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
+      const step = leftCount >= 18 ? 1.46 : leftCount >= 17 ? 1.55 : leftCount >= 16 ? 1.65 : leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const startLeft = leftCount >= 18 ? -33.5 : leftCount >= 17 ? -33.4 : leftCount >= 16 ? -33.3 : leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
       const startRight = leftCount >= 16 ? 8.4 : leftCount >= 15 ? 8.5 : leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
         ? startLeft + sideIndex * step
@@ -1622,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 17 ? 0.7 : leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 18 ? 0.66 : leftCount >= 17 ? 0.7 : leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
@@ -1941,20 +1941,21 @@ export class MothershipHub {
     this.group.add(missionNexus);
   }
 
-  createCrate(parent, position, scale, id, zone, accentColor = SIGNAL_COLORS.navigation) {
+  createCrate(parent, position, scale, id, zone, accentColor = SIGNAL_COLORS.navigation, { instanced = false } = {}) {
     const crate = new THREE.Group();
     crate.name = id;
     crate.position.copy(position);
     crate.scale.setScalar(scale);
-    const shell = new THREE.Mesh(createYautjaMunitionCrateGeometry(), this.createAlloyMaterial(0x353d43));
-    shell.name = `${id}-hull`;
-    crate.add(shell);
-    const latch = new THREE.Mesh(
-      new THREE.BoxGeometry(0.68, 0.3, 0.12),
-      this.createSignalMaterial(accentColor, 0.76),
-    );
-    latch.position.set(0, 0.92, 1.04);
-    crate.add(latch);
+    if (!instanced) {
+      const shell = new THREE.Mesh(createYautjaMunitionCrateGeometry(), this.createAlloyMaterial(0x353d43));
+      shell.name = `${id}-hull`;
+      crate.add(shell);
+    } else {
+      this._instancedCrates ??= [];
+      this._instancedCrates.push({ parent, position: position.clone(), scale, id, zone });
+    }
+    this._crateLatches ??= [];
+    this._crateLatches.push({ parent, position: position.clone(), scale, accentColor });
     this.registerProp(crate, zone, 'cargo-container', { containerId: id });
     parent.add(crate);
     return crate;
@@ -2119,12 +2120,23 @@ export class MothershipHub {
     station.position.set(-1, 0.45, 0);
     forge.add(station);
 
-    const hearth = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.6, 2, 1.2, 10),
-      this.createSignalMaterial(SIGNAL_COLORS.forge, 0.88),
+    const forgeSignalGlows = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(1, 1, 1, 10),
+      this.createSignalMaterial(SIGNAL_COLORS.forge, 0.84),
+      2,
     );
-    hearth.position.set(-1, 4, 0);
-    forge.add(hearth);
+    forgeSignalGlows.name = 'forge-signal-glows';
+    const glowXf = new THREE.Object3D();
+    glowXf.position.set(-1, 4, 0);
+    glowXf.scale.set(1.8, 1.2, 1.8);
+    glowXf.updateMatrix();
+    forgeSignalGlows.setMatrixAt(0, glowXf.matrix);
+    glowXf.position.set(-1, 7.55, 0);
+    glowXf.scale.set(0.76, 0.18, 0.76);
+    glowXf.updateMatrix();
+    forgeSignalGlows.setMatrixAt(1, glowXf.matrix);
+    forgeSignalGlows.instanceMatrix.needsUpdate = true;
+    forge.add(forgeSignalGlows);
     const containmentRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.25, 0.16, 7, 24),
       this.createAlloyMaterial(0x866046),
@@ -2146,19 +2158,30 @@ export class MothershipHub {
     forge.add(anvil);
     this.animatedProps.push({ mesh: anvil, speed: 1.15, huntId: 'forge' });
 
-    for (const side of [-1, 1]) {
+    const manipulatorTools = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(0.28, 1.35, 7),
+      this.createSignalMaterial(0xff5a1e, 0.8),
+      2,
+    );
+    manipulatorTools.name = 'forge-manipulator-tools';
+    const toolXf = new THREE.Object3D();
+    [-1, 1].forEach((side, idx) => {
       const manipulator = new THREE.Group();
       manipulator.name = `forge-manipulator-${side < 0 ? 'aft' : 'fore'}`;
       const armFrame = new THREE.Mesh(createForgeCollimatorArmGeometry(side), this.createAlloyMaterial(0x555c63));
       armFrame.name = `forge-manipulator-frame-${side < 0 ? 'aft' : 'fore'}`;
       manipulator.add(armFrame);
-      const tool = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.35, 7), this.createSignalMaterial(0xff5a1e, 0.8));
-      tool.position.set(0, 5.55, side * -2.8);
-      tool.rotation.x = side * 0.45;
-      manipulator.add(tool);
       manipulator.position.set(-4.1, 0, side * 1.7);
       forge.add(manipulator);
-    }
+
+      toolXf.position.set(-4.1, 5.55, side * 1.7 + side * -2.8);
+      toolXf.rotation.set(side * 0.45, 0, 0);
+      toolXf.scale.set(1, 1, 1);
+      toolXf.updateMatrix();
+      manipulatorTools.setMatrixAt(idx, toolXf.matrix);
+    });
+    manipulatorTools.instanceMatrix.needsUpdate = true;
+    forge.add(manipulatorTools);
 
     this.createWeaponRack(forge);
     this.createConsole(
@@ -2170,17 +2193,11 @@ export class MothershipHub {
       HUB_ZONES.FORGE,
     );
     this.createCrate(forge, new THREE.Vector3(4.5, 0, 3.5), 0.72, 'forge-alloy-crate', HUB_ZONES.FORGE, SIGNAL_COLORS.forge);
-    this.createCrate(forge, new THREE.Vector3(6.1, 0, 4.2), 0.55, 'forge-component-crate', HUB_ZONES.FORGE, 0x55ddff);
+    this.createCrate(forge, new THREE.Vector3(6.1, 0, 4.2), 0.55, 'forge-component-crate', HUB_ZONES.FORGE, 0x55ddff, { instanced: true });
 
     const duct = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.6, 5.2, 8), this.createAlloyMaterial(0x323b43));
     duct.position.set(-1, 10.2, 0);
     forge.add(duct);
-    const ventGlow = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.76, 0.76, 0.18, 12),
-      this.createSignalMaterial(0xff4b18, 0.62),
-    );
-    ventGlow.position.set(-1, 7.55, 0);
-    forge.add(ventGlow);
 
     this.registerProp(forge, HUB_ZONES.FORGE, 'forge-workcell', { keepsMainAisleClear: true });
     this.group.add(forge);
@@ -2208,15 +2225,22 @@ export class MothershipHub {
     const hullMat = this.createAlloyMaterial(0x303840);
     const canopyMat = this.createSignalMaterial(0x1aa7c5, 0.72);
 
-    for (const padX of [-5, 4]) {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(3.1, 0.1, 6, 28),
-        this.createSignalMaterial(SIGNAL_COLORS.hangar, 0.72),
-      );
-      ring.position.set(padX, 1.06, 0);
-      ring.rotation.x = Math.PI / 2;
-      hangar.add(ring);
-    }
+    const padRings = new THREE.InstancedMesh(
+      new THREE.TorusGeometry(3.1, 0.1, 6, 22),
+      this.createSignalMaterial(SIGNAL_COLORS.hangar, 0.72),
+      2,
+    );
+    padRings.name = 'hangar-pad-rings';
+    const ringXf = new THREE.Object3D();
+    [-5, 4].forEach((padX, idx) => {
+      ringXf.position.set(padX, 1.06, 0);
+      ringXf.rotation.set(Math.PI / 2, 0, 0);
+      ringXf.scale.set(1, 1, 1);
+      ringXf.updateMatrix();
+      padRings.setMatrixAt(idx, ringXf.matrix);
+    });
+    padRings.instanceMatrix.needsUpdate = true;
+    hangar.add(padRings);
 
     const buildCraft = (x, z, scale, kind) => {
       const craft = new THREE.Group();
@@ -2264,14 +2288,26 @@ export class MothershipHub {
     buildCraft(4, 0, 0.58, 'shuttle');
     buildCraft(0, 6, 0.65, 'pod');
 
-    const gantry = new THREE.Mesh(new THREE.BoxGeometry(21, 0.45, 0.65), this.createAlloyMaterial(0x59636b));
-    gantry.position.set(0, 8.6, -4.8);
-    hangar.add(gantry);
-    for (const x of [-9.2, 9.2]) {
-      const support = new THREE.Mesh(new THREE.BoxGeometry(0.5, 8, 0.5), this.createAlloyMaterial(0x59636b));
-      support.position.set(x, 4.6, -4.8);
-      hangar.add(support);
-    }
+    const gantryFrame = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      this.createAlloyMaterial(0x59636b),
+      3,
+    );
+    gantryFrame.name = 'hangar-gantry-frame';
+    const gXf = new THREE.Object3D();
+    [
+      { pos: [0, 8.6, -4.8], scale: [21, 0.45, 0.65] },
+      { pos: [-9.2, 4.6, -4.8], scale: [0.5, 8, 0.5] },
+      { pos: [9.2, 4.6, -4.8], scale: [0.5, 8, 0.5] },
+    ].forEach(({ pos, scale }, idx) => {
+      gXf.position.set(...pos);
+      gXf.rotation.set(0, 0, 0);
+      gXf.scale.set(...scale);
+      gXf.updateMatrix();
+      gantryFrame.setMatrixAt(idx, gXf.matrix);
+    });
+    gantryFrame.instanceMatrix.needsUpdate = true;
+    hangar.add(gantryFrame);
     this.createConsole(
       hangar,
       new THREE.Vector3(-11, 0, -8),
@@ -2280,8 +2316,62 @@ export class MothershipHub {
       'hangar-traffic-console',
       HUB_ZONES.HANGAR,
     );
-    this.createCrate(hangar, new THREE.Vector3(8.8, 0, 4.4), 0.62, 'hangar-hunt-supply-crate', HUB_ZONES.HANGAR, SIGNAL_COLORS.hangar);
-    this.createCrate(hangar, new THREE.Vector3(10.1, 0, 5), 0.46, 'hangar-fuel-cell-crate', HUB_ZONES.HANGAR, 0x8b43ff);
+    this.createCrate(hangar, new THREE.Vector3(8.8, 0, 4.4), 0.62, 'hangar-hunt-supply-crate', HUB_ZONES.HANGAR, SIGNAL_COLORS.hangar, { instanced: true });
+    this.createCrate(hangar, new THREE.Vector3(10.1, 0, 5), 0.46, 'hangar-fuel-cell-crate', HUB_ZONES.HANGAR, 0x8b43ff, { instanced: true });
+    if (this._instancedCrates?.length) {
+      const secondaryCrates = new THREE.InstancedMesh(
+        createYautjaMunitionCrateGeometry(),
+        this.createAlloyMaterial(0x353d43),
+        this._instancedCrates.length,
+      );
+      secondaryCrates.name = 'secondary-cargo-crates';
+      const cXf = new THREE.Object3D();
+      this._instancedCrates.forEach((entry, idx) => {
+        cXf.position.copy(entry.parent.position).add(entry.position);
+        cXf.rotation.set(0, 0, 0);
+        cXf.scale.setScalar(entry.scale);
+        cXf.updateMatrix();
+        secondaryCrates.setMatrixAt(idx, cXf.matrix);
+      });
+      secondaryCrates.instanceMatrix.needsUpdate = true;
+      this.group.add(secondaryCrates);
+    }
+    if (this._crateLatches?.length) {
+      const latchMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: this.energyTexture,
+        emissive: 0xffffff,
+        emissiveIntensity: 0.72,
+        roughness: 0.24,
+        metalness: 0.4,
+        transparent: true,
+        opacity: 0.78,
+        depthWrite: false,
+      });
+      const crateLatches = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(0.68, 0.3, 0.12),
+        latchMat,
+        this._crateLatches.length,
+      );
+      crateLatches.name = 'ship-crate-latches';
+      const lXf = new THREE.Object3D();
+      const lCol = new THREE.Color();
+      this._crateLatches.forEach((entry, idx) => {
+        lXf.position.set(
+          entry.parent.position.x + entry.position.x,
+          entry.parent.position.y + entry.position.y + 0.92 * entry.scale,
+          entry.parent.position.z + entry.position.z + 1.04 * entry.scale,
+        );
+        lXf.rotation.set(0, 0, 0);
+        lXf.scale.setScalar(entry.scale);
+        lXf.updateMatrix();
+        crateLatches.setMatrixAt(idx, lXf.matrix);
+        crateLatches.setColorAt(idx, lCol.setHex(entry.accentColor));
+      });
+      crateLatches.instanceMatrix.needsUpdate = true;
+      if (crateLatches.instanceColor) crateLatches.instanceColor.needsUpdate = true;
+      this.group.add(crateLatches);
+    }
     this.registerProp(hangar, HUB_ZONES.HANGAR, 'vehicle-bay', { vehicleCount: 3 });
     this.group.add(hangar);
   }
@@ -2522,7 +2612,7 @@ export class MothershipHub {
 
     const colliders = [];
     const definitions = Object.values(HUNT_DEFINITIONS);
-    const pedestalRadius = definitions.length >= 32 ? 0.96 : definitions.length >= 28 ? 1.08 : definitions.length >= 24 ? 1.25 : 1.45;
+    const pedestalRadius = definitions.length >= 36 ? 0.84 : definitions.length >= 32 ? 0.96 : definitions.length >= 28 ? 1.08 : definitions.length >= 24 ? 1.25 : 1.45;
     definitions.forEach((definition, index) => {
       const { x, z } = getMissionStationPosition(index, definitions.length);
       colliders.push({

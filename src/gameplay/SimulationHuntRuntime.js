@@ -48,6 +48,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   sulaco: 'gateway_station_2179',
   lv742: 'lv742_ancients_shrine',
   extinction: 'lv742_ancients_shrine',
+  charon: 'charon_station_1993',
+  rogue: 'charon_station_1993',
+  innominata: 'innominata_labyrinth_1993',
+  labyrinth: 'innominata_labyrinth_1993',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -93,6 +97,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'lethe_port_hills' ? 'cleopatra_predator'
       : planetType === 'gateway_station_2179' ? 'scar_young_blood'
       : planetType === 'lv742_ancients_shrine' ? 'palatine_royal_guard'
+      : planetType === 'charon_station_1993' ? 'enforcer_predator_council'
+      : planetType === 'innominata_labyrinth_1993' ? 'big_mama_matriarch'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

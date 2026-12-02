@@ -918,6 +918,64 @@ const PLAN_DATA = {
       { id: 'lv74-hazard-shrine-arc', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'IMPULSION RITUELLE DU SANCTUAIRE DES ANCIENS' },
     ],
   },
+  charon_station_1993: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'chr-rogue-arena', type: 'charon_rogue_arena', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'chr-kleist-vat', type: 'charon_kleist_genetics_vat', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'chr-specimen-wing', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.38, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'chr-queen-pit', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'chr-lab-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'chr-bulkheads', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'chr-hive-ribs', type: 'rib_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'chr-containment-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'chr-poi-kleist-notes', type: 'field_record', label: 'Journal génétique du Pr. Ernst Kleist — Projet Rogue', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Charon (Aliens: Rogue) : création du Roi Xénomorphe pour briser le lien psychique des ruches.' },
+      { id: 'chr-poi-council-seal', type: 'trophy_archive', label: 'Sceau judiciaire de l’Exécuteur du Grand Conseil', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Décret d’exécution du Grand Conseil Yautja — purge des chasseurs renégats confirmée.' },
+      { id: 'chr-poi-mutant-sample', type: 'hive_sample', label: 'Spécimen hybride des cuves de la Station Charon', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Résidu acide sur-concentré issu des expériences de croisement génétique.' },
+    ],
+    hazardZones: [
+      { id: 'chr-hazard-vat-acid', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FUITE DES CUVES BIO-GÉNÉTIQUES DU PR. KLEIST' },
+      { id: 'chr-hazard-arena-arc', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'GRILLE HAUTE TENSION DE L’ARÈNE CHARON' },
+    ],
+  },
+  innominata_labyrinth_1993: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/hive-biomechanical-membrane.webp',
+      '/assets/textures/yautja-stone.webp',
+    ],
+    props: [
+      { id: 'inn-maze-core', type: 'innominata_church_maze_core', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'inn-obs-spire', type: 'innominata_observation_spire', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'inn-clinic-wing', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'inn-hive-cell', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/hive-biomechanical-membrane.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'inn-maze-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'inn-glass-walls', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'inn-monolith-ribs', type: 'stone_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'inn-panoptic-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'inn-poi-church-diary', type: 'field_record', label: 'Journal clinique du Dr. Paul Church — Station Innominata', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Labyrinth 1993 : observation de la survie prolongée au cœur d’une ruche expérimentale fermée.' },
+      { id: 'inn-poi-bigmama-banner', type: 'trophy_archive', label: 'Étendard osseux blanc de la Matriarche Big Mama', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Signature honorifique de la Matriarche Yautja Proscrite détectée dans le labyrinthe central.' },
+      { id: 'inn-poi-chute-sample', type: 'hive_sample', label: 'Résidu résineux du puits de nourrissage Innominata', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Activité Lurker et Burster de haute densité confirmée dans les cloisons blindées.' },
+    ],
+    hazardZones: [
+      { id: 'inn-hazard-panoptic-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'SURCHARGE PANOPTIQUE DU LABYRINTHE INNOMINATA' },
+      { id: 'inn-hazard-chute-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'ACIDE CORROSIF DU PUITS DE NOURRISSAGE' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

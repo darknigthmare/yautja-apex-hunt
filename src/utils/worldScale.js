@@ -98,6 +98,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   olivia_herrera_marine: profile(1.77, 'height', 'alien_base_herrera_endeavor_commander'),
   xeno_rhino_crusher: profile(3.8, 'height', 'prey_xeno_rhino_crusher'),
   celtic_young_blood: profile(2.3, 'height', 'prey_yautja_young_blood_celtic'),
+  jenette_vasquez_smartgunner: profile(1.7, 'height', 'alien_base_jenette_vasquez_smartgunner'),
+  william_hudson_marine: profile(1.83, 'height', 'alien_base_william_hudson_private'),
+  amanda_ripley_engineer: profile(1.73, 'height', 'alien_base_amanda_ripley_sevastopol_engineer'),
+  rain_carradine_rebel: profile(1.68, 'height', 'alien_base_rain_carradine_romulus_rebel'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

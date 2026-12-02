@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -264,6 +264,25 @@ export function createShipTrophyGeometry(bossType) {
       cone('palatine-crown-spine', [side * 0.68, 1.24, -0.82], 0.12, 0.64, [-0.5, 0, side * -0.24]);
     }
     openJaw(0.42, 0.92);
+  } else if (bossType === 'enforcerPredator') {
+    // Bio-masque judiciaire chromé à croix de visée de l'Exécuteur (Bad Blood 1993)
+    sphere('enforcer-council-dome', [0, 0.32, -0.06], [0.72, 0.76, 0.78], 0.96);
+    add('enforcer-cross-h', new THREE.BoxGeometry(0.56, 0.11, 0.12), [0, 0.28, 0.64], [1, 1, 1], [0, 0, 0], 0.88);
+    add('enforcer-cross-v', new THREE.BoxGeometry(0.11, 0.5, 0.12), [0, 0.34, 0.64], [1, 1, 1], [0, 0, 0], 0.88);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.26, 0.58], [0.15, 0.11, 0.13], 0.05, 8);
+    }
+    mandibles(0.5);
+    openJaw(0.46, 0.6);
+  } else if (bossType === 'bigMamaPredator') {
+    // Bio-masque royal blanc à crête d'os de la Matriarche Big Mama (1993)
+    sphere('bigmama-matriarch-dome', [0, 0.34, -0.06], [0.74, 0.78, 0.8], 0.96);
+    add('bigmama-bone-crest', new THREE.BoxGeometry(0.24, 0.72, 0.46), [0, 0.78, 0.24], [1, 1, 1], [0, 0, 0], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.26, 0.6], [0.15, 0.11, 0.13], 0.05, 8);
+    }
+    mandibles(0.52);
+    openJaw(0.48, 0.62);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);
