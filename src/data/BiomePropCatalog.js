@@ -628,6 +628,64 @@ const PLAN_DATA = {
       { id: 'hh-hazard-sentry-grid', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'TIR AUTOMATIQUE UA 571-C & ARCS HAUTE TENSION' },
     ],
   },
+  xenomorph_prime_g435: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/xeno-carapace.webp',
+      '/assets/textures/trophy-bone.webp',
+      '/assets/textures/yautja-stone.webp',
+    ],
+    props: [
+      { id: 'xp-mother-throne', type: 'xenomorph_prime_mother_throne', position: [0, 0, -172], rotation: 0, scale: 1.18, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'xp-resin-citadel', type: 'xenomorph_prime_resin_citadel', position: [0, 0, -24], rotation: 0, scale: 1.15, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'xp-royal-nursery', type: 'egg_nursery', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 15 },
+      { id: 'xp-cathedral-arch', type: 'hive_bulkhead', position: [-144, 0, 104], rotation: 0.4, scale: 1.14, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 16 },
+      { id: 'xp-chitin-cover', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.5, scale: 1.04, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 8 },
+      { id: 'xp-prime-ribs', type: 'rib_line', position: [110, 0, -120], rotation: -0.48, scale: 1.06, texture: '/assets/textures/hive-resin.webp', instances: 8 },
+      { id: 'xp-fossil-bones', type: 'bone_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/trophy-bone.webp', instances: 8 },
+      { id: 'xp-totem-spires', type: 'totem_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/xeno-carapace.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'xp-poi-royal-jelly', type: 'hive_sample', label: 'Bassin de Gelée Royale « Xeno-Zip »', position: [14, 0, -156], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Sécrétion primordiale de la Reine-Mère : substrat biologique au cœur de la Guerre des Ruches.' },
+      { id: 'xp-poi-telepathic-node', type: 'field_record', label: 'Nœud psychique de la Méga-Ruche G-435', position: [134, 0, 52], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Impulsion télépathique planétaire coordonnant des millions de Guerriers et Porteurs.' },
+      { id: 'xp-poi-war-relics', type: 'trophy_archive', label: 'Ossuaire de la Guerre des Ruches Rouge & Noire', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Carapaces brisées des lignées rivales accumulées autour du trône de la Matriarche.' },
+    ],
+    hazardZones: [
+      { id: 'xp-hazard-royal-acid', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 12, interval: 2.2, status: 'corrosion', message: 'MARAIS DE GELÉE ACIDE SOUVERAINE — CORROSION EXTRÊME' },
+      { id: 'xp-hazard-psychic-surge', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'DÉCHARGE TÉLÉPATHIQUE DE LA REINE-MÈRE — BIO-MASQUE BROUILLÉ' },
+    ],
+  },
+  prodigy_new_siam_2120: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'pr-neverland-spire', type: 'prodigy_neverland_spire', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'pr-maginot-wreck', type: 'maginot_orbital_crash', position: [-144, 0, 102], rotation: 0.35, scale: 1.15, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 15, perchHeight: 16 },
+      { id: 'pr-hybrid-lab', type: 'stargazer_containment_lab', position: [146, 0, 38], rotation: -0.34, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'pr-quarantine-gate', type: 'renaissance_zerog_corridor', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'pr-island-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'pr-perimeter-steel', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'pr-escaped-resin', type: 'rib_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'pr-neural-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'pr-poi-neverland-transfer', type: 'field_record', label: 'Console Neverland — Transfert de Conscience Hybride', position: [14, 0, -154], interactionRadius: 14, interactionType: 'decode_record', honor: 95, message: 'Archives Prodigy 2120 : protocole d’émancipation synthétique des hybrides méta-humains.' },
+      { id: 'pr-poi-maginot-manifest', type: 'hive_sample', label: 'Manifeste biologique de l’USCSS Maginot', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Cargo Weyland-Yutani abattu sur New Siam : cinq espèces extraterrestres relâchées.' },
+      { id: 'pr-poi-prodigy-blackbox', type: 'trophy_archive', label: 'Noyau tactique de sécurité Prodigy Corp', position: [132, 0, 54], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Périmètre insulaire verrouillé — confrontation entre Weyland-Yutani et Prodigy.' },
+    ],
+    hazardZones: [
+      { id: 'pr-hazard-maginot-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'BRÈCHE DE CONFINEMENT USCSS MAGINOT — FUITE ACIDE' },
+      { id: 'pr-hazard-neural-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'IMPULSION NEURALE NEVERLAND — SYSTÈMES PERTURBÉS' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

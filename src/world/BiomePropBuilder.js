@@ -23,6 +23,8 @@ const BIOME_ACCENTS = Object.freeze({
   planet4_necropolis: 0x94a3b8,
   renaissance_station_2142: 0xf97316,
   hadleys_hope_colony: 0xef4444,
+  xenomorph_prime_g435: 0xeab308,
+  prodigy_new_siam_2120: 0x10b981,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1266,6 +1268,45 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('hh-ud4l-gantry', () => createBeveledSceneryBox(16, 1.5, 4.2, 0.2)), surface, { position: [0, 10.6, -4.6], name: `${spec.id}-ud4l-gantry` });
       return tagVisual(group, 'hadleys_uscm_apc_bay', 'hadleys-hope-m577-apc-and-ua571c-bay');
     }
+    if (spec.type === 'xenomorph_prime_mother_throne') {
+      // Trône Chitinique de la Reine-Mère Suprême (Xenomorph Prime G-435 / Earth War)
+      addMesh(group, this.geometry('xp-throne-dais', () => new THREE.CylinderGeometry(11.6, 13.8, 2.2, 10)), surface, { position: [0, 1.1, 0], name: `${spec.id}-dais` });
+      for (let i = 0; i < 6; i += 1) {
+        const a = (i / 6) * Math.PI * 2;
+        addMesh(group, this.geometry('xp-throne-rib', () => new THREE.CylinderGeometry(0.95, 1.45, 15.8, 7)), materials.dark, { position: [Math.cos(a) * 9.2, 8.8, Math.sin(a) * 9.2], rotation: [Math.sin(a) * 0.24, 0, -Math.cos(a) * 0.24], name: `${spec.id}-rib-${i}` });
+      }
+      addMesh(group, this.geometry('xp-mother-spire', () => new THREE.ConeGeometry(3.2, 17.5, 7)), materials.dark, { position: [0, 10.2, -3.2], name: `${spec.id}-spire` });
+      addMesh(group, this.geometry('xp-royal-jelly-core', () => new THREE.OctahedronGeometry(2.6, 1)), materials.signal, { position: [0, 6.4, 1.8], castShadow: false, name: `${spec.id}-royal-jelly` });
+      return tagVisual(group, 'xenomorph_prime_mother_throne', 'xenomorph-prime-queen-mother-throne');
+    }
+    if (spec.type === 'xenomorph_prime_resin_citadel') {
+      // Citadelle de Résine & Puits d'Incubation Souverains (G-435)
+      addMesh(group, this.geometry('xp-cit-base', () => createBeveledSceneryBox(22, 1.8, 16, 0.28)), surface, { position: [0, 0.9, 0], name: `${spec.id}-base` });
+      for (const sx of [-6.8, 0, 6.8]) {
+        addMesh(group, this.geometry('xp-cit-tower', () => new THREE.CylinderGeometry(2.1, 3.2, 14.2, 8)), materials.dark, { position: [sx, 8.2, -1.6], name: `${spec.id}-tower-${sx}` });
+      }
+      addMesh(group, this.geometry('xp-cit-pool', () => new THREE.CylinderGeometry(5.6, 6.0, 0.8, 12)), materials.signal, { position: [0, 2.1, 4.4], castShadow: false, name: `${spec.id}-pool` });
+      return tagVisual(group, 'xenomorph_prime_resin_citadel', 'xenomorph-prime-resin-incubation-citadel');
+    }
+    if (spec.type === 'prodigy_neverland_spire') {
+      // Tour de Recherche Neverland — Prodigy Corporation (Alien: Earth 2120)
+      addMesh(group, this.geometry('pr-spire-plaza', () => createBeveledSceneryBox(24, 1.8, 18, 0.25)), surface, { position: [0, 0.9, 0], name: `${spec.id}-plaza` });
+      addMesh(group, this.geometry('pr-spire-tower', () => createBeveledSceneryBox(12, 15.6, 10, 0.3)), materials.dark, { position: [0, 9.4, -2.0], name: `${spec.id}-tower` });
+      addMesh(group, this.geometry('pr-neural-dome', () => new THREE.SphereGeometry(4.2, 14, 10)), materials.signal, { position: [0, 17.6, -2.0], castShadow: false, name: `${spec.id}-neural-dome` });
+      for (const sx of [-8.2, 8.2]) {
+        addMesh(group, this.geometry('pr-wing-fin', () => createBeveledSceneryBox(3.4, 11.4, 6.4, 0.2)), surface, { position: [sx, 7.2, -1.2], name: `${spec.id}-wing-${sx}` });
+      }
+      return tagVisual(group, 'prodigy_neverland_spire', 'prodigy-corp-neverland-consciousness-spire');
+    }
+    if (spec.type === 'maginot_orbital_crash') {
+      // Épave fumante du cargo Weyland-Yutani USCSS Maginot écrasé sur New Siam (2120)
+      addMesh(group, this.geometry('pr-mag-crater', () => new THREE.CylinderGeometry(11.8, 13.4, 1.4, 12)), surface, { position: [0, 0.7, 0], name: `${spec.id}-crater` });
+      addMesh(group, this.geometry('pr-mag-hull', () => createBeveledSceneryBox(19, 6.2, 7.6, 0.35)), materials.dark, { position: [0, 4.6, -0.5], rotation: [0.16, 0.22, -0.24], name: `${spec.id}-hull` });
+      for (let i = 0; i < 3; i += 1) {
+        addMesh(group, this.geometry('pr-mag-vat', () => new THREE.CylinderGeometry(1.15, 1.25, 4.2, 8)), materials.signal, { position: [-4.5 + i * 4.5, 3.1, 5.2], castShadow: false, name: `${spec.id}-specimen-vat-${i}` });
+      }
+      return tagVisual(group, 'maginot_orbital_crash', 'uscss-maginot-orbital-crash-wreck');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1274,7 +1315,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

@@ -282,6 +282,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0xef4444,
     ground: 0x382c30,
   },
+  xenomorph_prime_g435: {
+    background: 0x0d0b06,
+    fog: 0.0044,
+    ambient: 0x8a7954,
+    ambientIntensity: 1.58,
+    hemisphereSky: 0xfde047,
+    hemisphereGround: 0x1c170b,
+    hemisphereIntensity: 1.44,
+    key: 0xfef08a,
+    keyIntensity: 2.66,
+    sun: 0xeab308,
+    ground: 0x332b1c,
+  },
+  prodigy_new_siam_2120: {
+    background: 0x091614,
+    fog: 0.0036,
+    ambient: 0x6f948e,
+    ambientIntensity: 1.64,
+    hemisphereSky: 0x6ee7b7,
+    hemisphereGround: 0x112420,
+    hemisphereIntensity: 1.48,
+    key: 0xd1fae5,
+    keyIntensity: 2.7,
+    sun: 0x10b981,
+    ground: 0x2d4540,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -342,6 +368,10 @@ const PROP_HEIGHTS = Object.freeze({
   renaissance_zerog_corridor: 17,
   hadleys_atmosphere_processor: 19,
   hadleys_uscm_apc_bay: 16,
+  xenomorph_prime_mother_throne: 19,
+  xenomorph_prime_resin_citadel: 18,
+  prodigy_neverland_spire: 19,
+  maginot_orbital_crash: 16,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -395,6 +425,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   renaissanceVats: 'renaissance-cryo-storage-pods',
   hadleysCoolingTowers: 'hadleys-hope-cooling-stacks',
   hadleysBulkheads: 'hadleys-hope-colony-bulkheads',
+  xenoPrimeSpires: 'xenomorph-prime-royal-spires',
+  xenoPrimeRibs: 'xenomorph-prime-resin-arches',
+  prodigyTowers: 'prodigy-neverland-bio-towers',
+  prodigyCanopies: 'prodigy-new-siam-palm-canopies',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -1061,6 +1095,12 @@ export class Environment {
     } else if (this.currentBiome === 'hadleys_hope_colony') {
       this.createHadleysHopeColony();
       this.createDriftingParticles(0xef4444, 290);
+    } else if (this.currentBiome === 'xenomorph_prime_g435') {
+      this.createXenomorphPrimeG435();
+      this.createDriftingParticles(0xeab308, 300);
+    } else if (this.currentBiome === 'prodigy_new_siam_2120') {
+      this.createProdigyNewSiam2120();
+      this.createDriftingParticles(0x10b981, 280);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -1072,7 +1112,7 @@ export class Environment {
     this.completeHuntRouteColliderBudget();
     this.createGroundCover();
     if (this.currentBiome === 'gunnison_outbreak') this.setWeatherEvent('rain');
-    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony'].includes(this.currentBiome);
+    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435'].includes(this.currentBiome);
     this.setReducedMotion(this.reducedMotion);
     return true;
   }
@@ -1733,7 +1773,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2254,7 +2294,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -3113,6 +3153,112 @@ export class Environment {
       batch.instanceMatrix.needsUpdate = true;
       batch.userData.staticEnvironmentBatch = true;
       batch.userData.texturePath = batch === stacks ? '/assets/textures/stargazer-tactical-composite.webp' : '/assets/textures/hive-resin.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createXenomorphPrimeG435() {
+    const spireMat = this.createTexturedMaterial({
+      color: 0x3b3322,
+      path: '/assets/textures/xeno-carapace.webp',
+      repeat: 2,
+      roughness: 0.44,
+      metalness: 0.42,
+    });
+    const resinMat = this.createTexturedMaterial({
+      color: 0x262115,
+      path: '/assets/textures/hive-resin.webp',
+      repeat: 2,
+      roughness: 0.62,
+      metalness: 0.28,
+    });
+    const count = 26;
+    const spires = new THREE.InstancedMesh(new THREE.ConeGeometry(2.6, 22, 7), spireMat, count);
+    const ribs = new THREE.InstancedMesh(new THREE.TorusGeometry(4.2, 0.72, 6, 12, Math.PI), resinMat, count);
+    spires.name = STATIC_INSTANCE_BATCH_NAMES.xenoPrimeSpires;
+    ribs.name = STATIC_INSTANCE_BATCH_NAMES.xenoPrimeRibs;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.16;
+      const dist = 286 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.2, `xp-spire-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 11.0, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      spires.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 4.0, placed.z);
+      transform.updateMatrix();
+      ribs.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 21.8, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.8, height: 22, baseY: ground, blocksProjectiles: true, sourceId: `xp-spire-${i + 1}` });
+      }
+    }
+    for (const batch of [spires, ribs]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === spires ? '/assets/textures/xeno-carapace.webp' : '/assets/textures/hive-resin.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createProdigyNewSiam2120() {
+    const towerMat = this.createTexturedMaterial({
+      color: 0x3b5250,
+      path: '/assets/textures/stargazer-tactical-composite.webp',
+      repeat: 2,
+      roughness: 0.48,
+      metalness: 0.44,
+    });
+    const canopyMat = this.createTexturedMaterial({
+      color: 0x245443,
+      path: '/assets/textures/jungle-bark.webp',
+      repeat: 2,
+      roughness: 0.72,
+      metalness: 0.08,
+    });
+    const count = 26;
+    const towers = new THREE.InstancedMesh(new THREE.BoxGeometry(3.8, 19, 3.8), towerMat, count);
+    const canopies = new THREE.InstancedMesh(new THREE.CylinderGeometry(4.4, 2.2, 2.8, 8), canopyMat, count);
+    towers.name = STATIC_INSTANCE_BATCH_NAMES.prodigyTowers;
+    canopies.name = STATIC_INSTANCE_BATCH_NAMES.prodigyCanopies;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.21;
+      const dist = 288 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.0, `pr-tower-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 9.5, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      towers.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 19.6, placed.z);
+      transform.updateMatrix();
+      canopies.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 21.2, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.6, height: 20, baseY: ground, blocksProjectiles: true, sourceId: `pr-tower-${i + 1}` });
+      }
+    }
+    for (const batch of [towers, canopies]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === towers ? '/assets/textures/stargazer-tactical-composite.webp' : '/assets/textures/jungle-bark.webp';
       batch.computeBoundingBox();
       batch.computeBoundingSphere();
       this.biomeGroup.add(batch);
@@ -4144,7 +4290,7 @@ export class Environment {
   setVisible(visible) {
     const isVisible = Boolean(visible);
     this.biomeGroup.visible = isVisible;
-    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony'].includes(this.currentBiome);
+    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435'].includes(this.currentBiome);
     this.ambientLight.visible = isVisible;
     this.hemisphereLight.visible = isVisible;
     this.mainLight.visible = isVisible;

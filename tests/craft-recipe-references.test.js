@@ -29,8 +29,8 @@ test('every recipe has an explicit obtainable-material contract or an archive re
       assert.deepEqual(reference.trophySourceIds, [], recipe.id);
     }
   }
-  assert.equal(physical, 33);
-  assert.equal(archive, 17);
+  assert.equal(physical, 40);
+  assert.equal(archive, 10);
   assert.ok(PHYSICAL_NPC_TROPHY_SOURCE_IDS.every(id => AVAILABLE_HUNT_NPC_ARCHETYPES[id]), 'harvested NPC sources must physically exist');
 });
 
@@ -46,8 +46,14 @@ test('physical sources preserve the exact creature instead of substituting anoth
   assert.deepEqual(referenceFor('craft_shield_offspring_chitin').trophySourceIds, ['offspring_romulus']);
   assert.deepEqual(referenceFor('craft_armor_weyland_titanium_harness').trophySourceIds, ['weyland_combat_mech_t4']);
   assert.deepEqual(referenceFor('craft_totem_romulus_renaissance').trophySourceIds, ['renaissance_android_nd5']);
-  for (const id of ['craft_shield_xeno_queen',
-    'craft_shield_mgalekgolo_carapace', 'craft_shield_skynet_hk_alloy']) {
+  assert.deepEqual(referenceFor('craft_shield_xeno_queen').trophySourceIds, ['queen_mother_supreme']);
+  assert.deepEqual(referenceFor('craft_armor_queen_carapace_cuirass').trophySourceIds, ['queen_mother_supreme']);
+  assert.deepEqual(referenceFor('craft_totem_matriarch_throne').trophySourceIds, ['queen_mother_supreme']);
+  assert.deepEqual(referenceFor('craft_banner_broken_tusk_machiko').trophySourceIds, ['dachande_broken_tusk']);
+  assert.deepEqual(referenceFor('craft_weapon_dutch_cyborg_blade').trophySourceIds, ['dutch_cyborg_hunter']);
+  assert.deepEqual(referenceFor('craft_mask_alien_earth_prodigy').trophySourceIds, ['prodigy_hybrid_synthetic']);
+  assert.deepEqual(referenceFor('craft_armor_davis01_tactical_rig').trophySourceIds, ['zula_hendricks_marine']);
+  for (const id of ['craft_shield_mgalekgolo_carapace', 'craft_shield_skynet_hk_alloy', 'craft_armor_cyberdemon_cuirass']) {
     assert.equal(referenceFor(id).materialAvailability, 'archive_only', id);
   }
   assert.deepEqual(referenceFor('craft_armor_drone_chitin_greaves').trophySourceIds, ['xeno_drone']);

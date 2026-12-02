@@ -468,6 +468,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "ballistic",
     "behavior": "cover_burst"
+  },
+  {
+    "id": "prodigy_hybrid_synthetic",
+    "name": "Hybride Méta-Synthétique Prodigy (Neverland 2120)",
+    "builder": "makeProdigyHybridSynthetic",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "energy",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "dutch_cyborg_hunter",
+    "name": "Major Dutch Schaefer — Cyborg de Chasse (AVP 1994)",
+    "builder": "makeDutchCyborgHunter",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "zula_hendricks_marine",
+    "name": "Sergent Zula Hendricks — Harnais Neural Davis 01",
+    "builder": "makeZulaHendricksMarine",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "cover_burst"
+  },
+  {
+    "id": "royal_guard_carrier",
+    "name": "Porteur Royal Xénomorphe — Garde de la Reine-Mère",
+    "builder": "makeRoyalGuardCarrier",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
   }
 ]);
 
@@ -696,6 +732,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "className": "RedQueenBoss",
     "textures": [
       "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "queen_mother_supreme",
+    "bossType": "queenMotherSupreme",
+    "file": "src/entities/QueenMotherBoss.js",
+    "className": "QueenMotherBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "dachande_broken_tusk",
+    "bossType": "dachandeBrokenTusk",
+    "file": "src/entities/DachandeBoss.js",
+    "className": "DachandeBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"
     ]
   }

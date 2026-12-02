@@ -62,6 +62,59 @@ const LOST_TRIBE_PRESET_IDS = new Set([
 ]);
 const AVP_RITUAL_PRESET_IDS = new Set(['scar_avp', 'celtic_avp', 'chopper_avp']);
 
+export const CANON_SKIN_PBR_FINISHES = Object.freeze({
+  jungle_1987: Object.freeze({ style: 'weathered_silver_alloy', metalness: 0.72, roughness: 0.36 }),
+  city_1990: Object.freeze({ style: 'patinated_copper_bronze', metalness: 0.78, roughness: 0.32 }),
+  elder_lost_tribe: Object.freeze({ style: 'aged_ceremonial_bronze', metalness: 0.76, roughness: 0.38 }),
+  boar_lost_tribe: Object.freeze({ style: 'forged_iron_bone', metalness: 0.68, roughness: 0.44 }),
+  shaman_lost_tribe: Object.freeze({ style: 'ritual_bone_totem', metalness: 0.46, roughness: 0.56 }),
+  snake_lost_tribe: Object.freeze({ style: 'burnished_slate_alloy', metalness: 0.74, roughness: 0.34 }),
+  guardian_lost_tribe: Object.freeze({ style: 'heavy_gold_bronze', metalness: 0.82, roughness: 0.3 }),
+  stalker_lost_tribe: Object.freeze({ style: 'matte_stealth_steel', metalness: 0.64, roughness: 0.46 }),
+  warrior_lost_tribe: Object.freeze({ style: 'cobalt_daktari_plate', metalness: 0.8, roughness: 0.3 }),
+  armored_lost_tribe: Object.freeze({ style: 'full_chrome_vanguard', metalness: 0.88, roughness: 0.24 }),
+  scout_lost_tribe: Object.freeze({ style: 'light_recon_titanium', metalness: 0.7, roughness: 0.36 }),
+  scar_avp: Object.freeze({ style: 'antarctic_ritual_plate', metalness: 0.8, roughness: 0.32 }),
+  celtic_avp: Object.freeze({ style: 'heavy_brawler_bronze', metalness: 0.78, roughness: 0.34 }),
+  chopper_avp: Object.freeze({ style: 'trophy_rack_steel', metalness: 0.74, roughness: 0.38 }),
+  wolf_avpr: Object.freeze({ style: 'acid_scarred_cleaner_alloy', metalness: 0.76, roughness: 0.35 }),
+  berserker_2010: Object.freeze({ style: 'super_predator_crimson_obsidian', metalness: 0.66, roughness: 0.4 }),
+  falconer_2010: Object.freeze({ style: 'stealth_gunmetal_recon', metalness: 0.78, roughness: 0.3 }),
+  tracker_2010: Object.freeze({ style: 'houndmaster_tusk_iron', metalness: 0.68, roughness: 0.44 }),
+  fugitive_2018: Object.freeze({ style: 'modern_sleek_chrome', metalness: 0.86, roughness: 0.22 }),
+  feral_2022: Object.freeze({ style: 'primitive_bone_and_leather', metalness: 0.38, roughness: 0.62 }),
+  kok_viking_hunter: Object.freeze({ style: 'nordic_forged_iron', metalness: 0.72, roughness: 0.46 }),
+  kok_feudal_hunter: Object.freeze({ style: 'lacquered_samurai_iron', metalness: 0.74, roughness: 0.28 }),
+  kok_wartime_hunter: Object.freeze({ style: 'riveted_aviator_alloy', metalness: 0.76, roughness: 0.36 }),
+  dek_badlands: Object.freeze({ style: 'genna_training_alloy', metalness: 0.7, roughness: 0.4 }),
+  kwei_badlands: Object.freeze({ style: 'badlands_veteran_steel', metalness: 0.74, roughness: 0.38 }),
+  alpha_yautja: Object.freeze({ style: 'amengi_chitin_bone_plate', metalness: 0.42, roughness: 0.58 }),
+  captured_hg: Object.freeze({ style: 'scarred_classic_plate', metalness: 0.68, roughness: 0.44 }),
+  cleopatra_hg: Object.freeze({ style: 'royal_egyptian_gold', metalness: 0.9, roughness: 0.22 }),
+  exiled_hg: Object.freeze({ style: 'desert_weathered_iron', metalness: 0.62, roughness: 0.48 }),
+  bionic_hg: Object.freeze({ style: 'cybernetic_titanium_chassis', metalness: 0.9, roughness: 0.2 }),
+  emissary_hg: Object.freeze({ style: 'tactical_ballistic_composite', metalness: 0.58, roughness: 0.48 }),
+  valkyrie_hg: Object.freeze({ style: 'norse_engraved_silver', metalness: 0.84, roughness: 0.28 }),
+  amazon_hg: Object.freeze({ style: 'tribal_bronze_leather', metalness: 0.66, roughness: 0.44 }),
+  pirate_hg: Object.freeze({ style: 'salt_corroded_brass', metalness: 0.76, roughness: 0.42 }),
+  mr_black_hg: Object.freeze({ style: 'black_obsidian_super_plate', metalness: 0.72, roughness: 0.34 }),
+  gladiator_hg: Object.freeze({ style: 'arena_hammered_bronze', metalness: 0.8, roughness: 0.34 }),
+  anubis_hg: Object.freeze({ style: 'jackal_obsidian_gold', metalness: 0.88, roughness: 0.24 }),
+  exalted_hg: Object.freeze({ style: 'gilded_ceremonial_plate', metalness: 0.9, roughness: 0.22 }),
+  witch_hg: Object.freeze({ style: 'occult_dark_bronze', metalness: 0.68, roughness: 0.44 }),
+  oni_hg: Object.freeze({ style: 'crimson_lacquer_demon_steel', metalness: 0.78, roughness: 0.26 }),
+  jotun_hg: Object.freeze({ style: 'frost_forged_nordic_plate', metalness: 0.76, roughness: 0.36 }),
+  father_hg: Object.freeze({ style: 'elder_patriarch_gold_iron', metalness: 0.84, roughness: 0.3 }),
+  ahab_comic: Object.freeze({ style: 'engineer_hunter_scarred_bronze', metalness: 0.78, roughness: 0.38 }),
+  scarface_game: Object.freeze({ style: 'neonopolis_clan_daktari', metalness: 0.82, roughness: 0.28 }),
+  dark_avp2010: Object.freeze({ style: 'elite_bg386_obsidian_alloy', metalness: 0.84, roughness: 0.26 }),
+  machiko_yautja: Object.freeze({ style: 'broken_tusk_adapted_steel', metalness: 0.76, roughness: 0.34 }),
+  samurai_yautja: Object.freeze({ style: 'edo_crimson_gold_armor', metalness: 0.82, roughness: 0.26 }),
+  viking_yautja: Object.freeze({ style: 'bear_pelt_viking_iron', metalness: 0.7, roughness: 0.46 }),
+  cyborg_yautja: Object.freeze({ style: 'full_chrome_cyber_alloy', metalness: 0.92, roughness: 0.18 }),
+  deadend_fanfilm: Object.freeze({ style: 'rain_slick_classic_bronze', metalness: 0.78, roughness: 0.3 }),
+});
+
 const MANDATORY_HUNT_VISUAL_IDS = Object.freeze([
   'wristblades',
   'biomask_vision',
@@ -2080,6 +2133,14 @@ export class YautjaPlayer {
       // atlases for an anatomical face, boots or painted armour.
       if (!material.userData.heroSurface) material.map = presetTexture ?? material.userData.appearanceBaseMap;
       material.userData.presetIdentity = armorPresetId;
+      const skinPbr = CANON_SKIN_PBR_FINISHES[armorPresetId] ?? null;
+      if (skinPbr) {
+        material.userData.canonSkinStyle = skinPbr.style;
+        if (armorPresetId !== 'jungle_1987' && !material.userData.heroSurface) {
+          if (typeof material.metalness === 'number') material.metalness = skinPbr.metalness;
+          if (typeof material.roughness === 'number') material.roughness = skinPbr.roughness;
+        }
+      }
       material.needsUpdate = true;
     });
 

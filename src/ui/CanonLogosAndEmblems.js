@@ -1291,6 +1291,27 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'queen_mother_supreme':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-queen-mother" role="img" aria-label="Reine-Mère Suprême de Xenomorph Prime">
+          <circle cx="40" cy="40" r="36" fill="#141108" stroke="#eab308" stroke-width="2.2" />
+          <polygon points="12,16 68,24 60,56 26,58" fill="#231f16" stroke="#facc15" stroke-width="2.2" />
+          <path d="M20 22 L40 42 L60 28" fill="none" stroke="#fde047" stroke-width="2.2" />
+          <path d="M44 52 L64 50 L52 60 Z" fill="#fef08a" />
+        </svg>
+      `.trim();
+
+    case 'dachande_broken_tusk':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-dachande" role="img" aria-label="Dachande Broken Tusk Chef de Clan Yautja">
+          <circle cx="40" cy="40" r="36" fill="#17120a" stroke="#d97706" stroke-width="2.2" />
+          <path d="M22 24 C30 14, 50 14, 58 24 L56 54 L40 64 L24 54 Z" fill="#6b502a" stroke="#f59e0b" stroke-width="2" />
+          <path d="M40 20 L40 36 M32 28 L48 28" stroke="#a3e635" stroke-width="2.5" />
+          <circle cx="31" cy="42" r="3.5" fill="#38bdf8" />
+          <circle cx="49" cy="42" r="3.5" fill="#38bdf8" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5067,6 +5088,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#facc15',
       label: "HADLEY'S HOPE LV-426"
     };
+  } else if (biomeId.includes('xenomorph_prime') || mapHint.includes('xenomorph_prime') || mapHint.includes('g435')) {
+    theme = {
+      primary: '#eab308',
+      secondary: '#3d3115',
+      dark: '#120f06',
+      accent: '#fde047',
+      label: 'XENOMORPH PRIME G-435'
+    };
+  } else if (biomeId.includes('prodigy') || mapHint.includes('prodigy') || mapHint.includes('new_siam') || mapHint.includes('maginot')) {
+    theme = {
+      primary: '#10b981',
+      secondary: '#134e4a',
+      dark: '#061715',
+      accent: '#34d399',
+      label: 'PRODIGY NEW SIAM 2120'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5221,6 +5258,18 @@ export function getMapMiniatureSvg(map) {
       <rect x="46" y="22" width="28" height="36" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.88" />
       <path d="M18,58 L46,42 M102,58 L74,42" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.82" />
       <circle cx="60" cy="36" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.88" />
+    `;
+  } else if (biomeId.includes('xenomorph_prime') || mapHint.includes('xenomorph_prime') || mapHint.includes('g435')) {
+    topographyPath = `
+      <polygon points="60,18 82,58 38,58" fill="none" stroke="${theme.primary}" stroke-width="1.8" opacity="0.88" />
+      <path d="M24,60 Q 60,26 96,60" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.82" />
+      <circle cx="60" cy="44" r="6" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+    `;
+  } else if (biomeId.includes('prodigy') || mapHint.includes('prodigy') || mapHint.includes('new_siam') || mapHint.includes('maginot')) {
+    topographyPath = `
+      <rect x="50" y="20" width="20" height="40" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.86" />
+      <circle cx="60" cy="20" r="8" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.9" />
+      <path d="M16,58 L104,58" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.78" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

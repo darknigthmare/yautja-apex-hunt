@@ -30,6 +30,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_deacon_titan: 'deacon_necropolis',
   alien_base_offspring_romulus_hybrid: 'offspring_romulus',
   prey_red_queen_hive_matriarch: 'red_queen_genocide',
+  prey_queen_mother_supreme: 'queen_mother_supreme',
+  prey_broken_tusk_dachande: 'dachande_broken_tusk',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

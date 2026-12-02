@@ -81,8 +81,10 @@ test('invalid balances, unknown trophies and unavailable source species cannot u
   assert.equal(forge.recordTrophy('unknown_source').success, false);
   assert.equal(forge.recordTrophy('__proto__', { simulation: true }).success, false);
   forge.recordTrophy('xeno_queen', { quantity: 10 });
-  const archival = forge.canCraft('craft_shield_xeno_queen', 10000);
-  assert.equal(archival.canCraft, false, 'a generic queen cannot substitute for the absent Queen Mother');
+  const queenMismatch = forge.canCraft('craft_shield_xeno_queen', 10000);
+  assert.equal(queenMismatch.canCraft, false, 'a generic queen cannot substitute for the Queen Mother Supreme');
+  const archival = forge.canCraft('craft_shield_skynet_hk_alloy', 10000);
+  assert.equal(archival.canCraft, false);
   assert.equal(archival.reason, 'unavailable_material_source');
   assert.equal(forge.canCraft('craft_mask_goliath_bone', 3500).missingHonor, 100);
 });

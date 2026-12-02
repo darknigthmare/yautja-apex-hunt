@@ -341,6 +341,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'hadleys_hope_colony',
     hud: { part1: ['CRÊTE ÉCARLATE:', 'crimsonCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['SAC PHÉROMONES:', 'pheromoneSacIntact', 'INTACT', 'CREVÉ'] },
   },
+  queen_mother_supreme: {
+    id: 'queen_mother_supreme',
+    name: "Reine-Mère Suprême — Matriarche de Xenomorph Prime",
+    bossType: 'queenMotherSupreme',
+    colliderRadius: 6.8,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Chasse souveraine au cœur de la Méga-Ruche de Xenomorph Prime (G-435) contre la Reine-Mère Primordiale (Aliens: Earth War / Female War)",
+    objective: "Fracturer sa crête céphalique dorée souveraine, briser sa colonne dorsale de matriarche et résister à sa tempête de phéromones.",
+    reward: 4600,
+    trophyColor: 0xd4a438,
+    recommendedBiome: 'xenomorph_prime_g435',
+    hud: { part1: ['CRÊTE DORÉE:', 'goldenCrestIntact', 'INTACTE', 'BRISÉE'], part2: ['COLONNE MATRIARCHE:', 'matriarchSpineIntact', 'INTACTE', 'BRISÉE'] },
+  },
+  dachande_broken_tusk: {
+    id: 'dachande_broken_tusk',
+    name: 'Dachande « Broken Tusk » — Chef de Clan de Ryushi',
+    bossType: 'dachandeBrokenTusk',
+    colliderRadius: 5.1,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Duel d'honneur rituel contre le légendaire chef de clan Yautja Dachande « Broken Tusk », mentor de Machiko Noguchi sur Ryushi (AVP: Prey 1990)",
+    objective: "Briser son bio-masque marqué au sang acide, détruire son canon plasma d'épaule et l'affronter en combat singulier au Combi-Stick.",
+    reward: 3950,
+    trophyColor: 0xb68a4c,
+    recommendedBiome: 'ryushi_desert',
+    hud: { part1: ['MASQUE MARQUÉ:', 'markedMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON PLASMA:', 'plasmaCasterIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -481,6 +509,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'SCREEN',
     texture: '/assets/textures/hive-resin.webp',
     structureTexture: '/assets/textures/stargazer-tactical-composite.webp',
+  },
+  xenomorph_prime_g435: {
+    name: 'Xenomorph Prime (G-435) — Méga-Ruche Souveraine de la Reine-Mère',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/hive-resin.webp',
+    structureTexture: '/assets/textures/xeno-carapace.webp',
+  },
+  prodigy_new_siam_2120: {
+    name: 'Terre (2120) — Île-Laboratoire Prodigy Corp & Épave USCSS Maginot',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/yautja-alloy.webp',
   },
 });
 

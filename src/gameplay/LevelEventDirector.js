@@ -480,6 +480,8 @@ export class LevelEventDirector {
     if (biome.includes('planet4') || biome.includes('necropolis')) return 'protomorph_covenant';
     if (biome.includes('renaissance')) return 'xeno_facehugger';
     if (biome.includes('hadleys_hope')) return 'xeno_warrior';
+    if (biome.includes('xenomorph_prime')) return 'royal_guard_carrier';
+    if (biome.includes('prodigy')) return 'prodigy_hybrid_synthetic';
     if (biome.includes('gunnison')) return 'xeno_runner';
     if (biome.includes('los_angeles')) return 'subway_armed_hunter';
     if (biome.includes('bouvet') || biome.includes('pyramid')) return 'xeno_runner';
@@ -503,6 +505,8 @@ export class LevelEventDirector {
     if (biome.includes('planet4') || biome.includes('necropolis')) return ['covenant_colonist_trooper', 'protomorph_covenant'];
     if (biome.includes('renaissance')) return ['renaissance_android_nd5', 'xeno_drone'];
     if (biome.includes('hadleys_hope')) return ['hadleys_colonial_marine', 'xeno_warrior'];
+    if (biome.includes('xenomorph_prime')) return ['royal_guard_carrier', 'xeno_praetorian'];
+    if (biome.includes('prodigy')) return ['prodigy_hybrid_synthetic', 'dutch_cyborg_hunter'];
     if (biome.includes('gunnison')) return ['gunnison_national_guard', 'xeno_warrior'];
     if (biome.includes('los_angeles')) return ['urban_cartel_enforcer', 'subway_armed_hunter'];
     if (biome.includes('bouvet') || biome.includes('pyramid')) return ['weyland_expedition_guard', 'xeno_warrior'];
@@ -676,6 +680,16 @@ export class LevelEventDirector {
       if (ordinal === 2) return 'weyland_combat_mech_t4';
       return 'xeno_warrior';
     }
+    if (biome.includes('xenomorph_prime') || hunt.includes('queen_mother')) {
+      if (ordinal === 1) return 'royal_guard_carrier';
+      if (ordinal === 2) return 'xeno_praetorian';
+      return 'zula_hendricks_marine';
+    }
+    if (biome.includes('prodigy')) {
+      if (ordinal === 1) return 'prodigy_hybrid_synthetic';
+      if (ordinal === 2) return 'dutch_cyborg_hunter';
+      return 'xeno_drone';
+    }
     if (biome.includes('gunnison') || hunt.includes('wolf_cleaner')) {
       if (ordinal === 1) return 'gunnison_national_guard';
       if (ordinal === 2) return 'xeno_facehugger';
@@ -729,6 +743,8 @@ export class LevelEventDirector {
     if (biome.includes('planet4') || biome.includes('necropolis')) return 'avp_ritual_ship';
     if (biome.includes('renaissance')) return 'cleaner_shuttle';
     if (biome.includes('hadleys_hope')) return 'wolf_cleaner_ship';
+    if (biome.includes('xenomorph_prime')) return 'avp_ritual_ship';
+    if (biome.includes('prodigy')) return 'fugitive_escape_craft';
     if (biome.includes('gunnison')) return 'wolf_cleaner_ship';
     if (biome.includes('los_angeles')) return 'clan_interceptor';
     if (biome.includes('stargazer')) return 'fugitive_escape_craft';
@@ -751,6 +767,8 @@ export class LevelEventDirector {
     if (biome.includes('planet4') || biome.includes('necropolis')) return 'ritual_weapon_pod';
     if (biome.includes('renaissance')) return 'medicomp';
     if (biome.includes('hadleys_hope')) return 'stargazer_salvage';
+    if (biome.includes('xenomorph_prime')) return 'trophy_reliquary';
+    if (biome.includes('prodigy')) return 'stargazer_salvage';
     if (biome.includes('gunnison')) return 'cleaner_case';
     if (biome.includes('los_angeles')) return 'owlf_cold_cache';
     if (biome.includes('stargazer')) return 'stargazer_salvage';

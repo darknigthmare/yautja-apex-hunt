@@ -78,6 +78,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   engineer_biomorph_guardian: profile(3.8, 'height', 'prey_engineer_biomorph_guardian'),
   weyland_combat_mech_t4: profile(3.5, 'height', 'prey_synthetic_combat_mech_t4'),
   hadleys_colonial_marine: profile(1.82, 'height'),
+  prodigy_hybrid_synthetic: profile(1.72, 'height', 'alien_base_wendy_prodigy_hybrid_synthetic'),
+  dutch_cyborg_hunter: profile(1.95, 'height', 'alien_base_major_dutch_schaefer_cyborg'),
+  zula_hendricks_marine: profile(1.76, 'height', 'alien_base_zula_hendricks_defiance_marine'),
+  royal_guard_carrier: profile(2.65, 'height'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

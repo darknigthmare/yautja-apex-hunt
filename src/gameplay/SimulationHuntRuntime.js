@@ -27,6 +27,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   romulus: 'renaissance_station_2142',
   hadleys_hope: 'hadleys_hope_colony',
   hadley: 'hadleys_hope_colony',
+  xenomorph_prime: 'xenomorph_prime_g435',
+  g435: 'xenomorph_prime_g435',
+  prodigy: 'prodigy_new_siam_2120',
+  neverland: 'prodigy_new_siam_2120',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -62,6 +66,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'planet4_necropolis' ? 'deacon_necropolis'
       : planetType === 'renaissance_station_2142' ? 'offspring_romulus'
       : planetType === 'hadleys_hope_colony' ? 'red_queen_genocide'
+      : planetType === 'xenomorph_prime_g435' ? 'queen_mother_supreme'
+      : planetType === 'prodigy_new_siam_2120' ? 'offspring_romulus'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

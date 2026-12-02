@@ -5290,9 +5290,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré d’Aliens (1986) et Aliens: Genocide (1991) ; carte ouverte procédurale dédiée aux Marines USCM, aux exosquelettes Weyland MK IV et à la Reine Rouge.",
     sources: ['aliens1986', 'avpOriginalComics']
   },
+  {
+    id: 'xenomorph_prime_g435', entryType: 'location', category: 'lieu', title: 'Xenomorph Prime (G-435) — Méga-Ruche Souveraine de la Reine-Mère',
+    summary: 'Monde natal biomécanique des Xénomorphes, cathédrale de résine dorée, marais acides souverains et Trône de la Reine-Mère Suprême.',
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d’Aliens: Earth War / Genocide (Dark Horse 1990-1991) ; carte ouverte procédurale dédiée à la Reine-Mère Suprême et aux Porteurs Royaux.",
+    sources: ['avpOriginalComics', 'aliens1986']
+  },
+  {
+    id: 'prodigy_new_siam_2120', entryType: 'location', category: 'lieu', title: 'Terre (2120) — Île-Laboratoire Prodigy Corp & Épave USCSS Maginot',
+    summary: 'Complexe insulaire de New Siam dominé par la Tour Neverland de transfert de conscience hybride et le cratère d’impact du cargo Weyland-Yutani USCSS Maginot.',
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré d’Alien: Earth (2025) ; carte ouverte procédurale dédiée aux hybrides méta-synthétiques Prodigy et au Major Dutch Cyborg.",
+    sources: ['alien1979', 'alienRomulus2024']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5459,6 +5473,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspirée de la Reine Rouge d'Aliens: Genocide (1991) ; boss 3D original avec plaque céphalique écarlate et sac de phéromones destructibles.",
     sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['hadleys_hope_colony']
+  },
+  {
+    id: 'queen_mother_supreme', entryType: 'hunt', category: 'cible', title: 'Reine-Mère Suprême — Matriarche de Xenomorph Prime',
+    summary: "Matriarche primordiale souveraine de Xenomorph Prime (G-435) : crête céphalique dorée couronnée, colonne dorsale à huit tubes et gelée royale corrosive.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspirée de la Reine-Mère d'Aliens: Earth War / Female War ; boss 3D original avec crête dorée et colonne dorsale destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['xenomorph_prime_g435']
+  },
+  {
+    id: 'dachande_broken_tusk', entryType: 'hunt', category: 'cible', title: 'Dachande « Broken Tusk » — Chef de Clan de Ryushi',
+    summary: "Chef de clan Yautja légendaire mentor de Machiko Noguchi : bio-masque marqué au sang acide, défense supérieure gauche brisée, canon plasma et Combi-Stick cérémoniel.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Dachande « Broken Tusk » d'Aliens vs. Predator: Prey (1990) ; boss 3D original avec bio-masque marqué et canon plasma destructibles.",
+    sources: ['avpOriginalComics', 'avpPreyOmnibus'], locationIds: ['ryushi_desert']
   },
 ]);
 

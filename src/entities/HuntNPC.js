@@ -65,6 +65,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   engineer_biomorph_guardian: '/assets/textures/yautja-stone.webp',
   weyland_combat_mech_t4: '/assets/textures/yautja-alloy.webp',
   hadleys_colonial_marine: '/assets/textures/stargazer-tactical-composite.webp',
+  prodigy_hybrid_synthetic: '/assets/textures/stargazer-tactical-composite.webp',
+  dutch_cyborg_hunter: '/assets/textures/yautja-alloy.webp',
+  zula_hendricks_marine: '/assets/textures/stargazer-tactical-composite.webp',
+  royal_guard_carrier: '/assets/textures/xeno-carapace.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -539,6 +543,37 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 16,
     burstCount: 3, behaviorInterval: 1.95, coverHoldDuration: 1.5,
   }),
+  prodigy_hybrid_synthetic: Object.freeze({
+    type: 'prodigy_hybrid_synthetic', name: 'Hybride Méta-Synthétique Prodigy (Neverland 2120)',
+    health: 210, damage: 22, speed: 4.2, attackRange: 24,
+    colliderRadius: 0.52, attackInterval: 1.0, damageType: 'energy',
+    attackKind: 'projectile', projectileSpeed: 46,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 16,
+    burstCount: 3, behaviorInterval: 1.85, coverHoldDuration: 1.4,
+  }),
+  dutch_cyborg_hunter: Object.freeze({
+    type: 'dutch_cyborg_hunter', name: 'Major Dutch Schaefer — Cyborg de Chasse (AVP 1994)',
+    health: 265, damage: 28, speed: 3.85, attackRange: 22,
+    colliderRadius: 0.62, attackInterval: 1.12, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 45,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 14,
+    burstCount: 4, behaviorInterval: 1.9, coverHoldDuration: 1.4,
+  }),
+  zula_hendricks_marine: Object.freeze({
+    type: 'zula_hendricks_marine', name: 'Sergent Zula Hendricks — Harnais Neural Davis 01',
+    health: 195, damage: 21, speed: 4.0, attackRange: 23,
+    colliderRadius: 0.54, attackInterval: 1.04, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 44,
+    behaviorKind: 'cover_burst', coverSearchRange: 16, preferredRange: 15,
+    burstCount: 3, behaviorInterval: 1.9, coverHoldDuration: 1.45,
+  }),
+  royal_guard_carrier: Object.freeze({
+    type: 'royal_guard_carrier', name: 'Porteur Royal Xénomorphe — Garde de la Reine-Mère',
+    health: 320, damage: 30, speed: 4.65, attackRange: 3.6,
+    colliderRadius: 0.88, attackInterval: 1.12, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.15,
+    status: 'corrosion', statusDuration: 3.8,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -668,6 +703,7 @@ const XENO_LOD_TYPES = new Set([
   'neomorph_stalker',
   'usm_cloned_xeno',
   'protomorph_covenant',
+  'royal_guard_carrier',
 ]);
 const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader', 'engineer_biomorph_guardian', 'weyland_combat_mech_t4']);
 
@@ -2341,6 +2377,113 @@ function makeHadleysColonialMarine(texture) {
   return group;
 }
 
+function makeProdigyHybridSynthetic(texture) {
+  const group = new THREE.Group();
+  const ceramicWhite = makeMaterial(0xdbe7e5, texture, { roughness: 0.34, metalness: 0.32 });
+  const prodigyTeal = makeMaterial(0x0f766e, texture, { roughness: 0.44, metalness: 0.42 });
+  const synthSkin = makeMaterial(0xd6b5a0, null, { roughness: 0.68, metalness: 0.06 });
+  const neuralHalo = makeMaterial(0x10b981, null, { emissive: 0x059669, emissiveIntensity: 1.5, roughness: 0.16 });
+  const steel = makeMaterial(0x334155, null, { roughness: 0.32, metalness: 0.8 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.74, 5, 8), ceramicWhite, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.66, 0.54, 0.34), prodigyTeal, [0, 1.38, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), synthSkin, [0, 2.0, 0.03]);
+  // Module de conscience émancipée Prodigy à la base du crâne
+  addPart(group, new THREE.TorusGeometry(0.18, 0.035, 6, 12), neuralHalo, [0, 1.9, -0.14], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.092, 0.66, 4, 7), ceramicWhite, [side * 0.18, 0.44, 0], null, [0, 0, side * 0.04]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.16, 0.26), steel, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), ceramicWhite, [side * 0.42, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil à arc hybride Prodigy Corp
+  addPart(group, new THREE.BoxGeometry(0.12, 0.18, 1.06), ceramicWhite, [0.42, 1.26, 0.72]);
+  addPart(group, new THREE.BoxGeometry(0.05, 0.07, 0.52), neuralHalo, [0.42, 1.38, 0.92]);
+  group.userData.silhouette = 'prodigy_hybrid_synthetic';
+  group.userData.combatRead = 'prodigy_neverland_hybrid_arc_rifle';
+  return group;
+}
+
+function makeDutchCyborgHunter(texture) {
+  const group = new THREE.Group();
+  const fatigues = makeMaterial(0x3a4a38, texture, { roughness: 0.72, metalness: 0.18 });
+  const chestPlate = makeMaterial(0x475569, texture, { roughness: 0.42, metalness: 0.72 });
+  const skin = makeMaterial(0xb48466, null, { roughness: 0.8, metalness: 0.04 });
+  const chromeArm = makeMaterial(0x94a3b8, null, { roughness: 0.24, metalness: 0.9 });
+  const pistonGlow = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.35, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.39, 0.86, 5, 8), fatigues, [0, 1.38, 0]);
+  addPart(group, new THREE.BoxGeometry(0.84, 0.68, 0.44), chestPlate, [0, 1.54, 0.04]);
+  addPart(group, new THREE.SphereGeometry(0.26, 12, 8), skin, [0, 2.22, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.115, 0.76, 4, 7), fatigues, [side * 0.22, 0.5, 0]);
+    addPart(group, new THREE.BoxGeometry(0.25, 0.2, 0.32), chestPlate, [side * 0.22, 0.12, 0.08]);
+  }
+  // Bras gauche organique
+  addPart(group, new THREE.CapsuleGeometry(0.096, 0.66, 4, 7), skin, [-0.52, 1.4, 0.08], null, [0.16, 0, -0.22]);
+  // Bras droit cybernétique surdimensionné à piston haute pression & canon-lame AVP 1994
+  addPart(group, new THREE.CylinderGeometry(0.18, 0.16, 0.92, 8), chromeArm, [0.56, 1.4, 0.24], null, [0.48, 0, 0.18]);
+  addPart(group, new THREE.BoxGeometry(0.24, 0.26, 1.15), chromeArm, [0.58, 1.32, 0.88]);
+  addPart(group, new THREE.CylinderGeometry(0.06, 0.06, 0.66, 7), pistonGlow, [0.58, 1.48, 0.82], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'dutch_cyborg_hunter';
+  group.userData.combatRead = 'dutch_avp94_cybernetic_piston_arm';
+  return group;
+}
+
+function makeZulaHendricksMarine(texture) {
+  const group = new THREE.Group();
+  const rigArmor = makeMaterial(0x2d3a3c, texture, { roughness: 0.46, metalness: 0.56 });
+  const fiberSuit = makeMaterial(0x1e252a, texture, { roughness: 0.68, metalness: 0.22 });
+  const skin = makeMaterial(0x7c533c, null, { roughness: 0.82, metalness: 0.04 });
+  const neuralSpine = makeMaterial(0xf59e0b, null, { emissive: 0xd97706, emissiveIntensity: 1.35, roughness: 0.2 });
+  const steel = makeMaterial(0x475569, null, { roughness: 0.34, metalness: 0.82 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.33, 0.74, 5, 8), fiberSuit, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.36), rigArmor, [0, 1.4, 0.02]);
+  // Harnais neural exosquelettique dorsal Davis 01
+  addPart(group, new THREE.BoxGeometry(0.24, 0.88, 0.22), neuralSpine, [0, 1.48, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 2.02, 0.03]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.68, 4, 7), fiberSuit, [side * 0.18, 0.45, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.26), steel, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.08, 0.6, 4, 7), rigArmor, [side * 0.44, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Carabine à impulsions Davis 01
+  addPart(group, new THREE.BoxGeometry(0.12, 0.18, 1.06), steel, [0.44, 1.28, 0.72]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.06, 0.4), neuralSpine, [0.44, 1.4, 0.9]);
+  group.userData.silhouette = 'zula_hendricks_marine';
+  group.userData.combatRead = 'zula_davis01_neural_harness';
+  return group;
+}
+
+function makeRoyalGuardCarrier(texture) {
+  const group = new THREE.Group();
+  const royalChitin = makeMaterial(0x1a1922, texture, { roughness: 0.22, metalness: 0.58 });
+  const goldRidge = makeMaterial(0x8c6d28, texture, { roughness: 0.32, metalness: 0.62 });
+  const podGlow = makeMaterial(0xeab308, null, { emissive: 0xca8a04, emissiveIntensity: 1.15, roughness: 0.24 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.5, 1.38, 6, 10), royalChitin, [0, 1.72, 0.04], null, [0.22, 0, 0]);
+  // Crête couronnée lourde de Porteur Royal
+  addPart(group, new THREE.BoxGeometry(0.56, 0.22, 1.28), goldRidge, [0, 2.75, 0.22], null, [0.45, 0, 0]);
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.92, 6, 10), royalChitin, [0, 2.48, 0.48], null, [1.22, 0, 0]);
+  // 4 cocons-facehuggers dorsaux transportés par le Carrier
+  for (let i = 0; i < 4; i += 1) {
+    const sx = i % 2 === 0 ? -0.34 : 0.34;
+    const sy = 2.08 - Math.floor(i / 2) * 0.44;
+    addPart(group, new THREE.SphereGeometry(0.22, 8, 6), podGlow, [sx, sy, -0.42]);
+  }
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.14, 0.96, 5, 8), royalChitin, [side * 0.58, 1.66, 0.2], null, [0.42, 0, side * 0.24]);
+    addPart(group, new THREE.CapsuleGeometry(0.16, 1.04, 5, 8), royalChitin, [side * 0.32, 0.64, -0.04], null, [-0.14, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.11 - seg * 0.016, 0.13 - seg * 0.016, 0.66, 7), royalChitin, [0, 1.12 - seg * 0.08, -0.52 - seg * 0.54], null, [Math.PI / 2.2, 0, 0]);
+  }
+  addPart(group, new THREE.ConeGeometry(0.18, 0.78, 4), goldRidge, [0, 0.92, -2.74], null, [-Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'royal_guard_carrier';
+  group.userData.combatRead = 'queen_mother_royal_carrier';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2393,6 +2536,10 @@ const meshFactories = Object.freeze({
   engineer_biomorph_guardian: makeEngineerBiomorphGuardian,
   weyland_combat_mech_t4: makeWeylandCombatMechT4,
   hadleys_colonial_marine: makeHadleysColonialMarine,
+  prodigy_hybrid_synthetic: makeProdigyHybridSynthetic,
+  dutch_cyborg_hunter: makeDutchCyborgHunter,
+  zula_hendricks_marine: makeZulaHendricksMarine,
+  royal_guard_carrier: makeRoyalGuardCarrier,
 });
 
 function setPosition(target, value) {

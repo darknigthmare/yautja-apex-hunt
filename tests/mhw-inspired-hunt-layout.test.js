@@ -29,6 +29,8 @@ const EXPECTED_BIOMES = [
   'planet4_necropolis',
   'renaissance_station_2142',
   'hadleys_hope_colony',
+  'xenomorph_prime_g435',
+  'prodigy_new_siam_2120',
 ];
 
 function horizontalDistance(point) {

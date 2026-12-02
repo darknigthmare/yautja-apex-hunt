@@ -30,11 +30,13 @@ const EXPECTED_BIOMES = [
   'lv223_juggernaut',
   'nostromo_derelict_lv426',
   'planet4_necropolis',
+  'prodigy_new_siam_2120',
   'renaissance_station_2142',
   'ryushi_desert',
   'sevastopol_station',
   'stargazer_blacksite',
   'usm_auriga',
+  'xenomorph_prime_g435',
   'yautja_prime',
 ];
 

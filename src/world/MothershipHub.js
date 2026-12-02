@@ -220,10 +220,10 @@ function getMissionStationPosition(index, count) {
   const isLeft = index < leftCount;
   const sideIndex = isLeft ? index : index - leftCount;
   const sideCount = isLeft ? leftCount : Math.max(1, count - leftCount);
-  const northCount = sideCount >= 11 ? 6 : Math.min(5, sideCount);
+  const northCount = sideCount >= 13 ? 7 : sideCount >= 11 ? 6 : Math.min(5, sideCount);
   const southCount = Math.max(1, sideCount - northCount);
-  const northStart = northCount >= 6 ? -13.7 : -13.1;
-  const northStep = northCount >= 6 ? 3.62 : 4.35;
+  const northStart = northCount >= 7 ? -13.5 : northCount >= 6 ? -13.7 : -13.1;
+  const northStep = northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
   const southStep = southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
   const southStart = southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
@@ -232,7 +232,7 @@ function getMissionStationPosition(index, count) {
   return {
     x: isLeft ? -24 : 24,
     // Préserve le couloir transversal Z ∈ [7, 17] devant les portes Pods et Forge
-    // et garde jusqu'à 24+ piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
+    // et garde jusqu'à 26+ piédestaux strictement dégagés des cloisons Z = -16.4 et Z = +34.
     z,
     rotation: isLeft ? Math.PI / 2 : -Math.PI / 2,
     approachX: isLeft ? -20.1 : 20.1,
@@ -1608,7 +1608,7 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const step = leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
       const startLeft = leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
       const startRight = leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
@@ -1622,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);

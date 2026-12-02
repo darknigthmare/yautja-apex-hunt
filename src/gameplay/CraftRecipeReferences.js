@@ -18,6 +18,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'renaissance_android_nd5',
   'engineer_biomorph_guardian',
   'weyland_combat_mech_t4',
+  'prodigy_hybrid_synthetic',
+  'dutch_cyborg_hunter',
+  'zula_hendricks_marine',
+  'royal_guard_carrier',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
@@ -41,13 +45,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Carapace de guerrier physique; collecte à raccorder."
   },
   "craft_shield_xeno_queen": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["queen_mother_supreme"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_queen_mother_supreme"
     ],
     "materialLabel": "Crête Dorée de la Reine-Mère Suprême",
-    "availabilityReason": "Reine-Mère Suprême spécifique absente; candidate xeno_queen seulement après révision explicite de cet ingrédient."
+    "availabilityReason": "Crête dorée prélevée sur la Reine-Mère Suprême physique de Xenomorph Prime."
   },
   "craft_shield_kalisk_bone": {
     "trophySourceIds": [
@@ -152,11 +156,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Diadème et optique prélevés sur Ingénieur Mala'kak physique de LV-223."
   },
   "craft_armor_queen_carapace_cuirass": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["queen_mother_supreme"],
     "requiredTrophyCount": 1,
-    "referencePreyIds": [],
+    "referencePreyIds": ["prey_queen_mother_supreme"],
     "materialLabel": "Crête Chitinique Dorsale de Matriarche Primordiale",
-    "availabilityReason": "Matriarche Primordiale/Female War spécifique absente; candidate xeno_queen seulement après révision de cette exigence."
+    "availabilityReason": "Crête dorsale prélevée sur la Reine-Mère Suprême physique de Xenomorph Prime."
   },
   "craft_armor_drone_chitin_greaves": {
     "trophySourceIds": [
@@ -201,11 +205,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Crâne de Reine générique réellement affrontée."
   },
   "craft_banner_broken_tusk_machiko": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["dachande_broken_tusk"],
     "requiredTrophyCount": 1,
-    "referencePreyIds": [],
+    "referencePreyIds": ["prey_broken_tusk_dachande"],
     "materialLabel": "Bio-Masque Marqué du Sang Acide de Dachande",
-    "availabilityReason": "Dachande et son masque marqué par Machiko non rendus; Bad Blood est une autre source."
+    "availabilityReason": "Bio-masque marqué au sang acide obtenu sur Dachande « Broken Tusk » physique."
   },
   "craft_totem_multiverse_challenger": {
     "trophySourceIds": [],
@@ -386,11 +390,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Cinq queues physiques utilisables distinctes à compter/consommer."
   },
   "craft_totem_matriarch_throne": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["queen_mother_supreme"],
     "requiredTrophyCount": 1,
-    "referencePreyIds": [],
+    "referencePreyIds": ["prey_queen_mother_supreme"],
     "materialLabel": "Squelette Intact de Crête et Colonne de Reine Mère",
-    "availabilityReason": "Reine-Mère de Female War absente, collecte squelette entier non implémentée; candidate Reine générique seulement après révision."
+    "availabilityReason": "Squelette de crête et colonne prélevé sur la Reine-Mère Suprême physique de Xenomorph Prime."
   },
   "craft_totem_multiverse_titans": {
     "trophySourceIds": [],
@@ -421,18 +425,18 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Crâne échancré et crocs prélevés sur Néomorphe Pâle physique."
   },
   "craft_weapon_dutch_cyborg_blade": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["dutch_cyborg_hunter"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_major_dutch_schaefer_cyborg"],
     "materialLabel": "Bras Cybernétique Haute-Pression à Piston de Dutch Schaefer",
-    "availabilityReason": "Technologie cybernétique humaine AVP Capcom 1994 archivée en simulation."
+    "availabilityReason": "Bras cybernétique haute-pression prélevé sur le Major Dutch Cyborg physique (AVP 1994)."
   },
   "craft_mask_alien_earth_prodigy": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["prodigy_hybrid_synthetic"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_wendy_prodigy_hybrid_synthetic"],
     "materialLabel": "Module de Conscience Émancipée Prodigy Corporation",
-    "availabilityReason": "Technologie méta-synthétique Prodigy 2025 répertoriée dans les archives."
+    "availabilityReason": "Module de conscience émancipée extrait d'un Hybride Méta-Synthétique Prodigy physique."
   },
   "craft_mask_working_joe_blank": {
     "trophySourceIds": ["seegson_working_joe"],
@@ -449,11 +453,11 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Pince hydraulique démontée sur Exosquelette Caterpillar P-5000 physique."
   },
   "craft_armor_davis01_tactical_rig": {
-    "trophySourceIds": [],
+    "trophySourceIds": ["zula_hendricks_marine"],
     "requiredTrophyCount": 1,
     "referencePreyIds": ["alien_base_zula_hendricks_defiance_marine"],
     "materialLabel": "Harnais Neural de Rééducation Martiale de Zula Hendricks",
-    "availabilityReason": "Harnais de rééducation et de tir composite conservé en archive USCM."
+    "availabilityReason": "Harnais neural récupéré sur le Sergent Zula Hendricks physique (Unité Defiance)."
   },
   "craft_banner_nostromo_sacrifice": {
     "trophySourceIds": [],
