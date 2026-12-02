@@ -22,6 +22,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'dutch_cyborg_hunter',
   'zula_hendricks_marine',
   'royal_guard_carrier',
+  'xeno_spitter',
+  'xeno_ravager',
+  'xeno_boiler',
+  'xenoborg_cyborg',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
@@ -95,13 +99,13 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Vertèbres caudales prélevées sur Concasseur Xénomorphe physique."
   },
   "craft_weapon_praetorian_wrist_scythe": {
-    "trophySourceIds": ["xeno_praetorian"],
+    "trophySourceIds": ["xeno_praetorian", "xeno_ravager"],
     "requiredTrophyCount": 1,
     "referencePreyIds": [
       "prey_xenomorph_ravager_blades"
     ],
     "materialLabel": "Faux Chitinique Antérieure de Ravageur (1.2m)",
-    "availabilityReason": "Faux chitinique prélevée sur Prétorien de Ruche physique."
+    "availabilityReason": "Faux chitinique prélevée sur Ravageur à Faux Antérieures ou Prétorien de Ruche physique."
   },
   "craft_weapon_queen_spine_harpoon": {
     "trophySourceIds": ["red_queen_genocide"],

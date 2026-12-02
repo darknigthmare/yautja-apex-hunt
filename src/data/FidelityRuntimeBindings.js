@@ -504,6 +504,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "xeno",
     "damageType": "corrosion",
     "behavior": "charge"
+  },
+  {
+    "id": "xeno_spitter",
+    "name": "Xénomorphe Cracheur Acide (Spitter)",
+    "builder": "makeXenoSpitter",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "projectile"
+  },
+  {
+    "id": "xeno_ravager",
+    "name": "Xénomorphe Ravageur à Faux Antérieures (Ravager)",
+    "builder": "makeXenoRavager",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xeno_boiler",
+    "name": "Xénomorphe Boiler Bioluminescent",
+    "builder": "makeXenoBoiler",
+    "texture": "/assets/textures/hive-resin.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xenoborg_cyborg",
+    "name": "Xenoborg — Xénomorphe Cybernétique Armé",
+    "builder": "makeXenoborgCyborg",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "xeno",
+    "damageType": "energy",
+    "behavior": "projectile"
   }
 ]);
 
@@ -750,6 +786,26 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "bossType": "dachandeBrokenTusk",
     "file": "src/entities/DachandeBoss.js",
     "className": "DachandeBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "specimen_6_bg386",
+    "bossType": "specimenSix",
+    "file": "src/entities/Specimen6Boss.js",
+    "className": "Specimen6Boss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "scarface_neonopolis",
+    "bossType": "scarfacePredator",
+    "file": "src/entities/ScarfaceBoss.js",
+    "className": "ScarfaceBoss",
     "textures": [
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"

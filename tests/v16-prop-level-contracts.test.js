@@ -16,6 +16,7 @@ import { Environment } from '../src/world/Environment.js';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BIOME_IDS = Object.keys(BIOME_DEFINITIONS).sort();
 const EXPECTED_BIOMES = [
+  'bg386_freyas_prospect',
   'bouvetoya_pyramid',
   'fiorina_fury_161',
   'game_preserve_planet',
@@ -28,6 +29,7 @@ const EXPECTED_BIOMES = [
   'killer_eras_sanctuary',
   'los_angeles_1997',
   'lv223_juggernaut',
+  'neonopolis_2030',
   'nostromo_derelict_lv426',
   'planet4_necropolis',
   'prodigy_new_siam_2120',

@@ -224,8 +224,8 @@ function getMissionStationPosition(index, count) {
   const southCount = Math.max(1, sideCount - northCount);
   const northStart = northCount >= 7 ? -13.5 : northCount >= 6 ? -13.7 : -13.1;
   const northStep = northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
-  const southStep = southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
-  const southStart = southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
+  const southStep = southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
+  const southStart = southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
     ? northStart + sideIndex * northStep
     : southStart + (sideIndex - northCount) * southStep;
@@ -1608,7 +1608,7 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const step = leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
       const startLeft = leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
       const startRight = leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
@@ -1622,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
@@ -1935,7 +1935,7 @@ export class MothershipHub {
     this.createInstancedBatch(missionNexus, 'mission-pedestal-shells', new THREE.LatheGeometry([
       new THREE.Vector2(0, 0), new THREE.Vector2(1.74, 0), new THREE.Vector2(1.85, 0.18),
       new THREE.Vector2(1.68, 3.22), new THREE.Vector2(1.58, 3.5), new THREE.Vector2(0, 3.5),
-    ], 20), this.createAlloyMaterial(0x27313c), pedestalTransforms, HUB_ZONES.MISSIONS, 'mission-pedestal-shells');
+    ], 14), this.createAlloyMaterial(0x27313c), pedestalTransforms, HUB_ZONES.MISSIONS, 'mission-pedestal-shells');
 
     this.registerProp(missionNexus, HUB_ZONES.MISSIONS, 'mission-gallery', { stationCount: definitions.length });
     this.group.add(missionNexus);
@@ -2488,7 +2488,7 @@ export class MothershipHub {
 
     const colliders = [];
     const definitions = Object.values(HUNT_DEFINITIONS);
-    const pedestalRadius = definitions.length >= 24 ? 1.25 : 1.45;
+    const pedestalRadius = definitions.length >= 28 ? 1.08 : definitions.length >= 24 ? 1.25 : 1.45;
     definitions.forEach((definition, index) => {
       const { x, z } = getMissionStationPosition(index, definitions.length);
       colliders.push({

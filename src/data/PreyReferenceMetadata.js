@@ -32,6 +32,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_red_queen_hive_matriarch: 'red_queen_genocide',
   prey_queen_mother_supreme: 'queen_mother_supreme',
   prey_broken_tusk_dachande: 'dachande_broken_tusk',
+  alien_base_specimen_six_warrior_apex: 'specimen_6_bg386',
+  prey_yautja_scarface_neonopolis: 'scarface_neonopolis',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

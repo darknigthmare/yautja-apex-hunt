@@ -16,11 +16,11 @@ const FILE_SHA = Object.freeze({
   "src/data/YautjaExpandedContent.js": "9263751af1c0e93649ef828a96a5c274720a20e2",
   "src/data/YautjaContentCatalog.js": "550a72c3026e38d9ef8d79606654629efb80f7ec",
   "src/data/YautjaLoreDatabase.js": "c17d5f31944762e6eb20b2c50ece1b3fc3f665d9",
-  "src/data/LoreCodex.js": "e372877d11b74cc2354c0685600a4121f86b629f",
+  "src/data/LoreCodex.js": "c48041cf1e22a805bf7c86de1267b9b82c060fa3",
   "src/data/MediaCoverageCatalog.js": "cdd82fd3c6a994e9590d32ba552c56ed139c2bf9",
   "src/data/CanonPreyExpansionV251.js": "548ab703da410a1067238a087ce02727b6aa3afc",
   "src/data/PreyTaxonomyAndCrossoverCatalog.js": "6725a4c3343cfbdb7356dcf9a00946b42139088a",
-  "src/data/PreyReferenceMetadata.js": "e74565aeed0d859ae95d4166377a09ec18213f96",
+  "src/data/PreyReferenceMetadata.js": "16a70dc67f0a783a1272032fa18b17b6020da22a",
   "src/data/RuntimeEquipment.js": "e597addca7f05f4e46b1e35e0bd525be7495d191"
 });
 // Source snapshots remain immutable; validate all file blobs before proposing an intake PR.

@@ -5304,9 +5304,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré d’Alien: Earth (2025) ; carte ouverte procédurale dédiée aux hybrides méta-synthétiques Prodigy et au Major Dutch Cyborg.",
     sources: ['alien1979', 'alienRomulus2024']
   },
+  {
+    id: 'bg386_freyas_prospect', entryType: 'location', category: 'lieu', title: "Planète BG-386 — Colonie Freya's Prospect & Pyramide Antique (2010)",
+    summary: "Monde-jungle colonisé par Weyland-Yutani abritant la raffinerie de Freya's Prospect, le laboratoire du Spécimen 6 et une Ziggourat rituelle Yautja millénaire.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d’Aliens vs. Predator (2010) ; carte ouverte procédurale dédiée au Spécimen 6 et aux castes Spitters, Ravageurs, Boilers et Xenoborgs.",
+    sources: ['avp2004', 'avpOriginalComics']
+  },
+  {
+    id: 'neonopolis_2030', entryType: 'location', category: 'lieu', title: 'Neonopolis (2030) — Tours Cybernétiques du Syndicat Borgia',
+    summary: 'Mégalopole cybernétique bâtie sur la rétro-ingénierie de la technologie Yautja par Borgia Industries, dominée par la Tour MOTHER et les docks néon.',
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Concrete Jungle (2005) ; carte ouverte procédurale dédiée au proscrit Scarface et aux unités cybernétiques.",
+    sources: ['predator2', 'avpOriginalComics']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5487,6 +5501,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré de Dachande « Broken Tusk » d'Aliens vs. Predator: Prey (1990) ; boss 3D original avec bio-masque marqué et canon plasma destructibles.",
     sources: ['avpOriginalComics', 'avpPreyOmnibus'], locationIds: ['ryushi_desert']
+  },
+  {
+    id: 'specimen_6_bg386', entryType: 'hunt', category: 'cible', title: 'Spécimen 6 (« Six ») — Xénomorphe Alpha de BG-386',
+    summary: "Xénomorphe Alpha marqué au laser du chiffre « 6 » : dôme frontal scarifié, tubes dorsaux royaux en gestation et vélocité de prédateur suprême.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Spécimen 6 d'Aliens vs. Predator (2010) ; boss 3D original avec dôme marqué « 6 » et tubes royaux destructibles.",
+    sources: ['avp2004', 'avpOriginalComics'], locationIds: ['bg386_freyas_prospect']
+  },
+  {
+    id: 'scarface_neonopolis', entryType: 'hunt', category: 'cible', title: 'Scarface — Proscrit du Clan Dark Blade (Neonopolis)',
+    summary: "Chasseur borgne balafré du Clan Dark Blade exilé 100 ans : bio-masque daktari à viseur plasma, canon d'épaule et glaive cérémoniel Maul à double lame.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Scarface dans Predator: Concrete Jungle (2005) ; boss 3D original avec masque Dark Blade et canon d'épaule destructibles.",
+    sources: ['predator2', 'avpOriginalComics'], locationIds: ['neonopolis_2030']
   },
 ]);
 

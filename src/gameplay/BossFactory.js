@@ -24,6 +24,8 @@ import { OffspringBoss } from '../entities/OffspringBoss.js';
 import { RedQueenBoss } from '../entities/RedQueenBoss.js';
 import { QueenMotherBoss } from '../entities/QueenMotherBoss.js';
 import { DachandeBoss } from '../entities/DachandeBoss.js';
+import { Specimen6Boss } from '../entities/Specimen6Boss.js';
+import { ScarfaceBoss } from '../entities/ScarfaceBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -59,6 +61,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   redQueenGenocide: RedQueenBoss,
   queenMotherSupreme: QueenMotherBoss,
   dachandeBrokenTusk: DachandeBoss,
+  specimenSix: Specimen6Boss,
+  scarfacePredator: ScarfaceBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -88,6 +92,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   redQueenGenocide: 6.2,
   queenMotherSupreme: 6.8,
   dachandeBrokenTusk: 5.1,
+  specimenSix: 5.0,
+  scarfacePredator: 5.1,
 });
 
 function normalizeBossInterface(boss, bossType) {

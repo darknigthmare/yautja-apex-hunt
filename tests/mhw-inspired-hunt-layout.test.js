@@ -31,6 +31,8 @@ const EXPECTED_BIOMES = [
   'hadleys_hope_colony',
   'xenomorph_prime_g435',
   'prodigy_new_siam_2120',
+  'bg386_freyas_prospect',
+  'neonopolis_2030',
 ];
 
 function horizontalDistance(point) {

@@ -31,6 +31,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   g435: 'xenomorph_prime_g435',
   prodigy: 'prodigy_new_siam_2120',
   neverland: 'prodigy_new_siam_2120',
+  bg386: 'bg386_freyas_prospect',
+  freya: 'bg386_freyas_prospect',
+  neonopolis: 'neonopolis_2030',
+  concrete_jungle: 'neonopolis_2030',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -68,6 +72,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'hadleys_hope_colony' ? 'red_queen_genocide'
       : planetType === 'xenomorph_prime_g435' ? 'queen_mother_supreme'
       : planetType === 'prodigy_new_siam_2120' ? 'offspring_romulus'
+      : planetType === 'bg386_freyas_prospect' ? 'specimen_6_bg386'
+      : planetType === 'neonopolis_2030' ? 'scarface_neonopolis'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

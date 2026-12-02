@@ -1312,6 +1312,26 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'specimen_6_bg386':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-specimen-six" role="img" aria-label="Spécimen 6 Xénomorphe Alpha BG-386">
+          <circle cx="40" cy="40" r="36" fill="#08140d" stroke="#84cc16" stroke-width="2.2" />
+          <path d="M16 40 C20 16, 56 14, 65 34 C62 48, 44 54, 24 50 Z" fill="#131d21" stroke="#bef264" stroke-width="2" />
+          <circle cx="49" cy="34" r="6" fill="none" stroke="#bef264" stroke-width="2.2" />
+          <path d="M48 48 L66 46 L54 56 Z" fill="#e2e8f0" />
+        </svg>
+      `.trim();
+
+    case 'scarface_neonopolis':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-scarface" role="img" aria-label="Scarface Proscrit Dark Blade Neonopolis">
+          <circle cx="40" cy="40" r="36" fill="#12081c" stroke="#d946ef" stroke-width="2.2" />
+          <path d="M22 24 C30 14, 50 14, 58 24 L56 54 L40 64 L24 54 Z" fill="#3b4d5e" stroke="#f0abfc" stroke-width="2" />
+          <line x1="28" y1="38" x2="52" y2="38" stroke="#e879f9" stroke-width="3" />
+          <line x1="30" y1="24" x2="36" y2="50" stroke="#ef4444" stroke-width="2" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5104,6 +5124,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#34d399',
       label: 'PRODIGY NEW SIAM 2120'
     };
+  } else if (biomeId.includes('bg386') || mapHint.includes('bg386') || mapHint.includes('freya')) {
+    theme = {
+      primary: '#84cc16',
+      secondary: '#26381c',
+      dark: '#09140d',
+      accent: '#bef264',
+      label: "BG-386 FREYA'S PROSPECT"
+    };
+  } else if (biomeId.includes('neonopolis') || mapHint.includes('neonopolis') || mapHint.includes('borgia')) {
+    theme = {
+      primary: '#d946ef',
+      secondary: '#3b1c4f',
+      dark: '#10081c',
+      accent: '#f0abfc',
+      label: 'NEONOPOLIS 2030'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5270,6 +5306,18 @@ export function getMapMiniatureSvg(map) {
       <rect x="50" y="20" width="20" height="40" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.86" />
       <circle cx="60" cy="20" r="8" fill="none" stroke="${theme.accent}" stroke-width="1.6" opacity="0.9" />
       <path d="M16,58 L104,58" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.78" />
+    `;
+  } else if (biomeId.includes('bg386') || mapHint.includes('bg386') || mapHint.includes('freya')) {
+    topographyPath = `
+      <polygon points="32,58 46,34 74,34 88,58" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.86" />
+      <rect x="52" y="22" width="16" height="12" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.88" />
+      <path d="M14,62 L106,62" fill="none" stroke="${theme.primary}" stroke-width="1.3" opacity="0.72" />
+    `;
+  } else if (biomeId.includes('neonopolis') || mapHint.includes('neonopolis') || mapHint.includes('borgia')) {
+    topographyPath = `
+      <rect x="26" y="28" width="16" height="32" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.84" />
+      <rect x="48" y="16" width="24" height="44" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
+      <rect x="78" y="32" width="16" height="28" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.84" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

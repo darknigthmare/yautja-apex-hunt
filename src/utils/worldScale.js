@@ -82,6 +82,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   dutch_cyborg_hunter: profile(1.95, 'height', 'alien_base_major_dutch_schaefer_cyborg'),
   zula_hendricks_marine: profile(1.76, 'height', 'alien_base_zula_hendricks_defiance_marine'),
   royal_guard_carrier: profile(2.65, 'height'),
+  xeno_spitter: profile(2.2, 'height', 'prey_xeno_spitter_acid'),
+  xeno_ravager: profile(3.4, 'height', 'prey_xenomorph_ravager_blades'),
+  xeno_boiler: profile(2.55, 'height'),
+  xenoborg_cyborg: profile(2.6, 'height'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -188,6 +188,24 @@ export function createShipTrophyGeometry(bossType) {
     cone('dachande-intact-tusk', [0.36, -0.18, 0.74], 0.07, 0.48, [0.4, 0, -0.35]);
     cone('dachande-broken-tusk', [-0.36, -0.18, 0.64], 0.07, 0.2, [0.4, 0, 0.35]);
     add('dachande-acid-blood-mark', new THREE.BoxGeometry(0.28, 0.34, 0.08), [0, 0.48, 0.64], [1, 1, 1], [0, 0, 0], 0.98);
+    openJaw(0.44, 0.58);
+  } else if (bossType === 'specimenSix') {
+    // Crâne Xénomorphe Alpha du Spécimen 6 avec cicatrice « 6 » frontale (AVP 2010)
+    sphere('specimen6-alpha-dome', [0, 0.3, -0.34], [0.46, 0.5, 1.44], 0.94);
+    sphere('specimen6-snout', [0, -0.06, 0.66], [0.34, 0.24, 0.54], 0.9);
+    add('specimen6-brand-mark', new THREE.TorusGeometry(0.16, 0.04, 6, 12), [0, 0.36, 0.72], [1, 1, 1], [0, 0, 0], 0.98);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.2, 0.14, 0.48], [0.11, 0.1, 0.1], 0.04, 8);
+    }
+    openJaw(0.36, 0.88);
+  } else if (bossType === 'scarfacePredator') {
+    // Bio-masque Dark Blade de Scarface avec crête frontale & viseur plasma (Concrete Jungle 2005)
+    sphere('scarface-darkblade-dome', [0, 0.32, -0.06], [0.68, 0.74, 0.76], 0.94);
+    add('scarface-visor-bar', new THREE.BoxGeometry(0.56, 0.12, 0.14), [0, 0.28, 0.62], [1, 1, 1], [0, 0, 0], 0.96);
+    add('scarface-crest-ridge', new THREE.BoxGeometry(0.16, 0.46, 0.32), [0, 0.62, 0.36], [1, 1, 1], [0, 0, 0], 0.88);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.26, 0.56], [0.15, 0.11, 0.13], 0.05, 8);
+    }
     openJaw(0.44, 0.58);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),

@@ -686,6 +686,64 @@ const PLAN_DATA = {
       { id: 'pr-hazard-neural-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'IMPULSION NEURALE NEVERLAND — SYSTÈMES PERTURBÉS' },
     ],
   },
+  bg386_freyas_prospect: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/jungle-ground.webp',
+      '/assets/textures/bouvetoya-pyramid-stone.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'bg-pyramid-ziggurat', type: 'bg386_pyramid_ziggurat', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'bg-weyland-refinery', type: 'bg386_weyland_refinery', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'bg-lab-containment', type: 'stargazer_containment_lab', position: [-144, 0, 104], rotation: 0.4, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'bg-matriarch-nursery', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'bg-ruin-cover', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.5, scale: 1.04, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', colliderRadius: 8 },
+      { id: 'bg-temple-columns', type: 'stone_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', instances: 8 },
+      { id: 'bg-hive-ribs', type: 'rib_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'bg-clan-pylons', type: 'pylon_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/bouvetoya-pyramid-stone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'bg-poi-karl-weyland-log', type: 'field_record', label: 'Journal de Karl Bishop Weyland — Projet Spécimen 6', position: [134, 0, 52], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Freya’s Prospect : la pyramide BG-386 abrite une Matriarche millénaire capturée.' },
+      { id: 'bg-poi-dark-mask-shrine', type: 'trophy_archive', label: 'Autel du Masque Ancien du Chasseur Dark', position: [14, 0, -156], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Sanctuaire de BG-386 : épreuve du sang des Élites Yautja contre les Xénomorphes.' },
+      { id: 'bg-poi-six-escape-pod', type: 'hive_sample', label: 'Cellule éventrée du Spécimen 6', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Marquage laser « 6 » confirmé — évasion complète et contamination de la raffinerie.' },
+    ],
+    hazardZones: [
+      { id: 'bg-hazard-spitter-pool', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FLAQE ACIDE HAUTE PRESSION DE SPITTER BG-386' },
+      { id: 'bg-hazard-ziggurat-arc', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'CHAMPS D’ÉNERGIE DE LA PYRAMIDE YAUTJA BG-386' },
+    ],
+  },
+  neonopolis_2030: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/los-angeles-heatwave-urban.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'neo-borgia-tower', type: 'neonopolis_borgia_tower', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'neo-cyber-docks', type: 'neonopolis_cyber_docks', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 16 },
+      { id: 'neo-mother-lab', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'neo-skybridge-arch', type: 'renaissance_zerog_corridor', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'neo-street-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/los-angeles-heatwave-urban.webp', colliderRadius: 8 },
+      { id: 'neo-cyber-gantries', type: 'steel_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'neo-conduit-lines', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 8 },
+      { id: 'neo-emp-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'neo-poi-mother-terminal', type: 'field_record', label: 'Terminal Central MOTHER — Borgia Industries', position: [14, 0, -154], interactionRadius: 14, interactionType: 'decode_record', honor: 100, message: 'Archives Neonopolis 2030 : rétro-ingénierie complète du bio-masque et du sang Yautja de 1930.' },
+      { id: 'neo-poi-scarface-exile', type: 'trophy_archive', label: 'Balise d’honneur du Clan Dark Blade', position: [132, 0, 54], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Rédemption de Scarface : récupérer toute technologie Yautja volée par le syndicat Borgia.' },
+      { id: 'neo-poi-cyborg-blueprint', type: 'hunt_trace', label: 'Schéma de blindage Monster Squad & Xenoborg', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Hybridation illicite de circuits cybernétiques et de biologie xénomorphe détectée.' },
+    ],
+    hazardZones: [
+      { id: 'neo-hazard-plasma-conduit', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FUITE CHIMIQUE DES RÉACTEURS BORGIA — ZONE CORROSIVE' },
+      { id: 'neo-hazard-emp-grid', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'GRILLE EMP NEONOPOLIS — CAMOUFLAGE BROUILLÉ' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

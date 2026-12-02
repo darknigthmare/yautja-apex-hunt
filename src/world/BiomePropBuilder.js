@@ -25,6 +25,8 @@ const BIOME_ACCENTS = Object.freeze({
   hadleys_hope_colony: 0xef4444,
   xenomorph_prime_g435: 0xeab308,
   prodigy_new_siam_2120: 0x10b981,
+  bg386_freyas_prospect: 0x84cc16,
+  neonopolis_2030: 0xd946ef,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1307,6 +1309,46 @@ export class BiomePropBuilder {
       }
       return tagVisual(group, 'maginot_orbital_crash', 'uscss-maginot-orbital-crash-wreck');
     }
+    if (spec.type === 'bg386_pyramid_ziggurat') {
+      // Pyramide Ziggourat Yautja de BG-386 (AVP 2010) à degrés de basalte & obélisques plasma
+      addMesh(group, this.geometry('bg-zig-step1', () => createBeveledSceneryBox(24, 3.2, 20, 0.3)), surface, { position: [0, 1.6, 0], name: `${spec.id}-step1` });
+      addMesh(group, this.geometry('bg-zig-step2', () => createBeveledSceneryBox(17, 4.2, 14, 0.25)), materials.dark, { position: [0, 5.2, 0], name: `${spec.id}-step2` });
+      addMesh(group, this.geometry('bg-zig-sanctum', () => createBeveledSceneryBox(10, 5.4, 8.5, 0.2)), surface, { position: [0, 10.0, 0], name: `${spec.id}-sanctum` });
+      for (const sx of [-9.2, 9.2]) {
+        addMesh(group, this.geometry('bg-zig-obelisk', () => new THREE.ConeGeometry(1.4, 14.5, 4)), materials.dark, { position: [sx, 8.2, 6.2], name: `${spec.id}-obelisk-${sx}` });
+      }
+      addMesh(group, this.geometry('bg-zig-beacon', () => new THREE.OctahedronGeometry(2.1, 0)), materials.signal, { position: [0, 15.2, 0], castShadow: false, name: `${spec.id}-beacon` });
+      return tagVisual(group, 'bg386_pyramid_ziggurat', 'bg386-yautja-stepped-ziggurat');
+    }
+    if (spec.type === 'bg386_weyland_refinery') {
+      // Raffinerie & Laboratoire Karl Bishop Weyland (BG-386)
+      addMesh(group, this.geometry('bg-ref-pad', () => createBeveledSceneryBox(22, 1.4, 16, 0.22)), surface, { position: [0, 0.7, 0], name: `${spec.id}-pad` });
+      addMesh(group, this.geometry('bg-ref-silo1', () => new THREE.CylinderGeometry(3.4, 3.8, 13.8, 10)), materials.dark, { position: [-4.6, 8.2, -1.6], name: `${spec.id}-silo-l` });
+      addMesh(group, this.geometry('bg-ref-silo2', () => new THREE.CylinderGeometry(3.4, 3.8, 13.8, 10)), materials.dark, { position: [4.6, 8.2, -1.6], name: `${spec.id}-silo-r` });
+      addMesh(group, this.geometry('bg-ref-bridge', () => createBeveledSceneryBox(13, 2.2, 4.2, 0.16)), surface, { position: [0, 11.4, -1.6], name: `${spec.id}-bridge` });
+      addMesh(group, this.geometry('bg-ref-cell6', () => new THREE.CylinderGeometry(1.9, 1.9, 4.8, 8)), materials.signal, { position: [0, 3.8, 4.6], castShadow: false, name: `${spec.id}-specimen6-cell` });
+      return tagVisual(group, 'bg386_weyland_refinery', 'bg386-weyland-refinery-and-specimen6-lab');
+    }
+    if (spec.type === 'neonopolis_borgia_tower') {
+      // Tour Cybernétique Borgia Industries & Cœur MOTHER (Concrete Jungle 2005)
+      addMesh(group, this.geometry('neo-twr-plaza', () => createBeveledSceneryBox(24, 1.6, 18, 0.25)), surface, { position: [0, 0.8, 0], name: `${spec.id}-plaza` });
+      addMesh(group, this.geometry('neo-twr-core', () => createBeveledSceneryBox(13, 16.5, 11, 0.28)), materials.dark, { position: [0, 9.8, -1.8], name: `${spec.id}-tower` });
+      for (const sx of [-6.8, 6.8]) {
+        addMesh(group, this.geometry('neo-twr-neon', () => new THREE.BoxGeometry(0.45, 14.2, 0.9)), materials.signal, { position: [sx, 9.8, 3.6], castShadow: false, name: `${spec.id}-neon-${sx}` });
+      }
+      addMesh(group, this.geometry('neo-mother-ring', () => new THREE.TorusGeometry(4.6, 0.42, 6, 18)), materials.signal, { position: [0, 17.6, -1.8], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-mother-ring` });
+      return tagVisual(group, 'neonopolis_borgia_tower', 'neonopolis-borgia-industries-mother-tower');
+    }
+    if (spec.type === 'neonopolis_cyber_docks') {
+      // Docks Cybernétiques & Sanctuaire Dark Blade (Neonopolis 2030)
+      addMesh(group, this.geometry('neo-dock-deck', () => createBeveledSceneryBox(22, 1.2, 16, 0.2)), surface, { position: [0, 0.6, 0], name: `${spec.id}-deck` });
+      for (const sx of [-6.2, 6.2]) {
+        addMesh(group, this.geometry('neo-crane-leg', () => createBeveledSceneryBox(2.2, 12.6, 2.6, 0.16)), materials.dark, { position: [sx, 7.4, -2.5], name: `${spec.id}-gantry-${sx}` });
+      }
+      addMesh(group, this.geometry('neo-crane-boom', () => createBeveledSceneryBox(18.5, 1.8, 3.2, 0.18)), surface, { position: [0, 13.8, -2.5], name: `${spec.id}-boom` });
+      addMesh(group, this.geometry('neo-crate-neon', () => new THREE.BoxGeometry(5.6, 2.8, 3.4)), materials.signal, { position: [0, 2.6, 4.2], castShadow: false, name: `${spec.id}-cargo-core` });
+      return tagVisual(group, 'neonopolis_cyber_docks', 'neonopolis-cyber-docks-gantry');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1315,7 +1357,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',
