@@ -802,6 +802,64 @@ const PLAN_DATA = {
       { id: 'sib-hazard-kseries-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'SANG ACIDE DES K-SERIES FONDANT LA BANQUISE' },
     ],
   },
+  lv1201_forward_pods: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'lv12-obs-pod', type: 'lv1201_observation_pod', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'lv12-canyon-hive', type: 'lv1201_canyon_hive_spire', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'lv12-primary-wing', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.38, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'lv12-egg-crater', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'lv12-pod-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'lv12-shrine-stones', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'lv12-hive-ribs', type: 'rib_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'lv12-pod-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'lv12-poi-eisenberg-log', type: 'field_record', label: 'Journal du Dr. Eisenberg — Forward Observation Pod #3', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives LV-1201 (AVP2) : confinement du canyon rompu, présence Yautja détectée autour des ruines.' },
+      { id: 'lv12-poi-kaail-relic', type: 'trophy_archive', label: 'Relique osseuse Amengi du Sanctuaire LV-1201', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Marque clanique originelle de Kaail Alpha gravée dans la roche volcanique.' },
+      { id: 'lv12-poi-canyon-eggs', type: 'hive_sample', label: 'Couvée royale du Gouffre LV-1201', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Concentration élevée de Ravageurs et de Spitters autour des passerelles suspendues.' },
+    ],
+    hazardZones: [
+      { id: 'lv12-hazard-sulfur-acid', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'BASSIN ACIDE SULFURIQUE DU CANYON LV-1201' },
+      { id: 'lv12-hazard-pod-grid', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'GRILLE HAUTE TENSION DES FORWARD PODS' },
+    ],
+  },
+  lethe_port_hills: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/hive-resin.webp',
+    ],
+    props: [
+      { id: 'let-otago-wreck', type: 'lethe_otago_wreckage', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'let-cerberus-relay', type: 'lethe_cerberus_relay', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 19 },
+      { id: 'let-dead-hills-mine', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'let-darwin-nest', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'let-uscm-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'let-rock-outcrops', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', instances: 8 },
+      { id: 'let-port-barricades', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'let-cerberus-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'let-poi-hayes-order', type: 'field_record', label: 'Directive Protocole Cerberus — Administratrice Hayes', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Protocole Cerberus actif : blocus orbital total autour de Lethe et de la carcasse de l’USS Otago.' },
+      { id: 'let-poi-cleopatra-stele', type: 'trophy_archive', label: 'Stèle dorée solaire enfouie sous Port Hills', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Empreinte énergétique de la Reine Chasseresse Cleopatra détectée dans le secteur minier.' },
+      { id: 'let-poi-darwin-sample', type: 'hive_sample', label: 'Échantillon biomécanique du Culte Darwin Era', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Activité Lurker confirmée sous les galeries de Dead Hills.' },
+    ],
+    hazardZones: [
+      { id: 'let-hazard-cerberus-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'BALAYAGE SATELLITE CERBERUS — BROUILLAGE OPTIQUE' },
+      { id: 'let-hazard-mine-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FLAQE ACIDE DES GALERIES DE DEAD HILLS' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

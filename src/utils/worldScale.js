@@ -90,6 +90,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   xeno_prowler: profile(2.2, 'height'),
   xeno_exploder: profile(2.1, 'height'),
   xeno_k_series_yellow: profile(2.35, 'height'),
+  alexa_lex_woods_hunter: profile(1.72, 'height', 'alien_base_alexa_lex_woods_guide'),
+  borgia_cyber_samurai: profile(1.86, 'height', 'prey_borgia_cyber_samurai'),
+  galgo_helder_mercenary: profile(1.83, 'height', 'alien_base_galgo_helder_smuggler'),
+  corrigan_lethe_miner: profile(1.76, 'height', 'alien_base_corrigan_dark_descent_orange'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

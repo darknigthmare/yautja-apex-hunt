@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -226,6 +226,25 @@ export function createShipTrophyGeometry(bossType) {
     }
     mandibles(0.5);
     openJaw(0.46, 0.6);
+  } else if (bossType === 'kaailAlpha') {
+    // Heaume-crâne osseux d'insectoïde Amengi de Kaail Alpha (Hish-Qu-Ten)
+    sphere('kaail-amengi-dome', [0, 0.34, -0.06], [0.74, 0.78, 0.82], 0.96);
+    add('kaail-insect-crest', new THREE.BoxGeometry(0.24, 0.64, 0.44), [0, 0.76, 0.24], [1, 1, 1], [0, 0, 0], 0.92);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.28, 0.62], [0.16, 0.12, 0.14], 0.05, 8);
+      cone('kaail-amengi-mandible', [side * 0.44, -0.1, 0.74], 0.12, 0.76, [0.55, 0, side * 0.32]);
+    }
+    openJaw(0.48, 0.64);
+  } else if (bossType === 'cleopatraPredator') {
+    // Bio-masque pharaonique doré à uræus & coiffe Némès de Cleopatra Predator
+    sphere('cleopatra-pharaoh-dome', [0, 0.32, -0.06], [0.68, 0.74, 0.76], 0.96);
+    add('cleopatra-nemes-wings', new THREE.BoxGeometry(1.42, 0.78, 0.22), [0, 0.36, -0.18], [1, 1, 1], [0, 0, 0], 0.86);
+    cone('cleopatra-uraeus-crest', [0, 0.88, 0.48], 0.13, 0.68, [0.22, 0, 0]);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.26, 0.26, 0.58], [0.15, 0.11, 0.13], 0.05, 8);
+    }
+    mandibles(0.46);
+    openJaw(0.44, 0.58);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

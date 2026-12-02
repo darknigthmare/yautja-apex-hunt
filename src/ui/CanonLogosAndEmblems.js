@@ -1351,6 +1351,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'kaail_alpha_predator':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-kaail-alpha" role="img" aria-label="Kaail Alpha Predator Originel">
+          <circle cx="40" cy="40" r="36" fill="#171410" stroke="#84cc16" stroke-width="2.2" />
+          <path d="M22 26 C30 12, 50 12, 58 26 L56 54 L40 66 L24 54 Z" fill="#d4c3a3" stroke="#e7dec8" stroke-width="2" />
+          <line x1="28" y1="38" x2="52" y2="38" stroke="#84cc16" stroke-width="3" />
+        </svg>
+      `.trim();
+
+    case 'cleopatra_predator':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-cleopatra" role="img" aria-label="Cleopatra Predator Reine du Nil">
+          <circle cx="40" cy="40" r="36" fill="#10182e" stroke="#eab308" stroke-width="2.2" />
+          <path d="M16 28 L26 16 L54 16 L64 28 L58 58 L40 66 L22 58 Z" fill="#1e3a8a" stroke="#fde047" stroke-width="2" />
+          <polygon points="40,12 45,26 35,26" fill="#fde047" />
+          <line x1="28" y1="39" x2="52" y2="39" stroke="#fde047" stroke-width="2.8" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5175,6 +5194,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#e0f2fe',
       label: 'SIBÉRIE KOLA 1991'
     };
+  } else if (biomeId.includes('lv1201') || mapHint.includes('lv1201') || mapHint.includes('forward_pod')) {
+    theme = {
+      primary: '#22c55e',
+      secondary: '#1d3826',
+      dark: '#08140d',
+      accent: '#86efac',
+      label: 'LV-1201 FORWARD PODS'
+    };
+  } else if (biomeId.includes('lethe') || mapHint.includes('lethe') || mapHint.includes('otago')) {
+    theme = {
+      primary: '#eab308',
+      secondary: '#283546',
+      dark: '#0a121b',
+      accent: '#fef08a',
+      label: 'LETHE PORT HILLS'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5366,6 +5401,19 @@ export function getMapMiniatureSvg(map) {
       <polygon points="18,60 44,24 68,46 88,28 106,60" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.84" />
       <circle cx="60" cy="24" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.9" />
       <line x1="60" y1="31" x2="60" y2="54" stroke="${theme.accent}" stroke-width="1.4" opacity="0.82" />
+    `;
+  } else if (biomeId.includes('lv1201') || mapHint.includes('lv1201') || mapHint.includes('forward_pod')) {
+    topographyPath = `
+      <rect x="38" y="22" width="44" height="16" rx="4" fill="none" stroke="${theme.accent}" stroke-width="1.7" opacity="0.9" />
+      <line x1="48" y1="38" x2="48" y2="60" stroke="${theme.primary}" stroke-width="1.6" opacity="0.82" />
+      <line x1="72" y1="38" x2="72" y2="60" stroke="${theme.primary}" stroke-width="1.6" opacity="0.82" />
+      <path d="M12,60 L108,60" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.72" />
+    `;
+  } else if (biomeId.includes('lethe') || mapHint.includes('lethe') || mapHint.includes('otago')) {
+    topographyPath = `
+      <polygon points="22,52 40,34 86,34 98,52" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
+      <line x1="60" y1="16" x2="60" y2="34" stroke="${theme.accent}" stroke-width="1.7" opacity="0.92" />
+      <circle cx="60" cy="16" r="4" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.9" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

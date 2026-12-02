@@ -116,7 +116,7 @@ test('the archive cannot supply physical crafting sources or become a certified 
   const result = getFidelityCoverage();
   assert.equal(result.summary.verifiedReplicas, 0);
   assert.equal(result.summary.trainingDossiers, 721);
-  assert.equal(result.summary.dedicatedRuntimeArchetypes, 93);
+  assert.equal(result.summary.dedicatedRuntimeArchetypes, 99);
   assert.equal(result.summary.physicalCraftRecipes, 41);
   assert.equal(result.summary.archiveCraftRecipes, 9);
   for (const recipe of getFidelityCoverage({ category: 'craft_recipe' }).entries) {

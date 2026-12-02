@@ -35,6 +35,8 @@ const EXPECTED_BIOMES = [
   'neonopolis_2030',
   'katanga_refinery_lv895',
   'siberia_cold_war_1991',
+  'lv1201_forward_pods',
+  'lethe_port_hills',
 ];
 
 function horizontalDistance(point) {

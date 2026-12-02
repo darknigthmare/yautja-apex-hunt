@@ -39,6 +39,11 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   lv895: 'katanga_refinery_lv895',
   siberia: 'siberia_cold_war_1991',
   kola: 'siberia_cold_war_1991',
+  lv1201: 'lv1201_forward_pods',
+  forward_pods: 'lv1201_forward_pods',
+  lethe: 'lethe_port_hills',
+  port_hills: 'lethe_port_hills',
+  otago: 'lethe_port_hills',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -80,6 +85,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'neonopolis_2030' ? 'scarface_neonopolis'
       : planetType === 'katanga_refinery_lv895' ? 'ahab_elder_lv223'
       : planetType === 'siberia_cold_war_1991' ? 'warlord_grendel_kok'
+      : planetType === 'lv1201_forward_pods' ? 'kaail_alpha_predator'
+      : planetType === 'lethe_port_hills' ? 'cleopatra_predator'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

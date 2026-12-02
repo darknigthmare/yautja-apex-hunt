@@ -77,6 +77,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   xeno_prowler: '/assets/textures/xeno-carapace.webp',
   xeno_exploder: '/assets/textures/hive-resin.webp',
   xeno_k_series_yellow: '/assets/textures/xeno-carapace.webp',
+  alexa_lex_woods_hunter: '/assets/textures/xeno-carapace.webp',
+  borgia_cyber_samurai: '/assets/textures/yautja-alloy.webp',
+  galgo_helder_mercenary: '/assets/textures/stargazer-tactical-composite.webp',
+  corrigan_lethe_miner: '/assets/textures/ryushi-frontier-panels.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -637,6 +641,33 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     colliderRadius: 0.78, attackInterval: 1.0, damageType: 'corrosion',
     attackKind: 'charge', chargeRange: 13.5, chargeMultiplier: 2.1,
     status: 'corrosion', statusDuration: 3.8,
+  }),
+  alexa_lex_woods_hunter: Object.freeze({
+    type: 'alexa_lex_woods_hunter', name: 'Alexa « Lex » Woods — Guide Polaire Marquée par Scar',
+    health: 245, damage: 24, speed: 4.5, attackRange: 3.8,
+    colliderRadius: 0.54, attackInterval: 0.96, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 11.5, chargeMultiplier: 1.85,
+    status: 'bleed', statusDuration: 3.0,
+  }),
+  borgia_cyber_samurai: Object.freeze({
+    type: 'borgia_cyber_samurai', name: 'Mercenaire Cybernétique Borgia Katana-Rig',
+    health: 280, damage: 27, speed: 5.2, attackRange: 3.6,
+    colliderRadius: 0.58, attackInterval: 0.9, damageType: 'energy',
+    attackKind: 'charge', chargeRange: 13.0, chargeMultiplier: 2.0,
+    status: 'bleed', statusDuration: 3.2,
+  }),
+  galgo_helder_mercenary: Object.freeze({
+    type: 'galgo_helder_mercenary', name: 'Galgo Helder — Mercenaire & Contrebandier de Tartarus',
+    health: 215, damage: 18, speed: 3.7, attackRange: 23,
+    colliderRadius: 0.54, attackInterval: 1.12, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 42,
+  }),
+  corrigan_lethe_miner: Object.freeze({
+    type: 'corrigan_lethe_miner', name: 'Corrigan — Mineur HAZMAT Orange de Lethe',
+    health: 205, damage: 17, speed: 3.3, attackRange: 20,
+    colliderRadius: 0.56, attackInterval: 1.24, damageType: 'thermal',
+    attackKind: 'projectile', projectileSpeed: 36,
+    status: 'burn', statusDuration: 2.6,
   }),
 });
 
@@ -2748,6 +2779,107 @@ function makeXenoKSeriesYellow(texture) {
   return group;
 }
 
+function makeAlexaLexWoodsHunter(texture) {
+  const group = new THREE.Group();
+  const parka = makeMaterial(0x7c2d12, null, { roughness: 0.86, metalness: 0.05 });
+  const polarPants = makeMaterial(0x272e35, null, { roughness: 0.82, metalness: 0.08 });
+  const skin = makeMaterial(0x704834, null, { roughness: 0.78, metalness: 0.04 });
+  const xenoShell = makeMaterial(0x1b2422, texture, { roughness: 0.24, metalness: 0.56 });
+  const acidMark = makeMaterial(0xa3e635, null, { emissive: 0x65a30d, emissiveIntensity: 1.1, roughness: 0.28 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.72, 5, 8), parka, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.66, 0.52, 0.38), parka, [0, 1.38, 0.02]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 1.98, 0.03]);
+  // Marque clanique de Scar sur la joue
+  addPart(group, new THREE.BoxGeometry(0.06, 0.14, 0.05), acidMark, [0.11, 1.96, 0.23]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.092, 0.66, 4, 7), polarPants, [side * 0.18, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.16, 0.26), polarPants, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), parka, [side * 0.42, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Bouclier en crâne Xénomorphe (bras gauche) & lance caudale barbelée (bras droit) — AVP 2004
+  addPart(group, new THREE.SphereGeometry(0.34, 10, 8), xenoShell, [-0.56, 1.26, 0.44], [0.55, 1.15, 0.7]);
+  addPart(group, new THREE.CylinderGeometry(0.045, 0.055, 2.35, 7), xenoShell, [0.46, 1.28, 0.66], null, [Math.PI / 2.2, 0, 0]);
+  addPart(group, new THREE.ConeGeometry(0.11, 0.48, 6), xenoShell, [0.46, 1.48, 1.84], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'alexa_lex_woods_hunter';
+  group.userData.combatRead = 'lex_woods_xeno_spear_and_shield';
+  return group;
+}
+
+function makeBorgiaCyberSamurai(texture) {
+  const group = new THREE.Group();
+  const cyberPlate = makeMaterial(0x1e2430, texture, { roughness: 0.28, metalness: 0.86 });
+  const crimsonTrim = makeMaterial(0x881337, null, { roughness: 0.44, metalness: 0.5 });
+  const neonPlasma = makeMaterial(0xe879f9, null, { emissive: 0xd946ef, emissiveIntensity: 1.55, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), cyberPlate, [0, 1.28, 0]);
+  addPart(group, new THREE.BoxGeometry(0.76, 0.64, 0.42), cyberPlate, [0, 1.44, 0.04]);
+  addPart(group, new THREE.BoxGeometry(0.84, 0.16, 0.46), crimsonTrim, [0, 1.12, 0.04]);
+  addPart(group, new THREE.SphereGeometry(0.25, 12, 8), cyberPlate, [0, 2.04, 0.03]);
+  // Casque Oni cybernétique à cornes & visière néon Borgia
+  addPart(group, new THREE.BoxGeometry(0.34, 0.08, 0.08), neonPlasma, [0, 2.06, 0.25]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.ConeGeometry(0.05, 0.34, 5), crimsonTrim, [side * 0.2, 2.28, 0.12], null, [0.15, 0, side * -0.45]);
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.7, 4, 7), cyberPlate, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), crimsonTrim, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.085, 0.62, 4, 7), cyberPlate, [side * 0.46, 1.3, 0.08], null, [0.22, 0, side * 0.22]);
+  }
+  // Katana plasma Borgia Industries
+  addPart(group, new THREE.BoxGeometry(0.05, 0.12, 1.58), neonPlasma, [0.5, 1.24, 0.88], null, [0.12, -0.14, 0]);
+  group.userData.silhouette = 'borgia_cyber_samurai';
+  group.userData.combatRead = 'borgia_plasma_katana_samurai';
+  return group;
+}
+
+function makeGalgoHelderMercenary(texture) {
+  const group = new THREE.Group();
+  const smugglerCoat = makeMaterial(0x3b444b, texture, { roughness: 0.7, metalness: 0.22 });
+  const armorVest = makeMaterial(0x273038, texture, { roughness: 0.44, metalness: 0.64 });
+  const skin = makeMaterial(0xb48668, null, { roughness: 0.78, metalness: 0.04 });
+  const visorOrange = makeMaterial(0xf59e0b, null, { emissive: 0xb45309, emissiveIntensity: 1.1, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.76, 5, 8), smugglerCoat, [0, 1.28, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.58, 0.38), armorVest, [0, 1.42, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.52, 0.24), armorVest, [0, 1.44, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.04, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.28, 0.09, 0.08), visorOrange, [0, 2.06, 0.23]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.098, 0.7, 4, 7), smugglerCoat, [side * 0.19, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), armorVest, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.6, 4, 7), smugglerCoat, [side * 0.44, 1.3, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Carabine à impulsions de contrebandier de Tartarus
+  addPart(group, new THREE.BoxGeometry(0.13, 0.18, 1.12), armorVest, [0.44, 1.28, 0.72]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.06, 0.36), visorOrange, [0.44, 1.4, 0.94]);
+  group.userData.silhouette = 'galgo_helder_mercenary';
+  group.userData.combatRead = 'tartarus_smuggler_pulse_carbine';
+  return group;
+}
+
+function makeCorriganLetheMiner(texture) {
+  const group = new THREE.Group();
+  const hazmatOrange = makeMaterial(0xea580c, texture, { roughness: 0.62, metalness: 0.18 });
+  const darkHarness = makeMaterial(0x272e36, null, { roughness: 0.48, metalness: 0.66 });
+  const lampGlow = makeMaterial(0xfef08a, null, { emissive: 0xeab308, emissiveIntensity: 1.5, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.74, 5, 8), hazmatOrange, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.72, 0.56, 0.42), darkHarness, [0, 1.4, 0.02]);
+  addPart(group, new THREE.CylinderGeometry(0.18, 0.2, 0.66, 8), darkHarness, [0, 1.42, -0.32]);
+  addPart(group, new THREE.SphereGeometry(0.26, 12, 8), hazmatOrange, [0, 2.02, 0.03]);
+  addPart(group, new THREE.SphereGeometry(0.09, 8, 6), lampGlow, [0, 2.16, 0.24]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.68, 4, 7), hazmatOrange, [side * 0.19, 0.45, 0]);
+    addPart(group, new THREE.BoxGeometry(0.23, 0.18, 0.28), darkHarness, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.085, 0.6, 4, 7), hazmatOrange, [side * 0.45, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Chalumeau / Riveteuse lourde industrielle de Dead Hills (Lethe)
+  addPart(group, new THREE.BoxGeometry(0.16, 0.22, 1.04), darkHarness, [0.46, 1.26, 0.7]);
+  addPart(group, new THREE.SphereGeometry(0.09, 8, 6), lampGlow, [0.46, 1.26, 1.24]);
+  group.userData.silhouette = 'corrigan_lethe_miner';
+  group.userData.combatRead = 'lethe_hazmat_miner_welder';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2812,6 +2944,10 @@ const meshFactories = Object.freeze({
   xeno_prowler: makeXenoProwler,
   xeno_exploder: makeXenoExploder,
   xeno_k_series_yellow: makeXenoKSeriesYellow,
+  alexa_lex_woods_hunter: makeAlexaLexWoodsHunter,
+  borgia_cyber_samurai: makeBorgiaCyberSamurai,
+  galgo_helder_mercenary: makeGalgoHelderMercenary,
+  corrigan_lethe_miner: makeCorriganLetheMiner,
 });
 
 function setPosition(target, value) {

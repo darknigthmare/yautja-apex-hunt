@@ -150,7 +150,7 @@ function hazardSignal(spec, player) {
 
 test('catalogue hazards retain their real damage family and status through Environment and Game with existing forged protections', () => {
   const hazards = Object.values(BIOME_PROP_CATALOG).flatMap(plan => plan.hazardZones);
-  assert.equal(hazards.length, 54);
+  assert.equal(hazards.length, 58);
   assert.ok(hazards.every(hazard => ['generic', 'acid', 'fire', 'energy', 'plasma'].includes(hazard.damageType)));
   const player = new YautjaPlayer(new THREE.Scene());
   const forge = new YautjaTrophyCraftsmanshipForgeSystem('qa-existing-forged-protections');

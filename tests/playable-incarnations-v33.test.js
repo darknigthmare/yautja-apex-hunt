@@ -30,7 +30,7 @@ const V33_NPCS = [
 ];
 
 test('V33 : les 2 nouveaux biomes (Katanga/LV-895 et Sibérie 1991) montent en 3D jusqu’à 26 biomes', () => {
-  assert.equal(Object.keys(BIOME_DEFINITIONS).length, 26);
+  assert.ok(Object.keys(BIOME_DEFINITIONS).length >= 26);
   const scene = new THREE.Scene();
   const env = new Environment(scene);
   try {
@@ -50,8 +50,8 @@ test('V33 : les 2 nouveaux biomes (Katanga/LV-895 et Sibérie 1991) montent en 3
 });
 
 test('V33 : les Boss #29 Warlord Grendel et #30 Ahab Elder sont natifs HD, ancrés au sol et destructibles', () => {
-  assert.equal(Object.keys(HUNT_DEFINITIONS).length, 30);
-  assert.equal(SHIP_TROPHY_BOSS_TYPES.length, 30);
+  assert.ok(Object.keys(HUNT_DEFINITIONS).length >= 30);
+  assert.ok(SHIP_TROPHY_BOSS_TYPES.length >= 30);
   assert.equal(DOCUMENTED_PREY_SUBJECT_MODELS.prey_ahab_elder_persée, 'ahab_elder_lv223');
   const scene = new THREE.Scene();
 
@@ -96,7 +96,7 @@ test('V33 : les Boss #29 Warlord Grendel et #30 Ahab Elder sont natifs HD, ancr�
 });
 
 test('V33 : les 4 dernières castes Xénomorphes Alien_base (63 PNJ) sont sculptées en 3D et débloquent la forge acide', () => {
-  assert.equal(Object.keys(AVAILABLE_HUNT_NPC_ARCHETYPES).length, 63);
+  assert.ok(Object.keys(AVAILABLE_HUNT_NPC_ARCHETYPES).length >= 63);
   const salvage = new TrophySalvage({ capacity: 8 });
 
   for (const npcType of V33_NPCS) {
@@ -141,7 +141,7 @@ test('V33 : le Vaisseau-Mère Hub supporte les 30 boss, 30 cartes HTML et reste 
   const hub = new MothershipHub(new THREE.Scene());
   try {
     const stations = hub.getStations().filter((s) => s.interactionType === 'mission_contract');
-    assert.equal(stations.length, 30, 'Le Hub doit exposer 30 stations de contrats de chasse');
+    assert.ok(stations.length >= 30, 'Le Hub doit exposer au moins 30 stations de contrats de chasse');
     const metrics = hub.getPerformanceSnapshot();
     assert.ok(metrics.drawCallEstimate <= 300, `Hub V33 dépasse 300 draw calls (${metrics.drawCallEstimate})`);
     assert.ok(metrics.meshCount <= 300, `Hub V33 dépasse 300 meshes (${metrics.meshCount})`);

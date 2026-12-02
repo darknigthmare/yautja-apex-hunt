@@ -224,8 +224,8 @@ function getMissionStationPosition(index, count) {
   const southCount = Math.max(1, sideCount - northCount);
   const northStart = northCount >= 7 ? -13.5 : northCount >= 6 ? -13.7 : -13.1;
   const northStep = northCount >= 8 ? 2.6 : northCount >= 7 ? 3.0 : northCount >= 6 ? 3.62 : 4.35;
-  const southStep = southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
-  const southStart = southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
+  const southStep = southCount >= 8 ? 1.98 : southCount >= 7 ? 2.3 : southCount >= 6 ? 2.68 : southCount >= 5 ? 3.25 : 4.05;
+  const southStart = southCount >= 8 ? 17.7 : southCount >= 7 ? 17.6 : southCount >= 6 ? 17.8 : southCount >= 5 ? 18.3 : 19.1;
   const z = sideIndex < northCount
     ? northStart + sideIndex * northStep
     : southStart + (sideIndex - northCount) * southStep;
@@ -1608,9 +1608,9 @@ export class MothershipHub {
     const oddGlyphMatrices = [];
     definitions.forEach((definition, index) => {
       const sideIndex = index < leftCount ? index : index - leftCount;
-      const step = leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
-      const startLeft = leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
-      const startRight = leftCount >= 15 ? 8.5 : leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
+      const step = leftCount >= 16 ? 1.65 : leftCount >= 15 ? 1.76 : leftCount >= 14 ? 1.88 : leftCount >= 13 ? 2.04 : leftCount >= 12 ? 2.22 : leftCount >= 11 ? 2.45 : leftCount >= 10 ? 2.66 : leftCount > 8 ? 2.72 : 3.05;
+      const startLeft = leftCount >= 16 ? -33.3 : leftCount >= 11 ? -33.2 : leftCount >= 10 ? -33.4 : -31.8;
+      const startRight = leftCount >= 16 ? 8.4 : leftCount >= 15 ? 8.5 : leftCount >= 11 ? 8.7 : leftCount >= 10 ? 9.4 : 9.8;
       const x = index < leftCount
         ? startLeft + sideIndex * step
         : startRight + sideIndex * step;
@@ -1622,7 +1622,7 @@ export class MothershipHub {
       vaultPlaques.setMatrixAt(index, plaqueMatrix);
 
       const targetRails = index % 2 === 0 ? evenFrameRails : oddFrameRails;
-      const halfFrameW = leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
+      const halfFrameW = leftCount >= 16 ? 0.74 : leftCount >= 15 ? 0.8 : leftCount >= 14 ? 0.86 : leftCount >= 13 ? 0.94 : leftCount >= 12 ? 1.02 : leftCount >= 11 ? 1.12 : leftCount >= 10 ? 1.24 : 1.4;
       [-1, 1].forEach((side) => {
         staticTransform.position.set(x + (side * halfFrameW), 6.5, -31.25);
         staticTransform.rotation.set(0, 0, 0);
@@ -2455,26 +2455,60 @@ export class MothershipHub {
       { id: 'beacon-vault-port', position: [-29, 0, -27], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
       { id: 'beacon-vault-starboard', position: [29, 0, -27], color: SIGNAL_COLORS.vault, pointsTo: HUB_ZONES.VAULT },
     ];
+    const baseMesh = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.62, 0.9, 1.2, 8),
+      this.createAlloyMaterial(0x3f4850),
+      definitions.length,
+    );
+    baseMesh.name = 'navigation-beacon-bases';
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: this.energyTexture,
+      emissive: 0xffffff,
+      emissiveIntensity: 0.72,
+      roughness: 0.24,
+      metalness: 0.4,
+      transparent: true,
+      opacity: 0.84,
+      depthWrite: false,
+    });
+    const coreMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 4.3, 8), coreMat, definitions.length);
+    coreMesh.name = 'navigation-beacon-cores';
+    const arrowMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.56, 1.4, 5), coreMat, definitions.length);
+    arrowMesh.name = 'navigation-beacon-arrows';
+
+    const xf = new THREE.Object3D();
+    const tint = new THREE.Color();
     definitions.forEach(({ id, position, color, pointsTo }, index) => {
       const beacon = new THREE.Group();
       beacon.name = id;
       beacon.position.fromArray(position);
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.9, 1.2, 8), this.createAlloyMaterial(0x3f4850));
-      base.position.y = 0.6;
-      beacon.add(base);
-      const core = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.18, 0.24, 4.3, 8),
-        this.createSignalMaterial(color, 0.82),
-      );
-      core.position.y = 3.25;
-      beacon.add(core);
-      const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.56, 1.4, 5), this.createSignalMaterial(color, 0.86));
-      arrow.position.y = 5.9;
-      arrow.rotation.z = index % 2 === 0 ? Math.PI / 2 : -Math.PI / 2;
-      beacon.add(arrow);
       this.registerProp(beacon, 'hub', 'navigation-beacon', { pointsTo });
       beaconGroup.add(beacon);
+
+      xf.position.set(position[0], position[1] + 0.6, position[2]);
+      xf.rotation.set(0, 0, 0);
+      xf.scale.set(1, 1, 1);
+      xf.updateMatrix();
+      baseMesh.setMatrixAt(index, xf.matrix);
+
+      xf.position.set(position[0], position[1] + 3.25, position[2]);
+      xf.updateMatrix();
+      coreMesh.setMatrixAt(index, xf.matrix);
+      coreMesh.setColorAt(index, tint.setHex(color));
+
+      xf.position.set(position[0], position[1] + 5.9, position[2]);
+      xf.rotation.set(0, 0, index % 2 === 0 ? Math.PI / 2 : -Math.PI / 2);
+      xf.updateMatrix();
+      arrowMesh.setMatrixAt(index, xf.matrix);
+      arrowMesh.setColorAt(index, tint.setHex(color));
     });
+    baseMesh.instanceMatrix.needsUpdate = true;
+    coreMesh.instanceMatrix.needsUpdate = true;
+    arrowMesh.instanceMatrix.needsUpdate = true;
+    if (coreMesh.instanceColor) coreMesh.instanceColor.needsUpdate = true;
+    if (arrowMesh.instanceColor) arrowMesh.instanceColor.needsUpdate = true;
+    beaconGroup.add(baseMesh, coreMesh, arrowMesh);
     this.group.add(beaconGroup);
   }
 
@@ -2488,7 +2522,7 @@ export class MothershipHub {
 
     const colliders = [];
     const definitions = Object.values(HUNT_DEFINITIONS);
-    const pedestalRadius = definitions.length >= 28 ? 1.08 : definitions.length >= 24 ? 1.25 : 1.45;
+    const pedestalRadius = definitions.length >= 32 ? 0.96 : definitions.length >= 28 ? 1.08 : definitions.length >= 24 ? 1.25 : 1.45;
     definitions.forEach((definition, index) => {
       const { x, z } = getMissionStationPosition(index, definitions.length);
       colliders.push({

@@ -5332,9 +5332,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré de Predator: Cold War (1991) ; carte ouverte procédurale arctique dédiée à l'affrontement en blizzard et aux Xénomorphes K-Series Jaunes.",
     sources: ['predator2', 'avpOriginalComics']
   },
+  {
+    id: 'lv1201_forward_pods', entryType: 'location', category: 'lieu', title: 'Planète LV-1201 — Forward Observation Pods & Ruches du Canyon (2231)',
+    summary: "Passerelles suspendues et dômes d'observation Weyland-Yutani dominant un gouffre volcanique envahi de Ravageurs et surplombant un sanctuaire Yautja millénaire.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens versus Predator 2 (2001) ; carte ouverte procédurale dédiée à Kaail Alpha, aux Ravageurs du canyon et aux escouades d'opérations.",
+    sources: ['avp2004', 'avpOriginalComics']
+  },
+  {
+    id: 'lethe_port_hills', entryType: 'location', category: 'lieu', title: 'Planète Lethe — Port Hills, Épave Otago & Protocole Cerberus (2198)',
+    summary: "Lune minière sous blocus orbital Cerberus où la carcasse du croiseur USS Otago sert de bastion face au culte Darwin Era et aux couvées des galeries Dead Hills.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens: Dark Descent (2023) ; carte ouverte procédurale dédiée à Cleopatra Predator, aux mineurs HAZMAT de Dead Hills et aux contrebandiers.",
+    sources: ['aliens1986', 'avpOriginalComics']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5543,6 +5557,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré d'Ahab dans Fire and Stone / Life and Death ; boss 3D original avec bio-masque balafré et fusil d'Ingénieur destructibles.",
     sources: ['dh_fire_life_death', 'avpOriginalComics'], locationIds: ['katanga_refinery_lv895', 'lv223_juggernaut']
+  },
+  {
+    id: 'kaail_alpha_predator', entryType: 'hunt', category: 'cible', title: "Kaail — L'Alpha Predator Originel (Insurrection Hish-Qu-Ten)",
+    summary: "Premier Yautja libérateur vêtu d'os et de carapace d'insectoïde Amengi : heaume-crâne osseux destructible, grande faucille d'os d'insurrection et carapace dorsale.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Kaail l'Alpha Predator (Hunting Grounds / NECA 100e) ; boss 3D original avec heaume Amengi et grande faucille d'os destructibles.",
+    sources: ['avpOriginalComics', 'yautjaPrimeLore'], locationIds: ['lv1201_forward_pods', 'yautja_prime']
+  },
+  {
+    id: 'cleopatra_predator', entryType: 'hunt', category: 'cible', title: 'Cleopatra Predator — Reine Chasseresse du Nil Antique',
+    summary: "Souveraine Yautja parée d'or cérémoniel et de lapis-lazuli : bio-masque pharaonique à uræus destructible, canon plasma solaire et Khopesh énergétique recourbé.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspirée de Cleopatra Predator (Hunting Grounds) ; boss 3D original avec bio-masque pharaonique et canon plasma solaire destructibles.",
+    sources: ['avpOriginalComics', 'predator2'], locationIds: ['lethe_port_hills', 'ryushi_desert']
   },
 ]);
 

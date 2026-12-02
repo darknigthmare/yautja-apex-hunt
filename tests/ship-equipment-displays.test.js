@@ -62,8 +62,8 @@ test('fifteen source-aware cranial/carapace studies replace abstract trophy and 
   const hub = new MothershipHub(new THREE.Scene());
   try {
     const registry = attachShipEquipmentDisplays(hub);
-    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'trophy').length, 30);
-    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').length, 30);
+    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'trophy').length, 32);
+    assert.equal(registry.entries.filter(entry => entry.inspectionType === 'contract_projection').length, 32);
     for (const definition of Object.values(HUNT_DEFINITIONS)) {
       const trophy = hub.trophyDisplays.get(definition.id), projection = hub.group.getObjectByName(`hologram-${definition.id}`);
       assert.equal(trophy.userData.sourceBossType, definition.bossType);

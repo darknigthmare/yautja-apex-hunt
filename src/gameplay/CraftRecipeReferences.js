@@ -30,6 +30,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'xeno_prowler',
   'xeno_exploder',
   'xeno_k_series_yellow',
+  'alexa_lex_woods_hunter',
+  'borgia_cyber_samurai',
+  'galgo_helder_mercenary',
+  'corrigan_lethe_miner',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

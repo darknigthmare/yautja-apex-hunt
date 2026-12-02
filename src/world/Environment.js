@@ -360,6 +360,32 @@ const BIOME_STYLE = Object.freeze({
     sun: 0x38bdf8,
     ground: 0x5c7285,
   },
+  lv1201_forward_pods: {
+    background: 0x09120c,
+    fog: 0.0044,
+    ambient: 0x5c7c66,
+    ambientIntensity: 1.58,
+    hemisphereSky: 0x86efac,
+    hemisphereGround: 0x111a14,
+    hemisphereIntensity: 1.44,
+    key: 0xdcfce7,
+    keyIntensity: 2.66,
+    sun: 0x22c55e,
+    ground: 0x2a352c,
+  },
+  lethe_port_hills: {
+    background: 0x0b121c,
+    fog: 0.0038,
+    ambient: 0x76899d,
+    ambientIntensity: 1.62,
+    hemisphereSky: 0xfef08a,
+    hemisphereGround: 0x17202b,
+    hemisphereIntensity: 1.46,
+    key: 0xf8fafc,
+    keyIntensity: 2.68,
+    sun: 0xeab308,
+    ground: 0x3e4c59,
+  },
 });
 
 const PROP_HEIGHTS = Object.freeze({
@@ -432,6 +458,10 @@ const PROP_HEIGHTS = Object.freeze({
   lv895_engineer_ruins: 19,
   siberia_radar_outpost: 17,
   siberia_crashed_yautja_ship: 18,
+  lv1201_observation_pod: 19,
+  lv1201_canyon_hive_spire: 18,
+  lethe_otago_wreckage: 18,
+  lethe_cerberus_relay: 19,
 });
 
 const ARCH_PROP_TYPES = new Set(['ritual_gate', 'clan_gate', 'hive_bulkhead', 'bone_arch']);
@@ -497,6 +527,10 @@ const STATIC_INSTANCE_BATCH_NAMES = Object.freeze({
   katangaPillars: 'lv895-engineer-ruin-pillars',
   siberiaPines: 'siberia-taiga-snow-pines',
   siberiaCrags: 'siberia-permafrost-ice-crags',
+  lv1201PodPylons: 'lv1201-forward-pod-pylons',
+  lv1201HiveSpires: 'lv1201-canyon-hive-spires',
+  letheMineTowers: 'lethe-dead-hills-mine-towers',
+  letheIceCrags: 'lethe-port-hills-ice-crags',
   gunnisonWindows: 'gunnison-emergency-windows',
   gunnisonPineTrunks: 'gunnison-crash-forest-pine-trunks',
   gunnisonPineCrowns: 'gunnison-crash-forest-pine-crowns',
@@ -1181,6 +1215,12 @@ export class Environment {
     } else if (this.currentBiome === 'siberia_cold_war_1991') {
       this.createSiberiaColdWar1991();
       this.createDriftingParticles(0xe0f2fe, 340);
+    } else if (this.currentBiome === 'lv1201_forward_pods') {
+      this.createLv1201ForwardPods();
+      this.createDriftingParticles(0x4ade80, 290);
+    } else if (this.currentBiome === 'lethe_port_hills') {
+      this.createLethePortHills();
+      this.createDriftingParticles(0xbae6fd, 320);
     } else {
       this.createColosseumPillars();
       this.createDriftingParticles(0xff3300, 450);
@@ -1192,7 +1232,7 @@ export class Environment {
     this.completeHuntRouteColliderBudget();
     this.createGroundCover();
     if (this.currentBiome === 'gunnison_outbreak') this.setWeatherEvent('rain');
-    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895'].includes(this.currentBiome);
+    this.sunSphere.visible = this.biomeGroup.visible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods'].includes(this.currentBiome);
     this.setReducedMotion(this.reducedMotion);
     return true;
   }
@@ -1853,7 +1893,7 @@ export class Environment {
     const x = vector ? vector.x : Number(xOrPosition) || 0;
     const z = vector ? vector.z : Number(zValue) || 0;
     const distance = Math.hypot(x, z);
-    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991']
+    const biomePhase = ['jungle', 'hive_lv426', 'ryushi_desert', 'yautja_prime', 'genna_deathworld', 'stargazer_blacksite', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills']
       .indexOf(this.currentBiome) * 37;
     let height = Math.sin(x * 0.03) * Math.cos(z * 0.03) * 3.4;
     height += Math.sin((x + biomePhase) * 0.009) * Math.cos((z - biomePhase) * 0.011) * 6.2;
@@ -2374,7 +2414,7 @@ export class Environment {
   }
 
   createGroundCover() {
-    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240 };
+    const foliageCounts = { jungle: 384, genna_deathworld: 360, ryushi_desert: 220, hive_lv426: 160, stargazer_blacksite: 260, los_angeles_1997: 128, gunnison_outbreak: 240, sevastopol_station: 96, lv223_juggernaut: 160, great_plains_1719: 340, usm_auriga: 96, killer_eras_sanctuary: 300, fiorina_fury_161: 96, game_preserve_planet: 350, nostromo_derelict_lv426: 96, planet4_necropolis: 220, renaissance_station_2142: 96, hadleys_hope_colony: 120, xenomorph_prime_g435: 140, prodigy_new_siam_2120: 280, bg386_freyas_prospect: 320, neonopolis_2030: 110, katanga_refinery_lv895: 120, siberia_cold_war_1991: 240, lv1201_forward_pods: 220, lethe_port_hills: 180 };
     const foliageCount = foliageCounts[this.currentBiome] ?? 0;
     const routeSegments = [];
     this.routeRoot?.traverse((object) => {
@@ -3558,6 +3598,112 @@ export class Environment {
     }
   }
 
+  createLv1201ForwardPods() {
+    const pylonMat = this.createTexturedMaterial({
+      color: 0x3b4942,
+      path: '/assets/textures/stargazer-tactical-composite.webp',
+      repeat: 2,
+      roughness: 0.56,
+      metalness: 0.48,
+    });
+    const spireMat = this.createTexturedMaterial({
+      color: 0x24332a,
+      path: '/assets/textures/hive-resin.webp',
+      repeat: 2,
+      roughness: 0.44,
+      metalness: 0.28,
+    });
+    const count = 26;
+    const pylons = new THREE.InstancedMesh(new THREE.CylinderGeometry(2.0, 2.6, 20, 8), pylonMat, count);
+    const spires = new THREE.InstancedMesh(new THREE.ConeGeometry(3.4, 15, 7), spireMat, count);
+    pylons.name = STATIC_INSTANCE_BATCH_NAMES.lv1201PodPylons;
+    spires.name = STATIC_INSTANCE_BATCH_NAMES.lv1201HiveSpires;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.16;
+      const dist = 286 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.1, `lv12-pylon-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 10.0, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      pylons.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 7.5, placed.z);
+      transform.updateMatrix();
+      spires.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 20.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.7, height: 20, baseY: ground, blocksProjectiles: true, sourceId: `lv12-pylon-${i + 1}` });
+      }
+    }
+    for (const batch of [pylons, spires]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === pylons ? '/assets/textures/stargazer-tactical-composite.webp' : '/assets/textures/hive-resin.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
+  createLethePortHills() {
+    const towerMat = this.createTexturedMaterial({
+      color: 0x4b5866,
+      path: '/assets/textures/ryushi-frontier-panels.webp',
+      repeat: 2,
+      roughness: 0.58,
+      metalness: 0.46,
+    });
+    const cragMat = this.createTexturedMaterial({
+      color: 0x5c7084,
+      path: '/assets/textures/bouvetoya-ice-rock.webp',
+      repeat: 2,
+      roughness: 0.66,
+      metalness: 0.16,
+    });
+    const count = 26;
+    const towers = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 18, 3.4), towerMat, count);
+    const crags = new THREE.InstancedMesh(new THREE.ConeGeometry(3.2, 15, 6), cragMat, count);
+    towers.name = STATIC_INSTANCE_BATCH_NAMES.letheMineTowers;
+    crags.name = STATIC_INSTANCE_BATCH_NAMES.letheIceCrags;
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + 0.22;
+      const dist = 288 + (i % 4) * 74;
+      const placed = this.resolveLegacyPlacement(Math.cos(angle) * dist, Math.sin(angle) * dist, 4.0, `let-tower-${i + 1}`);
+      const ground = this.sampleHeight(placed.x, placed.z);
+      transform.position.set(placed.x, ground + 9.0, placed.z);
+      transform.rotation.set(0, angle, 0);
+      transform.scale.setScalar(1);
+      transform.updateMatrix();
+      towers.setMatrixAt(i, transform.matrix);
+      transform.position.set(placed.x, ground + 7.5, placed.z);
+      transform.updateMatrix();
+      crags.setMatrixAt(i, transform.matrix);
+      if (i % 2 === 0) {
+        this.treePerches.push(new THREE.Vector3(placed.x, ground + 18.6, placed.z));
+        this.obstacleColliders.push({ x: placed.x, z: placed.z, radius: 2.7, height: 18, baseY: ground, blocksProjectiles: true, sourceId: `let-tower-${i + 1}` });
+      }
+    }
+    for (const batch of [towers, crags]) {
+      batch.castShadow = true;
+      batch.receiveShadow = true;
+      batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      batch.instanceMatrix.needsUpdate = true;
+      batch.userData.staticEnvironmentBatch = true;
+      batch.userData.texturePath = batch === towers ? '/assets/textures/ryushi-frontier-panels.webp' : '/assets/textures/bouvetoya-ice-rock.webp';
+      batch.computeBoundingBox();
+      batch.computeBoundingSphere();
+      this.biomeGroup.add(batch);
+      this.staticInstanceBatches.push(batch);
+    }
+  }
+
   createStargazerBlacksite() {
     const composite = this.createTexturedMaterial({
       color: 0x344550,
@@ -4582,7 +4728,7 @@ export class Environment {
   setVisible(visible) {
     const isVisible = Boolean(visible);
     this.biomeGroup.visible = isVisible;
-    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895'].includes(this.currentBiome);
+    this.sunSphere.visible = isVisible && !['hive_lv426', 'los_angeles_1997', 'gunnison_outbreak', 'sevastopol_station', 'usm_auriga', 'fiorina_fury_161', 'nostromo_derelict_lv426', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'neonopolis_2030', 'katanga_refinery_lv895', 'lv1201_forward_pods'].includes(this.currentBiome);
     this.ambientLight.visible = isVisible;
     this.hemisphereLight.visible = isVisible;
     this.mainLight.visible = isVisible;

@@ -576,6 +576,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "xeno",
     "damageType": "corrosion",
     "behavior": "charge"
+  },
+  {
+    "id": "alexa_lex_woods_hunter",
+    "name": "Alexa « Lex » Woods — Guide Polaire Marquée par Scar",
+    "builder": "makeAlexaLexWoodsHunter",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "humanoid",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "borgia_cyber_samurai",
+    "name": "Mercenaire Cybernétique Borgia Katana-Rig",
+    "builder": "makeBorgiaCyberSamurai",
+    "texture": "/assets/textures/yautja-alloy.webp",
+    "family": "humanoid",
+    "damageType": "energy",
+    "behavior": "charge"
+  },
+  {
+    "id": "galgo_helder_mercenary",
+    "name": "Galgo Helder — Mercenaire & Contrebandier de Tartarus",
+    "builder": "makeGalgoHelderMercenary",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "corrigan_lethe_miner",
+    "name": "Corrigan — Mineur HAZMAT Orange de Lethe",
+    "builder": "makeCorriganLetheMiner",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "thermal",
+    "behavior": "projectile"
   }
 ]);
 
@@ -866,6 +902,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "textures": [
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "kaail_alpha_predator",
+    "bossType": "kaailAlpha",
+    "file": "src/entities/KaailAlphaBoss.js",
+    "className": "KaailAlphaBoss",
+    "textures": [
+      "/assets/textures/feral-bone-composite.webp",
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/yautja-leather-net.webp"
+    ]
+  },
+  {
+    "id": "cleopatra_predator",
+    "bossType": "cleopatraPredator",
+    "file": "src/entities/CleopatraBoss.js",
+    "className": "CleopatraBoss",
+    "textures": [
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"
     ]
   }

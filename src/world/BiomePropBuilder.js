@@ -29,6 +29,8 @@ const BIOME_ACCENTS = Object.freeze({
   neonopolis_2030: 0xd946ef,
   katanga_refinery_lv895: 0xf59e0b,
   siberia_cold_war_1991: 0x38bdf8,
+  lv1201_forward_pods: 0x22c55e,
+  lethe_port_hills: 0xeab308,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1386,6 +1388,34 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('sib-ship-core', () => new THREE.OctahedronGeometry(2.4, 1)), materials.signal, { position: [0, 5.2, 4.8], castShadow: false, name: `${spec.id}-plasma-core` });
       return tagVisual(group, 'siberia_crashed_yautja_ship', 'siberia-crashed-yautja-arctic-ship');
     }
+    if (spec.type === 'lv1201_observation_pod') {
+      // Forward Observation Pod suspendu de Weyland-Yutani sur LV-1201 (AVP2 2001)
+      addMesh(group, this.geometry('lv12-pod-pylon', () => new THREE.CylinderGeometry(3.4, 5.2, 11.5, 8)), materials.dark, { position: [0, 5.75, 0], name: `${spec.id}-pylon` });
+      addMesh(group, this.geometry('lv12-pod-dome', () => new THREE.CylinderGeometry(8.8, 7.6, 6.2, 10)), surface, { position: [0, 14.2, 0], name: `${spec.id}-dome` });
+      addMesh(group, this.geometry('lv12-pod-visor', () => new THREE.TorusGeometry(8.3, 0.55, 6, 16)), materials.signal, { position: [0, 14.4, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-visor` });
+      return tagVisual(group, 'lv1201_observation_pod', 'lv1201-weyland-forward-observation-pod');
+    }
+    if (spec.type === 'lv1201_canyon_hive_spire') {
+      // Flèche Biomécanique de la Ruche Profonde du Canyon LV-1201
+      addMesh(group, this.geometry('lv12-hive-base', () => new THREE.CylinderGeometry(6.8, 10.2, 5.4, 9)), surface, { position: [0, 2.7, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('lv12-hive-spire', () => new THREE.ConeGeometry(5.6, 16.5, 8)), materials.membrane, { position: [0, 11.8, 0], name: `${spec.id}-spire` });
+      addMesh(group, this.geometry('lv12-hive-glow', () => new THREE.SphereGeometry(2.6, 10, 8)), materials.signal, { position: [0, 6.4, 4.6], castShadow: false, name: `${spec.id}-glow` });
+      return tagVisual(group, 'lv1201_canyon_hive_spire', 'lv1201-canyon-deep-hive-spire');
+    }
+    if (spec.type === 'lethe_otago_wreckage') {
+      // Carcasse blindée du croiseur USS Otago écrasé sur Lethe (Dark Descent 2023)
+      addMesh(group, this.geometry('let-otago-hull', () => createBeveledSceneryBox(24, 7.6, 13.5, 0.35)), surface, { position: [0, 3.8, 0], rotation: [0, 0.12, -0.14], name: `${spec.id}-hull` });
+      addMesh(group, this.geometry('let-otago-bridge', () => createBeveledSceneryBox(9.2, 6.2, 7.4, 0.25)), materials.dark, { position: [-4.2, 10.2, -1.2], name: `${spec.id}-bridge` });
+      addMesh(group, this.geometry('let-otago-thruster', () => new THREE.CylinderGeometry(2.4, 2.8, 5.2, 10)), materials.signal, { position: [10.4, 4.2, 0], rotation: [0, 0, Math.PI / 2], castShadow: false, name: `${spec.id}-thruster` });
+      return tagVisual(group, 'lethe_otago_wreckage', 'lethe-uss-otago-crashed-cruiser');
+    }
+    if (spec.type === 'lethe_cerberus_relay') {
+      // Tour Relais Orbitale du Protocole Cerberus (Lethe / Port Hills)
+      addMesh(group, this.geometry('let-cerb-base', () => createBeveledSceneryBox(16, 4.4, 16, 0.25)), surface, { position: [0, 2.2, 0], name: `${spec.id}-base` });
+      addMesh(group, this.geometry('let-cerb-tower', () => new THREE.CylinderGeometry(2.2, 3.6, 14.5, 8)), materials.dark, { position: [0, 11.4, 0], name: `${spec.id}-tower` });
+      addMesh(group, this.geometry('let-cerb-beacon', () => new THREE.OctahedronGeometry(2.2, 1)), materials.signal, { position: [0, 19.2, 0], castShadow: false, name: `${spec.id}-beacon` });
+      return tagVisual(group, 'lethe_cerberus_relay', 'lethe-cerberus-orbital-blockade-relay');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1394,7 +1424,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',
