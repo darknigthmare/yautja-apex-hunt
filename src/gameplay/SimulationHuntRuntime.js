@@ -35,6 +35,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   freya: 'bg386_freyas_prospect',
   neonopolis: 'neonopolis_2030',
   concrete_jungle: 'neonopolis_2030',
+  katanga: 'katanga_refinery_lv895',
+  lv895: 'katanga_refinery_lv895',
+  siberia: 'siberia_cold_war_1991',
+  kola: 'siberia_cold_war_1991',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -74,6 +78,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'prodigy_new_siam_2120' ? 'offspring_romulus'
       : planetType === 'bg386_freyas_prospect' ? 'specimen_6_bg386'
       : planetType === 'neonopolis_2030' ? 'scarface_neonopolis'
+      : planetType === 'katanga_refinery_lv895' ? 'ahab_elder_lv223'
+      : planetType === 'siberia_cold_war_1991' ? 'warlord_grendel_kok'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

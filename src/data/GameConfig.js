@@ -397,6 +397,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'neonopolis_2030',
     hud: { part1: ['MASQUE DARK BLADE:', 'darkBladeMaskIntact', 'INTACT', 'BRISÉ'], part2: ['CANON D’ÉPAULE:', 'shoulderCasterIntact', 'ACTIF', 'DÉTRUIT'] },
   },
+  warlord_grendel_kok: {
+    id: 'warlord_grendel_kok',
+    name: 'Warlord Predator « Roi Grendel » — Souverain des Arènes',
+    bossType: 'warlordGrendel',
+    colliderRadius: 5.8,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Combat final contre le Seigneur de Guerre Yautja « Roi Grendel » souverain de l'arène des survivants (Predator: Killer of Killers 2025)",
+    objective: "Fracturer sa couronne-casque de guerre à cornes, détruire son canon lourd d'arène monté sur l'épaule et parer sa hache-hallebarde énergétique.",
+    reward: 4350,
+    trophyColor: 0x7c2d12,
+    recommendedBiome: 'killer_eras_sanctuary',
+    hud: { part1: ['COURONNE DE GUERRE:', 'warCrownIntact', 'INTACTE', 'BRISÉE'], part2: ['CANON LOURD:', 'heavyCannonIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
+  ahab_elder_lv223: {
+    id: 'ahab_elder_lv223',
+    name: "Ahab Predator — Ancien Chasseur d'Ingénieurs (Fire & Stone)",
+    bossType: 'ahabElder',
+    colliderRadius: 5.1,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Duel de vétérans contre le légendaire chasseur borgne Ahab, traqueur d'Ingénieurs de LV-223 et des ruines Mala'kak (AVP: Fire & Stone / Life & Death)",
+    objective: "Briser son bio-masque balafré, neutraliser le fusil énergétique d'Ingénieur qu'il manie et esquiver son harpon à géant.",
+    reward: 4150,
+    trophyColor: 0x926e3a,
+    recommendedBiome: 'katanga_refinery_lv895',
+    hud: { part1: ['MASQUE BALAFRÉ:', 'scarredMaskIntact', 'INTACT', 'BRISÉ'], part2: ['FUSIL INGÉNIEUR:', 'engineerRifleIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -565,6 +593,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/stargazer-tactical-composite.webp',
     structureTexture: '/assets/textures/yautja-alloy.webp',
+  },
+  katanga_refinery_lv895: {
+    name: 'Raffinerie Orbitale Katanga & Ruines LV-895 (2202)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/yautja-stone.webp',
+  },
+  siberia_cold_war_1991: {
+    name: 'Sibérie — Péninsule de Kola & Base Soviétique Spetsnaz (1991)',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/bouvetoya-ice-rock.webp',
+    structureTexture: '/assets/textures/ryushi-frontier-panels.webp',
   },
 });
 

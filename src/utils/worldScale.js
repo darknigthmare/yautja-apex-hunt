@@ -86,6 +86,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   xeno_ravager: profile(3.4, 'height', 'prey_xenomorph_ravager_blades'),
   xeno_boiler: profile(2.55, 'height'),
   xenoborg_cyborg: profile(2.6, 'height'),
+  xeno_lurker: profile(2.15, 'height'),
+  xeno_prowler: profile(2.2, 'height'),
+  xeno_exploder: profile(2.1, 'height'),
+  xeno_k_series_yellow: profile(2.35, 'height'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

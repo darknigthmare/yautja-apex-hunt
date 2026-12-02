@@ -73,6 +73,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   xeno_ravager: '/assets/textures/xeno-carapace.webp',
   xeno_boiler: '/assets/textures/hive-resin.webp',
   xenoborg_cyborg: '/assets/textures/yautja-alloy.webp',
+  xeno_lurker: '/assets/textures/xeno-carapace.webp',
+  xeno_prowler: '/assets/textures/xeno-carapace.webp',
+  xeno_exploder: '/assets/textures/hive-resin.webp',
+  xeno_k_series_yellow: '/assets/textures/xeno-carapace.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -606,6 +610,34 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     attackKind: 'projectile', projectileSpeed: 46,
     status: 'energy_jam', statusDuration: 3.0,
   }),
+  xeno_lurker: Object.freeze({
+    type: 'xeno_lurker', name: 'Xénomorphe Traqueur (Lurker — Embûche)',
+    health: 185, damage: 24, speed: 5.9, attackRange: 3.3,
+    colliderRadius: 0.66, attackInterval: 0.88, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 14, chargeMultiplier: 2.15,
+    status: 'bleed', statusDuration: 3.2,
+  }),
+  xeno_prowler: Object.freeze({
+    type: 'xeno_prowler', name: 'Xénomorphe Rôdeur Carmin (Prowler)',
+    health: 225, damage: 27, speed: 5.6, attackRange: 3.5,
+    colliderRadius: 0.72, attackInterval: 0.94, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 15, chargeMultiplier: 2.25,
+    status: 'bleed', statusDuration: 3.6,
+  }),
+  xeno_exploder: Object.freeze({
+    type: 'xeno_exploder', name: 'Xénomorphe Burster Acide (Exploder)',
+    health: 165, damage: 34, speed: 4.7, attackRange: 4.4,
+    colliderRadius: 0.74, attackInterval: 1.25, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 13, chargeMultiplier: 2.05,
+    status: 'corrosion', statusDuration: 4.4,
+  }),
+  xeno_k_series_yellow: Object.freeze({
+    type: 'xeno_k_series_yellow', name: 'Xénomorphe K-Series Jaune (Guerrier Souche K)',
+    health: 275, damage: 29, speed: 4.9, attackRange: 3.6,
+    colliderRadius: 0.78, attackInterval: 1.0, damageType: 'corrosion',
+    attackKind: 'charge', chargeRange: 13.5, chargeMultiplier: 2.1,
+    status: 'corrosion', statusDuration: 3.8,
+  }),
 });
 
 export const ALL_HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -740,6 +772,10 @@ const XENO_LOD_TYPES = new Set([
   'xeno_ravager',
   'xeno_boiler',
   'xenoborg_cyborg',
+  'xeno_lurker',
+  'xeno_prowler',
+  'xeno_exploder',
+  'xeno_k_series_yellow',
 ]);
 const COLOSSUS_LOD_TYPES = new Set(['engineer_jockey', 'p5000_power_loader', 'engineer_biomorph_guardian', 'weyland_combat_mech_t4']);
 
@@ -2616,6 +2652,102 @@ function makeXenoborgCyborg(texture) {
   return group;
 }
 
+function makeXenoLurker(texture) {
+  const group = new THREE.Group();
+  const stealthChitin = makeMaterial(0x13171d, texture, { roughness: 0.24, metalness: 0.56 });
+  const domeTranslucent = makeMaterial(0x1f2a33, null, { roughness: 0.14, metalness: 0.65 });
+  const claws = makeMaterial(0xcbd5e1, null, { roughness: 0.3, metalness: 0.78 });
+
+  // Posture basse d'embuscade de Traqueur Lurker (Aliens: Colonial Marines / Fireteam Elite)
+  addPart(group, new THREE.CapsuleGeometry(0.36, 1.18, 6, 10), stealthChitin, [0, 1.24, 0.1], null, [0.68, 0, 0]);
+  addPart(group, new THREE.CapsuleGeometry(0.24, 0.92, 6, 10), domeTranslucent, [0, 1.72, 0.72], null, [1.34, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.038, 0.075, 0.74, 6), stealthChitin, [side * 0.22, 1.68, -0.18], null, [0.76, 0, side * 0.28]);
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.96, 5, 8), stealthChitin, [side * 0.42, 0.94, 0.44], null, [0.62, 0, side * 0.24]);
+    addPart(group, new THREE.ConeGeometry(0.055, 0.42, 6), claws, [side * 0.48, 0.46, 0.88], null, [Math.PI / 2, 0, 0]);
+    addPart(group, new THREE.CapsuleGeometry(0.11, 0.92, 5, 8), stealthChitin, [side * 0.28, 0.52, -0.34], null, [-0.28, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.07 - seg * 0.014, 0.09 - seg * 0.014, 0.58, 7), stealthChitin, [0, 1.02 - seg * 0.05, -0.52 - seg * 0.48], null, [Math.PI / 2.15, 0, 0]);
+  }
+  group.userData.silhouette = 'xeno_lurker';
+  group.userData.combatRead = 'ambush_stalker_lurker';
+  return group;
+}
+
+function makeXenoProwler(texture) {
+  const group = new THREE.Group();
+  const crimsonChitin = makeMaterial(0x5f1821, texture, { roughness: 0.28, metalness: 0.5 });
+  const ridgeBone = makeMaterial(0x991b1b, null, { roughness: 0.34, metalness: 0.44 });
+  const claws = makeMaterial(0xd6d3d1, null, { roughness: 0.3, metalness: 0.76 });
+
+  // Carapace striée rouge-carmin et crête frontale nervurée du Prowler (Fireteam Elite)
+  addPart(group, new THREE.CapsuleGeometry(0.4, 1.16, 6, 10), crimsonChitin, [0, 1.36, 0.08], null, [0.54, 0, 0]);
+  addPart(group, new THREE.CapsuleGeometry(0.28, 0.96, 6, 10), ridgeBone, [0, 1.9, 0.64], null, [1.28, 0, 0]);
+  for (let crest = 0; crest < 4; crest += 1) {
+    addPart(group, new THREE.BoxGeometry(0.09, 0.22, 0.22), ridgeBone, [0, 2.08 - crest * 0.06, 0.44 - crest * 0.22], null, [0.4, 0, 0]);
+  }
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.045, 0.085, 0.88, 6), ridgeBone, [side * 0.26, 1.82, -0.18], null, [0.7, 0, side * 0.26]);
+    addPart(group, new THREE.CapsuleGeometry(0.11, 0.96, 5, 8), crimsonChitin, [side * 0.48, 1.1, 0.38], null, [0.58, 0, side * 0.26]);
+    addPart(group, new THREE.ConeGeometry(0.065, 0.48, 6), claws, [side * 0.56, 0.62, 0.82], null, [Math.PI / 2, 0, 0]);
+    addPart(group, new THREE.CapsuleGeometry(0.12, 0.96, 5, 8), crimsonChitin, [side * 0.3, 0.56, -0.26], null, [-0.22, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.08 - seg * 0.014, 0.1 - seg * 0.014, 0.58, 7), crimsonChitin, [0, 1.04 - seg * 0.06, -0.48 - seg * 0.48], null, [Math.PI / 2.2, 0, 0]);
+  }
+  group.userData.silhouette = 'xeno_prowler';
+  group.userData.combatRead = 'crimson_pounce_prowler';
+  return group;
+}
+
+function makeXenoExploder(texture) {
+  const group = new THREE.Group();
+  const darkChitin = makeMaterial(0x1f2720, texture, { roughness: 0.42, metalness: 0.34 });
+  const acidSac = makeMaterial(0xa3e635, null, { emissive: 0x65a30d, emissiveIntensity: 1.55, roughness: 0.22 });
+
+  // Sacs acides vert-citron gonflés sous pression du Burster / Exploder
+  addPart(group, new THREE.CapsuleGeometry(0.42, 1.1, 6, 10), darkChitin, [0, 1.4, 0.06], null, [0.36, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.56, 10, 8), acidSac, [0, 1.72, -0.24], [1.08, 0.94, 1.18]);
+  addPart(group, new THREE.SphereGeometry(0.36, 8, 6), acidSac, [0, 1.32, 0.32], [1.0, 0.85, 0.95]);
+  addPart(group, new THREE.CapsuleGeometry(0.24, 0.86, 6, 10), darkChitin, [0, 2.02, 0.56], null, [1.26, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.SphereGeometry(0.28, 8, 6), acidSac, [side * 0.44, 1.78, -0.14]);
+    addPart(group, new THREE.CapsuleGeometry(0.1, 0.84, 5, 8), darkChitin, [side * 0.46, 1.24, 0.22], null, [0.42, 0, side * 0.22]);
+    addPart(group, new THREE.CapsuleGeometry(0.12, 0.92, 5, 8), darkChitin, [side * 0.28, 0.54, -0.06], null, [-0.14, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.08 - seg * 0.015, 0.1 - seg * 0.015, 0.54, 7), darkChitin, [0, 0.96 - seg * 0.05, -0.48 - seg * 0.44], null, [Math.PI / 2.2, 0, 0]);
+  }
+  group.userData.silhouette = 'xeno_exploder';
+  group.userData.combatRead = 'volatile_acid_exploder';
+  return group;
+}
+
+function makeXenoKSeriesYellow(texture) {
+  const group = new THREE.Group();
+  const yellowChitin = makeMaterial(0xca8a04, texture, { roughness: 0.3, metalness: 0.48 });
+  const ochreRidge = makeMaterial(0x854d0e, null, { roughness: 0.38, metalness: 0.42 });
+  const fangs = makeMaterial(0xe5e7eb, null, { roughness: 0.26, metalness: 0.82 });
+
+  // Souche K-Series jaune-ocre blindée (Alien_base — K-Series Yellow Xenomorph)
+  addPart(group, new THREE.CapsuleGeometry(0.45, 1.26, 6, 10), yellowChitin, [0, 1.56, 0.04], null, [0.24, 0, 0]);
+  addPart(group, new THREE.CapsuleGeometry(0.31, 1.02, 6, 10), ochreRidge, [0, 2.24, 0.48], null, [1.18, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.86, 0.72, 0.58), ochreRidge, [0, 1.72, 0.08]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CylinderGeometry(0.055, 0.105, 1.02, 6), yellowChitin, [side * 0.3, 2.1, -0.2], null, [0.64, 0, side * 0.24]);
+    addPart(group, new THREE.CapsuleGeometry(0.125, 0.96, 5, 8), yellowChitin, [side * 0.54, 1.48, 0.24], null, [0.42, 0, side * 0.24]);
+    addPart(group, new THREE.ConeGeometry(0.06, 0.42, 6), fangs, [side * 0.62, 1.0, 0.64], null, [Math.PI / 2, 0, 0]);
+    addPart(group, new THREE.CapsuleGeometry(0.145, 0.98, 5, 8), yellowChitin, [side * 0.3, 0.58, -0.06], null, [-0.14, 0, 0]);
+  }
+  for (let seg = 0; seg < 4; seg += 1) {
+    addPart(group, new THREE.CylinderGeometry(0.095 - seg * 0.016, 0.115 - seg * 0.016, 0.6, 7), yellowChitin, [0, 1.06 - seg * 0.06, -0.48 - seg * 0.48], null, [Math.PI / 2.2, 0, 0]);
+  }
+  group.userData.silhouette = 'xeno_k_series_yellow';
+  group.userData.combatRead = 'k_series_yellow_warrior';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -2676,6 +2808,10 @@ const meshFactories = Object.freeze({
   xeno_ravager: makeXenoRavager,
   xeno_boiler: makeXenoBoiler,
   xenoborg_cyborg: makeXenoborgCyborg,
+  xeno_lurker: makeXenoLurker,
+  xeno_prowler: makeXenoProwler,
+  xeno_exploder: makeXenoExploder,
+  xeno_k_series_yellow: makeXenoKSeriesYellow,
 });
 
 function setPosition(target, value) {

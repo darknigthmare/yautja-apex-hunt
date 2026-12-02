@@ -1332,6 +1332,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'warlord_grendel_kok':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-warlord-grendel" role="img" aria-label="Warlord Grendel Seigneur de Guerre">
+          <circle cx="40" cy="40" r="36" fill="#1a1106" stroke="#f59e0b" stroke-width="2.2" />
+          <path d="M18 28 L12 10 L28 22 L52 22 L68 10 L62 28 L58 56 L40 66 L22 56 Z" fill="#452b11" stroke="#fbbf24" stroke-width="2" />
+          <line x1="26" y1="38" x2="54" y2="38" stroke="#f59e0b" stroke-width="3" />
+        </svg>
+      `.trim();
+
+    case 'ahab_elder_lv223':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-ahab-elder" role="img" aria-label="Ahab Ancien Chasseur d'Ingénieurs">
+          <circle cx="40" cy="40" r="36" fill="#0d1720" stroke="#38bdf8" stroke-width="2.2" />
+          <path d="M22 24 C30 14, 50 14, 58 24 L56 54 L40 64 L24 54 Z" fill="#6b5235" stroke="#93c5fd" stroke-width="2" />
+          <line x1="48" y1="22" x2="42" y2="50" stroke="#e11d48" stroke-width="2.4" />
+          <circle cx="31" cy="39" r="3.5" fill="#38bdf8" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5140,6 +5159,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#f0abfc',
       label: 'NEONOPOLIS 2030'
     };
+  } else if (biomeId.includes('katanga') || mapHint.includes('katanga') || biomeId.includes('lv895') || mapHint.includes('lv895')) {
+    theme = {
+      primary: '#fb923c',
+      secondary: '#3f2c22',
+      dark: '#16110e',
+      accent: '#fdba74',
+      label: 'KATANGA / LV-895'
+    };
+  } else if (biomeId.includes('siberia') || mapHint.includes('siberia') || mapHint.includes('kola')) {
+    theme = {
+      primary: '#7dd3fc',
+      secondary: '#263847',
+      dark: '#0a141c',
+      accent: '#e0f2fe',
+      label: 'SIBÉRIE KOLA 1991'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5318,6 +5353,19 @@ export function getMapMiniatureSvg(map) {
       <rect x="26" y="28" width="16" height="32" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.84" />
       <rect x="48" y="16" width="24" height="44" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
       <rect x="78" y="32" width="16" height="28" fill="none" stroke="${theme.primary}" stroke-width="1.5" opacity="0.84" />
+    `;
+  } else if (biomeId.includes('katanga') || mapHint.includes('katanga') || biomeId.includes('lv895') || mapHint.includes('lv895')) {
+    topographyPath = `
+      <rect x="24" y="24" width="72" height="22" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.86" />
+      <circle cx="42" cy="35" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <circle cx="78" cy="35" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.9" />
+      <path d="M16,58 L104,58" fill="none" stroke="${theme.primary}" stroke-width="1.4" opacity="0.74" />
+    `;
+  } else if (biomeId.includes('siberia') || mapHint.includes('siberia') || mapHint.includes('kola')) {
+    topographyPath = `
+      <polygon points="18,60 44,24 68,46 88,28 106,60" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.84" />
+      <circle cx="60" cy="24" r="7" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.9" />
+      <line x1="60" y1="31" x2="60" y2="54" stroke="${theme.accent}" stroke-width="1.4" opacity="0.82" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

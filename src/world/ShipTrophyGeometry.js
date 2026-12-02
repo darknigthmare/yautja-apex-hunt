@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -207,6 +207,25 @@ export function createShipTrophyGeometry(bossType) {
       sphere('orbital-cavity', [side * 0.28, 0.26, 0.56], [0.15, 0.11, 0.13], 0.05, 8);
     }
     openJaw(0.44, 0.58);
+  } else if (bossType === 'warlordGrendel') {
+    // Couronne de Guerre cornue du Seigneur Grendel (Predator: Killer of Killers 2025)
+    sphere('warlord-grendel-dome', [0, 0.34, -0.06], [0.76, 0.78, 0.8], 0.94);
+    add('warlord-brow-plate', new THREE.BoxGeometry(0.84, 0.24, 0.28), [0, 0.56, 0.56], [1, 1, 1], [0, 0, 0], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.3, 0.26, 0.62], [0.16, 0.12, 0.14], 0.05, 8);
+      cone('warlord-crown-horn', [side * 0.68, 0.96, 0.18], 0.15, 0.96, [0.22, 0, side * -0.44]);
+    }
+    mandibles(0.56);
+    openJaw(0.5, 0.64);
+  } else if (bossType === 'ahabElder') {
+    // Bio-masque balafré d'Ahab l'Ancien chasseur d'Ingénieurs (Fire and Stone / LV-223)
+    sphere('ahab-elder-dome', [0, 0.32, -0.06], [0.7, 0.74, 0.76], 0.95);
+    add('ahab-right-scar-gash', new THREE.BoxGeometry(0.12, 0.62, 0.14), [0.24, 0.26, 0.64], [1, 1, 1], [0, 0, -0.22], 0.52);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.26, 0.56], [0.15, 0.11, 0.13], 0.05, 8);
+    }
+    mandibles(0.5);
+    openJaw(0.46, 0.6);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

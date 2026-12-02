@@ -540,6 +540,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "xeno",
     "damageType": "energy",
     "behavior": "projectile"
+  },
+  {
+    "id": "xeno_lurker",
+    "name": "Xénomorphe Traqueur (Lurker — Embûche)",
+    "builder": "makeXenoLurker",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xeno_prowler",
+    "name": "Xénomorphe Rôdeur Carmin (Prowler)",
+    "builder": "makeXenoProwler",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xeno_exploder",
+    "name": "Xénomorphe Burster Acide (Exploder)",
+    "builder": "makeXenoExploder",
+    "texture": "/assets/textures/hive-resin.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
+  },
+  {
+    "id": "xeno_k_series_yellow",
+    "name": "Xénomorphe K-Series Jaune (Guerrier Souche K)",
+    "builder": "makeXenoKSeriesYellow",
+    "texture": "/assets/textures/xeno-carapace.webp",
+    "family": "xeno",
+    "damageType": "corrosion",
+    "behavior": "charge"
   }
 ]);
 
@@ -808,6 +844,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "className": "ScarfaceBoss",
     "textures": [
       "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "warlord_grendel_kok",
+    "bossType": "warlordGrendel",
+    "file": "src/entities/WarlordGrendelBoss.js",
+    "className": "WarlordGrendelBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "ahab_elder_lv223",
+    "bossType": "ahabElder",
+    "file": "src/entities/AhabElderBoss.js",
+    "className": "AhabElderBoss",
+    "textures": [
+      "/assets/textures/yautja-alloy.webp",
+      "/assets/textures/yautja-ceremonial-bronze.webp",
       "/assets/textures/trophy-bone.webp"
     ]
   }

@@ -27,6 +27,8 @@ const BIOME_ACCENTS = Object.freeze({
   prodigy_new_siam_2120: 0x10b981,
   bg386_freyas_prospect: 0x84cc16,
   neonopolis_2030: 0xd946ef,
+  katanga_refinery_lv895: 0xf59e0b,
+  siberia_cold_war_1991: 0x38bdf8,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1349,6 +1351,41 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('neo-crate-neon', () => new THREE.BoxGeometry(5.6, 2.8, 3.4)), materials.signal, { position: [0, 2.6, 4.2], castShadow: false, name: `${spec.id}-cargo-core` });
       return tagVisual(group, 'neonopolis_cyber_docks', 'neonopolis-cyber-docks-gantry');
     }
+    if (spec.type === 'katanga_orbital_foundry') {
+      // Fonderie & Hangar de la Raffinerie Orbitale Katanga (Fireteam Elite 2202)
+      addMesh(group, this.geometry('kat-fnd-deck', () => createBeveledSceneryBox(23, 1.4, 16, 0.22)), surface, { position: [0, 0.7, 0], name: `${spec.id}-deck` });
+      for (const sx of [-5.2, 5.2]) {
+        addMesh(group, this.geometry('kat-fnd-silo', () => new THREE.CylinderGeometry(3.2, 3.6, 14.5, 10)), materials.dark, { position: [sx, 8.6, -2.0], name: `${spec.id}-silo-${sx}` });
+      }
+      addMesh(group, this.geometry('kat-fnd-catwalk', () => createBeveledSceneryBox(16, 1.8, 4.4, 0.16)), surface, { position: [0, 11.2, 2.6], name: `${spec.id}-catwalk` });
+      addMesh(group, this.geometry('kat-fnd-beacon', () => new THREE.BoxGeometry(4.2, 1.6, 1.8)), materials.signal, { position: [0, 12.8, 4.4], castShadow: false, name: `${spec.id}-beacon` });
+      return tagVisual(group, 'katanga_orbital_foundry', 'katanga-orbital-refinery-foundry');
+    }
+    if (spec.type === 'lv895_engineer_ruins') {
+      // Ruines Souterraines Ingénieurs & Monolithe du Pathogène LV-895
+      addMesh(group, this.geometry('lv895-plaza', () => new THREE.CylinderGeometry(12.2, 14.0, 1.8, 10)), surface, { position: [0, 0.9, 0], name: `${spec.id}-plaza` });
+      addMesh(group, this.geometry('lv895-monolith', () => createBeveledSceneryBox(6.8, 16.5, 5.2, 0.3)), materials.dark, { position: [0, 9.6, -2.4], name: `${spec.id}-monolith` });
+      for (const sx of [-7.8, 7.8]) {
+        addMesh(group, this.geometry('lv895-pillar', () => new THREE.CylinderGeometry(1.15, 1.5, 12.8, 7)), materials.dark, { position: [sx, 7.6, 2.4], name: `${spec.id}-pillar-${sx}` });
+      }
+      addMesh(group, this.geometry('lv895-pool', () => new THREE.CylinderGeometry(5.2, 5.6, 0.7, 12)), materials.signal, { position: [0, 2.1, 4.2], castShadow: false, name: `${spec.id}-pathogen-pool` });
+      return tagVisual(group, 'lv895_engineer_ruins', 'lv895-engineer-pathogen-monolith');
+    }
+    if (spec.type === 'siberia_radar_outpost') {
+      // Base Militaire Soviétique & Antenne Radar de la Péninsule de Kola (Cold War 1991)
+      addMesh(group, this.geometry('sib-bunker-base', () => createBeveledSceneryBox(22, 4.2, 14, 0.25)), surface, { position: [0, 2.1, 0], name: `${spec.id}-bunker` });
+      addMesh(group, this.geometry('sib-radar-mast', () => new THREE.CylinderGeometry(1.1, 1.6, 11.4, 8)), materials.dark, { position: [0, 9.8, -1.6], name: `${spec.id}-mast` });
+      addMesh(group, this.geometry('sib-radar-dish', () => new THREE.CylinderGeometry(4.8, 1.4, 2.6, 12)), materials.dark, { position: [0, 15.2, 0.4], rotation: [0.65, 0, 0], name: `${spec.id}-dish` });
+      addMesh(group, this.geometry('sib-searchlight', () => new THREE.SphereGeometry(1.15, 10, 8)), materials.signal, { position: [6.4, 5.4, 5.2], castShadow: false, name: `${spec.id}-searchlight` });
+      return tagVisual(group, 'siberia_radar_outpost', 'siberia-kola-soviet-radar-outpost');
+    }
+    if (spec.type === 'siberia_crashed_yautja_ship') {
+      // Épave Neigeuse du Vaisseau Yautja — Toundra Arctique (Cold War 1991)
+      addMesh(group, this.geometry('sib-ship-crater', () => new THREE.CylinderGeometry(12.0, 13.6, 1.5, 12)), surface, { position: [0, 0.75, 0], name: `${spec.id}-crater` });
+      addMesh(group, this.geometry('sib-ship-hull', () => new THREE.ConeGeometry(7.2, 19.5, 6)), materials.dark, { position: [0, 5.6, -1.0], rotation: [Math.PI / 2 - 0.26, 0.2, 0.14], name: `${spec.id}-hull` });
+      addMesh(group, this.geometry('sib-ship-core', () => new THREE.OctahedronGeometry(2.4, 1)), materials.signal, { position: [0, 5.2, 4.8], castShadow: false, name: `${spec.id}-plasma-core` });
+      return tagVisual(group, 'siberia_crashed_yautja_ship', 'siberia-crashed-yautja-arctic-ship');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1357,7 +1394,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

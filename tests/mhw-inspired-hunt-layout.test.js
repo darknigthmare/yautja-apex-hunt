@@ -33,6 +33,8 @@ const EXPECTED_BIOMES = [
   'prodigy_new_siam_2120',
   'bg386_freyas_prospect',
   'neonopolis_2030',
+  'katanga_refinery_lv895',
+  'siberia_cold_war_1991',
 ];
 
 function horizontalDistance(point) {

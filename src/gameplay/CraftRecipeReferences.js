@@ -26,6 +26,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'xeno_ravager',
   'xeno_boiler',
   'xenoborg_cyborg',
+  'xeno_lurker',
+  'xeno_prowler',
+  'xeno_exploder',
+  'xeno_k_series_yellow',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 
@@ -282,11 +286,16 @@ const RECIPE_REFERENCES = Object.freeze({
     "availabilityReason": "Queue de Runner physique générique; ne prouve pas un individu précis de Fiorina."
   },
   "craft_weapon_acid_flail_vertebrae": {
-    "trophySourceIds": [],
+    "trophySourceIds": [
+      "xeno_exploder",
+      "xeno_spitter"
+    ],
     "requiredTrophyCount": 1,
-    "referencePreyIds": [],
-    "materialLabel": "Glande Acide Dorsale et Vertèbres de Guerrier",
-    "availabilityReason": "Guerrier au sang acide présent mais prélèvement de glande dorsale spécifique non documenté; candidate xeno_warrior après révision matière."
+    "referencePreyIds": [
+      "prey_xeno_spitter_acid"
+    ],
+    "materialLabel": "Glande Acide Dorsale et Vertèbres de Xénomorphe Exploder/Spitter",
+    "availabilityReason": "Glande acide dorsale et vertèbres prélevées sur Xénomorphe Burster Exploder ou Cracheur Acide physique."
   },
   "craft_weapon_mgalekgolo_fuel_cannon": {
     "trophySourceIds": [],

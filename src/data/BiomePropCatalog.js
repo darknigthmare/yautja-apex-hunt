@@ -744,6 +744,64 @@ const PLAN_DATA = {
       { id: 'neo-hazard-emp-grid', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'GRILLE EMP NEONOPOLIS — CAMOUFLAGE BROUILLÉ' },
     ],
   },
+  katanga_refinery_lv895: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/hive-resin.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'kat-engineer-ruins', type: 'lv895_engineer_ruins', position: [0, 0, -172], rotation: 0, scale: 1.16, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'kat-orbital-foundry', type: 'katanga_orbital_foundry', position: [146, 0, 38], rotation: -0.35, scale: 1.15, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'kat-hoenikker-wing', type: 'stargazer_containment_lab', position: [-144, 0, 104], rotation: 0.4, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'kat-prowler-hive', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.14, texture: '/assets/textures/hive-resin.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'kat-refinery-cover', type: 'cover_cluster', position: [-94, 0, -80], rotation: 0.5, scale: 1.04, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 8 },
+      { id: 'kat-engineer-columns', type: 'stone_line', position: [110, 0, -120], rotation: -0.48, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'kat-hive-ribs', type: 'rib_line', position: [74, 0, 134], rotation: 0.88, scale: 1, texture: '/assets/textures/xeno-carapace.webp', instances: 8 },
+      { id: 'kat-foundry-pylons', type: 'pylon_ring', position: [-122, 0, -152], rotation: 0, scale: 0.98, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'kat-poi-hoenikker-data', type: 'field_record', label: 'Journal de recherche du Dr. Timothy Hoenikker', position: [134, 0, 52], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Katanga 2202 : les ruines souterraines de LV-895 renferment un gisement massif de Pathogène.' },
+      { id: 'kat-poi-lv895-monolith', type: 'trophy_archive', label: 'Stèle Mala’kak du Monolithe LV-895', position: [14, 0, -156], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Gravures Ingénieurs identifiées par le vétéran Ahab — cible géante répertoriée.' },
+      { id: 'kat-poi-burster-clutch', type: 'hive_sample', label: 'Nid de Bursters & Prowlers LV-895', position: [-126, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Castes mutées de la raffinerie Katanga : haute volatilité acide confirmée.' },
+    ],
+    hazardZones: [
+      { id: 'kat-hazard-burster-acid', type: 'acid_pool', position: [-72, 0, 108], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FLAQE DE BURSTER EXPLODER — ACIDE HAUTE PRESSION' },
+      { id: 'kat-hazard-pathogen-arc', type: 'containment_arc', position: [118, 0, -96], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'IMPULSION DU MONOLITHE LV-895 — VISIÈRE PERTURBÉE' },
+    ],
+  },
+  siberia_cold_war_1991: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/yautja-alloy.webp',
+      '/assets/textures/xeno-carapace.webp',
+    ],
+    props: [
+      { id: 'sib-yautja-ship', type: 'siberia_crashed_yautja_ship', position: [0, 0, -170], rotation: 0, scale: 1.16, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 15, perchHeight: 18 },
+      { id: 'sib-radar-base', type: 'siberia_radar_outpost', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'sib-silo-bunker', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'sib-kseries-den', type: 'egg_nursery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/xeno-carapace.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'sib-ice-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', colliderRadius: 8 },
+      { id: 'sib-permafrost-rocks', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', instances: 8 },
+      { id: 'sib-base-fences', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/yautja-alloy.webp', instances: 8 },
+      { id: 'sib-radar-pylons', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'sib-poi-soviet-dossier', type: 'field_record', label: 'Dossier classifié Spetsnaz — Incident de Kola 1991', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Guerre Froide : détection radar d’un vaisseau Yautja abattu au-dessus de la toundra.' },
+      { id: 'sib-poi-yautja-beacon', type: 'trophy_archive', label: 'Balise de détresse du vaisseau Yautja glacé', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_trophies', honor: 100, message: 'Signal clanique actif sous la glace — arsenal et trophées protégés par verrou thermique.' },
+      { id: 'sib-poi-kseries-shell', type: 'hive_sample', label: 'Mue chitineuse dorée de K-Series Jaune', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_archive', honor: 95, message: 'Souche K-Series adaptée au froid extrême et aux combats inter-ruches.' },
+    ],
+    hazardZones: [
+      { id: 'sib-hazard-cryo-vent', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 10, interval: 2.4, status: 'energy_jam', message: 'TEMPÊTE MAGNÉTIQUE ARCTIQUE & RADAR KOLA' },
+      { id: 'sib-hazard-kseries-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'SANG ACIDE DES K-SERIES FONDANT LA BANQUISE' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

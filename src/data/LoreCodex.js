@@ -5318,9 +5318,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré de Predator: Concrete Jungle (2005) ; carte ouverte procédurale dédiée au proscrit Scarface et aux unités cybernétiques.",
     sources: ['predator2', 'avpOriginalComics']
   },
+  {
+    id: 'katanga_refinery_lv895', entryType: 'location', category: 'lieu', title: 'Raffinerie Orbitale Katanga & Ruines LV-895 (2202)',
+    summary: "Complexe de raffinage industriel en orbite de la planète LV-895, envahi par les couvées Lurker, Prowler et Burster autour de ruines Ingénieurs sub-orbitales.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Aliens: Fireteam Elite (2021) ; carte ouverte procédurale dédiée aux castes Lurker, Prowler, Exploder et au vétéran Ahab.",
+    sources: ['aliens1986', 'dh_fire_life_death']
+  },
+  {
+    id: 'siberia_cold_war_1991', entryType: 'location', category: 'lieu', title: 'Sibérie — Péninsule de Kola & Base Soviétique Spetsnaz (1991)',
+    summary: "Avant-poste radar soviétique gelé de la Guerre Froide où un vaisseau Yautja abattu attire unités Spetsnaz, commandos cryogéniques et spécimens souche K-Series.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Cold War (1991) ; carte ouverte procédurale arctique dédiée à l'affrontement en blizzard et aux Xénomorphes K-Series Jaunes.",
+    sources: ['predator2', 'avpOriginalComics']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5515,6 +5529,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré de Scarface dans Predator: Concrete Jungle (2005) ; boss 3D original avec masque Dark Blade et canon d'épaule destructibles.",
     sources: ['predator2', 'avpOriginalComics'], locationIds: ['neonopolis_2030']
+  },
+  {
+    id: 'warlord_grendel_kok', entryType: 'hunt', category: 'cible', title: 'Warlord Grendel — Seigneur de Guerre des Ères (Killer of Killers)',
+    summary: "Colosse souverain de l'arène des Ères : couronne de guerre cornue destructible, canon plasma lourd à double chambre et grande hache-hallebarde énergétique.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Seigneur de Guerre Grendel dans Predator: Killer of Killers (2025) ; boss 3D original avec couronne cornue et canon lourd destructibles.",
+    sources: ['killerOfKillers'], locationIds: ['killer_eras_sanctuary', 'siberia_cold_war_1991']
+  },
+  {
+    id: 'ahab_elder_lv223', entryType: 'hunt', category: 'cible', title: "Ahab — Ancien Chasseur d'Ingénieurs (LV-223 / Katanga)",
+    summary: "Vétéran Ancien borgne balafré célèbre pour sa traque des Ingénieurs sur LV-223 : bio-masque balafré destructible, fusil biomécanique d'Ingénieur détourné et harpon à géant.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré d'Ahab dans Fire and Stone / Life and Death ; boss 3D original avec bio-masque balafré et fusil d'Ingénieur destructibles.",
+    sources: ['dh_fire_life_death', 'avpOriginalComics'], locationIds: ['katanga_refinery_lv895', 'lv223_juggernaut']
   },
 ]);
 
