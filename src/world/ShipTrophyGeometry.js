@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen', 'xenoPraetorian', 'gargantuaWarlord', 'trilobiteBehemoth', 'hishAncient']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen', 'xenoPraetorian', 'gargantuaWarlord', 'trilobiteBehemoth', 'hishAncient', 'xenoRedKing', 'neomorphAlpha']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -342,6 +342,25 @@ export function createShipTrophyGeometry(bossType) {
     }
     mandibles(0.52);
     openJaw(0.48, 0.62);
+  } else if (bossType === 'xenoRedKing') {
+    // Couronne royale écarlate à pointes du Roi Xénomorphe Rouge (Charon 1993)
+    sphere('redking-cranium', [0, 0.2, 0.14], [0.64, 0.56, 1.04], 0.94);
+    add('redking-crimson-crown', new THREE.BoxGeometry(1.96, 0.98, 1.48), [0, 0.96, -0.52], [1, 1, 1], [-0.36, 0, 0], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.26, 0.22, 0.68], [0.13, 0.1, 0.12], 0.04, 8);
+      cone('redking-crown-spike', [side * 0.78, 1.36, -0.92], 0.14, 0.76, [-0.54, 0, side * -0.28]);
+    }
+    openJaw(0.48, 0.94);
+  } else if (bossType === 'neomorphAlpha') {
+    // Crâne albinos translucide effilé du Néomorphe Adulte (Alien: Covenant 2017)
+    sphere('neomorph-albino-cranium', [0, 0.22, 0.06], [0.52, 0.54, 1.08], 0.98);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.22, 0.2, 0.68], [0.12, 0.09, 0.11], 0.04, 8);
+    }
+    for (let s = 0; s < 3; s += 1) {
+      cone('neomorph-cranial-spine', [0, 0.72 - s * 0.14, -0.45 - s * 0.28], 0.09, 0.56, [-0.62, 0, 0]);
+    }
+    openJaw(0.4, 0.88);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);

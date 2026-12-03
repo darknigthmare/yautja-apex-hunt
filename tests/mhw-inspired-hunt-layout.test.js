@@ -47,6 +47,8 @@ const EXPECTED_BIOMES = [
   'yellowstone_geysers_1999',
   'whitechapel_london_1896',
   'alaska_primal_1997',
+  'guinea_pirate_cove_1718',
+  'cold_forge_rb323_2179',
 ];
 
 function horizontalDistance(point) {

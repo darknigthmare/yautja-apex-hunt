@@ -66,6 +66,10 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   nemesis: 'whitechapel_london_1896',
   alaska: 'alaska_primal_1997',
   primal: 'alaska_primal_1997',
+  guinea: 'guinea_pirate_cove_1718',
+  pirate_cove: 'guinea_pirate_cove_1718',
+  cold_forge: 'cold_forge_rb323_2179',
+  rb323: 'cold_forge_rb323_2179',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -119,6 +123,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'yellowstone_geysers_1999' ? 'gargantua_titan_warlord'
       : planetType === 'whitechapel_london_1896' ? 'trilobite_behemoth'
       : planetType === 'alaska_primal_1997' ? 'hish_qu_ten_ancient'
+      : planetType === 'guinea_pirate_cove_1718' ? 'xeno_red_king_charon'
+      : planetType === 'cold_forge_rb323_2179' ? 'neomorph_alpha_stalker'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

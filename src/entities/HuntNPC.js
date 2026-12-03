@@ -101,6 +101,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   mark_drake_smartgunner: '/assets/textures/stargazer-tactical-composite.webp',
   linn_kurosawa_ninja: '/assets/textures/stargazer-tactical-composite.webp',
   ellen_ripley_eva: '/assets/textures/ryushi-frontier-panels.webp',
+  annalee_call_auton: '/assets/textures/stargazer-tactical-composite.webp',
+  walter_one_covenant: '/assets/textures/stargazer-tactical-composite.webp',
+  elizabeth_shaw_scientist: '/assets/textures/ryushi-frontier-panels.webp',
+  daniels_branson_colonist: '/assets/textures/stargazer-tactical-composite.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -811,6 +815,30 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     health: 250, damage: 26, speed: 4.0, attackRange: 24,
     colliderRadius: 0.54, attackInterval: 1.04, damageType: 'ballistic',
     attackKind: 'projectile', projectileSpeed: 46,
+  }),
+  annalee_call_auton: Object.freeze({
+    type: 'annalee_call_auton', name: 'Annalee Call — Synthétique Auton du Betty (Resurrection 1997)',
+    health: 245, damage: 24, speed: 4.35, attackRange: 25,
+    colliderRadius: 0.5, attackInterval: 0.92, damageType: 'plasma',
+    attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  walter_one_covenant: Object.freeze({
+    type: 'walter_one_covenant', name: 'Walter One — Synthétique de Protection USCSS Covenant (2017)',
+    health: 270, damage: 25, speed: 4.1, attackRange: 26,
+    colliderRadius: 0.54, attackInterval: 0.96, damageType: 'plasma',
+    attackKind: 'projectile', projectileSpeed: 50,
+  }),
+  elizabeth_shaw_scientist: Object.freeze({
+    type: 'elizabeth_shaw_scientist', name: 'Dr. Elizabeth Shaw — Archéologue LV-223 (Prometheus 2012)',
+    health: 235, damage: 23, speed: 4.15, attackRange: 24,
+    colliderRadius: 0.51, attackInterval: 0.98, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 46,
+  }),
+  daniels_branson_colonist: Object.freeze({
+    type: 'daniels_branson_colonist', name: "Daniels Branson — Spécialiste Terraformation d'Origae-6 (2017)",
+    health: 250, damage: 26, speed: 4.2, attackRange: 27,
+    colliderRadius: 0.52, attackInterval: 0.94, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 50,
   }),
 });
 
@@ -3560,6 +3588,116 @@ function makeEllenRipleyEva(texture) {
   return group;
 }
 
+function makeAnnaleeCallAuton(texture) {
+  const group = new THREE.Group();
+  const bettyJacket = makeMaterial(0x2a2428, texture, { roughness: 0.72, metalness: 0.22 });
+  const darkTunic = makeMaterial(0x1f2229, null, { roughness: 0.78, metalness: 0.1 });
+  const skin = makeMaterial(0xd8b8a6, null, { roughness: 0.66, metalness: 0.06 });
+  const shortHair = makeMaterial(0x181518, null, { roughness: 0.82, metalness: 0.06 });
+  const gunSteel = makeMaterial(0x334155, null, { roughness: 0.28, metalness: 0.88 });
+  const autonLink = makeMaterial(0x22d3ee, null, { emissive: 0x0891b2, emissiveIntensity: 1.6, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.28, 0.66, 5, 8), darkTunic, [0, 1.16, 0]);
+  addPart(group, new THREE.BoxGeometry(0.62, 0.56, 0.36), bettyJacket, [0, 1.32, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.42, 0.44, 0.2), bettyJacket, [0, 1.32, -0.24]);
+  addPart(group, new THREE.SphereGeometry(0.21, 12, 8), skin, [0, 1.88, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.36, 0.22, 0.32), shortHair, [0, 1.98, -0.04]);
+  addPart(group, new THREE.BoxGeometry(0.14, 0.08, 0.12), autonLink, [-0.36, 1.12, 0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.62, 4, 7), darkTunic, [side * 0.16, 0.4, 0]);
+    addPart(group, new THREE.BoxGeometry(0.18, 0.14, 0.24), gunSteel, [side * 0.16, 0.09, 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.07, 0.52, 4, 7), bettyJacket, [side * 0.38, 1.18, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Pistolet compact du Betty & lame tactique Auton (Alien: Resurrection 1997)
+  addPart(group, new THREE.BoxGeometry(0.11, 0.16, 0.86), gunSteel, [0.4, 1.2, 0.62]);
+  addPart(group, new THREE.BoxGeometry(0.05, 0.06, 0.32), autonLink, [0.4, 1.28, 1.04]);
+  group.userData.silhouette = 'annalee_call_auton';
+  group.userData.combatRead = 'annalee_call_auton_betty_pistol';
+  return group;
+}
+
+function makeWalterOneCovenant(texture) {
+  const group = new THREE.Group();
+  const covenantCoat = makeMaterial(0x334155, texture, { roughness: 0.6, metalness: 0.3 });
+  const darkSlacks = makeMaterial(0x1e293b, null, { roughness: 0.76, metalness: 0.12 });
+  const skin = makeMaterial(0xd0b09a, null, { roughness: 0.62, metalness: 0.08 });
+  const rifleSteel = makeMaterial(0x1f2937, null, { roughness: 0.3, metalness: 0.88 });
+  const synthGlow = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.55, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.32, 0.74, 5, 8), darkSlacks, [0, 1.26, 0]);
+  addPart(group, new THREE.BoxGeometry(0.7, 0.72, 0.4), covenantCoat, [0, 1.38, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.52, 0.24), covenantCoat, [0, 1.4, -0.26]);
+  addPart(group, new THREE.SphereGeometry(0.23, 12, 8), skin, [0, 2.02, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.24, 0.08, 0.12), synthGlow, [0, 1.72, 0.22]);
+  addPart(group, new THREE.SphereGeometry(0.09, 8, 6), synthGlow, [-0.43, 1.12, 0.34]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.092, 0.66, 4, 7), darkSlacks, [side * 0.18, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.2, 0.15, 0.26), rifleSteel, [side * 0.18, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.078, 0.58, 4, 7), covenantCoat, [side * 0.42, 1.28, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Carabine de sécurité USCSS Covenant (Alien: Covenant 2017)
+  addPart(group, new THREE.BoxGeometry(0.13, 0.2, 1.22), rifleSteel, [0.44, 1.28, 0.76]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.07, 0.36), synthGlow, [0.44, 1.4, 0.92]);
+  group.userData.silhouette = 'walter_one_covenant';
+  group.userData.combatRead = 'walter_one_covenant_synthetic_protector';
+  return group;
+}
+
+function makeElizabethShawScientist(texture) {
+  const group = new THREE.Group();
+  const promSuit = makeMaterial(0x3b5978, texture, { roughness: 0.48, metalness: 0.38 });
+  const collarRing = makeMaterial(0x94a3b8, null, { roughness: 0.36, metalness: 0.72 });
+  const skin = makeMaterial(0xd4b29e, null, { roughness: 0.68, metalness: 0.04 });
+  const toolSteel = makeMaterial(0x334155, null, { roughness: 0.3, metalness: 0.86 });
+  const helmetLight = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.55, roughness: 0.14 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.29, 0.68, 5, 8), promSuit, [0, 1.18, 0]);
+  addPart(group, new THREE.BoxGeometry(0.64, 0.56, 0.38), promSuit, [0, 1.34, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.54, 0.26), collarRing, [0, 1.36, -0.28]);
+  addPart(group, new THREE.TorusGeometry(0.26, 0.055, 6, 12), collarRing, [0, 1.66, 0.02], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.SphereGeometry(0.22, 12, 8), skin, [0, 1.9, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.26, 0.07, 0.1), helmetLight, [0, 1.68, 0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.62, 4, 7), promSuit, [side * 0.17, 0.41, 0]);
+    addPart(group, new THREE.BoxGeometry(0.19, 0.15, 0.25), collarRing, [side * 0.17, 0.09, 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.072, 0.54, 4, 7), promSuit, [side * 0.39, 1.2, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Carabine d'expédition Prometheus & lampe scanner LV-223 (Prometheus 2012)
+  addPart(group, new THREE.BoxGeometry(0.12, 0.18, 1.08), toolSteel, [0.41, 1.22, 0.68]);
+  addPart(group, new THREE.BoxGeometry(0.08, 0.08, 0.22), helmetLight, [0.41, 1.34, 1.12]);
+  group.userData.silhouette = 'elizabeth_shaw_scientist';
+  group.userData.combatRead = 'elizabeth_shaw_prometheus_explorer';
+  return group;
+}
+
+function makeDanielsBransonColonist(texture) {
+  const group = new THREE.Group();
+  const terraJacket = makeMaterial(0x4b5344, texture, { roughness: 0.72, metalness: 0.24 });
+  const rigHarness = makeMaterial(0x272a2e, null, { roughness: 0.66, metalness: 0.38 });
+  const skin = makeMaterial(0xd2ae98, null, { roughness: 0.72, metalness: 0.04 });
+  const darkHair = makeMaterial(0x271d18, null, { roughness: 0.8, metalness: 0.06 });
+  const rifleSteel = makeMaterial(0x1f2937, null, { roughness: 0.28, metalness: 0.88 });
+  const laserSight = makeMaterial(0xef4444, null, { emissive: 0xb91c1c, emissiveIntensity: 1.5, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.3, 0.69, 5, 8), rigHarness, [0, 1.2, 0]);
+  addPart(group, new THREE.BoxGeometry(0.66, 0.58, 0.38), terraJacket, [0, 1.36, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.52, 0.26), rigHarness, [0, 1.38, -0.28]);
+  addPart(group, new THREE.SphereGeometry(0.22, 12, 8), skin, [0, 1.94, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.36, 0.22, 0.32), darkHair, [0, 2.04, -0.05]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.086, 0.63, 4, 7), rigHarness, [side * 0.17, 0.42, 0]);
+    addPart(group, new THREE.BoxGeometry(0.19, 0.15, 0.25), rifleSteel, [side * 0.17, 0.09, 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.074, 0.55, 4, 7), terraJacket, [side * 0.4, 1.22, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil d'assaut Steyr AUG Covenant + pistolet à clous lourd (Alien: Covenant 2017)
+  addPart(group, new THREE.BoxGeometry(0.13, 0.2, 1.24), rifleSteel, [0.42, 1.24, 0.76]);
+  addPart(group, new THREE.BoxGeometry(0.06, 0.06, 0.24), laserSight, [0.42, 1.38, 0.94]);
+  addPart(group, new THREE.BoxGeometry(0.1, 0.16, 0.34), rigHarness, [-0.42, 1.16, 0.32]);
+  group.userData.silhouette = 'daniels_branson_colonist';
+  group.userData.combatRead = 'daniels_branson_covenant_aug_rifle';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -3648,6 +3786,10 @@ const meshFactories = Object.freeze({
   mark_drake_smartgunner: makeMarkDrakeSmartgunner,
   linn_kurosawa_ninja: makeLinnKurosawaNinja,
   ellen_ripley_eva: makeEllenRipleyEva,
+  annalee_call_auton: makeAnnaleeCallAuton,
+  walter_one_covenant: makeWalterOneCovenant,
+  elizabeth_shaw_scientist: makeElizabethShawScientist,
+  daniels_branson_colonist: makeDanielsBransonColonist,
 });
 
 function setPosition(target, value) {

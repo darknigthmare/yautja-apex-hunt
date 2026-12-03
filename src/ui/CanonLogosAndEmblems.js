@@ -1467,6 +1467,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'xeno_red_king_charon':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-red-king" role="img" aria-label="Roi Xénomorphe Rouge de Charon">
+          <circle cx="40" cy="40" r="36" fill="#210608" stroke="#ef4444" stroke-width="2.2" />
+          <path d="M16 32 L26 12 L40 24 L54 12 L64 32 L54 62 L40 70 L26 62 Z" fill="#991b1b" stroke="#f97316" stroke-width="2" />
+          <polygon points="40,28 48,44 40,56 32,44" fill="#f97316" />
+        </svg>
+      `.trim();
+
+    case 'neomorph_alpha_stalker':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-neomorph-alpha" role="img" aria-label="Néomorphe Adulte Alpha">
+          <circle cx="40" cy="40" r="36" fill="#0d1520" stroke="#e2e8f0" stroke-width="2.2" />
+          <ellipse cx="40" cy="36" rx="16" ry="22" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2" />
+          <path d="M30 46 Q40 58 50 46" fill="none" stroke="#be123c" stroke-width="3" />
+          <circle cx="40" cy="28" r="5" fill="#22d3ee" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5387,6 +5406,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#e0f2fe',
       label: 'ALASKA PRIMAL 1997'
     };
+  } else if (biomeId.includes('guinea') || mapHint.includes('guinea') || mapHint.includes('pirate')) {
+    theme = {
+      primary: '#f59e0b',
+      secondary: '#166534',
+      dark: '#0f1c18',
+      accent: '#fde68a',
+      label: 'GUINÉE 1718'
+    };
+  } else if (biomeId.includes('cold_forge') || mapHint.includes('cold_forge') || mapHint.includes('rb323')) {
+    theme = {
+      primary: '#06b6d4',
+      secondary: '#1e293b',
+      dark: '#061019',
+      accent: '#a5f3fc',
+      label: 'COLD FORGE RB-323'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5650,6 +5685,18 @@ export function getMapMiniatureSvg(map) {
     topographyPath = `
       <path d="M8,60 L34,20 L54,48 L74,16 L112,60" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
       <path d="M18,24 Q60,10 102,22" fill="none" stroke="${theme.primary}" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.88" />
+    `;
+  } else if (biomeId.includes('guinea') || mapHint.includes('guinea') || mapHint.includes('pirate')) {
+    topographyPath = `
+      <path d="M26,48 L94,48 L84,60 L36,60 Z" fill="none" stroke="${theme.primary}" stroke-width="1.7" opacity="0.9" />
+      <line x1="60" y1="16" x2="60" y2="48" stroke="${theme.accent}" stroke-width="1.6" opacity="0.92" />
+      <polygon points="60,18 82,36 60,40" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('cold_forge') || mapHint.includes('cold_forge') || mapHint.includes('rb323')) {
+    topographyPath = `
+      <circle cx="60" cy="40" r="22" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.9" />
+      <circle cx="60" cy="40" r="11" fill="none" stroke="${theme.accent}" stroke-width="1.6" stroke-dasharray="3,2" opacity="0.92" />
+      <line x1="22" y1="40" x2="98" y2="40" stroke="${theme.primary}" stroke-width="1.3" opacity="0.82" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

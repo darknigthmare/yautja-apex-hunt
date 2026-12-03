@@ -47,6 +47,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   prey_yautja_gargantua_warlord: 'gargantua_titan_warlord',
   prey_trilobite_behemoth: 'trilobite_behemoth',
   prey_hish_qu_ten_ancient: 'hish_qu_ten_ancient',
+  prey_xeno_red_king_charon: 'xeno_red_king_charon',
+  prey_neomorph_adult: 'neomorph_alpha_stalker',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

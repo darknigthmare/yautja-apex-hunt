@@ -792,6 +792,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "ballistic",
     "behavior": "projectile"
+  },
+  {
+    "id": "annalee_call_auton",
+    "name": "Annalee Call — Synthétique Auton du Betty (Resurrection 1997)",
+    "builder": "makeAnnaleeCallAuton",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "projectile"
+  },
+  {
+    "id": "walter_one_covenant",
+    "name": "Walter One — Synthétique de Protection USCSS Covenant (2017)",
+    "builder": "makeWalterOneCovenant",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "projectile"
+  },
+  {
+    "id": "elizabeth_shaw_scientist",
+    "name": "Dr. Elizabeth Shaw — Archéologue LV-223 (Prometheus 2012)",
+    "builder": "makeElizabethShawScientist",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "daniels_branson_colonist",
+    "name": "Daniels Branson — Spécialiste Terraformation d'Origae-6 (2017)",
+    "builder": "makeDanielsBransonColonist",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
   }
 ]);
 
@@ -1215,6 +1251,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
       "/assets/textures/yautja-ceremonial-bronze.webp",
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "xeno_red_king_charon",
+    "bossType": "xenoRedKing",
+    "file": "src/entities/RedKingBoss.js",
+    "className": "RedKingBoss",
+    "textures": [
+      "/assets/textures/xeno-carapace.webp",
+      "/assets/textures/goliath-armored-hide.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp"
+    ]
+  },
+  {
+    "id": "neomorph_alpha_stalker",
+    "bossType": "neomorphAlpha",
+    "file": "src/entities/NeomorphAlphaBoss.js",
+    "className": "NeomorphAlphaBoss",
+    "textures": [
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp",
+      "/assets/textures/xeno-carapace.webp"
     ]
   }
 ]);

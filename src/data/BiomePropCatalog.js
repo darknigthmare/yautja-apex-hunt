@@ -1150,6 +1150,64 @@ const PLAN_DATA = {
       { id: 'ala-hazard-cryo-snare', type: 'resin_snare', position: [-74, 0, 48], radius: 9, damageType: 'generic', damage: 10, interval: 2.4, status: 'cold_slow', message: 'CREVASSE GLACIAIRE ET STALACTITES TRANCHANTES' },
     ],
   },
+  guinea_pirate_cove_1718: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/ryushi-sand.webp',
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/jungle-ground.webp',
+      '/assets/textures/yautja-stone.webp',
+    ],
+    props: [
+      { id: 'gui-andolini-ship', type: 'guinea_andolini_galleon', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'gui-pirate-fort', type: 'guinea_pirate_fortress', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'gui-buccaneer-camp', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'gui-trophy-dais', type: 'trophy_gallery', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'gui-barrel-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 8 },
+      { id: 'gui-reef-rocks', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'gui-palisade', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/jungle-bark.webp', instances: 8 },
+      { id: 'gui-cove-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/ryushi-sand.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'gui-poi-adolini-log', type: 'honor_archive', label: 'Journal de bord du Capitaine Raphael Adolini (1718)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: 1718 — origine légendaire du pistolet à silex offert à l’Ancien Greyback.' },
+      { id: 'gui-poi-redking-scale', type: 'hive_sample', label: 'Écaille carmin calcinée du Roi Xénomorphe Rouge', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Chitine génétiquement altérée d’une densité exceptionnelle découverte près de la frégate.' },
+      { id: 'gui-poi-pirate-chest', type: 'trophy_archive', label: 'Coffre de sabres d’abordage et pistolet 1715', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Reliques d’honneur de la crique des flibustiers de Côte de Guinée.' },
+    ],
+    hazardZones: [
+      { id: 'gui-hazard-powder-kegs', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 11, interval: 2.3, status: 'burn', message: 'BARILS DE POUDRE NOIRE ENFLAMMÉS SUR LA PLAGE' },
+      { id: 'gui-hazard-red-acid', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'ACIDE BOUILLANT DU ROI XÉNOMORPHE ROUGE' },
+    ],
+  },
+  cold_forge_rb323_2179: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/stargazer-tactical-composite.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/yautja-alloy.webp',
+    ],
+    props: [
+      { id: 'cfr-reactor-spire', type: 'cold_forge_reactor_spire', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'cfr-snatcher-bay', type: 'cold_forge_snatcher_bay', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'cfr-marsalis-lab', type: 'stargazer_containment_lab', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/stargazer-tactical-composite.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'cfr-cryo-dais', type: 'signal_array', position: [0, 0, -24], rotation: 0, scale: 1.1, texture: '/assets/textures/yautja-alloy.webp', colliderRadius: 14, perchHeight: 17 },
+      { id: 'cfr-bulkhead-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 8 },
+      { id: 'cfr-cryo-barriers', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', instances: 8 },
+      { id: 'cfr-lab-rails', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/stargazer-tactical-composite.webp', instances: 8 },
+      { id: 'cfr-stasis-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-alloy.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'cfr-poi-marsalis-log', type: 'field_record', label: 'Console synaptique du Dr. Blue Marsalis — Cold Forge', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Alien: The Cold Forge — protocole clandestin d’hybridation biologique à bord de la station RB-323.' },
+      { id: 'cfr-poi-neomorph-spore', type: 'hive_sample', label: 'Capsule éventrée de spores noires Néomorphes', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Aérosol pathogène actif dispersé dans les conduites de refroidissement sub-orbitales.' },
+      { id: 'cfr-poi-weyland-vault', type: 'weapon_archive', label: 'Armurerie verrouillée Weyland-Yutani RB-323', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Enregistrements de confinement rompu par les spécimens Snatcher et Néomorphes.' },
+    ],
+    hazardZones: [
+      { id: 'cfr-hazard-spore-pool', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FUITE CORROSIVE DE SPORES PATHOGÈNES RB-323' },
+      { id: 'cfr-hazard-coolant-arc', type: 'containment_arc', position: [56, 0, -118], radius: 9, damageType: 'energy', damage: 11, interval: 2.3, status: 'energy_drain', message: 'ARC DE DÉCHARGE DU RÉACTEUR SUB-ORBITAL RB-323' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

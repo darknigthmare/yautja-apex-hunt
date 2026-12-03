@@ -41,6 +41,8 @@ const BIOME_ACCENTS = Object.freeze({
   yellowstone_geysers_1999: 0xeab308,
   whitechapel_london_1896: 0xd97706,
   alaska_primal_1997: 0x38bdf8,
+  guinea_pirate_cove_1718: 0xf59e0b,
+  cold_forge_rb323_2179: 0x06b6d4,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1594,6 +1596,42 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('ala-cabin-beacon', () => new THREE.SphereGeometry(1.15, 8, 8)), materials.signal, { position: [-6.0, 18.2, 3.0], castShadow: false, name: `${spec.id}-boreal-beacon` });
       return tagVisual(group, 'alaska_trapper_outpost', 'alaska-primal-trapper-outpost');
     }
+    if (spec.type === 'guinea_andolini_galleon') {
+      // Épave du Galion Espagnol de Raphael Adolini — Côte de Guinée (Predator: 1718)
+      addMesh(group, this.geometry('gui-ship-hull', () => createBeveledSceneryBox(24.0, 6.2, 9.6, 0.35)), surface, { position: [0, 3.1, 0], rotation: [0, 0, -0.08], name: `${spec.id}-galleon-hull` });
+      addMesh(group, this.geometry('gui-ship-stern', () => createBeveledSceneryBox(8.2, 7.6, 8.8, 0.28)), materials.dark, { position: [-7.8, 7.6, 0], name: `${spec.id}-stern-castle` });
+      for (const mx of [-3.2, 4.6]) {
+        addMesh(group, this.geometry('gui-ship-mast', () => new THREE.CylinderGeometry(0.48, 0.72, 16.5, 7)), materials.dark, { position: [mx, 12.2, 0], name: `${spec.id}-mast-${mx}` });
+      }
+      addMesh(group, this.geometry('gui-ship-lantern', () => new THREE.OctahedronGeometry(1.35, 0)), materials.signal, { position: [-12.2, 11.4, 0], castShadow: false, name: `${spec.id}-stern-lantern` });
+      return tagVisual(group, 'guinea_andolini_galleon', 'guinea-1718-andolini-galleon-wreck');
+    }
+    if (spec.type === 'guinea_pirate_fortress') {
+      // Fortin Côtier en Calcaire & Pierriers des Boucaniers (Guinée 1718)
+      addMesh(group, this.geometry('gui-fort-bastion', () => createBeveledSceneryBox(19.5, 7.4, 15.2, 0.28)), surface, { position: [0, 3.7, 0], name: `${spec.id}-limestone-bastion` });
+      addMesh(group, this.geometry('gui-fort-watch', () => createBeveledSceneryBox(7.6, 9.2, 7.6, 0.22)), materials.dark, { position: [4.8, 11.4, -2.2], name: `${spec.id}-lookout-tower` });
+      addMesh(group, this.geometry('gui-fort-cannon', () => new THREE.CylinderGeometry(0.55, 0.75, 5.2, 8)), materials.dark, { position: [-5.6, 8.2, 6.2], rotation: [Math.PI / 2, 0, 0], name: `${spec.id}-coastal-cannon` });
+      addMesh(group, this.geometry('gui-fort-brazier', () => new THREE.OctahedronGeometry(1.45, 0)), materials.signal, { position: [4.8, 17.2, -2.2], castShadow: false, name: `${spec.id}-signal-brazier` });
+      return tagVisual(group, 'guinea_pirate_fortress', 'guinea-1718-pirate-limestone-fortress');
+    }
+    if (spec.type === 'cold_forge_reactor_spire') {
+      // Cœur Cryogénique & Spire du Réacteur Sub-Orbital RB-323 (The Cold Forge)
+      addMesh(group, this.geometry('cfr-core-pad', () => new THREE.CylinderGeometry(11.6, 13.4, 2.4, 12)), surface, { position: [0, 1.2, 0], name: `${spec.id}-cryo-pad` });
+      addMesh(group, this.geometry('cfr-core-column', () => new THREE.CylinderGeometry(3.8, 4.6, 15.8, 10)), materials.dark, { position: [0, 10.2, 0], name: `${spec.id}-reactor-column` });
+      for (const ry of [6.4, 11.2, 15.6]) {
+        addMesh(group, this.geometry('cfr-core-ring', () => new THREE.TorusGeometry(6.2, 0.48, 6, 18)), materials.signal, { position: [0, ry, 0], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-cryo-ring-${ry}` });
+      }
+      return tagVisual(group, 'cold_forge_reactor_spire', 'cold-forge-rb323-cryo-reactor-spire');
+    }
+    if (spec.type === 'cold_forge_snatcher_bay') {
+      // Enceinte Blindée des Snatchers & Labo Synaptique de Marsalis (RB-323)
+      addMesh(group, this.geometry('cfr-bay-deck', () => createBeveledSceneryBox(21.4, 1.8, 15.6, 0.22)), surface, { position: [0, 0.9, 0], name: `${spec.id}-lab-deck` });
+      addMesh(group, this.geometry('cfr-bay-vault', () => createBeveledSceneryBox(15.2, 9.6, 10.4, 0.26)), materials.dark, { position: [0, 6.6, -1.2], name: `${spec.id}-containment-vault` });
+      for (const vx of [-4.6, 0, 4.6]) {
+        addMesh(group, this.geometry('cfr-bay-cell', () => new THREE.CylinderGeometry(1.45, 1.45, 5.2, 8)), materials.signal, { position: [vx, 4.4, 5.4], castShadow: false, name: `${spec.id}-snatcher-cell-${vx}` });
+      }
+      return tagVisual(group, 'cold_forge_snatcher_bay', 'cold-forge-rb323-snatcher-containment-bay');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1602,7 +1640,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing', 'fuji_blood_feud_pagoda', 'fuji_snow_torii_sanctum', 'yellowstone_grand_geyser', 'yellowstone_ranger_lodge', 'whitechapel_clocktower_bridge', 'whitechapel_thames_docks', 'alaska_glacial_cavern', 'alaska_trapper_outpost'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing', 'fuji_blood_feud_pagoda', 'fuji_snow_torii_sanctum', 'yellowstone_grand_geyser', 'yellowstone_ranger_lodge', 'whitechapel_clocktower_bridge', 'whitechapel_thames_docks', 'alaska_glacial_cavern', 'alaska_trapper_outpost', 'guinea_andolini_galleon', 'guinea_pirate_fortress', 'cold_forge_reactor_spire', 'cold_forge_snatcher_bay'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

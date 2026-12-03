@@ -593,6 +593,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'alaska_primal_1997',
     hud: { part1: ['MASQUE D’OS:', 'hishMaskIntact', 'INTACT', 'BRISÉ'], part2: ['RÉACTEUR SOLAIRE:', 'hishReactorIntact', 'ACTIF', 'DÉTRUIT'] },
   },
+  xeno_red_king_charon: {
+    id: 'xeno_red_king_charon',
+    name: 'Roi Xénomorphe Rouge de Charon (Aliens: Rogue 1993)',
+    bossType: 'xenoRedKing',
+    colliderRadius: 7.4,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Combat titanesque contre le Roi Xénomorphe Rouge bio-modifié de Charon (Aliens: Rogue 1993), colosse carmin de 8,8 m à la force herculéenne",
+    objective: "Briser sa couronne royale écarlate à pointes, fendre sa carapace thoracique génétique et esquiver ses jets d'acide bouillant.",
+    reward: 5600,
+    trophyColor: 0xdc2626,
+    recommendedBiome: 'guinea_pirate_cove_1718',
+    hud: { part1: ['COURONNE ROUGE:', 'redKingCrownIntact', 'INTACTE', 'BRISÉE'], part2: ['CARAPACE CARMIN:', 'redKingChestIntact', 'INTACTE', 'FENDUE'] },
+  },
+  neomorph_alpha_stalker: {
+    id: 'neomorph_alpha_stalker',
+    name: 'Néomorphe Adulte Alpha (Alien: Covenant 2017)',
+    bossType: 'neomorphAlpha',
+    colliderRadius: 5.4,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Traque à haute vélocité contre le Néomorphe Adulte albinos engendré par les spores noires (Alien: Covenant 2017)",
+    objective: "Fracasser son crâne blanc translucide, faucher sa crête d'épines dorsales rasoir et parer ses bonds éclairs.",
+    reward: 5350,
+    trophyColor: 0xe2e8f0,
+    recommendedBiome: 'cold_forge_rb323_2179',
+    hud: { part1: ['CRÂNE ALBINOS:', 'neoSkullIntact', 'INTACT', 'BRISÉ'], part2: ['ÉPINES RASOIR:', 'neoSpinesIntact', 'INTACTES', 'BRISÉES'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -859,6 +887,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/bouvetoya-ice-rock.webp',
     structureTexture: '/assets/textures/jungle-bark.webp',
+  },
+  guinea_pirate_cove_1718: {
+    name: "Côte de Guinée (1718) — Crique des Pirates & Navire d'Andolini",
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/ryushi-sand.webp',
+    structureTexture: '/assets/textures/jungle-bark.webp',
+  },
+  cold_forge_rb323_2179: {
+    name: 'Station RB-323 (The Cold Forge) — Laboratoires Sub-Orbitaux & Cellules Snatcher',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/stargazer-tactical-composite.webp',
+    structureTexture: '/assets/textures/ryushi-frontier-panels.webp',
   },
 });
 

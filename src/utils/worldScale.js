@@ -114,6 +114,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   mark_drake_smartgunner: profile(1.85, 'height', 'alien_base_mark_drake_smartgunner'),
   linn_kurosawa_ninja: profile(1.72, 'height', 'alien_base_linn_kurosawa_cyber_ninja'),
   ellen_ripley_eva: profile(1.75, 'height', 'alien_base_ripley_narcissus_survivor'),
+  annalee_call_auton: profile(1.65, 'height', 'alien_base_annalee_call_auton_synth'),
+  walter_one_covenant: profile(1.83, 'height', 'alien_base_walter_one_synthetic_protector'),
+  elizabeth_shaw_scientist: profile(1.68, 'height', 'alien_base_elizabeth_shaw_archaeologist'),
+  daniels_branson_colonist: profile(1.71, 'height', 'alien_base_daniels_branson_terraforming_lead'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

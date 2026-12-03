@@ -40,6 +40,8 @@ import { PraetorianRoyalBoss } from '../entities/PraetorianRoyalBoss.js';
 import { GargantuaWarlordBoss } from '../entities/GargantuaWarlordBoss.js';
 import { TrilobiteBehemothBoss } from '../entities/TrilobiteBehemothBoss.js';
 import { HishAncientBoss } from '../entities/HishAncientBoss.js';
+import { RedKingBoss } from '../entities/RedKingBoss.js';
+import { NeomorphAlphaBoss } from '../entities/NeomorphAlphaBoss.js';
 import { captureBaseMaterials, overrideMaterials } from '../utils/materialState.js';
 import {
   applyBossVisualDetail,
@@ -91,6 +93,8 @@ export const BOSS_CONSTRUCTORS = Object.freeze({
   gargantuaWarlord: GargantuaWarlordBoss,
   trilobiteBehemoth: TrilobiteBehemothBoss,
   hishAncient: HishAncientBoss,
+  xenoRedKing: RedKingBoss,
+  neomorphAlpha: NeomorphAlphaBoss,
 });
 
 const DEFAULT_COLLIDER_RADII = Object.freeze({
@@ -136,6 +140,8 @@ const DEFAULT_COLLIDER_RADII = Object.freeze({
   gargantuaWarlord: 6.6,
   trilobiteBehemoth: 7.2,
   hishAncient: 5.6,
+  xenoRedKing: 7.4,
+  neomorphAlpha: 5.4,
 });
 
 function normalizeBossInterface(boss, bossType) {

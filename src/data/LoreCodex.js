@@ -5416,9 +5416,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré de Predator: Primal (1997) ; carte ouverte procédurale dédiée au Guerrier Hish-qu-Ten Ancient, Linn Kurosawa et Ellen Ripley EVA.",
     sources: ['comicsDarkHorse1989', 'alien1979']
   },
+  {
+    id: 'guinea_pirate_cove_1718', entryType: 'location', category: 'lieu', title: "Côte de Guinée (1718) — Crique des Pirates & Navire d'Andolini",
+    summary: "Plage de sable blanc, falaises calcaires, épave du galion espagnol et crique des boucaniers où Greyback reçut le pistolet 1715.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: 1718 (1996) ; carte ouverte procédurale dédiée au Roi Xénomorphe Rouge, Annalee Call et Walter One.",
+    sources: ['comicsDarkHorse1989', 'predator2']
+  },
+  {
+    id: 'cold_forge_rb323_2179', entryType: 'location', category: 'lieu', title: 'Station RB-323 (The Cold Forge) — Laboratoires Sub-Orbitaux & Cellules Snatcher',
+    summary: "Complexe clandestin Weyland-Yutani en apesanteur partielle, anneaux cryogéniques et enceintes de spécimens Snatcher.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Alien: The Cold Forge (Alex White 2018) ; carte ouverte procédurale dédiée au Néomorphe Adulte Alpha, Elizabeth Shaw et Daniels Branson.",
+    sources: ['alienCovenant2017', 'prometheus2012']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999', 'whitechapel_london_1896', 'alaska_primal_1997'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999', 'whitechapel_london_1896', 'alaska_primal_1997', 'guinea_pirate_cove_1718', 'cold_forge_rb323_2179'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5711,6 +5725,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré des Hish-qu-Ten (Predator: Forever Midnight 2006) ; boss 3D original avec masque d'os et réacteur solaire destructibles.",
     sources: ['comicsDarkHorse1989', 'predator2'], locationIds: ['alaska_primal_1997', 'yautja_prime']
+  },
+  {
+    id: 'xeno_red_king_charon', entryType: 'hunt', category: 'cible', title: 'Roi Xénomorphe Rouge de Charon (Aliens: Rogue 1993)',
+    summary: "Colosse bio-modifié carmin de 8,8 m : couronne royale écarlate à pointes, carapace thoracique génétique destructible et jets d'acide bouillant.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré du Roi Xénomorphe Rouge d'Aliens: Rogue (1993) ; boss 3D original avec couronne écarlate et carapace carmin destructibles.",
+    sources: ['avpOriginalComics', 'aliens1986'], locationIds: ['guinea_pirate_cove_1718', 'charon_station_1993']
+  },
+  {
+    id: 'neomorph_alpha_stalker', entryType: 'hunt', category: 'cible', title: 'Néomorphe Adulte Alpha (Alien: Covenant 2017)',
+    summary: "Prédateur albinos translucide de 3,0 m né des spores noires : crâne translucide, épines dorsales rasoir destructibles et bonds fulgurants.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Néomorphe Adulte d'Alien: Covenant (2017) ; boss 3D original avec crâne albinos et épines dorsales destructibles.",
+    sources: ['alienCovenant2017'], locationIds: ['cold_forge_rb323_2179', 'planet4_necropolis']
   },
 ]);
 
