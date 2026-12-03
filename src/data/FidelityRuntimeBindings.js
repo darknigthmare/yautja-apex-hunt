@@ -756,6 +756,42 @@ export const NPC_FIDELITY_BINDINGS = freezeRows([
     "family": "humanoid",
     "damageType": "plasma",
     "behavior": "projectile"
+  },
+  {
+    "id": "al_apone_sergeant",
+    "name": "Sergent-Artilleur Al Apone — Chef de Section USCM (Sulaco 2179)",
+    "builder": "makeAlAponeSergeant",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "mark_drake_smartgunner",
+    "name": "Soldat Mark Drake — Artilleur Lourd M56 Smartgun USCM",
+    "builder": "makeMarkDrakeSmartgunner",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
+  },
+  {
+    "id": "linn_kurosawa_ninja",
+    "name": "Lieutenant Linn Kurosawa — Experte Ninjutsu Cybernétique (AVP 1994)",
+    "builder": "makeLinnKurosawaNinja",
+    "texture": "/assets/textures/stargazer-tactical-composite.webp",
+    "family": "humanoid",
+    "damageType": "plasma",
+    "behavior": "melee"
+  },
+  {
+    "id": "ellen_ripley_eva",
+    "name": "Ellen Ripley — Survivante du Nostromo en Scaphandre EVA (1979)",
+    "builder": "makeEllenRipleyEva",
+    "texture": "/assets/textures/ryushi-frontier-panels.webp",
+    "family": "humanoid",
+    "damageType": "ballistic",
+    "behavior": "projectile"
   }
 ]);
 
@@ -1156,6 +1192,28 @@ export const BOSS_FIDELITY_BINDINGS = freezeRows([
     "textures": [
       "/assets/textures/yautja-alloy.webp",
       "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/trophy-bone.webp"
+    ]
+  },
+  {
+    "id": "trilobite_behemoth",
+    "bossType": "trilobiteBehemoth",
+    "file": "src/entities/TrilobiteBehemothBoss.js",
+    "className": "TrilobiteBehemothBoss",
+    "textures": [
+      "/assets/textures/trophy-bone.webp",
+      "/assets/textures/hive-biomechanical-membrane.webp",
+      "/assets/textures/xeno-carapace.webp"
+    ]
+  },
+  {
+    "id": "hish_qu_ten_ancient",
+    "bossType": "hishAncient",
+    "file": "src/entities/HishAncientBoss.js",
+    "className": "HishAncientBoss",
+    "textures": [
+      "/assets/textures/yautja-ceremonial-bronze.webp",
+      "/assets/textures/yautja-alloy.webp",
       "/assets/textures/trophy-bone.webp"
     ]
   }

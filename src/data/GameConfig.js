@@ -565,6 +565,34 @@ export const HUNT_DEFINITIONS = Object.freeze({
     recommendedBiome: 'yellowstone_geysers_1999',
     hud: { part1: ['MASQUE TITAN:', 'warlordMaskIntact', 'INTACT', 'BRISÉ'], part2: ['BATTERIE PLASMA:', 'warlordBatteryIntact', 'ACTIVE', 'DÉTRUITE'] },
   },
+  trilobite_behemoth: {
+    id: 'trilobite_behemoth',
+    name: 'Trilobite Céphalopode Adulte — Béhémoth (Prometheus 2012)',
+    bossType: 'trilobiteBehemoth',
+    colliderRadius: 7.2,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'SCREEN',
+    continuity: "Affrontement contre le Trilobite Céphalopode Adulte issu du Pathogène Noir (Prometheus 2012), abomination tentaculaire de 12 m à sept membres",
+    objective: "Sectionner sa couronne buccale rétractile à crochets, percer sa poche pathogène dorsale et esquiver ses sept tentacules musculaires.",
+    reward: 5400,
+    trophyColor: 0x38bdf8,
+    recommendedBiome: 'whitechapel_london_1896',
+    hud: { part1: ['COURONNE BUCCALE:', 'trilobiteMawIntact', 'INTACTE', 'BRISÉE'], part2: ['POCHE PATHOGÈNE:', 'trilobiteSacIntact', 'INTACTE', 'PERCÉE'] },
+  },
+  hish_qu_ten_ancient: {
+    id: 'hish_qu_ten_ancient',
+    name: 'Guerrier Hish-qu-Ten Ancient (Forever Midnight 2006)',
+    bossType: 'hishAncient',
+    colliderRadius: 5.6,
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    continuity: "Duel ancestral contre un Guerrier Hish-qu-Ten primordial de l'ère pré-clanique (Predator: Forever Midnight 2006), animé par la frénésie de la glande-kill",
+    objective: "Fendre son masque d'os archaïque à cornes, neutraliser son réacteur dorsal solaire et briser l'assaut de ses doubles lances rituelles.",
+    reward: 5300,
+    trophyColor: 0xd97706,
+    recommendedBiome: 'alaska_primal_1997',
+    hud: { part1: ['MASQUE D’OS:', 'hishMaskIntact', 'INTACT', 'BRISÉ'], part2: ['RÉACTEUR SOLAIRE:', 'hishReactorIntact', 'ACTIF', 'DÉTRUIT'] },
+  },
 });
 
 export const BIOME_DEFINITIONS = Object.freeze({
@@ -817,6 +845,20 @@ export const BIOME_DEFINITIONS = Object.freeze({
     basisTier: 'LICENSED_EU',
     texture: '/assets/textures/genna-deathworld-ground.webp',
     structureTexture: '/assets/textures/yautja-stone.webp',
+  },
+  whitechapel_london_1896: {
+    name: 'Londres Victorien (1896) — Brouillard de Whitechapel & Quais de la Tamise',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/gunnison-rain-urban.webp',
+    structureTexture: '/assets/textures/los-angeles-heatwave-urban.webp',
+  },
+  alaska_primal_1997: {
+    name: 'Alaska Wilderness (1997) — Toundra Glacée, Cavernes & Chutes Boréales',
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    texture: '/assets/textures/bouvetoya-ice-rock.webp',
+    structureTexture: '/assets/textures/jungle-bark.webp',
   },
 });
 

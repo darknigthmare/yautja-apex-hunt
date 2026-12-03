@@ -50,6 +50,10 @@ export const PHYSICAL_NPC_TROPHY_SOURCE_IDS = Object.freeze([
   'king_willie_voodoo',
   'dillon_fiorina_161',
   'rook_romulus_android',
+  'al_apone_sergeant',
+  'mark_drake_smartgunner',
+  'linn_kurosawa_ninja',
+  'ellen_ripley_eva',
 ]);
 const physicalNpcSourceIds = new Set(PHYSICAL_NPC_TROPHY_SOURCE_IDS);
 

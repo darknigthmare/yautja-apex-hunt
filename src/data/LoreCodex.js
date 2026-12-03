@@ -5402,9 +5402,23 @@ export const HUNT_LOCATIONS = freezeEntries([
     canonNote: "Inspiré de Predator: Homeworld (1999) ; carte ouverte procédurale dédiée à Gargantua Seigneur de Guerre Titan, Dillon et Rook.",
     sources: ['comicsDarkHorse1989', 'predator2']
   },
+  {
+    id: 'whitechapel_london_1896', entryType: 'location', category: 'lieu', title: 'Londres Victorien (1896) — Brouillard de Whitechapel & Quais de la Tamise',
+    summary: "Ruelles pavées étouffées de smog, réverbères à gaz, docks de la Tamise et arches supérieures du Tower Bridge.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Nemesis (1997) ; carte ouverte procédurale dédiée au Trilobite Céphalopode Adulte, Apone et Drake.",
+    sources: ['comicsDarkHorse1989', 'prometheus2012']
+  },
+  {
+    id: 'alaska_primal_1997', entryType: 'location', category: 'lieu', title: 'Alaska Wilderness (1997) — Toundra Glacée, Cavernes & Chutes Boréales',
+    summary: "Forêts boréales pétrifiées par le gel, crêtes enneigées sous les aurores et cavernes glaciaires hantées par les grizzlys.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré de Predator: Primal (1997) ; carte ouverte procédurale dédiée au Guerrier Hish-qu-Ten Ancient, Linn Kurosawa et Ellen Ripley EVA.",
+    sources: ['comicsDarkHorse1989', 'alien1979']
+  },
 ]);
 
-const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999'];
+const ALL_LOCATION_IDS = ['jungle', 'hive_lv426', 'ryushi_desert', 'stargazer_blacksite', 'yautja_prime', 'genna_deathworld', 'los_angeles_1997', 'bouvetoya_pyramid', 'gunnison_outbreak', 'sevastopol_station', 'lv223_juggernaut', 'great_plains_1719', 'usm_auriga', 'killer_eras_sanctuary', 'fiorina_fury_161', 'game_preserve_planet', 'nostromo_derelict_lv426', 'planet4_necropolis', 'renaissance_station_2142', 'hadleys_hope_colony', 'xenomorph_prime_g435', 'prodigy_new_siam_2120', 'bg386_freyas_prospect', 'neonopolis_2030', 'katanga_refinery_lv895', 'siberia_cold_war_1991', 'lv1201_forward_pods', 'lethe_port_hills', 'gateway_station_2179', 'lv742_ancients_shrine', 'charon_station_1993', 'innominata_labyrinth_1993', 'pine_ridge_desert_1991', 'pine_barrens_1993', 'mount_fuji_1993', 'yellowstone_geysers_1999', 'whitechapel_london_1896', 'alaska_primal_1997'];
 
 // IDs match data-hunt and currentHuntType values in the game.
 export const CURRENT_HUNTS = freezeEntries([
@@ -5683,6 +5697,20 @@ export const CURRENT_HUNTS = freezeEntries([
     sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
     canonNote: "Inspiré du Seigneur de Guerre Titan Berserker (The Predator: Hunters and Hunted 2018) ; boss 3D original avec masque de siège et batterie plasma destructibles.",
     sources: ['thePredator2018', 'comicsDarkHorse1989'], locationIds: ['yellowstone_geysers_1999', 'yautja_prime']
+  },
+  {
+    id: 'trilobite_behemoth', entryType: 'hunt', category: 'cible', title: 'Trilobite — Céphalopode Adulte Béhémoth (Prometheus 2012)',
+    summary: "Abomination tentaculaire de 12 m engendrée par le Pathogène Noir : sept membres articulés, couronne buccale rétractile et poche pathogène destructibles.",
+    sourceTier: 'ORIGINAL', basisTier: 'SCREEN', isOriginal: true,
+    canonNote: "Inspiré du Trilobite Adulte de Prometheus (2012) ; boss 3D original avec couronne buccale à crochets et poche pathogène destructibles.",
+    sources: ['prometheus2012'], locationIds: ['whitechapel_london_1896', 'lv223_juggernaut']
+  },
+  {
+    id: 'hish_qu_ten_ancient', entryType: 'hunt', category: 'cible', title: 'Hish-qu-Ten Ancient — Guerrier Primordial (Forever Midnight)',
+    summary: "Chasseur pré-clanique de 3,2 m gouverné par la glande-kill : masque d'os archaïque à cornes, réacteur dorsal solaire et doubles lances en bronze.",
+    sourceTier: 'ORIGINAL', basisTier: 'LICENSED_EU', isOriginal: true,
+    canonNote: "Inspiré des Hish-qu-Ten (Predator: Forever Midnight 2006) ; boss 3D original avec masque d'os et réacteur solaire destructibles.",
+    sources: ['comicsDarkHorse1989', 'predator2'], locationIds: ['alaska_primal_1997', 'yautja_prime']
   },
 ]);
 

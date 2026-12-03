@@ -16,6 +16,7 @@ import { Environment } from '../src/world/Environment.js';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BIOME_IDS = Object.keys(BIOME_DEFINITIONS).sort();
 const EXPECTED_BIOMES = [
+  'alaska_primal_1997',
   'bg386_freyas_prospect',
   'bouvetoya_pyramid',
   'charon_station_1993',
@@ -49,6 +50,7 @@ const EXPECTED_BIOMES = [
   'siberia_cold_war_1991',
   'stargazer_blacksite',
   'usm_auriga',
+  'whitechapel_london_1896',
   'xenomorph_prime_g435',
   'yautja_prime',
   'yellowstone_geysers_1999',

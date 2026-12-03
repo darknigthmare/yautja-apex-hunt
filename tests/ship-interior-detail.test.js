@@ -11,6 +11,14 @@ function physicalConsoleNormal(hub, station) {
   const keyboard = console?.children.find(node => node.material?.map === hub.instrumentTexture
     && node.geometry?.parameters?.height < 0.2);
   if (keyboard) return new THREE.Vector3(0, 1, 0).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(keyboard.matrixWorld));
+  for (const padsName of ['mission-control-pads', 'apex-wing-control-pads']) {
+    const pads = hub.group.getObjectByName(padsName);
+    const padIndex = pads?.userData?.stationIds?.indexOf(station.id) ?? -1;
+    if (padIndex >= 0) {
+      const matrix = new THREE.Matrix4(); pads.getMatrixAt(padIndex, matrix); matrix.premultiply(pads.matrixWorld);
+      return new THREE.Vector3(0, 1, 0).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(matrix));
+    }
+  }
   const housings = hub.group.getObjectByName('service-terminal-solid-housings');
   const index = housings.userData.stationIds.indexOf(station.id);
   assert.ok(index >= 0, `${station.id}: a real console face is missing`);
@@ -137,7 +145,7 @@ test('all twenty-five station orientation metadata and the ten live displays agr
   const hub = new MothershipHub(new THREE.Scene()), detail = attachShipInteriorDetail(hub);
   try {
     hub.group.updateMatrixWorld(true);
-    assert.equal(hub.getStations().length, 52);
+    assert.equal(hub.getStations().length, 54);
     for (const station of hub.getStations()) {
       const physical = physicalConsoleNormal(hub, station);
       const declared = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(station.consolePitch, station.consoleYaw, 0, 'YXZ'));

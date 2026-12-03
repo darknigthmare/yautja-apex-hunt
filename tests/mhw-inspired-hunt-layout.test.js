@@ -45,6 +45,8 @@ const EXPECTED_BIOMES = [
   'pine_barrens_1993',
   'mount_fuji_1993',
   'yellowstone_geysers_1999',
+  'whitechapel_london_1896',
+  'alaska_primal_1997',
 ];
 
 function horizontalDistance(point) {

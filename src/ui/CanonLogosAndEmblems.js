@@ -1448,6 +1448,25 @@ export function getHuntCardLogo(huntId, size = 64) {
         </svg>
       `.trim();
 
+    case 'trilobite_behemoth':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-trilobite-behemoth" role="img" aria-label="Trilobite Céphalopode Adulte">
+          <circle cx="40" cy="40" r="36" fill="#07131e" stroke="#38bdf8" stroke-width="2.2" />
+          <ellipse cx="40" cy="34" rx="18" ry="16" fill="#334155" stroke="#38bdf8" stroke-width="2" />
+          <path d="M22 44 Q18 62 26 68 M32 48 Q32 64 36 70 M48 48 Q48 64 44 70 M58 44 Q62 62 54 68" fill="none" stroke="#bae6fd" stroke-width="2.4" />
+          <circle cx="40" cy="36" r="6" fill="#38bdf8" />
+        </svg>
+      `.trim();
+
+    case 'hish_qu_ten_ancient':
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="${size}" height="${size}" class="canon-logo logo-hunt-hish-ancient" role="img" aria-label="Guerrier Hish-qu-Ten Ancient">
+          <circle cx="40" cy="40" r="36" fill="#1a1207" stroke="#fbbf24" stroke-width="2.2" />
+          <path d="M22 24 L32 36 L40 16 L48 36 L58 24 L54 60 L40 68 L26 60 Z" fill="#78350f" stroke="#fbbf24" stroke-width="2" />
+          <polygon points="40,30 47,42 40,54 33,42" fill="#fbbf24" />
+        </svg>
+      `.trim();
+
     default:
       return getYautjaClanLogo(size);
   }
@@ -5352,6 +5371,22 @@ export function getMapMiniatureSvg(map) {
       accent: '#fef08a',
       label: 'YELLOWSTONE 1999'
     };
+  } else if (biomeId.includes('whitechapel') || mapHint.includes('whitechapel') || mapHint.includes('london') || mapHint.includes('nemesis')) {
+    theme = {
+      primary: '#d97706',
+      secondary: '#3f3e34',
+      dark: '#141612',
+      accent: '#fde68a',
+      label: 'WHITECHAPEL 1896'
+    };
+  } else if (biomeId.includes('alaska') || mapHint.includes('alaska') || mapHint.includes('primal')) {
+    theme = {
+      primary: '#38bdf8',
+      secondary: '#1e3a5f',
+      dark: '#081320',
+      accent: '#e0f2fe',
+      label: 'ALASKA PRIMAL 1997'
+    };
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     theme = {
       primary: '#eab308',
@@ -5603,6 +5638,18 @@ export function getMapMiniatureSvg(map) {
     topographyPath = `
       <ellipse cx="60" cy="54" rx="34" ry="8" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.88" />
       <path d="M54,52 Q52,32 48,18 M60,52 L60,14 M66,52 Q68,32 72,18" fill="none" stroke="${theme.accent}" stroke-width="1.7" opacity="0.92" />
+    `;
+  } else if (biomeId.includes('whitechapel') || mapHint.includes('whitechapel') || mapHint.includes('london') || mapHint.includes('nemesis')) {
+    topographyPath = `
+      <rect x="26" y="22" width="14" height="36" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.9" />
+      <rect x="80" y="22" width="14" height="36" fill="none" stroke="${theme.primary}" stroke-width="1.6" opacity="0.9" />
+      <line x1="40" y1="30" x2="80" y2="30" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
+      <path d="M8,58 Q60,50 112,58" fill="none" stroke="${theme.accent}" stroke-width="1.4" opacity="0.85" />
+    `;
+  } else if (biomeId.includes('alaska') || mapHint.includes('alaska') || mapHint.includes('primal')) {
+    topographyPath = `
+      <path d="M8,60 L34,20 L54,48 L74,16 L112,60" fill="none" stroke="${theme.accent}" stroke-width="1.8" opacity="0.92" />
+      <path d="M18,24 Q60,10 102,22" fill="none" stroke="${theme.primary}" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.88" />
     `;
   } else if (biomeId.includes('great_plains') || mapHint.includes('great_plains') || mapHint.includes('comanche')) {
     topographyPath = `

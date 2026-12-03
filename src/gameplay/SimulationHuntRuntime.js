@@ -61,6 +61,11 @@ const PLAYABLE_BIOME_ALIASES = Object.freeze({
   blood_feud: 'mount_fuji_1993',
   yellowstone: 'yellowstone_geysers_1999',
   homeworld: 'yellowstone_geysers_1999',
+  whitechapel: 'whitechapel_london_1896',
+  london: 'whitechapel_london_1896',
+  nemesis: 'whitechapel_london_1896',
+  alaska: 'alaska_primal_1997',
+  primal: 'alaska_primal_1997',
   antarctic: 'bouvetoya_pyramid',
   tethys: 'bouvetoya_pyramid',
   temple: 'yautja_prime',
@@ -112,6 +117,8 @@ export function resolveSimulationSelection(context) {
       : planetType === 'pine_barrens_1993' ? 'monica_red_queen_895'
       : planetType === 'mount_fuji_1993' ? 'praetorian_royal_guard'
       : planetType === 'yellowstone_geysers_1999' ? 'gargantua_titan_warlord'
+      : planetType === 'whitechapel_london_1896' ? 'trilobite_behemoth'
+      : planetType === 'alaska_primal_1997' ? 'hish_qu_ten_ancient'
       : 'jungle_hunter_1987';
     return {
       kind: 'squad',

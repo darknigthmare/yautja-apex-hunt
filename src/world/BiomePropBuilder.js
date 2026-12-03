@@ -39,6 +39,8 @@ const BIOME_ACCENTS = Object.freeze({
   pine_barrens_1993: 0x4d7c0f,
   mount_fuji_1993: 0xf472b6,
   yellowstone_geysers_1999: 0xeab308,
+  whitechapel_london_1896: 0xd97706,
+  alaska_primal_1997: 0x38bdf8,
 });
 
 const SURFACE_COLORS = Object.freeze({
@@ -1556,6 +1558,42 @@ export class BiomePropBuilder {
       addMesh(group, this.geometry('yst-lodge-beacon', () => new THREE.SphereGeometry(1.15, 8, 8)), materials.signal, { position: [6.4, 18.0, 3.2], castShadow: false, name: `${spec.id}-weather-beacon` });
       return tagVisual(group, 'yellowstone_ranger_lodge', 'yellowstone-national-park-ranger-lodge');
     }
+    if (spec.type === 'whitechapel_clocktower_bridge') {
+      // Arches Victoriennes du Tower Bridge & Beffroi dans le Smog de Whitechapel (1896)
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('wch-bridge-tower', () => createBeveledSceneryBox(6.2, 18.2, 6.2, 0.25)), surface, { position: [side * 8.4, 9.1, 0], name: `${spec.id}-tower-${side > 0 ? 'east' : 'west'}` });
+        addMesh(group, this.geometry('wch-bridge-spire', () => new THREE.ConeGeometry(4.2, 4.4, 4)), materials.dark, { position: [side * 8.4, 20.2, 0], rotation: [0, Math.PI / 4, 0], name: `${spec.id}-spire-${side > 0 ? 'east' : 'west'}` });
+      }
+      addMesh(group, this.geometry('wch-bridge-span', () => createBeveledSceneryBox(21.6, 2.8, 5.4, 0.22)), materials.dark, { position: [0, 14.2, 0], name: `${spec.id}-upper-walkway` });
+      addMesh(group, this.geometry('wch-bridge-clock', () => new THREE.CylinderGeometry(1.9, 1.9, 0.6, 12)), materials.signal, { position: [-8.4, 14.6, 3.3], rotation: [Math.PI / 2, 0, 0], castShadow: false, name: `${spec.id}-clock-face` });
+      return tagVisual(group, 'whitechapel_clocktower_bridge', 'whitechapel-victorian-tower-bridge');
+    }
+    if (spec.type === 'whitechapel_thames_docks') {
+      // Entrepôts Douaniers & Grue à Vapeur des Docks de la Tamise (Whitechapel 1896)
+      addMesh(group, this.geometry('wch-dock-wharf', () => createBeveledSceneryBox(21.5, 2.2, 15.2, 0.22)), surface, { position: [0, 1.1, 0], name: `${spec.id}-wharf` });
+      addMesh(group, this.geometry('wch-dock-warehouse', () => createBeveledSceneryBox(13.8, 9.6, 10.2, 0.24)), materials.dark, { position: [-2.2, 6.9, -1.2], name: `${spec.id}-warehouse` });
+      addMesh(group, this.geometry('wch-dock-crane', () => createBeveledSceneryBox(2.0, 13.8, 2.0, 0.16)), materials.dark, { position: [7.6, 8.2, 2.4], name: `${spec.id}-steam-crane` });
+      addMesh(group, this.geometry('wch-dock-gaslamp', () => new THREE.OctahedronGeometry(1.25, 0)), materials.signal, { position: [7.6, 15.8, 2.4], castShadow: false, name: `${spec.id}-gas-beacon` });
+      return tagVisual(group, 'whitechapel_thames_docks', 'whitechapel-thames-customs-docks');
+    }
+    if (spec.type === 'alaska_glacial_cavern') {
+      // Arche Glaciaire & Chutes Boréales Gelées d'Alaska (Predator: Primal 1997)
+      for (const side of [-1, 1]) {
+        addMesh(group, this.geometry('ala-glacier-wall', () => createBeveledSceneryBox(6.8, 16.4, 8.6, 0.34)), surface, { position: [side * 8.2, 8.2, 0], name: `${spec.id}-ice-wall-${side > 0 ? 'east' : 'west'}` });
+      }
+      addMesh(group, this.geometry('ala-glacier-arch', () => createBeveledSceneryBox(23.2, 4.6, 8.4, 0.34)), surface, { position: [0, 17.5, 0], name: `${spec.id}-ice-arch` });
+      addMesh(group, this.geometry('ala-aurora-crystal', () => new THREE.OctahedronGeometry(2.1, 0)), materials.signal, { position: [0, 11.4, 0], castShadow: false, name: `${spec.id}-aurora-crystal` });
+      return tagVisual(group, 'alaska_glacial_cavern', 'alaska-primal-glacial-cavern-arch');
+    }
+    if (spec.type === 'alaska_trapper_outpost') {
+      // Poste de Guet & Cabane des Trappeurs de la Toundra d'Alaska (1997)
+      addMesh(group, this.geometry('ala-cabin-deck', () => createBeveledSceneryBox(18.6, 2.2, 14.2, 0.22)), surface, { position: [0, 1.1, 0], name: `${spec.id}-snow-deck` });
+      addMesh(group, this.geometry('ala-cabin-hull', () => createBeveledSceneryBox(13.8, 6.8, 10.4, 0.24)), materials.dark, { position: [0, 5.6, -0.5], name: `${spec.id}-log-cabin` });
+      addMesh(group, this.geometry('ala-cabin-roof', () => new THREE.ConeGeometry(10.6, 4.8, 4)), surface, { position: [0, 11.2, -0.5], rotation: [0, Math.PI / 4, 0], name: `${spec.id}-snow-roof` });
+      addMesh(group, this.geometry('ala-cabin-mast', () => new THREE.CylinderGeometry(0.42, 0.62, 8.8, 7)), materials.dark, { position: [-6.0, 13.6, 3.0], name: `${spec.id}-radio-tower` });
+      addMesh(group, this.geometry('ala-cabin-beacon', () => new THREE.SphereGeometry(1.15, 8, 8)), materials.signal, { position: [-6.0, 18.2, 3.0], castShadow: false, name: `${spec.id}-boreal-beacon` });
+      return tagVisual(group, 'alaska_trapper_outpost', 'alaska-primal-trapper-outpost');
+    }
     return tagVisual(group, 'bison_bonefield', 'bleached-bison-ribcage-and-crag');
   }
 
@@ -1564,7 +1602,7 @@ export class BiomePropBuilder {
     const facilityTypes = ['field_camp', 'frontier_homestead', 'wreckage', 'expedition_wreck', 'signal_array', 'stargazer_checkpoint', 'stargazer_containment_lab', 'urban_tenement', 'subway_entrance', 'slaughterhouse', 'owlf_command_van', 'lost_tribe_ship_hatch'];
     const shrineTypes = ['trophy_tree', 'royal_dais', 'blooding_dais', 'weapon_shrine', 'trophy_gallery', 'kalisk_nest'];
     const penTypes = ['egg_nursery', 'stock_pen', 'stargazer_kennel'];
-    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing', 'fuji_blood_feud_pagoda', 'fuji_snow_torii_sanctum', 'yellowstone_grand_geyser', 'yellowstone_ranger_lodge'];
+    const v26LandmarkTypes = ['sevastopol_cryo_bay', 'apollo_server_core', 'juggernaut_monolith', 'ampoule_vault', 'comanche_camp', 'bison_bonefield', 'auriga_cloning_vats', 'betty_cargo_bay', 'feudal_torii_dojo', 'viking_longship_wreck', 'lead_works_furnace', 'fiorina_ventilation_shafts', 'super_predator_camp', 'game_preserve_hunt_field', 'derelict_space_jockey_chamber', 'nostromo_muthur_bridge', 'necropolis_petrified_plaza', 'david_anatomy_citadel', 'renaissance_romulus_lab', 'renaissance_zerog_corridor', 'hadleys_atmosphere_processor', 'hadleys_uscm_apc_bay', 'xenomorph_prime_mother_throne', 'xenomorph_prime_resin_citadel', 'prodigy_neverland_spire', 'maginot_orbital_crash', 'bg386_pyramid_ziggurat', 'bg386_weyland_refinery', 'neonopolis_borgia_tower', 'neonopolis_cyber_docks', 'katanga_orbital_foundry', 'lv895_engineer_ruins', 'siberia_radar_outpost', 'siberia_crashed_yautja_ship', 'lv1201_observation_pod', 'lv1201_canyon_hive_spire', 'lethe_otago_wreckage', 'lethe_cerberus_relay', 'gateway_sulaco_dock', 'gateway_icc_tribunal', 'lv742_ancients_monolith', 'lv742_kseries_lab', 'charon_rogue_arena', 'charon_kleist_genetics_vat', 'innominata_church_maze_core', 'innominata_observation_spire', 'pine_ridge_mesa_arch', 'pine_ridge_military_radar', 'pine_barrens_watchtower', 'pine_barrens_blood_clearing', 'fuji_blood_feud_pagoda', 'fuji_snow_torii_sanctum', 'yellowstone_grand_geyser', 'yellowstone_ranger_lodge', 'whitechapel_clocktower_bridge', 'whitechapel_thames_docks', 'alaska_glacial_cavern', 'alaska_trapper_outpost'];
     const pyramidTypes = [
       'weyland_drill_array',
       'pyramid_entrance',

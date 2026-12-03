@@ -110,6 +110,10 @@ export const NPC_PHYSICAL_PROFILES = Object.freeze({
   king_willie_voodoo: profile(1.83, 'height', 'alien_base_king_willie_voodoo_priest'),
   dillon_fiorina_161: profile(1.94, 'height', 'alien_base_dillon_fiorina_161'),
   rook_romulus_android: profile(1.82, 'height', 'alien_base_rook_romulus_android'),
+  al_apone_sergeant: profile(1.88, 'height', 'alien_base_al_apone_gunnery_sergeant'),
+  mark_drake_smartgunner: profile(1.85, 'height', 'alien_base_mark_drake_smartgunner'),
+  linn_kurosawa_ninja: profile(1.72, 'height', 'alien_base_linn_kurosawa_cyber_ninja'),
+  ellen_ripley_eva: profile(1.75, 'height', 'alien_base_ripley_narcissus_survivor'),
   megafauna: profile(5.5, 'height'),
   goliath: profile(5.5, 'height'),
 });

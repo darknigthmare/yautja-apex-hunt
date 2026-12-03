@@ -198,7 +198,7 @@ export function attachShipInteriorDetail(hub) {
   batch('ship-room-transverse-ribs', archGeometry(true), palettes.bronze, ribs, true);
   batch('ship-pressure-door-crowns', archGeometry(), palettes.steel, doorHoods, true);
   batch('ship-suspended-service-cables', cableGeometry(), palettes.cable, cables);
-  batch('ship-conduit-retainer-collars', new THREE.TorusGeometry(1, 0.13, 6, 10), palettes.steel, couplings);
+  batch('ship-conduit-retainer-collars', new THREE.TorusGeometry(1, 0.13, 4, 6), palettes.steel, couplings);
   batch('ship-bulkhead-service-grilles', grilleGeometry(), palettes.dark, vents);
   batch('ship-overhead-light-casings', createHubPanelGeometry(1, 1, 1, 0.08), palettes.dark, trims);
   batch('ship-overhead-light-diffusers', new THREE.BoxGeometry(1, 1, 1), signal, lamps);

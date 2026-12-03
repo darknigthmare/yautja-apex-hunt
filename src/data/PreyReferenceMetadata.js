@@ -45,6 +45,8 @@ export const DOCUMENTED_PREY_SUBJECT_MODELS = Object.freeze({
   alien_base_monica_leon_895: 'monica_red_queen_895',
   prey_xeno_praetorian_royal: 'praetorian_royal_guard',
   prey_yautja_gargantua_warlord: 'gargantua_titan_warlord',
+  prey_trilobite_behemoth: 'trilobite_behemoth',
+  prey_hish_qu_ten_ancient: 'hish_qu_ten_ancient',
 });
 
 export function getDocumentedPreySubjectModelId(prey) {

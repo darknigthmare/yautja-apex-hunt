@@ -1092,6 +1092,64 @@ const PLAN_DATA = {
       { id: 'yls-hazard-boiling-pool', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'BASSIN GÉOTHERMIQUE ACIDE EN ÉBULLITION' },
     ],
   },
+  whitechapel_london_1896: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/gunnison-rain-urban.webp',
+      '/assets/textures/los-angeles-heatwave-urban.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+      '/assets/textures/yautja-stone.webp',
+    ],
+    props: [
+      { id: 'wch-clock-bridge', type: 'whitechapel_clocktower_bridge', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'wch-thames-docks', type: 'whitechapel_thames_docks', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/los-angeles-heatwave-urban.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'wch-police-post', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'wch-tenement', type: 'urban_tenement', position: [0, 0, -24], rotation: 0, scale: 1.05, texture: '/assets/textures/gunnison-rain-urban.webp', colliderRadius: 14, perchHeight: 24 },
+      { id: 'wch-crate-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/los-angeles-heatwave-urban.webp', colliderRadius: 8 },
+      { id: 'wch-cobble-wall', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/yautja-stone.webp', instances: 8 },
+      { id: 'wch-iron-fences', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/ryushi-frontier-panels.webp', instances: 8 },
+      { id: 'wch-lamp-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/gunnison-rain-urban.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'wch-poi-nemesis-dossier', type: 'field_record', label: 'Rapport Scotland Yard — Whitechapel (1896)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Nemesis (1896) — meurtres rituels attribués à un chasseur invisible dans le smog londonien.' },
+      { id: 'wch-poi-trilobite-mucus', type: 'hive_sample', label: 'Échantillon de Pathogène Noir du Trilobite', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Résidu mutagène bioluminescent laissé par un céphalopode géant sur les quais.' },
+      { id: 'wch-poi-hunter-relic', type: 'trophy_archive', label: 'Trophée victorien suspendu sous le Tower Bridge', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Armes blanches victoriennes et griffures de lames de poignet sur la maçonnerie.' },
+    ],
+    hazardZones: [
+      { id: 'wch-hazard-gas-main', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 11, interval: 2.3, status: 'burn', message: 'CONDUITE DE GAZ LONDONIENNE ENFLAMMÉE' },
+      { id: 'wch-hazard-pathogen-spill', type: 'acid_pool', position: [-74, 0, 48], radius: 9, damageType: 'acid', damage: 11, interval: 2.3, status: 'corrosion', message: 'FLACONS DE PATHOGÈNE NOIR BRISÉS SUR LES QUAIS' },
+    ],
+  },
+  alaska_primal_1997: {
+    sourceTier: 'ORIGINAL',
+    basisTier: 'LICENSED_EU',
+    textureReferences: [
+      '/assets/textures/bouvetoya-ice-rock.webp',
+      '/assets/textures/jungle-bark.webp',
+      '/assets/textures/yautja-stone.webp',
+      '/assets/textures/ryushi-frontier-panels.webp',
+    ],
+    props: [
+      { id: 'ala-glacial-cavern', type: 'alaska_glacial_cavern', position: [0, 0, -170], rotation: 0, scale: 1.18, texture: '/assets/textures/bouvetoya-ice-rock.webp', colliderRadius: 15, perchHeight: 19 },
+      { id: 'ala-trapper-outpost', type: 'alaska_trapper_outpost', position: [146, 0, 38], rotation: -0.34, scale: 1.15, texture: '/assets/textures/jungle-bark.webp', colliderRadius: 14, perchHeight: 18 },
+      { id: 'ala-ranger-camp', type: 'field_camp', position: [-144, 0, 102], rotation: 0.35, scale: 1.14, texture: '/assets/textures/ryushi-frontier-panels.webp', colliderRadius: 14, perchHeight: 15 },
+      { id: 'ala-hish-shrine', type: 'weapon_shrine', position: [0, 0, -24], rotation: 0, scale: 1.12, texture: '/assets/textures/yautja-stone.webp', colliderRadius: 14, perchHeight: 14 },
+      { id: 'ala-ice-cover', type: 'cover_cluster', position: [-95, 0, -80], rotation: 0.45, scale: 1.05, texture: '/assets/textures/bouvetoya-ice-rock.webp', colliderRadius: 8 },
+      { id: 'ala-glacier-wall', type: 'stone_line', position: [108, 0, -120], rotation: -0.45, scale: 1.04, texture: '/assets/textures/bouvetoya-ice-rock.webp', instances: 8 },
+      { id: 'ala-timber-fence', type: 'steel_line', position: [74, 0, 134], rotation: 0.85, scale: 1, texture: '/assets/textures/jungle-bark.webp', instances: 8 },
+      { id: 'ala-aurora-ring', type: 'pylon_ring', position: [-122, 0, -150], rotation: 0, scale: 0.98, texture: '/assets/textures/yautja-stone.webp', instances: 6, colliderRadius: 14 },
+    ],
+    pointsOfInterest: [
+      { id: 'ala-poi-primal-log', type: 'field_record', label: 'Journal des Gardes Forestiers d’Alaska — Primal (1997)', position: [132, 0, 54], interactionRadius: 13, interactionType: 'decode_record', honor: 95, message: 'Archives Predator: Primal (1997) — affrontement sauvage entre un grizzly géant et un chasseur dans le blizzard.' },
+      { id: 'ala-poi-hish-totem', type: 'honor_archive', label: 'Stèle pré-clanique gravée des Hish-qu-Ten', position: [14, 0, -154], interactionRadius: 14, interactionType: 'scan_archive', honor: 100, message: 'Glyphes solaires archaïques gravés dans la glace vive par un guerrier Hish-qu-Ten.' },
+      { id: 'ala-poi-trapper-trophy', type: 'trophy_archive', label: 'Crâne de grizzly géant marqué au plasma', position: [-128, 0, 118], interactionRadius: 13, interactionType: 'scan_trophies', honor: 95, message: 'Preuve de l’épreuve de survie dans les gorges gelées de l’Alaska.' },
+    ],
+    hazardZones: [
+      { id: 'ala-hazard-solar-vent', type: 'heat_vent', position: [56, 0, -118], radius: 9, damageType: 'fire', damage: 11, interval: 2.3, status: 'burn', message: 'FISSURE THERMIQUE SOLAIRE DES LANCES HISH' },
+      { id: 'ala-hazard-cryo-snare', type: 'resin_snare', position: [-74, 0, 48], radius: 9, damageType: 'generic', damage: 10, interval: 2.4, status: 'cold_slow', message: 'CREVASSE GLACIAIRE ET STALACTITES TRANCHANTES' },
+    ],
+  },
 };
 
 export const BIOME_PROP_CATALOG = Object.freeze(

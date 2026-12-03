@@ -2076,12 +2076,19 @@ export class MothershipHub {
     const instTransform = new THREE.Object3D();
     const beamColor = new THREE.Color();
 
-    const populateContractRoom = (roomGroup, roomDefs, baseIndex, zoneId, beamsName, shellsName) => {
+    const populateContractRoom = (roomGroup, roomDefs, baseIndex, zoneId, beamsName, shellsName, padsName) => {
       if (!roomDefs.length) return;
       const pedestalTransforms = [];
       const beamMesh = new THREE.InstancedMesh(beamGeometry, beamMaterial, roomDefs.length);
       beamMesh.name = beamsName;
       beamMesh.userData.instanceCount = roomDefs.length;
+      const controlPadMesh = new THREE.InstancedMesh(controlGeometry, this.createInstrumentMaterial(0xffffff), roomDefs.length);
+      controlPadMesh.name = padsName;
+      controlPadMesh.userData.cameraOcclusion = false;
+      controlPadMesh.userData.instanceCount = roomDefs.length;
+      controlPadMesh.userData.stationIds = roomDefs.map((definition) => `contract-console-${definition.id}`);
+      const padTransform = new THREE.Object3D();
+      padTransform.rotation.order = 'YXZ';
 
       roomDefs.forEach((definition, localIndex) => {
         const index = baseIndex + localIndex;
@@ -2126,18 +2133,21 @@ export class MothershipHub {
         station.add(hologram);
         this.animatedProps.push({ mesh: hologram, speed: 1.5, huntId: definition.id, zoneId });
 
-        const control = new THREE.Mesh(controlGeometry, this.createInstrumentMaterial(color));
-        control.userData.cameraOcclusion = false;
-        control.position.set(0, 3.4, 1.72);
-        control.rotation.x = 0.38;
-        station.add(control);
+        padTransform.position.set(x + Math.sin(rotation) * 1.72, 3.4, z + Math.cos(rotation) * 1.72);
+        padTransform.rotation.set(0.38, rotation, 0);
+        padTransform.scale.set(1, 1, 1);
+        padTransform.updateMatrix();
+        controlPadMesh.setMatrixAt(localIndex, padTransform.matrix);
+        controlPadMesh.setColorAt(localIndex, beamColor.setHex(color));
 
         this.registerProp(station, zoneId, 'mission-pedestal', { huntId: definition.id });
         roomGroup.add(station);
       });
       beamMesh.instanceMatrix.needsUpdate = true;
       if (beamMesh.instanceColor) beamMesh.instanceColor.needsUpdate = true;
-      roomGroup.add(beamMesh);
+      controlPadMesh.instanceMatrix.needsUpdate = true;
+      if (controlPadMesh.instanceColor) controlPadMesh.instanceColor.needsUpdate = true;
+      roomGroup.add(beamMesh, controlPadMesh);
       this.createInstancedBatch(
         roomGroup,
         shellsName,
@@ -2149,8 +2159,8 @@ export class MothershipHub {
       );
     };
 
-    populateContractRoom(missionNexus, nexusDefs, 0, HUB_ZONES.MISSIONS, 'mission-pedestal-beams', 'mission-pedestal-shells');
-    populateContractRoom(apexWing, wingDefs, MAIN_NEXUS_CONTRACT_LIMIT, HUB_ZONES.APEX_CONTRACTS, 'apex-wing-pedestal-beams', 'apex-wing-pedestal-shells');
+    populateContractRoom(missionNexus, nexusDefs, 0, HUB_ZONES.MISSIONS, 'mission-pedestal-beams', 'mission-pedestal-shells', 'mission-control-pads');
+    populateContractRoom(apexWing, wingDefs, MAIN_NEXUS_CONTRACT_LIMIT, HUB_ZONES.APEX_CONTRACTS, 'apex-wing-pedestal-beams', 'apex-wing-pedestal-shells', 'apex-wing-control-pads');
 
     this.registerProp(missionNexus, HUB_ZONES.MISSIONS, 'mission-gallery', { stationCount: nexusDefs.length });
     this.group.add(missionNexus);
@@ -3432,6 +3442,12 @@ export class MothershipHub {
       'ship-captive-fasteners',
       'bulkhead-service-panels',
       'bulkhead-vent-louvers',
+      'perforated-deck-grille-instances',
+      'extended-utility-couplers',
+      'bulkhead-armor-scales',
+      'segmented-deck-plates',
+      'ship-deck-finish-1',
+      'ship-deck-finish-2',
       'ship-room-vault-shells',
       'ship-room-transverse-ribs',
       'ship-suspended-service-cables',
@@ -3446,7 +3462,7 @@ export class MothershipHub {
     const instanceMatrix = new THREE.Matrix4();
     const worldMatrix = new THREE.Matrix4();
     const worldPos = new THREE.Vector3();
-    const margin = 1.8;
+    const margin = 2.6;
     const roomZones = this.zones.filter((zone) => zone.id !== 'spine-corridor');
 
     this.group.traverse((object) => {

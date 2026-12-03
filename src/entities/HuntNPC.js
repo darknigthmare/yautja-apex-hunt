@@ -97,6 +97,10 @@ export const HUNT_NPC_TEXTURES = Object.freeze({
   king_willie_voodoo: '/assets/textures/los-angeles-heatwave-urban.webp',
   dillon_fiorina_161: '/assets/textures/ryushi-frontier-panels.webp',
   rook_romulus_android: '/assets/textures/stargazer-tactical-composite.webp',
+  al_apone_sergeant: '/assets/textures/stargazer-tactical-composite.webp',
+  mark_drake_smartgunner: '/assets/textures/stargazer-tactical-composite.webp',
+  linn_kurosawa_ninja: '/assets/textures/stargazer-tactical-composite.webp',
+  ellen_ripley_eva: '/assets/textures/ryushi-frontier-panels.webp',
 });
 
 export const HUNT_NPC_ARCHETYPES = Object.freeze({
@@ -782,6 +786,30 @@ export const V26_HUNT_NPC_ARCHETYPES = Object.freeze({
     type: 'rook_romulus_android', name: 'Officier Scientifique Rook — Synthétique Renaissance ND-5 (2142)',
     health: 230, damage: 22, speed: 3.8, attackRange: 24,
     colliderRadius: 0.52, attackInterval: 1.02, damageType: 'plasma',
+    attackKind: 'projectile', projectileSpeed: 46,
+  }),
+  al_apone_sergeant: Object.freeze({
+    type: 'al_apone_sergeant', name: 'Sergent-Artilleur Al Apone — Chef de Section USCM (Sulaco 2179)',
+    health: 265, damage: 25, speed: 4.0, attackRange: 26,
+    colliderRadius: 0.55, attackInterval: 0.94, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 48,
+  }),
+  mark_drake_smartgunner: Object.freeze({
+    type: 'mark_drake_smartgunner', name: 'Soldat Mark Drake — Artilleur Lourd M56 Smartgun USCM',
+    health: 275, damage: 28, speed: 3.85, attackRange: 28,
+    colliderRadius: 0.56, attackInterval: 0.86, damageType: 'ballistic',
+    attackKind: 'projectile', projectileSpeed: 50,
+  }),
+  linn_kurosawa_ninja: Object.freeze({
+    type: 'linn_kurosawa_ninja', name: 'Lieutenant Linn Kurosawa — Experte Ninjutsu Cybernétique (AVP 1994)',
+    health: 255, damage: 29, speed: 4.75, attackRange: 4.4,
+    colliderRadius: 0.5, attackInterval: 0.78, damageType: 'plasma',
+    attackKind: 'melee',
+  }),
+  ellen_ripley_eva: Object.freeze({
+    type: 'ellen_ripley_eva', name: 'Ellen Ripley — Survivante du Nostromo en Scaphandre EVA (1979)',
+    health: 250, damage: 26, speed: 4.0, attackRange: 24,
+    colliderRadius: 0.54, attackInterval: 1.04, damageType: 'ballistic',
     attackKind: 'projectile', projectileSpeed: 46,
   }),
 });
@@ -3421,6 +3449,117 @@ function makeRookRomulusAndroid(texture) {
   return group;
 }
 
+function makeAlAponeSergeant(texture) {
+  const group = new THREE.Group();
+  const uscmArmor = makeMaterial(0x3b4d38, texture, { roughness: 0.64, metalness: 0.34 });
+  const camoFatigues = makeMaterial(0x323b2d, null, { roughness: 0.84, metalness: 0.06 });
+  const skin = makeMaterial(0x5e3c2c, null, { roughness: 0.74, metalness: 0.04 });
+  const rifleSteel = makeMaterial(0x1f2937, null, { roughness: 0.3, metalness: 0.86 });
+  const cigarEmber = makeMaterial(0xf97316, null, { emissive: 0xea580c, emissiveIntensity: 1.6, roughness: 0.2 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.78, 5, 8), camoFatigues, [0, 1.3, 0]);
+  addPart(group, new THREE.BoxGeometry(0.76, 0.66, 0.44), uscmArmor, [0, 1.46, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.46, 0.56, 0.28), uscmArmor, [0, 1.46, -0.3]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.06, 0.03]);
+  addPart(group, new THREE.SphereGeometry(0.27, 10, 7), uscmArmor, [0, 2.18, -0.01]);
+  // Cigare rougeoyant & radio tactique de chef de section (Aliens 1986)
+  addPart(group, new THREE.CylinderGeometry(0.025, 0.025, 0.14, 6), cigarEmber, [0.06, 1.98, 0.28], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.098, 0.68, 4, 7), camoFatigues, [side * 0.2, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.21, 0.16, 0.28), rifleSteel, [side * 0.2, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.6, 4, 7), camoFatigues, [side * 0.46, 1.32, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Fusil d'impulsion M41A Pulse Rifle
+  addPart(group, new THREE.BoxGeometry(0.15, 0.22, 1.18), rifleSteel, [0.46, 1.3, 0.74]);
+  addPart(group, new THREE.BoxGeometry(0.1, 0.1, 0.58), uscmArmor, [0.46, 1.38, 0.72]);
+  group.userData.silhouette = 'al_apone_sergeant';
+  group.userData.combatRead = 'al_apone_uscm_sergeant_m41a_pulse_rifle';
+  return group;
+}
+
+function makeMarkDrakeSmartgunner(texture) {
+  const group = new THREE.Group();
+  const harnessArmor = makeMaterial(0x364234, texture, { roughness: 0.62, metalness: 0.38 });
+  const camoOlive = makeMaterial(0x2a3327, null, { roughness: 0.82, metalness: 0.08 });
+  const skin = makeMaterial(0xbd9072, null, { roughness: 0.74, metalness: 0.04 });
+  const gunMetal = makeMaterial(0x1e293b, null, { roughness: 0.28, metalness: 0.9 });
+  const redBandana = makeMaterial(0xdc2626, null, { roughness: 0.7, metalness: 0.06 });
+  const targetHud = makeMaterial(0x22c55e, null, { emissive: 0x16a34a, emissiveIntensity: 1.55, roughness: 0.16 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.35, 0.76, 5, 8), camoOlive, [0, 1.29, 0]);
+  addPart(group, new THREE.BoxGeometry(0.78, 0.66, 0.46), harnessArmor, [0, 1.45, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.5, 0.6, 0.3), gunMetal, [0, 1.46, -0.32]);
+  addPart(group, new THREE.SphereGeometry(0.24, 12, 8), skin, [0, 2.05, 0.03]);
+  addPart(group, new THREE.TorusGeometry(0.24, 0.045, 6, 12), redBandana, [0, 2.14, 0.02], null, [Math.PI / 2, 0, 0]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.098, 0.68, 4, 7), camoOlive, [side * 0.2, 0.46, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), gunMetal, [side * 0.2, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.6, 4, 7), camoOlive, [side * 0.46, 1.3, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Mitrailleuse lourde M56 Smartgun sur bras articulé + viseur infrarouge (Aliens 1986)
+  addPart(group, new THREE.BoxGeometry(0.18, 0.24, 1.58), gunMetal, [0.48, 1.24, 0.88]);
+  addPart(group, new THREE.CylinderGeometry(0.07, 0.07, 0.62, 8), gunMetal, [0.48, 1.24, 1.72], null, [Math.PI / 2, 0, 0]);
+  addPart(group, new THREE.BoxGeometry(0.1, 0.08, 0.12), targetHud, [0.18, 2.08, 0.26]);
+  group.userData.silhouette = 'mark_drake_smartgunner';
+  group.userData.combatRead = 'mark_drake_m56_smartgun_uscm';
+  return group;
+}
+
+function makeLinnKurosawaNinja(texture) {
+  const group = new THREE.Group();
+  const cyberSuit = makeMaterial(0x1d4ed8, texture, { roughness: 0.44, metalness: 0.48 });
+  const whiteTrim = makeMaterial(0xe2e8f0, null, { roughness: 0.4, metalness: 0.36 });
+  const skin = makeMaterial(0xd4ad92, null, { roughness: 0.72, metalness: 0.04 });
+  const darkHair = makeMaterial(0x111827, null, { roughness: 0.78, metalness: 0.1 });
+  const katanaPlasma = makeMaterial(0x38bdf8, null, { emissive: 0x0284c7, emissiveIntensity: 1.65, roughness: 0.14 });
+  const gunSteel = makeMaterial(0x334155, null, { roughness: 0.3, metalness: 0.86 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.29, 0.68, 5, 8), cyberSuit, [0, 1.2, 0]);
+  addPart(group, new THREE.BoxGeometry(0.64, 0.56, 0.36), whiteTrim, [0, 1.38, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.42, 0.46, 0.22), cyberSuit, [0, 1.38, -0.26]);
+  addPart(group, new THREE.SphereGeometry(0.22, 12, 8), skin, [0, 1.94, 0.03]);
+  addPart(group, new THREE.BoxGeometry(0.38, 0.24, 0.32), darkHair, [0, 2.02, -0.08]);
+  addPart(group, new THREE.BoxGeometry(0.42, 0.07, 0.1), whiteTrim, [0, 2.08, 0.16]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.084, 0.64, 4, 7), cyberSuit, [side * 0.17, 0.42, 0]);
+    addPart(group, new THREE.BoxGeometry(0.18, 0.14, 0.24), whiteTrim, [side * 0.17, 0.09, 0.05]);
+    addPart(group, new THREE.CapsuleGeometry(0.072, 0.54, 4, 7), cyberSuit, [side * 0.39, 1.24, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Katana cyber-ninjutsu lumineux + pistolet tactique (AVP Capcom 1994)
+  addPart(group, new THREE.BoxGeometry(0.05, 0.09, 1.34), katanaPlasma, [0.43, 1.28, 0.84]);
+  addPart(group, new THREE.BoxGeometry(0.09, 0.14, 0.38), gunSteel, [-0.42, 1.18, 0.34]);
+  group.userData.silhouette = 'linn_kurosawa_ninja';
+  group.userData.combatRead = 'linn_kurosawa_cyber_ninja_katana';
+  return group;
+}
+
+function makeEllenRipleyEva(texture) {
+  const group = new THREE.Group();
+  const evaSuit = makeMaterial(0xdbe4ec, texture, { roughness: 0.52, metalness: 0.24 });
+  const suitRibs = makeMaterial(0x64748b, null, { roughness: 0.48, metalness: 0.56 });
+  const visorAmber = makeMaterial(0xf59e0b, null, { emissive: 0xd97706, emissiveIntensity: 1.25, roughness: 0.16 });
+  const harpoonSteel = makeMaterial(0x334155, null, { roughness: 0.3, metalness: 0.88 });
+  const oxygenLight = makeMaterial(0x22d3ee, null, { emissive: 0x0891b2, emissiveIntensity: 1.5, roughness: 0.18 });
+
+  addPart(group, new THREE.CapsuleGeometry(0.34, 0.72, 5, 8), evaSuit, [0, 1.24, 0]);
+  addPart(group, new THREE.BoxGeometry(0.74, 0.62, 0.46), evaSuit, [0, 1.4, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.56, 0.66, 0.34), suitRibs, [0, 1.44, -0.34]);
+  addPart(group, new THREE.SphereGeometry(0.28, 12, 8), evaSuit, [0, 2.0, 0.02]);
+  addPart(group, new THREE.BoxGeometry(0.34, 0.22, 0.14), visorAmber, [0, 2.02, 0.24]);
+  addPart(group, new THREE.BoxGeometry(0.24, 0.12, 0.12), oxygenLight, [0, 1.46, 0.28]);
+  for (const side of [-1, 1]) {
+    addPart(group, new THREE.CapsuleGeometry(0.095, 0.65, 4, 7), evaSuit, [side * 0.19, 0.44, 0]);
+    addPart(group, new THREE.BoxGeometry(0.22, 0.16, 0.28), suitRibs, [side * 0.19, 0.1, 0.06]);
+    addPart(group, new THREE.CapsuleGeometry(0.082, 0.56, 4, 7), evaSuit, [side * 0.44, 1.26, 0.08], null, [0.18, 0, side * 0.2]);
+  }
+  // Harpon pneumatique d'éjection du Narcissus (Alien 1979)
+  addPart(group, new THREE.BoxGeometry(0.14, 0.2, 1.18), harpoonSteel, [0.46, 1.26, 0.74]);
+  addPart(group, new THREE.ConeGeometry(0.07, 0.42, 5), suitRibs, [0.46, 1.28, 1.48], null, [Math.PI / 2, 0, 0]);
+  group.userData.silhouette = 'ellen_ripley_eva';
+  group.userData.combatRead = 'ellen_ripley_nostromo_eva_harpoon_gun';
+  return group;
+}
+
 const meshFactories = Object.freeze({
   xeno_drone: makeXenoDrone,
   hunting_hound: makeHuntingHound,
@@ -3505,6 +3644,10 @@ const meshFactories = Object.freeze({
   king_willie_voodoo: makeKingWillieVoodoo,
   dillon_fiorina_161: makeDillonFiorina161,
   rook_romulus_android: makeRookRomulusAndroid,
+  al_apone_sergeant: makeAlAponeSergeant,
+  mark_drake_smartgunner: makeMarkDrakeSmartgunner,
+  linn_kurosawa_ninja: makeLinnKurosawaNinja,
+  ellen_ripley_eva: makeEllenRipleyEva,
 });
 
 function setPosition(target, value) {

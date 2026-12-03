@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const YAUTJA_TYPES = new Set(['badBlood', 'superPredator', 'feralPredator', 'wolfCleaner', 'upgradePredator', 'cityHunter', 'jungleHunter']);
 const XENO_TYPES = new Set(['xenoQueen', 'gridAlien', 'predalien', 'xenoKing']);
-export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen', 'xenoPraetorian', 'gargantuaWarlord']);
+export const SHIP_TROPHY_BOSS_TYPES = Object.freeze([...YAUTJA_TYPES, ...XENO_TYPES, 'megafauna', 'kalisk', 'vydrach', 'rhynth', 'engineerJuggernaut', 'newbornAuriga', 'falconerPredator', 'runnerDragon', 'trackerPredator', 'bigChap', 'deaconApex', 'offspringRomulus', 'redQueenGenocide', 'queenMotherSupreme', 'dachandeBrokenTusk', 'specimenSix', 'scarfacePredator', 'warlordGrendel', 'ahabElder', 'kaailAlpha', 'cleopatraPredator', 'scarPredator', 'palatineGuard', 'enforcerPredator', 'bigMamaPredator', 'xenoRavager', 'monicaRedQueen', 'xenoPraetorian', 'gargantuaWarlord', 'trilobiteBehemoth', 'hishAncient']);
 
 /** Cranial studies of the game's bosses; original reconstructions, not scans. */
 export function createShipTrophyGeometry(bossType) {
@@ -320,6 +320,28 @@ export function createShipTrophyGeometry(bossType) {
     }
     mandibles(0.56);
     openJaw(0.5, 0.64);
+  } else if (bossType === 'trilobiteBehemoth') {
+    // Couronne céphalopode à crochets du Trilobite Adulte (Prometheus 2012)
+    sphere('trilobite-mantle-dome', [0, 0.24, -0.08], [0.76, 0.78, 0.88], 0.94);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.22, 0.62], [0.15, 0.11, 0.14], 0.04, 8);
+      cone('trilobite-maw-hook', [side * 0.54, -0.1, 0.72], 0.13, 0.72, [0.46, 0, side * -0.35]);
+    }
+    for (let t = 0; t < 4; t += 1) {
+      const a = (t / 4) * Math.PI * 2 + 0.4;
+      cone('trilobite-tentacle-root', [Math.cos(a) * 0.62, -0.45, Math.sin(a) * 0.56], 0.12, 0.66, [Math.PI, 0, Math.cos(a) * 0.3]);
+    }
+    openJaw(0.52, 0.68);
+  } else if (bossType === 'hishAncient') {
+    // Masque d'os archaïque à cornes du Guerrier Hish-qu-Ten Ancient (Forever Midnight)
+    sphere('hish-ancient-cranium', [0, 0.3, -0.08], [0.72, 0.74, 0.78], 0.96);
+    add('hish-kill-gland-crest', new THREE.BoxGeometry(0.24, 0.68, 0.42), [0, 0.76, 0.22], [1, 1, 1], [0, 0, 0], 0.9);
+    for (const side of [-1, 1]) {
+      sphere('orbital-cavity', [side * 0.28, 0.26, 0.6], [0.15, 0.11, 0.13], 0.05, 8);
+      cone('hish-archaic-horn', [side * 0.56, 0.86, 0.14], 0.13, 0.78, [0.18, 0, side * -0.42]);
+    }
+    mandibles(0.52);
+    openJaw(0.48, 0.62);
   } else if (bossType === 'kalisk') {
     add('adaptive-carapace-fragment', new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.67),
       [0, 0.08, -0.12], [0.95, 0.8, 0.82], [0.2, 0, 0]);
